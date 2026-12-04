@@ -1,7 +1,9 @@
 /* ============================================================================
- * ArmaTuPC — app estática (sin build, sin CDN, funciona en file://)
+ * Arma tu PC · Vinader Computación — app estática (sin build, sin CDN)
  * Datos: window.DATOS (datos.js) con fallback fetch datos.json en http(s).
- * UI en español. Todo el dato proviene de 4 fuentes reales; nada inventado.
+ * Seguridad: sin JS inline, escape total de datos (anti-XSS), sanitización de
+ * URLs (solo http/https), enlaces externos con noopener noreferrer, CSP.
+ * Todo el dato proviene de 4 fuentes reales; nada inventado.
  * ==========================================================================*/
 (function () {
   'use strict';
@@ -12,17 +14,18 @@
     thermal_paste: 'Pasta térmica', other: 'Otro'
   };
   var CAT_ICON = { cpu: '🧠', mother: '🔌', gpu: '🎮', ram: '📦', storage: '💾', case: '🗄️', cooler: '❄️', psu: '🔋', thermal_paste: '🧴', other: '🔩' };
+  var CAT_ORDER = ['cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste', 'other'];
   var SLOTS = ['cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste'];
   var LEVEL_ES = { barato: 'Barato', intermedio: 'Intermedio', caro: 'Caro', sin_nivel: 'Sin nivel' };
   var LEVEL_ICON = { barato: '💚', intermedio: '💛', caro: '❤️', sin_nivel: '❔' };
 
   var PROFILES = [
-    { key: 'gamer', label: '🎮 Gamer' },
-    { key: 'diseno3d', label: '🎨 Diseño 3D' },
-    { key: 'video', label: '🎬 Edición de video' },
-    { key: 'streaming', label: '📺 Streaming' },
-    { key: 'oficina', label: '💼 Oficina' },
-    { key: 'ia', label: '🤖 IA local' }
+    { key: 'gamer', label: '🎮 Gamer', desc: 'Máximo rendimiento en juegos.' },
+    { key: 'diseno3d', label: '🎨 Diseño 3D', desc: 'Render, CAD, Blender.' },
+    { key: 'video', label: '🎬 Edición de video', desc: 'Premiere, DaVinci.' },
+    { key: 'streaming', label: '📺 Streaming', desc: 'Emitir en vivo.' },
+    { key: 'oficina', label: '💼 Oficina', desc: 'Trabajo diario, económico.' },
+    { key: 'ia', label: '🤖 IA local', desc: 'Modelos locales, mucha VRAM.' }
   ];
 
   /* ---------- aliases (búsqueda) ---------- */
@@ -47,11 +50,8 @@
   function expandAliases(q) {
     var n = norm(q); if (!n) return n;
     var parts = n.split(' '); var out = parts.slice();
-    // full-string alias
     if (ALIASES[n]) out.push(ALIASES[n]);
-    // token aliases
-    for (var i = 0; i < parts.length; i++) { if (ALIASES[parts[i]]) out.push(ALIASES[parts[i]]); }
-    // combined token pairs
+    for (var i = 0; i < parts.length; i++) if (ALIASES[parts[i]]) out.push(ALIASES[parts[i]]);
     for (var j = 0; j < parts.length - 1; j++) { var pair = parts[j] + ' ' + parts[j + 1]; if (ALIASES[pair]) out.push(ALIASES[pair]); }
     return out.join(' ');
   }
@@ -77,15 +77,17 @@
   }
   function tokenMatch(qtok, text) {
     if (text.indexOf(qtok) !== -1) return 1;            // substring
-    if (isSubsequence(qtok, text)) return 0.7;          // subsequence
-    // typo tolerance on words
+    if (qtok.length >= 4 && !/\d/.test(qtok) && isSubsequence(qtok, text)) return 0.7; // typo en palabras (no números)
     var words = text.split(' ');
     for (var i = 0; i < words.length; i++) {
       var w = words[i]; if (!w) continue;
-      if (w.indexOf(qtok) === 0) return 0.85;
-      var d = lev(qtok, w); var tol = qtok.length <= 4 ? 1 : (qtok.length <= 7 ? 2 : 3);
-      if (d <= tol) return 0.6;
-      if (w.length >= 3 && qtok.length >= 3 && lev(qtok, w.slice(0, qtok.length)) <= 1) return 0.55;
+      if (w.indexOf(qtok) === 0) return 0.85;           // prefijo
+      if (qtok.length >= 5) {                           // tolerancia a typos solo en palabras largas
+        var d = lev(qtok, w);
+        var tol = qtok.length <= 7 ? 2 : 3;
+        if (d <= tol) return 0.6;
+        if (w.length >= qtok.length && lev(qtok, w.slice(0, qtok.length)) <= 1) return 0.55;
+      }
     }
     return 0;
   }
@@ -108,130 +110,108 @@
   }
 
   /* ---------- compatibility ---------- */
-  function socketNorm(s) { return s ? s.toUpperCase().replace(/\s+/g, '').replace(/^LGA/, 'LGA') : null; }
+  function socketNorm(s) { return s ? s.toUpperCase().replace(/\s+/g, '') : null; }
   function socketOf(it) { return it.compat && it.compat.socket ? socketNorm(it.compat.socket) : null; }
   function ddrOf(it) { return it.compat && (it.compat.ddr || it.compat.ram_type) ? (it.compat.ddr || it.compat.ram_type).toUpperCase() : null; }
-  function ddrBase(it) { var d = ddrOf(it); return d ? d.replace(/^LP/, '') : null; } // DDR4/LPDDR4 -> DDR4 base-ish
+  function ddrBase(it) { var d = ddrOf(it); return d ? d.replace(/^LP/, '') : null; }
   function ffOf(it) { return it.compat && it.compat.form_factor ? it.compat.form_factor : null; }
   function wattsOf(it) { return it.compat && typeof it.compat.watts === 'number' ? it.compat.watts : null; }
   function tdpOf(it) { return it.compat && typeof it.compat.tdp === 'number' ? it.compat.tdp : null; }
   function gpuLenOf(it) { return it.compat && typeof it.compat.length_mm === 'number' ? it.compat.length_mm : null; }
 
-  // case form-factor support: which motherboard FFs a case accepts
   function caseSupportsMother(caseFF, motherFF) {
-    if (!caseFF || !motherFF) return null; // no verificado
+    if (!caseFF || !motherFF) return null;
     var c = caseFF.toUpperCase(), m = motherFF.toUpperCase();
-    var motherOrder = { 'ITX': 0, 'MITX': 0, 'MINI-ITX': 0, 'MATX': 1, 'MICRO-ATX': 1, 'DTX': 1, 'ATX': 2, 'E-ATX': 3, 'EATX': 3 };
-    var rank = function (x) { return motherOrder[x.replace(/\s+/g, '')] != null ? motherOrder[x.replace(/\s+/g, '')] : (x === 'MATX' ? 1 : x === 'ITX' ? 0 : 2); };
+    var order = { 'ITX': 0, 'MITX': 0, 'MINI-ITX': 0, 'MATX': 1, 'MICRO-ATX': 1, 'DTX': 1, 'ATX': 2, 'E-ATX': 3, 'EATX': 3 };
+    var rank = function (x) { x = x.replace(/\s+/g, ''); return order[x] != null ? order[x] : (x === 'MATX' ? 1 : x === 'ITX' ? 0 : 2); };
     var acceptedMax = c.indexOf('E-ATX') !== -1 || c.indexOf('EATX') !== -1 ? 3 : (c.indexOf('ATX') !== -1 ? 2 : (c.indexOf('MATX') !== -1 || c.indexOf('MICRO') !== -1 ? 1 : 0));
     return rank(m) <= acceptedMax;
   }
 
-  function socketCovered(coolerSockets, socket) {
-    if (!coolerSockets || !coolerSockets.length || !socket) return null;
-    return coolerSockets.some(function (s) { return socketNorm(s) === socket; });
-  }
-
-  // main compatibility check: returns {ok, unverified, reasons[]}
   function checkCompat(it, slot, selected) {
     var reasons = []; var hardBad = false; var unverified = false;
-    var cpu = selected.cpu, mother = selected.mother, gpu = selected.gpu, ram = selected.ram,
-        kase = selected.case, cooler = selected.cooler, psu = selected.psu, storage = selected.storage;
+    var cpu = selected.cpu, mother = selected.mother, ram = selected.ram, kase = selected.case, cooler = selected.cooler, psu = selected.psu;
 
-    // socket CPU <-> mother
     if (it.category === 'mother' || slot === 'mother') {
-      var mySocket = socketOf(it); var cpuSocket = cpu ? socketOf(cpu) : null;
+      var mySocket = socketOf(it), cpuSocket = cpu ? socketOf(cpu) : null;
       if (cpuSocket && mySocket) { if (cpuSocket !== mySocket) { hardBad = true; reasons.push('Socket CPU ' + cpuSocket + ' ≠ placa ' + mySocket); } else reasons.push('Socket ' + mySocket + ' compatible'); }
-      else if (cpu && !mySocket) { unverified = true; reasons.push('Socket de placa no verificado'); }
-      else if (cpuSocket && !mySocket) { unverified = true; reasons.push('Socket de placa no verificado'); }
+      else if (cpu) unverified = true, reasons.push('Socket de placa no verificado');
     }
     if (it.category === 'cpu' || slot === 'cpu') {
-      var myS = socketOf(it); var mS = mother ? socketOf(mother) : null;
+      var myS = socketOf(it), mS = mother ? socketOf(mother) : null;
       if (mS && myS) { if (mS !== myS) { hardBad = true; reasons.push('Socket ' + myS + ' ≠ placa ' + mS); } else reasons.push('Socket ' + myS + ' compatible'); }
-      else if (mother && !myS) { unverified = true; reasons.push('Socket CPU no verificado'); }
+      else if (mother && !myS) unverified = true, reasons.push('Socket CPU no verificado');
     }
-    // DDR
     if (it.category === 'ram' || slot === 'ram') {
-      var myDdr = ddrOf(it); var mDdr = mother ? ddrOf(mother) : null;
+      var myDdr = ddrOf(it), mDdr = mother ? ddrOf(mother) : null;
       if (mDdr && myDdr) { if (ddrBase(myDdr) !== ddrBase(mDdr)) { hardBad = true; reasons.push('RAM ' + myDdr + ' ≠ placa ' + mDdr); } else reasons.push('RAM ' + myDdr + ' compatible'); }
-      else if (mother && !myDdr) { unverified = true; reasons.push('Tipo RAM no verificado'); }
-      else if (mother && !mDdr) { unverified = true; reasons.push('RAM de placa no verificada'); }
+      else if (mother && !myDdr) unverified = true, reasons.push('Tipo RAM no verificado');
     }
     if (it.category === 'mother' || slot === 'mother') {
-      var mDdr2 = ddrOf(it); var rDdr = ram ? ddrOf(ram) : null;
+      var mDdr2 = ddrOf(it), rDdr = ram ? ddrOf(ram) : null;
       if (rDdr && mDdr2) { if (ddrBase(rDdr) !== ddrBase(mDdr2)) { hardBad = true; reasons.push('Placa ' + mDdr2 + ' ≠ RAM ' + rDdr); } else reasons.push('RAM ' + rDdr + ' compatible'); }
-      else if (ram) { unverified = true; reasons.push('RAM/placa no verificada'); }
+      else if (ram) unverified = true, reasons.push('RAM/placa no verificada');
     }
-    // case <-> mother form factor
     if (it.category === 'case' || slot === 'case') {
-      var myCaseFF = ffOf(it); var mFF = mother ? ffOf(mother) : null;
+      var myCaseFF = ffOf(it), mFF = mother ? ffOf(mother) : null;
       var sup = caseSupportsMother(myCaseFF, mFF);
       if (sup === false) { hardBad = true; reasons.push('Gabinete ' + myCaseFF + ' no soporta placa ' + mFF); }
-      else if (sup === null && mother) { unverified = true; reasons.push('Formato gabinete/placa no verificado'); }
+      else if (sup === null && mother) unverified = true, reasons.push('Formato gabinete/placa no verificado');
       else if (sup === true) reasons.push('Formato ' + mFF + ' soportado');
     }
     if (it.category === 'mother' || slot === 'mother') {
-      var myMFF = ffOf(it); var cFF = kase ? ffOf(kase) : null;
+      var myMFF = ffOf(it), cFF = kase ? ffOf(kase) : null;
       var sup2 = caseSupportsMother(cFF, myMFF);
       if (sup2 === false) { hardBad = true; reasons.push('Gabinete no soporta ' + myMFF); }
-      else if (sup2 === null && kase) { unverified = true; reasons.push('Formato placa no verificado'); }
+      else if (sup2 === null && kase) unverified = true, reasons.push('Formato placa no verificado');
     }
-    // GPU length vs case
     if (it.category === 'gpu' || slot === 'gpu') {
-      var myLen = gpuLenOf(it); var maxLen = null; // case max GPU length not reliably parsed
-      if (kase) { /* case max GPU length not guaranteed in data */ unverified = unverified || myLen == null; if (myLen == null) reasons.push('Largo GPU no verificado'); }
+      var myLen = gpuLenOf(it);
+      if (kase && myLen == null) { unverified = true; reasons.push('Largo GPU no verificado'); }
     }
-    // cooler socket + tdp
     if (it.category === 'cooler' || slot === 'cooler') {
-      var mySocks = it.compat ? null : null; // cooler sockets not reliably parsed from name
-      var cSock = cpu ? socketOf(cpu) : null;
-      // cooler socket list rarely in name; mark unverified
+      var myTdp = tdpOf(it), cTdp = cpu ? tdpOf(cpu) : null;
       if (cpu) { unverified = true; reasons.push('Socket cooler no verificado (ver specs)'); }
-      var myTdp = tdpOf(it); var cTdp = cpu ? tdpOf(cpu) : null;
       if (myTdp != null && cTdp != null) { if (cTdp > myTdp) { hardBad = true; reasons.push('TDP CPU ' + cTdp + 'W > cooler ' + myTdp + 'W'); } else reasons.push('TDP ' + cTdp + 'W ≤ cooler ' + myTdp + 'W'); }
-      else if (cpu) { unverified = true; reasons.push('TDP no verificado'); }
+      else if (cpu) unverified = true, reasons.push('TDP no verificado');
     }
     if (it.category === 'cpu' || slot === 'cpu') {
       if (cooler) {
-        var cTdp2 = tdpOf(it); var myTdp2 = tdpOf(cooler);
+        var cTdp2 = tdpOf(it), myTdp2 = tdpOf(cooler);
         if (cTdp2 != null && myTdp2 != null && cTdp2 > myTdp2) { hardBad = true; reasons.push('TDP ' + cTdp2 + 'W > cooler ' + myTdp2 + 'W'); }
         else { unverified = true; reasons.push('Cooler socket/TDP no verificado'); }
       }
     }
-    // PSU recommended watts
     if (it.category === 'psu' || slot === 'psu') {
-      var myW = wattsOf(it); var rec = recommendedWatts(selected, slot === 'psu' ? null : it);
+      var myW = wattsOf(it), rec = recommendedWatts(selected);
       if (myW != null && rec != null) { if (myW < rec) { hardBad = true; reasons.push('Fuente ' + myW + 'W < recomendado ~' + rec + 'W'); } else reasons.push(myW + 'W ≥ ~' + rec + 'W recomendado'); }
       else if (myW == null) { unverified = true; reasons.push('Watts fuente no verificados'); }
       else { unverified = true; reasons.push('Potencia total no verificada; recomendado ~' + rec + 'W'); }
     }
-    // storage
-    if (it.category === 'storage' || slot === 'storage') { /* sata/nvme vs mother not reliably parsed */ if (mother && !(it.compat && it.compat.storage_iface)) { unverified = true; reasons.push('Interfaz storage no verificada'); } }
-    // thermal paste always
-    if (it.category === 'thermal_paste') reasons.push('Pasta térmica: compatibilidad no requiere verificación de socket');
+    if (it.category === 'storage' || slot === 'storage') {
+      if (mother && !(it.compat && it.compat.storage_iface)) { unverified = true; reasons.push('Interfaz storage no verificada'); }
+    }
+    if (it.category === 'thermal_paste') reasons.push('Pasta térmica: sin requisitos de socket');
 
     var compat_status = hardBad ? 'incompatible' : (unverified ? 'no_verificada' : 'ok');
     return { ok: !hardBad, unverified: unverified, status: compat_status, reasons: reasons };
   }
 
-  function recommendedWatts(selected, extraPsuIgnore) {
-    var base = 100; // placa+RAM+storage+cooler margen
+  function recommendedWatts(selected) {
+    var base = 100;
     var cpuT = selected.cpu ? (tdpOf(selected.cpu) || 65) : 65;
     var gpuT = selected.gpu ? (tdpOf(selected.gpu) || 150) : 0;
-    // GPU tdp not always parsed; use heuristic from name/price? keep base + margin
     if (selected.gpu && tdpOf(selected.gpu) == null) gpuT = 150;
-    var total = base + cpuT + gpuT;
-    var recommended = Math.max(450, Math.ceil(total * 1.2 / 50) * 50); // +20% margen, redondear a 50
-    return recommended;
+    return Math.max(450, Math.ceil((base + cpuT + gpuT) * 1.2 / 50) * 50);
   }
 
-  /* ---------- profile scoring (NO atado a un modelo de CPU específico) ---------- */
+  /* ---------- profile scoring (no atado a un modelo de CPU específico) ---------- */
   function profileScore(it, profile) {
     var s = 0; var name = norm(it.name_full); var cat = it.category;
     var gb = it.compat && it.compat.gb != null ? it.compat.gb : 0;
     var tb = it.compat && it.compat.tb != null ? it.compat.tb : 0;
     var cap = gb + tb * 1000;
-    var watts = wattsOf(it) || 0; var tdp = tdpOf(it) || 0;
+    var tdp = tdpOf(it) || 0;
     var tier = it.gama && it.gama.tier === 'high' ? 2 : (it.gama && it.gama.tier === 'mid' ? 1 : 0);
     var priceUsd = typeof it.price_usd_approx === 'number' ? it.price_usd_approx : 1e9;
     function cheap() { return priceUsd < 150 ? 1 : 0; }
@@ -283,10 +263,14 @@
   }
 
   /* ---------- state ---------- */
-  var DATA = null; var ITEMS = []; var BYID = {};
-  var state = { view: 'arma', q: '', cat: '', tier: '', vendor: '', source: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {} };
+  var DATA = null, ITEMS = [], BYID = {};
+  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {} };
 
+  /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeImg(u) { u = String(u || ''); return (/^https?:\/\//i.test(u) || /^data:image\//i.test(u)) ? u : ''; }
+  function safeHref(u) { u = String(u || ''); return /^https?:\/\//i.test(u) ? u : '#'; }
+
   function money(it) {
     var raw = it.price_raw || (it.price != null ? (it.price + ' ' + (it.currency || '')) : 'sin precio');
     var usd = typeof it.price_usd_approx === 'number' ? it.price_usd_approx : null;
@@ -309,16 +293,16 @@
     return true;
   }
 
-  /* ---------- rendering ---------- */
   function card(it, opts) {
     opts = opts || {};
     var tk = tierKey(it, 'category');
     var offer = it.offer && it.offer.is_offer;
     var verif = it.compat_status === 'no_verificada' ? 'noverif' : 'verif';
     var compatBadge = opts.compatStatus ? '<span class="badge ' + (opts.compatStatus === 'incompatible' ? 'noverif' : opts.compatStatus === 'ok' ? 'verif' : 'noverif') + '">' + esc(opts.compatStatus === 'incompatible' ? 'incompatible' : opts.compatStatus === 'ok' ? 'compatible' : 'compatibilidad no verificada') + '</span>' : '';
-    var img = it.image_url ? '<img class="img" loading="lazy" src="' + esc(it.image_url) + '" alt="" onerror="this.style.display=\'none\'">' : '<div class="noimg">sin imagen</div>';
+    var img = safeImg(it.image_url) ? '<img class="img" loading="lazy" src="' + esc(safeImg(it.image_url)) + '" alt="">' : '<div class="noimg">sin imagen</div>';
     var sellers = (it.sellers || []).map(function (s) { return s.seller; }).filter(Boolean);
     var uniqSellers = sellers.filter(function (v, i) { return sellers.indexOf(v) === i; });
+    var url = safeHref(it.product_url);
     return '<div class="card tier-' + tk + (opts.highlight ? ' hl' : '') + '" data-id="' + esc(it.id) + '">' +
       (offer ? '<span class="badge oferta">🏷️ ' + esc(it.offer.badge || 'Oferta') + (it.offer.discount_pct ? ' -' + it.offer.discount_pct + '%' : '') + '</span>' : '') +
       img +
@@ -331,25 +315,86 @@
       (offer && it.offer.old_price != null ? '<div class="old">antes ' + esc(it.offer.old_price) + ' ' + esc(it.offer.old_currency || it.currency || '') + '</div><div class="disc">ahorrás ' + esc(it.offer.savings != null ? it.offer.savings : '') + ' ' + esc(it.offer.old_currency || it.currency || '') + '</div>' : '') +
       '<div class="meta"><span class="badge">' + esc(LEVEL_ICON[tk] || '') + ' ' + esc(tierLabel(it, 'category')) + '</span><span class="badge">Gama: ' + esc(it.gama ? it.gama.line : '') + ' · ' + esc(it.gama ? it.gama.tier : '') + '</span></div>' +
       (uniqSellers.length ? '<div class="src-link">Vendedores: ' + esc(uniqSellers.slice(0, 4).join(', ')) + (uniqSellers.length > 4 ? '…' : '') + '</div>' : '') +
-      '<div class="src-link">🔗 <a href="' + esc(it.product_url) + '" target="_blank" rel="noopener">' + esc(it.product_url) + '</a></div>' +
+      '<div class="src-link">🔗 <a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">ver en la fuente ↗</a></div>' +
       (it.compat && (it.compat.socket || it.compat.ddr) ? '<div class="src-link">' + esc([it.compat.socket, it.compat.ddr, it.compat.form_factor, it.compat.watts ? it.compat.watts + 'W' : null].filter(Boolean).join(' · ')) + '</div>' : '') +
       '</div>';
   }
 
-  /* ---------- views ---------- */
+  /* ---------- helpers de agregación ---------- */
+  function vendorsMap() {
+    var map = {};
+    ITEMS.forEach(function (it) {
+      var names = [];
+      if (it.vendor) names.push(it.vendor);
+      (it.sellers || []).forEach(function (s) { if (s.seller) names.push(s.seller); });
+      names.filter(function (v, i) { return names.indexOf(v) === i; }).forEach(function (n) {
+        map[n] = map[n] || { name: n, count: 0, sources: {}, ofertas: 0 };
+        map[n].count++; map[n].sources[it.source_name] = (map[n].sources[it.source_name] || 0) + 1;
+        if (it.offer && it.offer.is_offer) map[n].ofertas++;
+      });
+    });
+    return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.count - a.count; });
+  }
+
+  /* ============================ PÁGINAS ============================ */
+
+  function renderInicio(root) {
+    var meta = DATA.meta || {}; var counts = meta.counts || {};
+    var vendors = vendorsMap();
+    var offers = ITEMS.filter(function (it) { return it.offer && it.offer.is_offer; }).sort(function (a, b) { return (b.offer.discount_pct || 0) - (a.offer.discount_pct || 0); }).slice(0, 8);
+    var cats = CAT_ORDER.filter(function (c) { return (counts.per_category && counts.per_category[c]) > 0; });
+
+    var html = '';
+    html += '<section class="hero">';
+    html += '<div class="hero-inner">';
+    html += '<span class="hero-badge">Centrado en Vinader Computación · datos de 4 fuentes reales</span>';
+    html += '<h1>Armá tu <span class="grad">PC</span> sin errores de compatibilidad</h1>';
+    html += '<p class="hero-sub">Buscá cualquier componente —GPU, CPU, RAM, placa madre y más— con búsqueda inteligente, compará precios por nivel, mirá las ofertas y armá tu PC con piezas compatibles.</p>';
+    html += '<div class="hero-search"><span class="search-ico">🔍</span><input id="hero-q" type="search" autocomplete="off" placeholder="Probá: Ryzen 7 · RTX 5070 · DDR5 32GB · AM5 · fuente 750W…" aria-label="Búsqueda principal"><button id="hero-go" type="button">Buscar</button></div>';
+    html += '<div class="hero-examples">' + ['Ryzen 7', 'RTX 5070', 'DDR5 32GB', 'AM5', 'NVMe 1TB', 'fuente 750W'].map(function (e) { return '<button class="chip" data-eg="' + esc(e) + '">' + esc(e) + '</button>'; }).join('') + '</div>';
+    html += '</div></section>';
+
+    html += '<section class="stats">';
+    html += '<div class="stat"><b>' + (counts.total || 0) + '</b><span>componentes reales</span></div>';
+    html += '<div class="stat"><b>' + (counts.offers || 0) + '</b><span>ofertas</span></div>';
+    html += '<div class="stat"><b>' + vendors.length + '</b><span>vendedores</span></div>';
+    html += '<div class="stat"><b>' + (meta.sources ? meta.sources.length : 4) + '</b><span>fuentes</span></div>';
+    html += '<div class="stat"><b>' + cats.length + '</b><span>categorías</span></div>';
+    html += '</section>';
+
+    html += '<section class="block"><h2>Explorá por categoría</h2><p class="muted">Cada categoría agrupa componentes con su precio, nivel (Barato / Intermedio / Caro) y vendedor.</p><div class="catgrid">';
+    cats.forEach(function (c) {
+      html += '<button class="catcard" data-cat="' + esc(c) + '"><span class="cat-ico">' + CAT_ICON[c] + '</span><span class="cat-name">' + esc(CAT_ES[c]) + '</span><span class="cat-count">' + (counts.per_category[c] || 0) + ' productos</span><span class="cat-go">Ver →</span></button>';
+    });
+    html += '</div></section>';
+
+    html += '<section class="block"><div class="block-head"><h2>🏷️ Ofertas destacadas</h2><a class="link" href="#/ofertas">Ver todas →</a></div>';
+    html += offers.length ? '<div class="grid">' + offers.map(function (it) { return card(it); }).join('') + '</div>' : '<div class="empty">Sin ofertas detectadas en el snapshot actual.</div>';
+    html += '</section>';
+
+    html += '<section class="block"><h2>¿Cómo funciona?</h2><div class="steps">' +
+      '<div class="step"><span class="step-n">1</span><h3>Buscá</h3><p>Escribí con errores, mayúsculas o ™ como salga. La búsqueda entiende aliases (r7 = Ryzen 7, i5, RTX, DDR5…).</p></div>' +
+      '<div class="step"><span class="step-n">2</span><h3>Compará</h3><p>Mirá precio original + moneda, nivel Barato/Intermedio/Caro, ofertas, gama y vendedor real.</p></div>' +
+      '<div class="step"><span class="step-n">3</span><h3>Armá compatible</h3><p>Elegí piezas por slot y la web solo te muestra lo compatible (socket, DDR, watts, TDP, formato).</p></div>' +
+      '<div class="step"><span class="step-n">4</span><h3>Comprá en la fuente</h3><p>Abri el enlace oficial del vendedor y verificá precio y stock antes de comprar.</p></div>' +
+      '</div></section>';
+
+    html += '<div class="note">⚠️ Herramienta <b>no oficial</b>. Datos reales (snapshot ' + esc(meta.snapshot_date || '') + '); precios y stock pueden cambiar. Compatibilidad inferida; verificá siempre con el vendedor.</div>';
+    root.innerHTML = html;
+  }
+
   function renderCatalogo(root) {
     var q = state.q.trim();
     var items = ITEMS.filter(passesFilters);
     if (q) {
-      items = items.map(function (it) { return { it: it, score: fuzzyScore(q, it.name_full + ' ' + it.name_normalized + ' ' + it.brand + ' ' + (it.vendor || '') + ' ' + (it.gama ? it.gama.line : '')) }; })
+      items = items.map(function (it) { return { it: it, score: fuzzyScore(q, it.name_full + ' ' + it.brand + ' ' + (it.vendor || '')) }; })
         .filter(function (x) { return x.score > 0.18; }).sort(function (a, b) { return b.score - a.score; }).map(function (x) { return x.it; });
     } else {
       items.sort(function (a, b) { return (typeof a.price_usd_approx === 'number' ? a.price_usd_approx : 1e9) - (typeof b.price_usd_approx === 'number' ? b.price_usd_approx : 1e9); });
     }
-    // grouped results by category
     var byCat = {}; CAT_ORDER.forEach(function (c) { byCat[c] = []; });
     items.forEach(function (it) { (byCat[it.category] = byCat[it.category] || []).push(it); });
-    var html = '<h2>📦 Catálogo</h2><p class="muted">' + items.length + ' de ' + ITEMS.length + ' productos' + (q ? ' · búsqueda difusa con tolerancia a errores, ignora ™/®, alias' : '') + '</p>';
+    var html = '<h1>📦 Catálogo</h1><p class="muted">' + items.length + ' de ' + ITEMS.length + ' productos' + (q ? ' · búsqueda difusa con tolerancia a errores, ignora ™/®, alias' : '') + '</p>';
     if (!items.length) { root.innerHTML = html + '<div class="empty">Sin resultados. Probá con otros términos o limpiá filtros.</div>'; return; }
     CAT_ORDER.forEach(function (c) {
       var arr = byCat[c]; if (!arr || !arr.length) return;
@@ -358,107 +403,117 @@
     root.innerHTML = html;
   }
 
-  var CAT_ORDER = ['cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste', 'other'];
-
-  function renderVendedores(root) {
-    var map = {};
-    ITEMS.forEach(function (it) {
-      var names = [];
-      if (it.vendor) names.push(it.vendor);
-      (it.sellers || []).forEach(function (s) { if (s.seller) names.push(s.seller); });
-      names.filter(function (v, i) { return names.indexOf(v) === i; }).forEach(function (n) { map[n] = map[n] || { name: n, count: 0, sources: {}, ofertas: 0, sample: [] }; map[n].count++; map[n].sources[it.source_name] = (map[n].sources[it.source_name] || 0) + 1; if (it.offer && it.offer.is_offer) map[n].ofertas++; if (map[n].sample.length < 3) map[n].sample.push(it); });
-    });
-    var arr = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.count - a.count; });
-    var q = state.q.trim(); if (q) arr = arr.filter(function (v) { return fuzzyScore(q, v.name) > 0.18; });
-    var html = '<h2>🏪 Vendedores</h2><p class="muted">' + arr.length + ' vendedores reales detectados en las fuentes. Vinader Computación es el vendedor principal. ComprasParaguai es un comparador que agrega vendedores.</p>';
-    html += '<div class="vendors">' + arr.map(function (v) {
-      var srcs = Object.keys(v.sources).map(function (s) { return s + ' (' + v.sources[s] + ')'; }).join(', ');
-      return '<div class="v"><b>' + esc(v.name) + '</b> <span class="pill">' + v.count + ' productos</span>' + (v.ofertas ? '<span class="pill">' + v.ofertas + ' ofertas</span>' : '') + '<div class="muted" style="font-size:12px">' + esc(srcs) + '</div></div>';
-    }).join('') + '</div>';
-    root.innerHTML = html;
-  }
-
   function renderOfertas(root) {
     var items = ITEMS.filter(function (it) { return it.offer && it.offer.is_offer; }).filter(passesFilters);
     var q = state.q.trim(); if (q) items = items.filter(function (it) { return fuzzyScore(q, it.name_full) > 0.18; });
     items.sort(function (a, b) { return (b.offer.discount_pct || 0) - (a.offer.discount_pct || 0); });
-    var html = '<h2>🏷️ Ofertas</h2><p class="muted">' + items.length + ' productos reales con descuento detectado (precio anterior &gt; precio actual en la fuente). Nada inventado.</p>';
+    var html = '<h1>🏷️ Ofertas</h1><p class="muted">' + items.length + ' productos reales con descuento detectado (precio anterior &gt; precio actual en la fuente). Nada inventado.</p>';
     html += items.length ? '<div class="grid">' + items.map(function (it) { return card(it); }).join('') + '</div>' : '<div class="empty">Sin ofertas con el filtro actual.</div>';
     root.innerHTML = html;
   }
 
+  function renderVendedores(root) {
+    var arr = vendorsMap();
+    var q = state.q.trim(); if (q) arr = arr.filter(function (v) { return fuzzyScore(q, v.name) > 0.18; });
+    var html = '<h1>🏪 Vendedores</h1><p class="muted">' + arr.length + ' vendedores reales detectados. <b>Vinader Computación</b> es el vendedor principal; ComprasParaguai es un comparador que agrega vendedores de Ciudad del Este y alrededores.</p>';
+    html += '<div class="vendors">' + arr.map(function (v) {
+      var srcs = Object.keys(v.sources).map(function (s) { return s + ' (' + v.sources[s] + ')'; }).join(', ');
+      var principal = v.name === 'Vinader Computación' ? ' <span class="badge verif">principal</span>' : '';
+      return '<div class="v"><div class="v-head"><b>' + esc(v.name) + '</b>' + principal + '</div><span class="pill">' + v.count + ' productos</span>' + (v.ofertas ? '<span class="pill oferta">' + v.ofertas + ' ofertas</span>' : '') + '<div class="muted" style="font-size:12px">' + esc(srcs) + '</div></div>';
+    }).join('') + '</div>';
+    root.innerHTML = html;
+  }
+
   function renderGamas(root) {
+    var meta = DATA.meta || {}; var pl = meta.price_levels || {};
+    var html = '<h1>🎚️ Gamas y niveles</h1>';
+
+    html += '<h2>Niveles de precio</h2>';
+    html += '<div class="note">Nivel por <b>tercios (tertiles)</b> sobre precio normalizado a <b>' + esc(pl.comparison_currency || 'USD') + ' aprox.</b> Barato / Intermedio / Caro no es precio oficial. Categoría con &lt;3 items con precio → <b>sin nivel suficiente</b>.</div>';
+    var cg = pl.counts_global || {}; var glob = pl.global || {};
+    html += '<div class="stats"><div class="stat"><b>' + (cg.barato || 0) + '</b><span>Barato</span></div><div class="stat"><b>' + (cg.intermedio || 0) + '</b><span>Intermedio</span></div><div class="stat"><b>' + (cg.caro || 0) + '</b><span>Caro</span></div><div class="stat"><b>' + (glob.n || 0) + '</b><span>con precio</span></div></div>';
+    var per = pl.per_category || {}; var counts = pl.counts_per_category || {};
+    html += '<table><thead><tr><th>Categoría</th><th>n</th><th>Barato</th><th>Intermedio</th><th>Caro</th><th>cortes USD</th></tr></thead><tbody>';
+    CAT_ORDER.forEach(function (c) {
+      var p = per[c] || {}; var cnt = counts[c] || {};
+      if (!(p.n > 0)) return;
+      html += '<tr><td>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + '</td><td>' + (p.n || 0) + '</td><td>' + (cnt.barato || 0) + '</td><td>' + (cnt.intermedio || 0) + '</td><td>' + (cnt.caro || 0) + '</td><td class="muted">' + esc(JSON.stringify(p.cuts || null)) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+
+    html += '<h2>Gamas (línea + tier)</h2><p class="muted">Gama = línea de producto + tier inferido (entry/mid/high). Distinto del nivel de precio. Inferido del nombre/specs; verificá.</p>';
     var map = {};
     ITEMS.forEach(function (it) {
       var line = it.gama && it.gama.line ? it.gama.line : 'Sin gama'; var tier = it.gama && it.gama.tier ? it.gama.tier : 'entry';
-      var key = line + '||' + tier; map[key] = map[key] || { line: line, tier: tier, count: 0, items: [] }; map[key].count++; if (map[key].items.length < 3) map[key].items.push(it);
+      var key = line + '||' + tier; map[key] = map[key] || { line: line, tier: tier, count: 0, items: [] }; map[key].count++; if (map[key].items.length < 2) map[key].items.push(it);
     });
-    var arr = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.count - a.count; });
-    var q = state.q.trim(); if (q) arr = arr.filter(function (v) { return fuzzyScore(q, v.line) > 0.18; });
+    var arr = Object.keys(map).map(function (k) { return map[k]; });
     var tierOrder = { high: 0, mid: 1, entry: 2 };
     arr.sort(function (a, b) { return (tierOrder[a.tier] - tierOrder[b.tier]) || (b.count - a.count); });
-    var html = '<h2>🎚️ Gamas</h2><p class="muted">Gama = línea de producto + tier inferido (entry/mid/high). Inferido del nombre/specs; verificá. Distinto del nivel de precio.</p>';
-    html += '<table><thead><tr><th>Gama</th><th>Tier inferido</th><th>#</th><th>Ejemplos</th></tr></thead><tbody>' + arr.map(function (v) {
-      return '<tr><td><b>' + esc(v.line) + '</b></td><td><span class="badge">' + esc(v.tier) + '</span></td><td>' + v.count + '</td><td class="muted" style="font-size:12px">' + v.items.map(function (it) { return esc(it.name_full.slice(0, 50)); }).join('<br>') + '</td></tr>';
+    html += '<table><thead><tr><th>Gama</th><th>Tier</th><th>#</th><th>Ejemplo</th></tr></thead><tbody>' + arr.slice(0, 120).map(function (v) {
+      return '<tr><td><b>' + esc(v.line) + '</b></td><td><span class="badge">' + esc(v.tier) + '</span></td><td>' + v.count + '</td><td class="muted" style="font-size:12px">' + v.items.map(function (it) { return esc(it.name_full.slice(0, 55)); }).join('<br>') + '</td></tr>';
     }).join('') + '</tbody></table>';
     root.innerHTML = html;
   }
 
-  function renderNiveles(root) {
-    var meta = DATA.meta || {}; var pl = meta.price_levels || {}; var per = pl.per_category || {}; var glob = pl.global || {};
-    var counts = pl.counts_per_category || {}; var html = '<h2>📊 Niveles de precio</h2>';
-    html += '<div class="note">Nivel por <b>tercios (tertiles)</b> sobre precio normalizado a <b>' + esc(pl.comparison_currency || 'USD') + ' aprox.</b>. ' + esc(pl.comparison_note || '') + ' Categoría con &lt;3 items con precio → <b>insufficient</b>. Barato/Intermedio/Caro no es precio oficial.</div>';
-    html += '<h3>Global</h3><div class="stat"><b>' + (glob.n || 0) + '</b>con precio</div><div class="stat"><b>' + esc(JSON.stringify(glob.cuts || [])) + '</b>cortes USD</div>';
-    var cg = pl.counts_global || {}; html += '<div class="stat"><b>' + (cg.barato || 0) + '</b>Barato</div><div class="stat"><b>' + (cg.intermedio || 0) + '</b>Intermedio</div><div class="stat"><b>' + (cg.caro || 0) + '</b>Caro</div><div class="stat"><b>' + (cg.sin_nivel || 0) + '</b>sin nivel</div>';
-    html += '<h3>Por categoría</h3><table><thead><tr><th>Categoría</th><th>n</th><th>cortes USD</th><th>Barato</th><th>Intermedio</th><th>Caro</th><th>sin nivel</th><th>estado</th></tr></thead><tbody>';
-    CAT_ORDER.forEach(function (c) {
-      var p = per[c] || {}; var cnt = counts[c] || {};
-      html += '<tr><td>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + '</td><td>' + (p.n || 0) + '</td><td>' + esc(JSON.stringify(p.cuts || null)) + '</td><td>' + (cnt.barato || 0) + '</td><td>' + (cnt.intermedio || 0) + '</td><td>' + (cnt.caro || 0) + '</td><td>' + (cnt.sin_nivel || 0) + '</td><td>' + (p.insufficient ? '<span class="badge noverif">insufficient</span>' : '<span class="badge verif">ok</span>') + '</td></tr>';
-    });
-    html += '</tbody></table>';
-    // tier view list
-    html += '<h3>Productos por nivel (categoría)</h3>';
-    ['barato', 'intermedio', 'caro'].forEach(function (lvl) {
-      var items = ITEMS.filter(function (it) { return tierKey(it, 'category') === lvl; }).filter(passesFilters);
-      html += '<div class="group"><h3>' + LEVEL_ICON[lvl] + ' ' + LEVEL_ES[lvl] + ' <span class="muted">(' + items.length + ')</span></h3>';
-      html += items.length ? '<div class="grid">' + items.slice(0, 24).map(function (it) { return card(it); }).join('') + '</div>' : '<div class="empty">—</div>'; html += '</div>';
-    });
+  function renderGuia(root) {
+    var html = '<h1>📖 Guía</h1>';
+    html += '<div class="block"><h2>¿Qué se verifica para la compatibilidad?</h2><ul class="guide">' +
+      '<li><b>Socket</b> — el CPU y la placa madre deben compartir socket (AM4, AM5, LGA1700, LGA1851…).</li>' +
+      '<li><b>Memoria</b> — la RAM debe ser del tipo que acepta la placa (DDR4 vs DDR5).</li>' +
+      '<li><b>Fuente (PSU)</b> — potencia suficiente: se recomienda ≈ (base + TDP CPU + TDP GPU) × 1.2, mínimo 450W.</li>' +
+      '<li><b>Cooler</b> — debe soportar el socket del CPU y disipar su TDP (en watts).</li>' +
+      '<li><b>Gabinete</b> — formato de placa (ATX / mATX / ITX) y largo de la placa de video.</li>' +
+      '</ul>';
+    html += '<div class="note warn-note">Si una pieza no trae datos suficientes en su nombre, se marca <b>“compatibilidad no verificada”</b> en lugar de ocultarla. Siempre confirmá con el vendedor.</div></div>';
+
+    html += '<div class="block"><h2>Niveles Barato / Intermedio / Caro</h2><p>Se calculan por <b>tercios</b> dentro de cada categoría usando el precio normalizado a USD aprox. Es orientativo para ubicar cada componente en su rango de precio; no es una calificación de calidad.</p></div>';
+
+    html += '<div class="block"><h2>Consejos para armar</h2><ul class="guide">' +
+      '<li>Elegí primero <b>CPU + placa madre</b> (mismo socket) y <b>RAM</b> (tipo correcto).</li>' +
+      '<li>Para <b>gaming</b> invertí más en GPU; para <b>3D/edición</b>, más en CPU y RAM (32GB+).</li>' +
+      '<li>No escatimes en la <b>fuente</b>: una fuente de calidad evita daños.</li>' +
+      '<li>Verificá que el <b>gabinete</b> tenga espacio para tu GPU y tu cooler.</li>' +
+      '<li>Siempre revisá precio y stock en la fuente oficial antes de comprar.</li>' +
+      '</ul></div>';
+
+    html += '<div class="block"><h2>Preguntas frecuentes</h2><div class="faq">' +
+      '<div class="faq-item"><h3>¿Los precios están actualizados?</h3><p>Son un <b>snapshot</b> (fecha indicada). Los precios originales y la moneda se conservan; el USD es aproximado con tasa real.</p></div>' +
+      '<div class="faq-item"><h3>¿Esta web es oficial de Vinader Computación?</h3><p>No. Es una herramienta <b>no oficial</b> que reúne datos públicos de 4 tiendas; los enlaces llevan a la fuente original.</p></div>' +
+      '<div class="faq-item"><h3>¿Cómo funciona la búsqueda?</h3><p>Es difusa: tolera errores de tipeo, ignora ™/® y acentos, y entiende alias (r7 = Ryzen 7, i5, RTX, DDR5, NVMe, M.2…).</p></div>' +
+      '</div></div>';
     root.innerHTML = html;
   }
 
-  function renderFuentes(root) {
-    var meta = DATA.meta || {}; var html = '<h2>ℹ️ Fuentes y método</h2>';
-    html += '<div class="note"><b>Snapshot:</b> ' + esc(meta.snapshot_date || '') + ' · generado ' + esc(meta.generated_at || '') + '. Datos reales; nada inventado. Re-ejecutable: <code>node tools/scrape.mjs</code>.</div>';
-    html += '<h3>Vendedor principal</h3><p><b>Vinader Computación</b> (Encarnación, Paraguay). Fuentes 3 y 4 son sitios de Vinader.</p>';
-    html += '<h3>Fuentes</h3>';
+  function renderContacto(root) {
+    var meta = DATA.meta || {};
+    var html = '<h1>✉️ Contacto y fuentes</h1>';
+    html += '<div class="note warn-note">Este sitio es una herramienta <b>no oficial</b> y no representa a Vinader Computación ni a las demás tiendas. Para comprar, precios y stock, contactá directamente a cada fuente.</div>';
+    html += '<div class="block"><h2>Fuentes de datos</h2><div class="sources">';
     (meta.sources || []).forEach(function (s) {
-      var st = s.status || {};
-      html += '<div class="panel"><b>' + esc(s.name) + '</b> <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + '</a><br><span class="muted" style="font-size:12px">' + esc(s.note || '') + '</span>' +
-        '<div style="font-size:12px;margin-top:6px">alcanzable: ' + (st.reachable ? '✅' : '❌') + ' · método: ' + esc(st.method || '') + ' · PC-parts: ' + (st.items_pc_parts != null ? st.items_pc_parts : '?') + ' · vistos: ' + (st.total_seen != null ? st.total_seen : '?') + ' · ofertas: ' + (st.offers_seen != null ? st.offers_seen : '?') + ' · vendedores: ' + (st.sellers_seen != null ? st.sellers_seen : '?') + '</div>';
-      if (st.notes && st.notes.length) html += '<ul class="compat-list">' + st.notes.map(function (n) { return '<li class="warn">' + esc(n) + '</li>'; }).join('') + '</ul>';
-      if (st.error) html += '<div class="note warn-note">' + esc(st.error) + '</div>';
-      html += '</div>';
+      var url = safeHref(s.url);
+      html += '<a class="source-card" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(s.name) + '</b><span class="muted">' + esc(url.replace(/^https?:\/\//, '')) + '</span></a>';
     });
-    html += '<h3>Tipo de cambio</h3><div class="note">' + esc((meta.fx && meta.fx.note) || '') + '<br>Fuente: ' + esc((meta.fx && meta.fx.source) || '') + (meta.fx && meta.fx.time_last_update_utc ? ' · actualizada ' + esc(meta.fx.time_last_update_utc) : '') + '</div>';
-    html += '<h3>Honestidad</h3><ul class="compat-list">' + ((meta.honesty || []).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('')) + '</ul>';
-    html += '<h3>Conteos reales</h3><pre style="background:#0b1220;padding:10px;border-radius:8px;overflow:auto;font-size:12px">' + esc(JSON.stringify(meta.counts, null, 2)) + '</pre>';
+    html += '</div></div>';
+    html += '<div class="block"><h2>Sobre los datos</h2><ul class="guide">' +
+      '<li>Snapshot: <b>' + esc(meta.snapshot_date || '') + '</b> · generado ' + esc(meta.generated_at || '') + '.</li>' +
+      '<li>Se conserva el precio original y la moneda; la conversión a USD es aproximada (tasa real, no inventada).</li>' +
+      '<li>Compatibilidad y gamas se <b>infieren</b> del nombre/specs; no reemplazan la verificación del vendedor.</li>' +
+      '<li>Dataset re-ejecutable: <code>node tools/scrape.mjs</code>.</li>' +
+      '</ul></div>';
     root.innerHTML = html;
   }
 
-  /* ---------- builder ---------- */
+  /* ---------- builder (Armar PC) ---------- */
   function slotItems(slot, selQuery) {
     var selected = state.selected; var q = ((selQuery || '').trim() || state.q.trim());
     var list = ITEMS.filter(function (it) { return it.category === slot; }).filter(function (it) {
-      // exclude already selected
       for (var k in selected) if (selected[k] && selected[k].id === it.id) return false;
-      // notebook RAM only for notebooks; hide notebook SO-DIMM in PC builder? keep but unverified. filter out for clarity in builder:
       if (slot === 'ram' && it.is_notebook_ram) return false;
-      if (q && fuzzyScore(q, it.name_full + ' ' + it.name_normalized) <= 0.18) return false;
+      if (q && fuzzyScore(q, it.name_full + ' ' + it.brand) <= 0.18) return false;
       return true;
     });
-    // compatibility filtering: hide hard-incompatible, keep unverified
     var enriched = list.map(function (it) { var c = checkCompat(it, slot, selected); return { it: it, compat: c }; });
-    // when profile active, sort by profile score then compat
     enriched.sort(function (a, b) {
       if (a.compat.ok !== b.compat.ok) return a.compat.ok ? -1 : 1;
       var ps = profileScore(b.it, state.profile) - profileScore(a.it, state.profile); if (ps) return ps;
@@ -468,74 +523,77 @@
   }
 
   function renderArma(root) {
-    var selected = state.selected;
-    var profile = state.profile;
-    var html = '<h2>🔧 Armar tu PC</h2>';
-    html += '<p class="muted">Elegí piezas por slot. Se muestran solo piezas <b>compatibles</b> para los slots restantes; <span class="badge noverif">compatibilidad no verificada</span> cuando faltan datos (no se oculta). Socket/DDR, recomendación de watts, cooler socket+TDP, largo/formato. <b>No atado a un modelo de CPU específico.</b></p>';
+    var selected = state.selected; var profile = state.profile;
+    var html = '<h1>🔧 Armar tu PC</h1>';
+    html += '<p class="muted">Elegí piezas por slot. Los slots restantes muestran solo piezas <b>compatibles</b>; lo no verificado se marca, no se oculta. <b>No atado a un modelo de CPU específico.</b></p>';
 
-    // profiles
-    html += '<div class="panel"><b>Perfil</b> <span class="muted">(resalta + ordena; no filtra fuera piezas reales)</span><div class="profiles">' +
-      PROFILES.map(function (p) { return '<button data-profile="' + p.key + '" class="' + (profile === p.key ? 'active' : '') + '">' + p.label + '</button>'; }).join('') + '</div></div>';
+    html += '<div class="panel"><b>Perfil de uso</b> <span class="muted">(resalta y ordena lo más adecuado)</span><div class="profiles">' +
+      PROFILES.map(function (p) { return '<button class="prof' + (profile === p.key ? ' active' : '') + '" data-profile="' + p.key + '" title="' + esc(p.desc) + '">' + p.label + '</button>'; }).join('') + '</div>' +
+      '<div class="muted" style="font-size:12px;margin-top:6px">' + esc((PROFILES.filter(function (p) { return p.key === profile; })[0] || {}).desc || '') + '</div></div>';
 
-    // budget + compat summary
     var chosen = SLOTS.map(function (s) { return selected[s]; }).filter(Boolean);
     var totalUsd = 0, rawByCur = {}; var hasAll = true;
     chosen.forEach(function (it) { if (typeof it.price_usd_approx === 'number') totalUsd += it.price_usd_approx; else hasAll = false; var cur = it.currency || '?'; rawByCur[cur] = (rawByCur[cur] || 0) + (it.price || 0); });
-    var recW = recommendedWatts(selected, null);
-    var compatNotes = []; var psu = selected.psu; var psuW = psu ? wattsOf(psu) : null;
-    // overall checks
-    if (selected.cpu && selected.mother) { var a = socketOf(selected.cpu), b = socketOf(selected.mother); if (a && b) compatNotes.push({ ok: a === b, txt: a === b ? 'Socket CPU ' + a + ' = placa ' + b : 'Socket CPU ' + a + ' ≠ placa ' + b }); else compatNotes.push({ ok: null, txt: 'Socket CPU/placa no verificado' }); }
+    var recW = recommendedWatts(selected);
+    var compatNotes = [];
+    if (selected.cpu && selected.mother) { var a = socketOf(selected.cpu), b = socketOf(selected.mother); if (a && b) compatNotes.push({ ok: a === b, txt: 'Socket CPU ' + a + ' = placa ' + b }); else compatNotes.push({ ok: null, txt: 'Socket CPU/placa no verificado' }); }
     if (selected.mother && selected.ram) { var d1 = ddrOf(selected.ram), d2 = ddrOf(selected.mother); if (d1 && d2) compatNotes.push({ ok: ddrBase(d1) === ddrBase(d2), txt: d1 + ' vs placa ' + d2 }); else compatNotes.push({ ok: null, txt: 'RAM/placa no verificada' }); }
     if (selected.mother && selected.case) { var sup = caseSupportsMother(ffOf(selected.case), ffOf(selected.mother)); compatNotes.push({ ok: sup, txt: sup === null ? 'Formato gabinete/placa no verificado' : (sup ? 'Gabinete soporta placa' : 'Gabinete NO soporta placa') }); }
+    var psu = selected.psu, psuW = psu ? wattsOf(psu) : null;
     if (psuW != null) compatNotes.push({ ok: psuW >= recW, txt: 'Fuente ' + psuW + 'W vs recomendado ~' + recW + 'W' }); else if (psu) compatNotes.push({ ok: null, txt: 'Watts fuente no verificados; recomendado ~' + recW + 'W' });
 
     html += '<div class="panel budget"><b>Presupuesto</b><br><span class="total">≈ US$ ' + totalUsd.toFixed(2) + '</span> <span class="muted">(USD aprox.)</span>' +
       (hasAll ? '' : ' <span class="badge noverif">algunos sin tasa real</span>') +
-      '<br>Precio original por moneda: ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(rawByCur[c].toFixed(2)) + ' ' + esc(c); }).join(' + ') : '—') +
-      '<br><span class="muted">' + chosen.length + ' piezas · recomendado PSU ~' + recW + 'W</span>' +
+      '<br><span class="muted">Precio original por moneda:</span> ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(rawByCur[c].toFixed(2)) + ' ' + esc(c); }).join(' + ') : '—') +
+      '<br><span class="muted">' + chosen.length + ' piezas · PSU recomendado ~' + recW + 'W</span>' +
       '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul></div>';
 
-    // slots + main
     html += '<div class="builder"><div class="slots">' + SLOTS.map(function (slot) {
       var picked = selected[slot];
-      var results = slotItems(slot, state.slotQ[slot] || '');
-      // profile highlighting for picked list
-      var profileTop = results.slice(0, 60);
+      var results = slotItems(slot, state.slotQ[slot] || '').slice(0, 60);
       return '<div class="slot" data-slot="' + slot + '"><h4>' + CAT_ICON[slot] + ' ' + esc(CAT_ES[slot]) + (picked ? '<button class="x" data-clear-slot="' + slot + '">quitar</button>' : '') + '</h4>' +
         (picked ? '<div class="picked"><span>' + esc(picked.name_full.slice(0, 80)) + '<br><span class="muted">' + esc(picked.price_raw || '') + '</span></span></div>' : '<span class="muted" style="font-size:11px">sin elegir</span>') +
-        '<input type="search" placeholder="filtrar…" data-slotq="' + slot + '" value="' + esc(state.slotQ[slot] || '') + '">' +
-        '<div class="results">' + (profileTop.length ? profileTop.map(function (e) {
+        '<input type="search" placeholder="filtrar…" data-slotq="' + slot + '" value="' + esc(state.slotQ[slot] || '') + '" autocomplete="off">' +
+        '<div class="results">' + (results.length ? results.map(function (e) {
           var cls = !e.compat.ok ? 'incompat' : (e.compat.unverified ? 'unverif' : '');
           var hl = profileScore(e.it, profile) >= 3 ? 'hl' : '';
           var st = e.compat.status === 'incompatible' ? '⛔' : (e.compat.unverified ? '❔' : '✅');
           return '<button class="' + cls + ' ' + hl + '" data-pick="' + esc(e.it.id) + '" data-slot="' + slot + '" title="' + esc(e.compat.reasons.join('; ')) + '">' + st + ' ' + esc(e.it.name_full.slice(0, 70)) + '<br><span class="muted">' + esc(e.it.price_raw || '') + '</span></button>';
         }).join('') : '<span class="muted" style="font-size:11px">—</span>') + '</div></div>';
     }).join('') + '</div>' +
-    '<div><div class="panel"><b>Compatibilidad</b>' + (compatNotes.length ? '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Elegí piezas.</p>') + '<div class="note warn-note">Compatibilidad inferida del nombre/specs. "compatibilidad no verificada" = datos insuficientes; no se oculta. Verificá siempre con el vendedor. PSU recomendado ~' + recW + 'W.</div></div></div></div>';
-
+    '<div><div class="panel"><b>Estado de compatibilidad</b>' + (compatNotes.length ? '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Elegí piezas para ver el estado.</p>') + '<div class="note warn-note">Compatibilidad inferida del nombre/specs. “compatibilidad no verificada” = datos insuficientes; no se oculta. Verificá siempre con el vendedor. PSU recomendado ~' + recW + 'W.</div></div></div></div>';
     root.innerHTML = html;
   }
 
-  /* ---------- events ---------- */
-  function setView(v) { state.view = v; render(); }
+  /* ============================ ROUTER ============================ */
+  var ROUTES = { inicio: 1, armar: 1, catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1, guia: 1, contacto: 1 };
+  function viewFromHash() { var h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES[h] ? h : 'inicio'; }
+  function go(v) { if (!ROUTES[v]) v = 'inicio'; location.hash = '#/' + v; }
+
   function render() {
+    state.view = viewFromHash();
     var root = document.getElementById('view');
-    document.querySelectorAll('#views button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === state.view); });
-    // searchbar visible for catalogo/ofertas/gamas/niveles/vendedores; hidden-ish for arma/fuentes
-    if (state.view === 'arma') renderArma(root);
+    document.querySelectorAll('#navlinks a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-nav') === state.view); });
+    var sb = document.getElementById('searchbar');
+    var catViews = { catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1 };
+    sb.style.display = catViews[state.view] ? '' : 'none';
+    window.scrollTo(0, 0);
+
+    if (state.view === 'inicio') renderInicio(root);
+    else if (state.view === 'armar') renderArma(root);
     else if (state.view === 'catalogo') renderCatalogo(root);
-    else if (state.view === 'vendedores') renderVendedores(root);
     else if (state.view === 'ofertas') renderOfertas(root);
+    else if (state.view === 'vendedores') renderVendedores(root);
     else if (state.view === 'gamas') renderGamas(root);
-    else if (state.view === 'niveles') renderNiveles(root);
-    else if (state.view === 'fuentes') renderFuentes(root);
-    else renderArma(root);
+    else if (state.view === 'guia') renderGuia(root);
+    else if (state.view === 'contacto') renderContacto(root);
+    else renderInicio(root);
   }
 
   function populateFilters() {
     var cats = document.getElementById('f-cat');
     CAT_ORDER.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = CAT_ICON[c] + ' ' + CAT_ES[c]; cats.appendChild(o); });
-    var vendors = {}; var sources = {};
+    var vendors = {}, sources = {};
     ITEMS.forEach(function (it) { if (it.vendor) vendors[it.vendor] = 1; (it.sellers || []).forEach(function (s) { if (s.seller) vendors[s.seller] = 1; }); sources[it.source_name] = it.source; });
     var vSel = document.getElementById('f-vendor');
     Object.keys(vendors).sort().forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; vSel.appendChild(o); });
@@ -543,8 +601,17 @@
     Object.keys(sources).sort().forEach(function (v) { var o = document.createElement('option'); o.value = sources[v]; o.textContent = v; sSel.appendChild(o); });
   }
 
+  function clearFilters() {
+    state.q = ''; state.cat = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false;
+    document.getElementById('q').value = '';
+    document.getElementById('f-cat').value = ''; document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-source').value = '';
+    document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
+    render();
+  }
+
   function bind() {
-    document.getElementById('views').addEventListener('click', function (e) { var b = e.target.closest('button[data-view]'); if (b) setView(b.getAttribute('data-view')); });
+    window.addEventListener('hashchange', render);
+
     var q = document.getElementById('q');
     q.addEventListener('input', function () { state.q = q.value; render(); });
     document.getElementById('f-cat').addEventListener('change', function (e) { state.cat = e.target.value; render(); });
@@ -553,38 +620,51 @@
     document.getElementById('f-source').addEventListener('change', function (e) { state.source = e.target.value; render(); });
     document.getElementById('f-offer').addEventListener('change', function (e) { state.offerOnly = e.target.checked; render(); });
     document.getElementById('f-verified').addEventListener('change', function (e) { state.verifiedOnly = e.target.checked; render(); });
-    document.getElementById('f-clear').addEventListener('click', function () {
-      state.q = ''; state.cat = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false;
-      q.value = ''; document.getElementById('f-cat').value = ''; document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-source').value = '';
-      document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false; render();
-    });
+    document.getElementById('f-clear').addEventListener('click', clearFilters);
+
+    // tecla "/" foco en búsqueda
     document.addEventListener('keydown', function (e) {
-      if (e.key === '/' && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+      if (e.key === '/' && !/input|textarea/i.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); if (document.getElementById('searchbar').style.display === 'none') go('catalogo'); setTimeout(function () { q.focus(); }, 30); }
     });
-    // builder events (delegated)
+
+    // eventos delegados dentro de #view
     document.getElementById('view').addEventListener('click', function (e) {
-      var t = e.target.closest('[data-profile]'); if (t) { state.profile = t.getAttribute('data-profile'); render(); return; }
-      var pick = e.target.closest('[data-pick]'); if (pick) { var slot = pick.getAttribute('data-slot'); var id = pick.getAttribute('data-pick'); state.selected[slot] = BYID[id]; render(); return; }
-      var clr = e.target.closest('[data-clear-slot]'); if (clr) { delete state.selected[clr.getAttribute('data-clear-slot')]; render(); return; }
+      var t;
+      if ((t = e.target.closest('[data-profile]'))) { state.profile = t.getAttribute('data-profile'); render(); return; }
+      if ((t = e.target.closest('[data-pick]'))) { var slot = t.getAttribute('data-slot'); var id = t.getAttribute('data-pick'); state.selected[slot] = BYID[id]; render(); return; }
+      if ((t = e.target.closest('[data-clear-slot]'))) { delete state.selected[t.getAttribute('data-clear-slot')]; render(); return; }
+      if ((t = e.target.closest('[data-cat]'))) { state.q = ''; state.cat = t.getAttribute('data-cat'); clearOtherFiltersKeepCat(); return; }
+      if ((t = e.target.closest('[data-eg]'))) { state.q = t.getAttribute('data-eg'); state.cat = ''; go('catalogo'); return; }
+      if ((t = e.target.closest('#hero-go'))) { state.q = (document.getElementById('hero-q') || {}).value || ''; state.cat = ''; go('catalogo'); return; }
     });
     document.getElementById('view').addEventListener('input', function (e) {
       var inp = e.target.closest('[data-slotq]'); if (inp) { var slot = inp.getAttribute('data-slotq'); state.slotQ[slot] = inp.value; render(); var again = document.querySelector('[data-slotq="' + slot + '"]'); if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
     });
+    document.getElementById('view').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.id === 'hero-q') { e.preventDefault(); state.q = e.target.value; state.cat = ''; go('catalogo'); }
+    });
+    // imágenes rotas -> ocultar sin JS inline
+    document.addEventListener('error', function (e) { var el = e.target; if (el && el.tagName === 'IMG') el.style.display = 'none'; }, true);
+  }
+
+  function clearOtherFiltersKeepCat() {
+    state.q = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false;
+    document.getElementById('q').value = '';
+    document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-source').value = '';
+    document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
+    go('catalogo');
   }
 
   /* ---------- boot ---------- */
   function init(data) {
     DATA = data; ITEMS = data.items || []; BYID = {}; ITEMS.forEach(function (it) { BYID[it.id] = it; });
     var meta = data.meta || {};
-    var snap = (meta.snapshot_date || '') + (meta.fx && meta.fx.time_last_update_utc ? '' : '');
-    document.getElementById('snapshot').textContent = '📅 snapshot ' + (meta.snapshot_date || '?') + ' · ' + (meta.counts ? meta.counts.total : ITEMS.length) + ' productos reales · ' + (meta.vendor_primary || 'Vinader Computación');
-    document.getElementById('snap2').textContent = meta.snapshot_date || '';
+    document.getElementById('snap2').textContent = meta.snapshot_date || '—';
     populateFilters(); bind(); render();
   }
 
   function boot() {
     var embedded = window.DATOS || null;
-    // try fetch datos.json on http(s); fall back to embedded datos.js (works file://)
     if (typeof fetch === 'function' && location.protocol !== 'file:') {
       fetch('datos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { init(j || embedded); }).catch(function () { init(embedded); });
     } else { init(embedded); }

@@ -3,37 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arma tu PC · Vinader Computación</title>
-  <meta name="description" content="Catálogo estático de componentes de PC con datos reales scrapeados (Vinader Computación, Nissei, ComprasParaguai). Compatibilidad, ofertas, gamas, niveles de precio. Sin build, sin CDN.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' file:; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https:; object-src 'none'; form-action 'none'">
+  <meta name="X-Content-Type-Options" content="nosniff">
+  <title>Vinader Computación · Arma tu PC — Catálogo de componentes</title>
+  <meta name="description" content="Catálogo de componentes de PC con datos reales de Vinader Computación, Nissei y ComprasParaguai. Búsqueda inteligente, compatibilidad, ofertas, vendedores, gamas y niveles Barato/Intermedio/Caro.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🖥️%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <div class="top-inner">
-      <div class="brand">
-        <span class="logo">🛠️</span>
-        <div>
-          <h1>Arma tu PC</h1>
-          <p class="sub">Catálogo de componentes · centrado en <strong>Vinader Computación</strong></p>
-        </div>
-      </div>
-      <div class="snapshot" id="snapshot">cargando…</div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#/inicio" aria-label="Inicio">
+        <span class="logo">🖥️</span>
+        <span class="brand-txt"><b>Arma tu PC</b><small>Catálogo · centrado en Vinader Computación</small></span>
+      </a>
+      <nav class="links" id="navlinks" aria-label="Navegación">
+        <a data-nav="inicio" href="#/inicio">Inicio</a>
+        <a data-nav="armar" href="#/armar">Armar PC</a>
+        <a data-nav="catalogo" href="#/catalogo">Catálogo</a>
+        <a data-nav="ofertas" href="#/ofertas">Ofertas</a>
+        <a data-nav="vendedores" href="#/vendedores">Vendedores</a>
+        <a data-nav="gamas" href="#/gamas">Gamas</a>
+        <a data-nav="guia" href="#/guia">Guía</a>
+        <a data-nav="contacto" href="#/contacto">Contacto</a>
+      </nav>
     </div>
-    <nav class="views" id="views" aria-label="Vistas">
-      <button data-view="arma" class="active">🔧 Armar PC</button>
-      <button data-view="catalogo">📦 Catálogo</button>
-      <button data-view="vendedores">🏪 Vendedores</button>
-      <button data-view="ofertas">🏷️ Ofertas</button>
-      <button data-view="gamas">🎚️ Gamas</button>
-      <button data-view="niveles">📊 Niveles</button>
-      <button data-view="fuentes">ℹ️ Fuentes</button>
-    </nav>
   </header>
 
-  <section class="searchbar" id="searchbar">
+  <section class="searchbar" id="searchbar" aria-label="Búsqueda y filtros">
     <div class="search-wrap">
       <span class="search-ico">🔍</span>
-      <input id="q" type="search" autocomplete="off" placeholder="Buscar… (/) ej: ryzen 5, i5, DDR5, RTX, RX, NVMe, M.2, AM5, fuente 650W" aria-label="Búsqueda">
+      <input id="q" type="search" autocomplete="off" placeholder="Buscar componentes… (/) ej: ryzen 7, i5, RTX 5070, DDR5 32GB, AM5, NVMe, fuente 750W" aria-label="Búsqueda">
       <span class="kbd">/</span>
     </div>
     <div class="filters" id="filters">
@@ -50,8 +52,16 @@
   <main id="view" class="view"></main>
 
   <footer class="foot">
-    <p>Datos reales scrapeados de 4 fuentes; snapshot <span id="snap2"></span>. Precios originales + moneda; USD aprox. con tasa real no inventada. Compatibilidad inferida; verificá con el vendedor. Sin inventar.</p>
-    <p>App estática · sin build · sin CDN · funciona en <code>file://</code>. Ver <code>README.md</code>.</p>
+    <div class="foot-inner">
+      <div class="foot-brand">🖥️ <b>Arma tu PC</b> — catálogo <b>no oficial</b> de componentes, centrado en <b>Vinader Computación</b>.</div>
+      <div class="foot-links">
+        <a href="https://vinadercomputacion.com/" target="_blank" rel="noopener">Vinader Computación</a>
+        <a href="https://vinader-computacion.onrender.com/#/" target="_blank" rel="noopener">Vinader Go</a>
+        <a href="https://nissei.com/py/" target="_blank" rel="noopener">Nissei</a>
+        <a href="https://www.comprasparaguai.com.br/" target="_blank" rel="noopener">ComprasParaguai</a>
+      </div>
+      <div class="foot-note">Datos reales (snapshot <span id="snap2">—</span>). Precios originales + moneda; USD aprox. con tasa real, nada inventado. Compatibilidad inferida; verificá siempre con el vendedor.</div>
+    </div>
   </footer>
 
   <script src="datos.js"></script>
