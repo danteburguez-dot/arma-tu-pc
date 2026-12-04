@@ -1,6 +1,7 @@
-# Arma tu PC · Catálogo estático de componentes
+# Arma tu PC · Catálogo de componentes · Vinader Computación
 
 App **estática**, **sin build**, **sin CDN**. UI en **español**. Centrada en **Vinader Computación** como vendedor principal.
+Sitio de **página única con navegación por secciones** (hash routing): Inicio · Armar PC · Catálogo · Ofertas · Vendedores · Gamas · Guía · Contacto.
 Funciona abriendo `index.html` directamente (`file://`) **o** servida por GitHub Pages / cualquier servidor estático.
 
 ## Archivos
@@ -11,6 +12,7 @@ app.js          Lógica: búsqueda difusa, filtros, compatibilidad, perfiles, vi
 styles.css      Estilos
 datos.json      Dataset real (snapshot) — ver meta
 datos.js        Fallback generado `window.DATOS = {...}` para file:// (NO editar a mano)
+SECURITY.md     Controles de seguridad aplicados y reporte de vulnerabilidades
 tools/scrape.mjs        Scraper re-ejecutable (Node, sin dependencias)
 tools/raw/              Snapshots crudos cacheados (re-ejecución offline)
 tools/scrape-report.json Reporte de acceso por fuente + conteos
@@ -72,11 +74,17 @@ Agrupa por tipo. Al elegir piezas, los slots restantes muestran **solo piezas co
 
 ## Búsqueda
 
-**Instantánea**, **difusa** (substring + subsecuencia + tolerancia a errores/typos, `Levenshtein`), **ignora ™/®**, sin acentos, **resultados agrupados** por categoría. Tecla **`/`** enfoca. **Alias:** `r7`→ryzen 7, `r5`, `r9`, `i5`→core i5, `i7`, `i9`, `DDR5`, `DDR4`, `RTX`, `RX`, `NVMe`, `M.2`, `SATA`, `AM4`, `AM5`, `LGA1700`, `LGA1851`, `80 Plus`, … **Filtros:** nivel, categoría, vendedor, **solo ofertas**, fuente.
+**Instantánea**, **difusa** (substring + subsecuencia + tolerancia a errores/typos en palabras largas, `Levenshtein`), **ignora ™/®**, sin acentos, **resultados agrupados** por categoría. Tecla **`/`** enfoca. **Alias:** `r7`→ryzen 7, `r5`, `r9`, `i5`→core i5, `i7`, `i9`, `DDR5`, `DDR4`, `RTX`, `RX`, `NVMe`, `M.2`, `SATA`, `AM4`, `AM5`, `LGA1700`, `LGA1851`, `80 Plus`, … **Filtros:** nivel, categoría, vendedor, **solo ofertas**, fuente.
 
-## Vistas
+> Precisión: los **números se matchean por coincidencia exacta** (evita falsos positivos tipo `5070` vs `7600X`) y la tolerancia a typos aplica **solo a palabras largas** (evita que `rtx` confunda `atx`). Por eso `rtx 5070` devuelve solo GPUs RTX y `5800x3d` devuelve solo ese CPU.
 
-**Armar PC** · **Catálogo** · **Vendedores** · **Ofertas** · **Gamas** · **Niveles** · **Fuentes**.
+## Secciones (páginas)
+
+**Inicio** (portada + búsqueda + estadísticas + ofertas destacadas + categorías) · **Armar PC** (builder compatible por perfiles) · **Catálogo** (búsqueda + filtros agrupados) · **Ofertas** · **Vendedores** · **Gamas** (gamas + niveles Barato/Intermedio/Caro) · **Guía** · **Contacto/fuentes**.
+
+## Seguridad
+
+Controles por capas (ver `SECURITY.md`): **CSP** estricta (`script-src 'self'`, sin `unsafe-inline`), **sin JS inline** (eventos delegados), **escape total de datos** (anti-XSS), **sanitización de URLs** (solo http/https, bloquea `javascript:`), enlaces externos con `rel="noopener noreferrer"`, `referrer: no-referrer` y `X-Content-Type-Options: nosniff`. El dataset se trata como **no confiable** y se escapa/sanitiza todo lo que se inyecta.
 
 ## Verificación
 
