@@ -485,6 +485,31 @@
     root.innerHTML = html;
   }
 
+  function renderFuentes(root) {
+    var meta = DATA.meta || {};
+    var html = '<h1>ℹ️ Fuentes de datos</h1>';
+    html += '<p class="muted">Los componentes provienen <b>solo</b> de estas fuentes. Datos reales; nada inventado. Snapshot ' + esc(meta.snapshot_date || '') + '.</p>';
+    html += '<div class="sources">';
+    (meta.sources || []).forEach(function (s) {
+      var st = s.status || {};
+      html += '<div class="source-card"><div class="v-head"><b>' + esc(s.name) + '</b> <span class="badge ' + (st.reachable ? 'verif' : 'noverif') + '">' + (st.reachable ? 'accesible' : 'no accesible') + '</span></div>' +
+        '<a class="muted" href="' + esc(safeHref(s.url)) + '" target="_blank" rel="noopener noreferrer" style="font-size:12px;word-break:break-all">' + esc(s.url) + ' ↗</a>' +
+        '<div style="margin-top:8px">' +
+        '<span class="pill">' + (st.items_pc_parts != null ? st.items_pc_parts : 0) + ' componentes</span>' +
+        '<span class="pill">' + (st.total_seen != null ? st.total_seen : '?') + ' vistos</span>' +
+        (st.offers_seen ? '<span class="pill oferta">' + st.offers_seen + ' ofertas</span>' : '') +
+        (st.sellers_seen ? '<span class="pill">' + st.sellers_seen + ' vendedores</span>' : '') +
+        '</div>' +
+        '<div class="muted" style="font-size:12px;margin-top:6px">Método: ' + esc(st.method || '—') + '</div>' +
+        (st.notes && st.notes.length ? '<ul class="compat-list">' + st.notes.map(function (n) { return '<li class="warn">' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
+        '</div>';
+    });
+    html += '</div>';
+    var fx = meta.fx || {};
+    html += '<h2>Tipo de cambio</h2><div class="note">Tasa real (no inventada): ' + esc(fx.source || '—') + (fx.time_last_update_utc ? ' · actualizada ' + esc(fx.time_last_update_utc) : '') + '. La conversión a USD es <b>aproximada</b>; el dato oficial es el precio original + moneda.</div>';
+    root.innerHTML = html;
+  }
+
   function renderContacto(root) {
     var meta = DATA.meta || {};
     var html = '<h1>✉️ Contacto y fuentes</h1>';
@@ -566,7 +591,7 @@
   }
 
   /* ============================ ROUTER ============================ */
-  var ROUTES = { inicio: 1, armar: 1, catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1, guia: 1, contacto: 1 };
+  var ROUTES = { inicio: 1, armar: 1, catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1, guia: 1, fuentes: 1, contacto: 1 };
   function viewFromHash() { var h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES[h] ? h : 'inicio'; }
   function go(v) { if (!ROUTES[v]) v = 'inicio'; location.hash = '#/' + v; }
 
@@ -586,6 +611,7 @@
     else if (state.view === 'vendedores') renderVendedores(root);
     else if (state.view === 'gamas') renderGamas(root);
     else if (state.view === 'guia') renderGuia(root);
+    else if (state.view === 'fuentes') renderFuentes(root);
     else if (state.view === 'contacto') renderContacto(root);
     else renderInicio(root);
   }
