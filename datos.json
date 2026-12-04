@@ -4,13 +4,13 @@
     "title_es": "Arma tu PC · Catálogo de componentes",
     "vendor_primary": "Vinader Computación",
     "snapshot_date": "2026-12-04",
-    "generated_at": "2026-12-04T17:10:12.215Z",
+    "generated_at": "2026-12-04T17:54:37.235Z",
     "language": "es",
     "currency_comparison": "USD",
     "fx": {
       "available": true,
       "base": "USD",
-      "source": "https://open.er-api.com/v6/latest/USD",
+      "source": "https://www.exchangerate-api.com",
       "time_last_update_utc": "Fri, 04 Dec 2026 00:02:32 +0000",
       "fetched_at": "2026-12-04T17:09:32.816Z",
       "snapshot_used_date": "2026-12-04",
@@ -182,7 +182,7 @@
         "ZWG": 2,
         "ZWL": 2
       },
-      "note": "Tasa real de https://open.er-api.com/v6/latest/USD (actualizada Fri, 04 Dec 2026 00:02:32 +0000); snapshot 2026-12-04; cache recién descargada. CONVERSIÓN APROXIMADA — NO se inventan tasas; el precio original + moneda es el dato oficial.",
+      "note": "Tasa real de https://www.exchangerate-api.com (actualizada Fri, 04 Dec 2026 00:02:32 +0000); snapshot 2026-12-04; cache local. CONVERSIÓN APROXIMADA — NO se inventan tasas; el precio original + moneda es el dato oficial.",
       "approximate": true
     },
     "sources": [
@@ -313,7 +313,7 @@
               "category_id": "180",
               "name": "Procesadores (CPU)",
               "mapped_category": "cpu",
-              "pages_scraped": 1,
+              "pages_scraped": 0,
               "total_count": 50,
               "items": 50
             },
@@ -321,7 +321,7 @@
               "category_id": "179",
               "name": "Placas Madre",
               "mapped_category": "mother",
-              "pages_scraped": 1,
+              "pages_scraped": 0,
               "total_count": 96,
               "items": 96
             },
@@ -329,7 +329,7 @@
               "category_id": "183",
               "name": "Tarjetas Gráficas",
               "mapped_category": "gpu",
-              "pages_scraped": 1,
+              "pages_scraped": 0,
               "total_count": 97,
               "items": 97
             },
@@ -337,7 +337,7 @@
               "category_id": "175",
               "name": "Memorias RAM",
               "mapped_category": "ram",
-              "pages_scraped": 2,
+              "pages_scraped": 0,
               "total_count": 113,
               "items": 113
             },
@@ -345,7 +345,7 @@
               "category_id": "192",
               "name": "Almacenamiento",
               "mapped_category": "storage",
-              "pages_scraped": 2,
+              "pages_scraped": 0,
               "total_count": 153,
               "items": 153
             },
@@ -353,15 +353,15 @@
               "category_id": "2269",
               "name": "Almacenamiento Interno",
               "mapped_category": "storage",
-              "pages_scraped": 1,
-              "total_count": 0,
+              "pages_scraped": 0,
+              "total_count": null,
               "items": 0
             },
             {
               "category_id": "174",
               "name": "Gabinetes y Soportes",
               "mapped_category": "case",
-              "pages_scraped": 1,
+              "pages_scraped": 0,
               "total_count": 76,
               "items": 76
             },
@@ -369,7 +369,7 @@
               "category_id": "1012",
               "name": "Coolers y Ventilación",
               "mapped_category": "cooler",
-              "pages_scraped": 1,
+              "pages_scraped": 0,
               "total_count": 69,
               "items": 69
             },
@@ -377,7 +377,7 @@
               "category_id": "173",
               "name": "Fuentes de Alimentación (PSU)",
               "mapped_category": "psu",
-              "pages_scraped": 1,
+              "pages_scraped": 0,
               "total_count": 88,
               "items": 88
             },
@@ -385,7 +385,7 @@
               "category_id": "2302",
               "name": "Pastas y Almohadillas Térmicas",
               "mapped_category": "thermal_paste",
-              "pages_scraped": 1,
+              "pages_scraped": 0,
               "total_count": 1,
               "items": 1
             }
@@ -494,9 +494,7 @@
           "total_seen": 48,
           "offers_seen": 0,
           "sellers_seen": 0,
-          "notes": [
-            "GET / -> HTTP 200; hash router; carga datos.js + app.js."
-          ],
+          "notes": [],
           "error": null,
           "vendor": "Vinader Computación",
           "currency_seen": [
@@ -600,40 +598,40 @@
       }
     ],
     "counts": {
-      "total": 1230,
-      "with_price": 1230,
+      "total": 1222,
+      "with_price": 1222,
       "offers": 100,
       "per_category": {
         "cpu": 112,
         "mother": 157,
         "gpu": 156,
-        "ram": 177,
-        "storage": 215,
-        "case": 134,
+        "ram": 175,
+        "storage": 212,
+        "case": 131,
         "cooler": 129,
         "psu": 149,
         "thermal_paste": 1,
         "other": 0
       },
       "per_source": {
-        "comprasparaguai": 479,
+        "comprasparaguai": 471,
         "nissei": 736,
         "vinader_spa": 15
       },
       "per_vendor": {
-        "Visãovip": 219,
+        "Visãovip": 214,
         "Shopping China": 20,
         "Nissei": 862,
-        "Cellshop": 39,
+        "Cellshop": 37,
         "Intershop Importados": 1,
-        "Topdek Informática": 65,
+        "Topdek Informática": 64,
         "Vinader Computación": 15,
         "New Zone": 6,
         "GenZ Atacado": 2,
         "Madrid Center": 1
       },
       "currencies": {
-        "USD": 479,
+        "USD": 471,
         "PYG": 751
       }
     },
@@ -673,30 +671,30 @@
         },
         "ram": {
           "insufficient": false,
-          "n": 177,
+          "n": 175,
           "cuts": [
-            90.47,
-            225.02
+            91.21,
+            225.75
           ],
           "min": 6.91,
           "max": 1154.83
         },
         "storage": {
           "insufficient": false,
-          "n": 215,
+          "n": 212,
           "cuts": [
-            76.19,
-            195.77
+            77.49,
+            197.45
           ],
           "min": 0,
           "max": 1747
         },
         "case": {
           "insufficient": false,
-          "n": 134,
+          "n": 131,
           "cuts": [
-            50.45,
-            119.82
+            49.43,
+            119.47
           ],
           "min": 15,
           "max": 526.24
@@ -734,10 +732,10 @@
       },
       "global": {
         "insufficient": false,
-        "n": 1230,
+        "n": 1222,
         "cuts": [
           86.9,
-          217.48
+          217.59
         ],
         "min": 0,
         "max": 12615.07
@@ -781,38 +779,38 @@
         },
         "ram": {
           "barato": 59,
-          "intermedio": 59,
-          "caro": 59,
+          "intermedio": 58,
+          "caro": 58,
           "sin_nivel": 0,
           "insufficient": false,
-          "n": 177,
+          "n": 175,
           "cuts": [
-            90.47,
-            225.02
+            91.21,
+            225.75
           ]
         },
         "storage": {
-          "barato": 72,
-          "intermedio": 71,
-          "caro": 72,
+          "barato": 71,
+          "intermedio": 70,
+          "caro": 71,
           "sin_nivel": 0,
           "insufficient": false,
-          "n": 215,
+          "n": 212,
           "cuts": [
-            76.19,
-            195.77
+            77.49,
+            197.45
           ]
         },
         "case": {
-          "barato": 45,
+          "barato": 44,
           "intermedio": 44,
-          "caro": 45,
+          "caro": 43,
           "sin_nivel": 0,
           "insufficient": false,
-          "n": 134,
+          "n": 131,
           "cuts": [
-            50.45,
-            119.82
+            49.43,
+            119.47
           ]
         },
         "cooler": {
@@ -859,9 +857,9 @@
         }
       },
       "counts_global": {
-        "barato": 413,
+        "barato": 409,
         "intermedio": 407,
-        "caro": 410,
+        "caro": 406,
         "sin_nivel": 0
       },
       "levels": {
@@ -878,7 +876,9 @@
       "gama.tier y compat_status son INFERIDOS del nombre/specs; \"compatibilidad no verificada\" cuando faltan datos; no reemplaza verificación del vendedor.",
       "Nivel de precio = tercios sobre USD aprox; categoría con <3 items con precio => insufficient."
     ],
-    "notes": []
+    "notes": [
+      "ComprasParaguai: eliminados 8 componentes con 1-2 ofertas/vendedores (quedan 1222 de esa fuente)."
+    ]
   },
   "items": [
     {
@@ -10128,9 +10128,9 @@
       "specs": null,
       "subcat": null,
       "price_level": {
-        "category": "barato",
+        "category": "intermedio",
         "global": "barato",
-        "label_category": "Barato",
+        "label_category": "Intermedio",
         "comparison_currency": "USD",
         "insufficient": false,
         "label_global": "Barato"
@@ -12897,288 +12897,6 @@
         "category": "caro",
         "global": "intermedio",
         "label_category": "Caro",
-        "comparison_currency": "USD",
-        "insufficient": false,
-        "label_global": "Intermedio"
-      }
-    },
-    {
-      "id": "comprasparaguai-gabinete-thermaltake-the-tower-300-https-www-comprasparagua",
-      "name_full": "Gabinete Thermaltake The Tower 300",
-      "name_normalized": "gabinete thermaltake the tower 300",
-      "category": "case",
-      "category_es": "Gabinete",
-      "brand": "Thermaltake",
-      "gama": {
-        "line": "Thermaltake",
-        "tier": "entry",
-        "tier_inferred": true,
-        "note": "gama inferida del nombre/specs; verificar con el vendedor"
-      },
-      "vendor": "Cellshop",
-      "seller": "Cellshop",
-      "sellers": [
-        {
-          "seller": "Cellshop",
-          "seller_url": null,
-          "price": 167,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 963.59,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/gabinete-gaming-thermaltake-the-tower-300-ca-1y4-00s1wn-00-preto__5470472/"
-        },
-        {
-          "seller": "Topdek Informática",
-          "seller_url": null,
-          "price": 167,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 963.59,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/gabinete-thermaltake-the-tower-300-snow-white-ca-1y4-00s6wn-0__5445511/"
-        }
-      ],
-      "source": "comprasparaguai",
-      "source_name": "ComprasParaguai",
-      "source_url": "https://www.comprasparaguai.com.br/",
-      "product_url": "https://www.comprasparaguai.com.br/gabinete-thermaltake-the-tower-300_69925/",
-      "image_url": "https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/gabinete_thermaltake_the_tower_300_202065_40724f9a-0a60-4713-9d1e-e4bfb8e9816d.avif",
-      "price_raw": "US$ 167 (menor oferta)",
-      "price": 167,
-      "currency": "USD",
-      "price_usd_approx": 167,
-      "price_usd_note": "aprox.; tasa real no inventada; ver meta.fx",
-      "price_alt": {
-        "amount": 963.59,
-        "currency": "BRL"
-      },
-      "availability": "desconocida",
-      "stock": null,
-      "offer": {
-        "is_offer": false,
-        "old_price": null,
-        "old_currency": null,
-        "discount_pct": null,
-        "savings": null,
-        "badge": null,
-        "until": null
-      },
-      "compat": {
-        "socket": null,
-        "ram_type": null,
-        "ddr": null,
-        "gb": null,
-        "tb": null,
-        "watts": null,
-        "tdp": null,
-        "length_mm": null,
-        "form_factor": null,
-        "storage_iface": null,
-        "sata": null,
-        "nvme": null,
-        "sata_nvme_raw": null
-      },
-      "compat_status": "no_verificada",
-      "is_notebook_ram": false,
-      "sku": null,
-      "extra_text": null,
-      "specs": null,
-      "subcat": null,
-      "price_level": {
-        "category": "caro",
-        "global": "intermedio",
-        "label_category": "Caro",
-        "comparison_currency": "USD",
-        "insufficient": false,
-        "label_global": "Intermedio"
-      }
-    },
-    {
-      "id": "comprasparaguai-gabinete-thermaltake-the-tower-600-https-www-comprasparagua",
-      "name_full": "Gabinete Thermaltake The Tower 600",
-      "name_normalized": "gabinete thermaltake the tower 600",
-      "category": "case",
-      "category_es": "Gabinete",
-      "brand": "Thermaltake",
-      "gama": {
-        "line": "Thermaltake",
-        "tier": "entry",
-        "tier_inferred": true,
-        "note": "gama inferida del nombre/specs; verificar con el vendedor"
-      },
-      "vendor": "Topdek Informática",
-      "seller": "Topdek Informática",
-      "sellers": [
-        {
-          "seller": "Topdek Informática",
-          "seller_url": null,
-          "price": 186,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 1073.22,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/gabinete-thermaltake-the-tower-600-matcha-green-ca-1z1-00mewn-0__5445515/"
-        },
-        {
-          "seller": "LG Importados",
-          "seller_url": null,
-          "price": 195,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 1125.15,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/gabinete-thermaltake-the-tower-600-blk-ca-1z1-00m1wn-00__5732588/"
-        }
-      ],
-      "source": "comprasparaguai",
-      "source_name": "ComprasParaguai",
-      "source_url": "https://www.comprasparaguai.com.br/",
-      "product_url": "https://www.comprasparaguai.com.br/gabinete-thermaltake-the-tower-600_69926/",
-      "image_url": "https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/gabinete_thermaltake_the_tower_600_202068_850edb52-10b4-4174-80e7-2e1645b58682.avif",
-      "price_raw": "US$ 186 (menor oferta)",
-      "price": 186,
-      "currency": "USD",
-      "price_usd_approx": 186,
-      "price_usd_note": "aprox.; tasa real no inventada; ver meta.fx",
-      "price_alt": {
-        "amount": 1073.22,
-        "currency": "BRL"
-      },
-      "availability": "desconocida",
-      "stock": null,
-      "offer": {
-        "is_offer": false,
-        "old_price": null,
-        "old_currency": null,
-        "discount_pct": null,
-        "savings": null,
-        "badge": null,
-        "until": null
-      },
-      "compat": {
-        "socket": null,
-        "ram_type": null,
-        "ddr": null,
-        "gb": null,
-        "tb": null,
-        "watts": null,
-        "tdp": null,
-        "length_mm": null,
-        "form_factor": null,
-        "storage_iface": null,
-        "sata": null,
-        "nvme": null,
-        "sata_nvme_raw": null
-      },
-      "compat_status": "no_verificada",
-      "is_notebook_ram": false,
-      "sku": null,
-      "extra_text": null,
-      "specs": null,
-      "subcat": null,
-      "price_level": {
-        "category": "caro",
-        "global": "intermedio",
-        "label_category": "Caro",
-        "comparison_currency": "USD",
-        "insufficient": false,
-        "label_global": "Intermedio"
-      }
-    },
-    {
-      "id": "comprasparaguai-gabinete-thermaltake-view-380-tg-argb-https-www-comprasparagua",
-      "name_full": "Gabinete Thermaltake View 380 TG ARGB",
-      "name_normalized": "gabinete thermaltake view 380 tg argb",
-      "category": "case",
-      "category_es": "Gabinete",
-      "brand": "Thermaltake",
-      "gama": {
-        "line": "Thermaltake",
-        "tier": "entry",
-        "tier_inferred": true,
-        "note": "gama inferida del nombre/specs; verificar con el vendedor"
-      },
-      "vendor": "Cellshop",
-      "seller": "Cellshop",
-      "sellers": [
-        {
-          "seller": "Cellshop",
-          "seller_url": null,
-          "price": 114,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 657.78,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/gabinete-gaming-thermaltake-view-380-tg-argb-ca-1z2-00mewn-00-verde__5470494/"
-        },
-        {
-          "seller": "Topdek Informática",
-          "seller_url": null,
-          "price": 114,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 657.78,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/gabinete-thermaltake-view-380-tg-argb-blue-ca-1z2-00mfwn-0__5445526/"
-        }
-      ],
-      "source": "comprasparaguai",
-      "source_name": "ComprasParaguai",
-      "source_url": "https://www.comprasparaguai.com.br/",
-      "product_url": "https://www.comprasparaguai.com.br/gabinete-thermaltake-view-380-tg-argb_69929/",
-      "image_url": "https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/gabinete_thermaltake_view_380_tg_argb_202075_980ce6a9-8870-495a-ae8b-d7e4d443d935.avif",
-      "price_raw": "US$ 114 (menor oferta)",
-      "price": 114,
-      "currency": "USD",
-      "price_usd_approx": 114,
-      "price_usd_note": "aprox.; tasa real no inventada; ver meta.fx",
-      "price_alt": {
-        "amount": 657.78,
-        "currency": "BRL"
-      },
-      "availability": "desconocida",
-      "stock": null,
-      "offer": {
-        "is_offer": false,
-        "old_price": null,
-        "old_currency": null,
-        "discount_pct": null,
-        "savings": null,
-        "badge": null,
-        "until": null
-      },
-      "compat": {
-        "socket": null,
-        "ram_type": null,
-        "ddr": null,
-        "gb": null,
-        "tb": null,
-        "watts": null,
-        "tdp": null,
-        "length_mm": null,
-        "form_factor": null,
-        "storage_iface": null,
-        "sata": null,
-        "nvme": null,
-        "sata_nvme_raw": null
-      },
-      "compat_status": "no_verificada",
-      "is_notebook_ram": false,
-      "sku": null,
-      "extra_text": null,
-      "specs": null,
-      "subcat": null,
-      "price_level": {
-        "category": "intermedio",
-        "global": "intermedio",
-        "label_category": "Intermedio",
         "comparison_currency": "USD",
         "insufficient": false,
         "label_global": "Intermedio"
@@ -56427,11 +56145,11 @@
       "subcat": null,
       "price_level": {
         "category": "caro",
-        "global": "caro",
+        "global": "intermedio",
         "label_category": "Caro",
         "comparison_currency": "USD",
         "insufficient": false,
-        "label_global": "Caro"
+        "label_global": "Intermedio"
       }
     },
     {
@@ -58864,11 +58582,11 @@
       "subcat": null,
       "price_level": {
         "category": "caro",
-        "global": "caro",
+        "global": "intermedio",
         "label_category": "Caro",
         "comparison_currency": "USD",
         "insufficient": false,
-        "label_global": "Caro"
+        "label_global": "Intermedio"
       }
     },
     {
@@ -79950,11 +79668,11 @@
       "subcat": null,
       "price_level": {
         "category": "caro",
-        "global": "caro",
+        "global": "intermedio",
         "label_category": "Caro",
         "comparison_currency": "USD",
         "insufficient": false,
-        "label_global": "Caro"
+        "label_global": "Intermedio"
       }
     },
     {
@@ -96007,183 +95725,6 @@
       }
     },
     {
-      "id": "comprasparaguai-memoria-macrovip-ddr4-16gb-3200mhz-mv32n22-16-https-www-comprasparagua",
-      "name_full": "Memória Macrovip DDR4 16GB 3200MHz MV32N22/16",
-      "name_normalized": "memoria macrovip ddr4 16gb 3200mhz mv32n22 16",
-      "category": "ram",
-      "category_es": "Memoria RAM",
-      "brand": "Macrovip",
-      "gama": {
-        "line": "Macrovip",
-        "tier": "entry",
-        "tier_inferred": true,
-        "note": "gama inferida del nombre/specs; verificar con el vendedor"
-      },
-      "vendor": "Visãovip",
-      "seller": "Visãovip",
-      "sellers": [
-        {
-          "seller": "Visãovip",
-          "seller_url": null,
-          "price": 92,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 530.84,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/memoria-ram-macrovip-ddr4-16gb-3200mhz-mv32n2216i__4522462/"
-        },
-        {
-          "seller": "Visãovip",
-          "seller_url": null,
-          "price": 94,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 542.38,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/memoria-ram-macrovip-ddr4-16gb-3200mhz-mv32n2216__4522461/"
-        }
-      ],
-      "source": "comprasparaguai",
-      "source_name": "ComprasParaguai",
-      "source_url": "https://www.comprasparaguai.com.br/",
-      "product_url": "https://www.comprasparaguai.com.br/memoria-macrovip-ddr4-16gb-3200mhz-mv32n2216_41923/",
-      "image_url": "https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_macrovip_ddr4_16gb_3200mhz_mv32n2216_148856_200x200.jpg",
-      "price_raw": "US$ 92 (menor oferta)",
-      "price": 92,
-      "currency": "USD",
-      "price_usd_approx": 92,
-      "price_usd_note": "aprox.; tasa real no inventada; ver meta.fx",
-      "price_alt": {
-        "amount": 530.84,
-        "currency": "BRL"
-      },
-      "availability": "desconocida",
-      "stock": null,
-      "offer": {
-        "is_offer": false,
-        "old_price": null,
-        "old_currency": null,
-        "discount_pct": null,
-        "savings": null,
-        "badge": null,
-        "until": null
-      },
-      "compat": {
-        "socket": null,
-        "ram_type": "DDR4",
-        "ddr": "DDR4",
-        "gb": 16,
-        "tb": null,
-        "watts": null,
-        "tdp": null,
-        "length_mm": null,
-        "form_factor": null,
-        "storage_iface": null,
-        "sata": null,
-        "nvme": null,
-        "sata_nvme_raw": null
-      },
-      "compat_status": "inferida",
-      "is_notebook_ram": false,
-      "sku": null,
-      "extra_text": null,
-      "specs": null,
-      "subcat": null,
-      "price_level": {
-        "category": "intermedio",
-        "global": "intermedio",
-        "label_category": "Intermedio",
-        "comparison_currency": "USD",
-        "insufficient": false,
-        "label_global": "Intermedio"
-      }
-    },
-    {
-      "id": "comprasparaguai-memoria-macrovip-ddr4-8gb-3200mhz-mv32n22-8-https-www-comprasparagua",
-      "name_full": "Memória Macrovip DDR4 8GB 3200MHz MV32N22/8",
-      "name_normalized": "memoria macrovip ddr4 8gb 3200mhz mv32n22 8",
-      "category": "ram",
-      "category_es": "Memoria RAM",
-      "brand": "Macrovip",
-      "gama": {
-        "line": "Macrovip",
-        "tier": "entry",
-        "tier_inferred": true,
-        "note": "gama inferida del nombre/specs; verificar con el vendedor"
-      },
-      "vendor": "Visãovip",
-      "seller": "Visãovip",
-      "sellers": [
-        {
-          "seller": "Visãovip",
-          "seller_url": null,
-          "price": 44,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 253.88,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/memoria-ram-macrovip-ddr4-8gb-3200mhz-mv32n228i__4997443/"
-        }
-      ],
-      "source": "comprasparaguai",
-      "source_name": "ComprasParaguai",
-      "source_url": "https://www.comprasparaguai.com.br/",
-      "product_url": "https://www.comprasparaguai.com.br/memoria-macrovip-ddr4-8gb-3200mhz-mv32n228_41930/",
-      "image_url": "https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_macrovip_ddr4_8gb_3200mhz_mv32n228_148865_200x200.jpg",
-      "price_raw": "US$ 44 (menor oferta)",
-      "price": 44,
-      "currency": "USD",
-      "price_usd_approx": 44,
-      "price_usd_note": "aprox.; tasa real no inventada; ver meta.fx",
-      "price_alt": {
-        "amount": 253.88,
-        "currency": "BRL"
-      },
-      "availability": "desconocida",
-      "stock": null,
-      "offer": {
-        "is_offer": false,
-        "old_price": null,
-        "old_currency": null,
-        "discount_pct": null,
-        "savings": null,
-        "badge": null,
-        "until": null
-      },
-      "compat": {
-        "socket": null,
-        "ram_type": "DDR4",
-        "ddr": "DDR4",
-        "gb": 8,
-        "tb": null,
-        "watts": null,
-        "tdp": null,
-        "length_mm": null,
-        "form_factor": null,
-        "storage_iface": null,
-        "sata": null,
-        "nvme": null,
-        "sata_nvme_raw": null
-      },
-      "compat_status": "inferida",
-      "is_notebook_ram": false,
-      "sku": null,
-      "extra_text": null,
-      "specs": null,
-      "subcat": null,
-      "price_level": {
-        "category": "barato",
-        "global": "barato",
-        "label_category": "Barato",
-        "comparison_currency": "USD",
-        "insufficient": false,
-        "label_global": "Barato"
-      }
-    },
-    {
       "id": "vinader_spa-memoria-ram-corsair-vengeance-32gb-ddr5-6000mhz-2x16-ra2",
       "name_full": "Memoria RAM Corsair Vengeance 32GB DDR5 6000MHz (2x16)",
       "name_normalized": "memoria ram corsair vengeance 32gb ddr5 6000mhz 2x16",
@@ -96795,11 +96336,11 @@
       "subcat": null,
       "price_level": {
         "category": "intermedio",
-        "global": "caro",
+        "global": "intermedio",
         "label_category": "Intermedio",
         "comparison_currency": "USD",
         "insufficient": false,
-        "label_global": "Caro"
+        "label_global": "Intermedio"
       }
     },
     {
@@ -97858,9 +97399,9 @@
       "specs": null,
       "subcat": null,
       "price_level": {
-        "category": "caro",
+        "category": "intermedio",
         "global": "caro",
-        "label_category": "Caro",
+        "label_category": "Intermedio",
         "comparison_currency": "USD",
         "insufficient": false,
         "label_global": "Caro"
@@ -99226,9 +98767,9 @@
       "specs": null,
       "subcat": null,
       "price_level": {
-        "category": "intermedio",
+        "category": "barato",
         "global": "intermedio",
-        "label_category": "Intermedio",
+        "label_category": "Barato",
         "comparison_currency": "USD",
         "insufficient": false,
         "label_global": "Intermedio"
@@ -111894,9 +111435,9 @@
       "specs": null,
       "subcat": null,
       "price_level": {
-        "category": "intermedio",
+        "category": "barato",
         "global": "barato",
-        "label_category": "Intermedio",
+        "label_category": "Barato",
         "comparison_currency": "USD",
         "insufficient": false,
         "label_global": "Barato"
@@ -111970,9 +111511,9 @@
       "specs": null,
       "subcat": null,
       "price_level": {
-        "category": "intermedio",
+        "category": "barato",
         "global": "barato",
-        "label_category": "Intermedio",
+        "label_category": "Barato",
         "comparison_currency": "USD",
         "insufficient": false,
         "label_global": "Barato"
@@ -120355,9 +119896,9 @@
       "specs": null,
       "subcat": null,
       "price_level": {
-        "category": "caro",
+        "category": "intermedio",
         "global": "intermedio",
-        "label_category": "Caro",
+        "label_category": "Intermedio",
         "comparison_currency": "USD",
         "insufficient": false,
         "label_global": "Intermedio"
@@ -123108,277 +122649,6 @@
         "sata_nvme_raw": "M.2"
       },
       "compat_status": "inferida",
-      "is_notebook_ram": false,
-      "sku": null,
-      "extra_text": null,
-      "specs": null,
-      "subcat": null,
-      "price_level": {
-        "category": "barato",
-        "global": "barato",
-        "label_category": "Barato",
-        "comparison_currency": "USD",
-        "insufficient": false,
-        "label_global": "Barato"
-      }
-    },
-    {
-      "id": "comprasparaguai-ssd-macrovip-120gb-2-5-https-www-comprasparagua",
-      "name_full": "SSD Macrovip 120GB 2.5\"",
-      "name_normalized": "ssd macrovip 120gb 2 5",
-      "category": "storage",
-      "category_es": "Almacenamiento",
-      "brand": "Macrovip",
-      "gama": {
-        "line": "Macrovip",
-        "tier": "entry",
-        "tier_inferred": true,
-        "note": "gama inferida del nombre/specs; verificar con el vendedor"
-      },
-      "vendor": "Visãovip",
-      "seller": "Visãovip",
-      "sellers": [
-        {
-          "seller": "Visãovip",
-          "seller_url": null,
-          "price": 16.5,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 95.2,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/ssd-macrovip-120gb-25-sata-3-mv120gb__3544497/"
-        },
-        {
-          "seller": "LG Importados",
-          "seller_url": null,
-          "price": 40,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 230.8,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/hd-ssd-25-120gb-macrovip-mv120gb-134219__5513219/"
-        }
-      ],
-      "source": "comprasparaguai",
-      "source_name": "ComprasParaguai",
-      "source_url": "https://www.comprasparaguai.com.br/",
-      "product_url": "https://www.comprasparaguai.com.br/ssd-macrovip-120gb-25_35222/",
-      "image_url": "https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/ssd_macrovip_120gb_25_148835_200x200.jpg",
-      "price_raw": "US$ 16.5 (menor oferta)",
-      "price": 16.5,
-      "currency": "USD",
-      "price_usd_approx": 16.5,
-      "price_usd_note": "aprox.; tasa real no inventada; ver meta.fx",
-      "price_alt": {
-        "amount": 95.2,
-        "currency": "BRL"
-      },
-      "availability": "desconocida",
-      "stock": null,
-      "offer": {
-        "is_offer": false,
-        "old_price": null,
-        "old_currency": null,
-        "discount_pct": null,
-        "savings": null,
-        "badge": null,
-        "until": null
-      },
-      "compat": {
-        "socket": null,
-        "ram_type": null,
-        "ddr": null,
-        "gb": 120,
-        "tb": null,
-        "watts": null,
-        "tdp": null,
-        "length_mm": null,
-        "form_factor": null,
-        "storage_iface": null,
-        "sata": null,
-        "nvme": null,
-        "sata_nvme_raw": null
-      },
-      "compat_status": "parcial",
-      "is_notebook_ram": false,
-      "sku": null,
-      "extra_text": null,
-      "specs": null,
-      "subcat": null,
-      "price_level": {
-        "category": "barato",
-        "global": "barato",
-        "label_category": "Barato",
-        "comparison_currency": "USD",
-        "insufficient": false,
-        "label_global": "Barato"
-      }
-    },
-    {
-      "id": "comprasparaguai-ssd-macrovip-240gb-2-5-https-www-comprasparagua",
-      "name_full": "SSD Macrovip 240GB 2.5\"",
-      "name_normalized": "ssd macrovip 240gb 2 5",
-      "category": "storage",
-      "category_es": "Almacenamiento",
-      "brand": "Macrovip",
-      "gama": {
-        "line": "Macrovip",
-        "tier": "entry",
-        "tier_inferred": true,
-        "note": "gama inferida del nombre/specs; verificar con el vendedor"
-      },
-      "vendor": "Visãovip",
-      "seller": "Visãovip",
-      "sellers": [
-        {
-          "seller": "Visãovip",
-          "seller_url": null,
-          "price": 25.5,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 147.13,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/ssd-macrovip-240gb-25-sata-3-mv240gb__3544507/"
-        }
-      ],
-      "source": "comprasparaguai",
-      "source_name": "ComprasParaguai",
-      "source_url": "https://www.comprasparaguai.com.br/",
-      "product_url": "https://www.comprasparaguai.com.br/ssd-macrovip-240gb-25_35223/",
-      "image_url": "https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/ssd_macrovip_240gb_25_148834_200x200.jpg",
-      "price_raw": "US$ 25.5 (menor oferta)",
-      "price": 25.5,
-      "currency": "USD",
-      "price_usd_approx": 25.5,
-      "price_usd_note": "aprox.; tasa real no inventada; ver meta.fx",
-      "price_alt": {
-        "amount": 147.13,
-        "currency": "BRL"
-      },
-      "availability": "desconocida",
-      "stock": null,
-      "offer": {
-        "is_offer": false,
-        "old_price": null,
-        "old_currency": null,
-        "discount_pct": null,
-        "savings": null,
-        "badge": null,
-        "until": null
-      },
-      "compat": {
-        "socket": null,
-        "ram_type": null,
-        "ddr": null,
-        "gb": 240,
-        "tb": null,
-        "watts": null,
-        "tdp": null,
-        "length_mm": null,
-        "form_factor": null,
-        "storage_iface": null,
-        "sata": null,
-        "nvme": null,
-        "sata_nvme_raw": null
-      },
-      "compat_status": "parcial",
-      "is_notebook_ram": false,
-      "sku": null,
-      "extra_text": null,
-      "specs": null,
-      "subcat": null,
-      "price_level": {
-        "category": "barato",
-        "global": "barato",
-        "label_category": "Barato",
-        "comparison_currency": "USD",
-        "insufficient": false,
-        "label_global": "Barato"
-      }
-    },
-    {
-      "id": "comprasparaguai-ssd-macrovip-480gb-2-5-https-www-comprasparagua",
-      "name_full": "SSD Macrovip 480GB 2.5\"",
-      "name_normalized": "ssd macrovip 480gb 2 5",
-      "category": "storage",
-      "category_es": "Almacenamiento",
-      "brand": "Macrovip",
-      "gama": {
-        "line": "Macrovip",
-        "tier": "entry",
-        "tier_inferred": true,
-        "note": "gama inferida del nombre/specs; verificar con el vendedor"
-      },
-      "vendor": "Visãovip",
-      "seller": "Visãovip",
-      "sellers": [
-        {
-          "seller": "Visãovip",
-          "seller_url": null,
-          "price": 48.5,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 279.84,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/ssd-macrovip-480gb-25-sata-3-mv480gb__3544523/"
-        },
-        {
-          "seller": "LG Importados",
-          "seller_url": null,
-          "price": 70,
-          "currency": "USD",
-          "price_alt": {
-            "amount": 403.9,
-            "currency": "BRL"
-          },
-          "offer_url": "https://www.comprasparaguai.com.br/hd-ssd-25-480gb-macrovip-mv480gb-520450mb__5597104/"
-        }
-      ],
-      "source": "comprasparaguai",
-      "source_name": "ComprasParaguai",
-      "source_url": "https://www.comprasparaguai.com.br/",
-      "product_url": "https://www.comprasparaguai.com.br/ssd-macrovip-480gb-25_35224/",
-      "image_url": "https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/ssd_macrovip_480gb_25_148833_200x200.jpg",
-      "price_raw": "US$ 48.5 (menor oferta)",
-      "price": 48.5,
-      "currency": "USD",
-      "price_usd_approx": 48.5,
-      "price_usd_note": "aprox.; tasa real no inventada; ver meta.fx",
-      "price_alt": {
-        "amount": 279.84,
-        "currency": "BRL"
-      },
-      "availability": "desconocida",
-      "stock": null,
-      "offer": {
-        "is_offer": false,
-        "old_price": null,
-        "old_currency": null,
-        "discount_pct": null,
-        "savings": null,
-        "badge": null,
-        "until": null
-      },
-      "compat": {
-        "socket": null,
-        "ram_type": null,
-        "ddr": null,
-        "gb": 480,
-        "tb": null,
-        "watts": null,
-        "tdp": null,
-        "length_mm": null,
-        "form_factor": null,
-        "storage_iface": null,
-        "sata": null,
-        "nvme": null,
-        "sata_nvme_raw": null
-      },
-      "compat_status": "parcial",
       "is_notebook_ram": false,
       "sku": null,
       "extra_text": null,

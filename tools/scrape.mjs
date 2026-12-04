@@ -807,7 +807,7 @@ async function main() {
   });
 
   // assemble + dedupe
-  const seen = new Set(); const items = [];
+  const seen = new Set(); let items = [];
   rawItems.forEach((raw, idx) => {
     if (!raw.name_full || !raw.name_full.trim()) return;
     // excluir accesorios que no son la pieza en sí (cables, extensiones, soportes, brackets, adaptadores...)
@@ -818,6 +818,12 @@ async function main() {
     if (seen.has(key)) return; seen.add(key);
     items.push(it);
   });
+
+  // Regla de negocio: eliminar componentes de ComprasParaguai que listan 1 o 2 ofertas/vendedores.
+  const removedCP = items.filter(it => it.source === 'comprasparaguai' && (it.sellers || []).length <= 2).length;
+  if (removedCP) report.notes.push(`ComprasParaguai: eliminados ${removedCP} componentes con 1-2 ofertas/vendedores (quedan ${items.length - removedCP} de esa fuente).`);
+  items = items.filter(it => !(it.source === 'comprasparaguai' && (it.sellers || []).length <= 2));
+
   // stable ids
   items.sort((a, b) => a.category.localeCompare(b.category) || a.name_normalized.localeCompare(b.name_normalized));
   const idSeen = new Set();

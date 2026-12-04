@@ -1,82 +1,8 @@
 {
-  "generated_at": "2026-12-04T17:09:31.979Z",
+  "generated_at": "2026-12-04T17:54:34.783Z",
   "snapshot_date": "2026-12-04",
-  "offline": false,
+  "offline": true,
   "sources": {
-    "vinader_www": {
-      "source": "Vinader Computación (sitio)",
-      "url": "https://vinadercomputacion.com/",
-      "reachable": true,
-      "rendered": true,
-      "method": "SPA React/Vite detectado; JSON público /productos.json",
-      "items_pc_parts": 0,
-      "total_seen": 1669,
-      "offers_seen": 0,
-      "sellers_seen": 0,
-      "notes": [
-        "GET /wp-json/ -> HTTP 200, content-type text/html (no es WP REST si devuelve la SPA).",
-        "GET /wp-json/wc/store/v1/products?per_page=1 -> HTTP 200 <!doctype html> <html lang=\"es-PY\"> <head> <meta chars…",
-        "GET /wp-json/wc/v3/products?per_page=1 -> HTTP 200 <!doctype html> <html lang=\"es-PY\"> <head> <meta chars…",
-        "Fuente alcanzada y JSON público obtenido (1669 productos reales), pero NINGÚN producto cae en categorías de componentes PC (cpu, mother, gpu, ram, storage, case, cooler, psu, thermal_paste, other). Categorías reales: CELULARES, COMPUTADORA, IMPRESORA, MONITOR, NOTEBOOK, PERIFERICOS, REDES, TABLETS, TELEVISORES, TINTAS, TONER, UPS. Sin ofertas activas (oferta=false)."
-      ],
-      "error": null,
-      "vendor": "Vinader Computación",
-      "currency_seen": [
-        "PYG"
-      ],
-      "platform": "spa-react-vite",
-      "wp_json_checked": true,
-      "categories": [
-        {
-          "name": "TONER",
-          "count": 395
-        },
-        {
-          "name": "CELULARES",
-          "count": 214
-        },
-        {
-          "name": "REDES",
-          "count": 204
-        },
-        {
-          "name": "NOTEBOOK",
-          "count": 203
-        },
-        {
-          "name": "IMPRESORA",
-          "count": 126
-        },
-        {
-          "name": "MONITOR",
-          "count": 114
-        },
-        {
-          "name": "UPS",
-          "count": 103
-        },
-        {
-          "name": "COMPUTADORA",
-          "count": 100
-        },
-        {
-          "name": "TELEVISORES",
-          "count": 63
-        },
-        {
-          "name": "TABLETS",
-          "count": 62
-        },
-        {
-          "name": "PERIFERICOS",
-          "count": 58
-        },
-        {
-          "name": "TINTAS",
-          "count": 27
-        }
-      ]
-    },
     "vinader_spa": {
       "source": "Vinader Computación (SPA Render)",
       "url": "https://vinader-computacion.onrender.com/#/",
@@ -87,9 +13,7 @@
       "total_seen": 48,
       "offers_seen": 0,
       "sellers_seen": 0,
-      "notes": [
-        "GET / -> HTTP 200; hash router; carga datos.js + app.js."
-      ],
+      "notes": [],
       "error": null,
       "vendor": "Vinader Computación",
       "currency_seen": [
@@ -165,7 +89,7 @@
           "category_id": "180",
           "name": "Procesadores (CPU)",
           "mapped_category": "cpu",
-          "pages_scraped": 1,
+          "pages_scraped": 0,
           "total_count": 50,
           "items": 50
         },
@@ -173,7 +97,7 @@
           "category_id": "179",
           "name": "Placas Madre",
           "mapped_category": "mother",
-          "pages_scraped": 1,
+          "pages_scraped": 0,
           "total_count": 96,
           "items": 96
         },
@@ -181,7 +105,7 @@
           "category_id": "183",
           "name": "Tarjetas Gráficas",
           "mapped_category": "gpu",
-          "pages_scraped": 1,
+          "pages_scraped": 0,
           "total_count": 97,
           "items": 97
         },
@@ -189,7 +113,7 @@
           "category_id": "175",
           "name": "Memorias RAM",
           "mapped_category": "ram",
-          "pages_scraped": 2,
+          "pages_scraped": 0,
           "total_count": 113,
           "items": 113
         },
@@ -197,7 +121,7 @@
           "category_id": "192",
           "name": "Almacenamiento",
           "mapped_category": "storage",
-          "pages_scraped": 2,
+          "pages_scraped": 0,
           "total_count": 153,
           "items": 153
         },
@@ -205,15 +129,15 @@
           "category_id": "2269",
           "name": "Almacenamiento Interno",
           "mapped_category": "storage",
-          "pages_scraped": 1,
-          "total_count": 0,
+          "pages_scraped": 0,
+          "total_count": null,
           "items": 0
         },
         {
           "category_id": "174",
           "name": "Gabinetes y Soportes",
           "mapped_category": "case",
-          "pages_scraped": 1,
+          "pages_scraped": 0,
           "total_count": 76,
           "items": 76
         },
@@ -221,7 +145,7 @@
           "category_id": "1012",
           "name": "Coolers y Ventilación",
           "mapped_category": "cooler",
-          "pages_scraped": 1,
+          "pages_scraped": 0,
           "total_count": 69,
           "items": 69
         },
@@ -229,7 +153,7 @@
           "category_id": "173",
           "name": "Fuentes de Alimentación (PSU)",
           "mapped_category": "psu",
-          "pages_scraped": 1,
+          "pages_scraped": 0,
           "total_count": 88,
           "items": 88
         },
@@ -237,7 +161,7 @@
           "category_id": "2302",
           "name": "Pastas y Almohadillas Térmicas",
           "mapped_category": "thermal_paste",
-          "pages_scraped": 1,
+          "pages_scraped": 0,
           "total_count": 1,
           "items": 1
         }
@@ -247,6 +171,80 @@
         "PYG"
       ],
       "promotions_note": "Promociones = descuento real regular_price>final_price; ver offer.is_offer."
+    },
+    "vinader_www": {
+      "source": "Vinader Computación (sitio)",
+      "url": "https://vinadercomputacion.com/",
+      "reachable": true,
+      "rendered": true,
+      "method": "SPA React/Vite detectado; JSON público /productos.json",
+      "items_pc_parts": 0,
+      "total_seen": 1669,
+      "offers_seen": 0,
+      "sellers_seen": 0,
+      "notes": [
+        "GET /wp-json/ -> HTTP 200, content-type text/html (no es WP REST si devuelve la SPA).",
+        "GET /wp-json/wc/store/v1/products?per_page=1 -> HTTP 200 <!doctype html> <html lang=\"es-PY\"> <head> <meta chars…",
+        "GET /wp-json/wc/v3/products?per_page=1 -> HTTP 200 <!doctype html> <html lang=\"es-PY\"> <head> <meta chars…",
+        "Fuente alcanzada y JSON público obtenido (1669 productos reales), pero NINGÚN producto cae en categorías de componentes PC (cpu, mother, gpu, ram, storage, case, cooler, psu, thermal_paste, other). Categorías reales: CELULARES, COMPUTADORA, IMPRESORA, MONITOR, NOTEBOOK, PERIFERICOS, REDES, TABLETS, TELEVISORES, TINTAS, TONER, UPS. Sin ofertas activas (oferta=false)."
+      ],
+      "error": null,
+      "vendor": "Vinader Computación",
+      "currency_seen": [
+        "PYG"
+      ],
+      "platform": "spa-react-vite",
+      "wp_json_checked": true,
+      "categories": [
+        {
+          "name": "TONER",
+          "count": 395
+        },
+        {
+          "name": "CELULARES",
+          "count": 214
+        },
+        {
+          "name": "REDES",
+          "count": 204
+        },
+        {
+          "name": "NOTEBOOK",
+          "count": 203
+        },
+        {
+          "name": "IMPRESORA",
+          "count": 126
+        },
+        {
+          "name": "MONITOR",
+          "count": 114
+        },
+        {
+          "name": "UPS",
+          "count": 103
+        },
+        {
+          "name": "COMPUTADORA",
+          "count": 100
+        },
+        {
+          "name": "TELEVISORES",
+          "count": 63
+        },
+        {
+          "name": "TABLETS",
+          "count": 62
+        },
+        {
+          "name": "PERIFERICOS",
+          "count": 58
+        },
+        {
+          "name": "TINTAS",
+          "count": 27
+        }
+      ]
     },
     "comprasparaguai": {
       "source": "ComprasParaguai",
@@ -346,11 +344,13 @@
       ]
     }
   },
-  "notes": [],
+  "notes": [
+    "ComprasParaguai: eliminados 8 componentes con 1-2 ofertas/vendedores (quedan 1222 de esa fuente)."
+  ],
   "fx": {
     "available": true,
     "base": "USD",
-    "source": "https://open.er-api.com/v6/latest/USD",
+    "source": "https://www.exchangerate-api.com",
     "time_last_update_utc": "Fri, 04 Dec 2026 00:02:32 +0000",
     "fetched_at": "2026-12-04T17:09:32.816Z",
     "snapshot_used_date": "2026-12-04",
@@ -522,7 +522,7 @@
       "ZWG": 2,
       "ZWL": 2
     },
-    "note": "Tasa real de https://open.er-api.com/v6/latest/USD (actualizada Fri, 04 Dec 2026 00:02:32 +0000); snapshot 2026-12-04; cache recién descargada. CONVERSIÓN APROXIMADA — NO se inventan tasas; el precio original + moneda es el dato oficial.",
+    "note": "Tasa real de https://www.exchangerate-api.com (actualizada Fri, 04 Dec 2026 00:02:32 +0000); snapshot 2026-12-04; cache local. CONVERSIÓN APROXIMADA — NO se inventan tasas; el precio original + moneda es el dato oficial.",
     "approximate": true
   }
 }
