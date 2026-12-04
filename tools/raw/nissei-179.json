@@ -1,0 +1,2405 @@
+{
+  "total_count": 96,
+  "items": [
+    {
+      "name": "Placa Madre Gigabyte X870 Aorus Stealth ICE AM5 DDR5 ATX",
+      "sku": "148321",
+      "url_key": "placa-madre-gigabyte-am5-x870-aorus-stealth-ice-hdmi-usb3-2-4m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_x870_aorus_stealth_ice_am5_ddr5_148321_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3209000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3209000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B650M-HDV/M.2 - Blanco AM5 DDR5 Micro ATX",
+      "sku": "146855",
+      "url_key": "placa-madre-asrock-am5-b650m-hdv-m-2-white-hdmi-dp-usb3-2-2m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b650m_hdv_m_2_am5_ddr5_blanco_146855_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1018999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1018999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B450M/AC R2.0 AM4 DDR4 Micro ATX",
+      "sku": "146216",
+      "url_key": "placa-madre-asrock-am4-b450m-ac-r2-0-hdmi-usb3-2-m2-ddr4-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b450m_ac_r2_0_am4_ddr4_146216_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 716000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 716000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS X870 Max Gaming 7 AM5 DDR5 ATX Wi-Fi",
+      "sku": "145740",
+      "url_key": "placa-madre-asus-am5-x870-max-gaming-wifi7-hdmi-usb3-2-3m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_x870_max_gaming_wifi_7_am5_ddr5_145740_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1892000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2226000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 334000.01,
+            "percent_off": 15
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS Prime B850M-K AM5 DDR5 Micro ATX",
+      "sku": "145736",
+      "url_key": "placa-madre-asus-am5-prime-b850m-k-hdmi-dp-usb3-2-2m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_prime_b850m_k_am5_ddr5_145736_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 796000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 796000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS B850M AYW Gaming AM5 DDR5 Micro ATX Wi-Fi",
+      "sku": "145734",
+      "url_key": "placa-madre-asus-am5-b850m-ayw-gaming-wifi-hdmi-usb3-2-2m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_b850m_ayw_gaming_wifi_am5_ddr5_145734_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1413000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1413000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS ROG Strix B850-G Gaming AM5 DDR5 Micro ATX Wi-Fi",
+      "sku": "145730",
+      "url_key": "placa-madre-asus-am5-rog-strix-b850-g-gaming-wifi-hdmi-dp-usb3-2-4m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_rog_strix_b850_g_gaming_wifi_am5_ddr5_145730_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2213000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2458999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 246000,
+            "percent_off": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS ROG Strix X870-I Gaming AM5 DDR5 Mini ITX Wi-Fi",
+      "sku": "144627",
+      "url_key": "placa-madre-asus-am5-rog-strix-x870-i-gaming-wifi-hdmi-usb3-2-2m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_rog_strix_x870_i_gaming_wifi_am5_ddr5_144627_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3567000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3567000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS TUF Gaming X870E-PLUS 7 AM5 DDR5 ATX Wi-Fi",
+      "sku": "144207",
+      "url_key": "placa-madre-asus-tuf-gaming-x870e-plus-wi-fi-7-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_tuf_gaming_x870e_plus_wi_fi_7_am5_ddr5_144207_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2346000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2941000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 595000,
+            "percent_off": 20.23
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B550 Phantom Gaming 4 AC AM4 DDR4 ATX",
+      "sku": "141914",
+      "url_key": "placa-madre-asrock-am4-b550-phantom-gaming-4-ac-hdmi-wifi-usb3-2-2m-2-ddr4-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b550_phantom_gaming_4_ac_am4_ddr4_atx_141914_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1001000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1001000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B550M DS3H AC R2 AM4 DDR4 Micro ATX",
+      "sku": "141115",
+      "url_key": "placa-madre-gigabyte-b550m-ds3h-ac-r2-am4-ddr4-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b550m_ds3h_ac_r2_am4_ddr4_micro_atx_141115_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 805000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 805000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850M PRO-A AM5 DDR5 Micro ATX",
+      "sku": "140328",
+      "url_key": "mb-asrock-am5-b850m-pro-a-hdmi-dp-usb3-2-m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b850m_pro_a_am5_ddr5_140328_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 983000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 983000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850M PRO-A AM5 DDR5 Micro ATX Wi-Fi",
+      "sku": "140327",
+      "url_key": "mb-asrock-am5-b850m-pro-a-wifi-hdmi-dp-usb3-2-m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b850m_pro_a_wifi_am5_ddr5_140327_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 965000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1207000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 242000,
+            "percent_off": 20.05
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850 PRO-A AM5 DDR5 ATX",
+      "sku": "140325",
+      "url_key": "mb-asrock-am5-b850-pro-a-hdmi-usb3-2-m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b850_pro_a_am5_ddr5_140325_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1386000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1386000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850 PRO-A AM5 DDR5 ATX Wi-Fi",
+      "sku": "140306",
+      "url_key": "mb-asrock-am5-b850-pro-a-wifi-hdmi-usb3-2-m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b850_pro_a_wifi_am5_ddr5_140306_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1546999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1546999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B840M DS3H AM5 DDR5 Micro ATX",
+      "sku": "140061",
+      "url_key": "mb-gigabyte-am5-b840m-ds3h-hdmi-dp-usb-3-2-2m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b840m_ds3h_am5_ddr5_140061_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1976000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1976000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B860M K LGA 1851 DDR5 Micro ATX",
+      "sku": "140056",
+      "url_key": "mb-gigabyte-1851-b860m-k-hdmi-usb-3-2-2m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b860m_k_lga_1851_ddr5_140056_0003_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 876000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 876000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B860M H LGA 1851 DDR5 Micro ATX",
+      "sku": "140055",
+      "url_key": "mb-gigabyte-1851-b860m-h-hdmi-usb-3-2-2m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b860m_h_lga_1851_ddr5_140055_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 948000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 948000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850M Riptide AM5 DDR5 Micro ATX Wi-Fi",
+      "sku": "139162",
+      "url_key": "mb-asrock-am5-b850m-riptide-wifi-hdmi-dp-usb-3-2-m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b850m_riptide_wifi_am5_ddr5_139162_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1520000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1520000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B760M D3HP LGA 1700 DDR5 Micro ATX",
+      "sku": "136298",
+      "url_key": "mb-gigabyte-1700-b760m-d3hp-hdmi-dp-usb-3-2-2m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b760m_d3hp_1700_ddr5_micro_atx_136298_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 894000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 894000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte Z890I Aorus Ultra LGA 1851 DDR5 Mini ITX",
+      "sku": "135619",
+      "url_key": "mb-gigabyte-1851-z890i-aorus-ultra-hdmi-dp-usb-3-2-2m-2-ddr5-mini-itx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_z890i_aorus_ultra_lga_1851_ddr5_mini_itx_135619_0003_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2995000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2995000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B860 Eagle 6E LGA 1851 DDR5 ATX Wi-Fi",
+      "sku": "135613",
+      "url_key": "placa-madre-gigabyte-b860-eagle-wifi-6e-lga-1851-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b860_eagle_wifi_6e_lga_1851_ddr5_atx_135613_0004_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1645000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1645000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B850M D3HP AM5 DDR5 Micro ATX",
+      "sku": "135607",
+      "url_key": "placa-madre-gigabyte-b850m-d3hp-am5-ddr5-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b850m_d3hp_am5_ddr5_micro_atx_135607_0002.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1082000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1082000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B650M D3HP AM5 DDR5 Micro ATX",
+      "sku": "135601",
+      "url_key": "mb-gigabyte-am5-b650m-d3hp-hdmi-2dp-usb-3-2-m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b650m_d3hp_am5_ddr5_micro_atx_135601_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 984000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 984000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS ROG Strix B850-A Gaming AM5 DDR5 ATX Wi-Fi",
+      "sku": "135587",
+      "url_key": "placa-madre-asus-rog-strix-b850-a-gaming-wifi-am5-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_rog_strix_b850_a_gaming_wifi_am5_ddr5_atx_135587_0008_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1846000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2458999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 612999.99,
+            "percent_off": 24.93
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B550M Phantom Gaming 4 AM4 DDR4 Micro ATX",
+      "sku": "134862",
+      "url_key": "placa-madre-asrock-b550m-phantom-gaming-4-am4-ddr4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b550m_phantom_gaming_4_am4_ddr4_134862_0003_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 841000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 841000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B760M D3HP LGA 1700 DDR4 Micro ATX",
+      "sku": "134749",
+      "url_key": "mb-gigabyte-1700-b760m-d3hp-hdmi-dp-usb-3-2-2m-2-ddr4-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b760m_d3hp_lga_1700_ddr4_micro_atx_134749_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 859000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 859000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI PRO B840-P AM5 DDR5 ATX Wi-Fi",
+      "sku": "134422",
+      "url_key": "placa-madre-msi-pro-b840-p-wi-fi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_msi_pro_b840_p_wi_fi_am5_ddr5_134422_0004.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1395000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1395000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI B850 Gaming Plus AM5 DDR5 ATX Wi-Fi",
+      "sku": "134421",
+      "url_key": "placa-madre-msi-b850-gaming-plus-wi-fi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_msi_b850_gaming_plus_wi_fi_am5_ddr5_134421_0002.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1501999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1501999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850M PRO RS AM5 DDR5 Micro ATX Wi-Fi",
+      "sku": "134407",
+      "url_key": "mb-asrock-am5-b850m-pro-rs-wifi-hdmi-dp-usb3-2-m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b850m_pro_rs_wifi_am5_ddr5_134407_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1332000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1332000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte Z890 AERO G LGA 1851 DDR5 ATX",
+      "sku": "132426",
+      "url_key": "placa-madre-gigabyte-z890-aero-g-lga-1851-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_z890_aero_g_lga_1851_ddr5_atx_132426_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2941000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2941000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte X870E Aorus Pro AM5 DDR5 ATX",
+      "sku": "132370",
+      "url_key": "mb-gigabyte-am5-x870e-aorus-pro-hdmi-usb3-2-4m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_x870e_aorus_pro_am5_ddr5_atx_132370_0002_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2411000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3084000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 673000,
+            "percent_off": 21.82
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS TUF Gaming Z890-PLUS LGA 1851 DDR5 ATX Wi-Fi",
+      "sku": "131402",
+      "url_key": "mb-asus-1851-tuf-gaming-z890-plus-wifi-ia-hdmi-dp-usb3-2-4xm-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_tuf_gaming_z890_plus_wifi_lga_1851_ddr5_131402_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2370999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2485000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 114000.01,
+            "percent_off": 4.59
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS ROG Strix X870E-E AM5 DDR5 ATX Wi-Fi",
+      "sku": "131299",
+      "url_key": "placa-madre-asus-rog-strix-x870e-e-wi-fi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_rog_strix_x870e_e_wi_fi_am5_ddr5_131299_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4371000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4371000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS ROG Strix Gaming X870-F AM5 DDR5 ATX Wi-Fi",
+      "sku": "131005",
+      "url_key": "mb-asus-am5-x870-f-rog-strix-gaming-wifi-hdmi-usb3-2-4xm-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_rog_strix_gaming_x870_f_wifi_am5_ddr5_131005_0002.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3665000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3665000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS ROG Strix Gaming Z890-E LGA 1851 DDR5 ATX Wi-Fi",
+      "sku": "131004",
+      "url_key": "mb-asus-1851-z890-e-rog-strix-gaming-wifi-hdmi-dp-usb3-2-7xm-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_rog_strix_gaming_z890_e_wifi_lga_1851_ddr5_131004_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2645999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3513000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 867000,
+            "percent_off": 24.68
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS ROG Strix X870-A Gaming AM5 DDR5 ATX Wi-Fi",
+      "sku": "130809",
+      "url_key": "mb-asus-am5-rog-strix-x870-a-gaming-wifi-hdmi-dp-usb-3-2-4m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_rog_strix_x870_a_gaming_wifi_am5_ddr5_130809_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3262999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3262999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI MPG X870E CARBON AM5 DDR5 ATX",
+      "sku": "130515",
+      "url_key": "placa-madre-msi-mpg-x870e-carbon-atx-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_msi_mpg_x870e_carbon_atx_ddr5_130515_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4193000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4193000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock X870 Pro RS AM5 DDR5 ATX Wi-Fi",
+      "sku": "130510",
+      "url_key": "mb-asrock-am5-x870-pro-rs-wifi-hdmi-usb3-2-m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_x870_pro_rs_wifi_am5_ddr5_130510_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1590999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1967000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 376000.01,
+            "percent_off": 19.12
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock X870 Pro RS AM5 DDR5 ATX",
+      "sku": "130509",
+      "url_key": "mb-asrock-am5-x870-pro-rs-hdmi-usb3-2-m-2-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_x870_pro_rs_am5_ddr5_130509_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1476000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1851000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 375000,
+            "percent_off": 20.26
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B650M Pro RS AM5 DDR5 Micro ATX",
+      "sku": "128821",
+      "url_key": "placa-madre-asrock-b650m-pro-rs-wi-fi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/S/r/SrD6kEHBwTknPMsszwbqrkqkzYStLYTstSs.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte H610M K V2 LGA 1700 DDR5 Micro ATX",
+      "sku": "128699",
+      "url_key": "placa-madre-gigabyte-h610m-k-v2-lga-1700-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_h610m_k_v2_lga_1700_ddr5_micro_atx_128699_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 653000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 653000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B760M E LGA 1700 DDR5 Micro ATX",
+      "sku": "125332",
+      "url_key": "mb-gigabyte-1700-b760m-e-hdmi-dp-usb-3-2-m-2-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b760m_e_lga_1700_ddr5_micro_atx_125332_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock A520M-HDV AM4 DDR4 Micro ATX",
+      "sku": "111200",
+      "url_key": "placa-madre-asrock-a520m-hdv-am4-ddr4-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_a520m_hdv_am4_ddr4_micro_atx_111200_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 456000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 456000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Asus Prime B650M-A II AM5 DDR5 Micro ATX",
+      "sku": "110536",
+      "url_key": "placa-m-e-asus-prime-b650m-a-ii-am5-ddr5-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_prime_b650m_a_ii_am5_ddr5_micro_atx_110536_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1028000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1028000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte A620M S2H AM5 DDR5 Micro ATX",
+      "sku": "119612",
+      "url_key": "placa-madre-gigabyte-a620m-s2h-am5-ddr5-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_a620m_s2h_am5_ddr5_micro_atx_119612_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 742000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 742000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte H610M K 1700 DDR4 Micro ATX",
+      "sku": "119606",
+      "url_key": "placa-madre-gigabyte-h610m-k-1700-ddr4-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_h610m_k_1700_ddr4_micro_atx_119606_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 573000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 573000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Asus Prime A620M-K AM5 DDR5",
+      "sku": "119546",
+      "url_key": "placa-madre-asus-prime-a620m-k-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_prime_a620m_k_am5_ddr5_119546_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 742000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 742000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI Pro B650M-P AM5 DDR5 Micro ATX",
+      "sku": "117746",
+      "url_key": "placa-madre-msi-pro-b650m-p-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_msi_pro_b650m_p_am5_ddr5_117746_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1091000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1091000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Asus Prime H610M-D LGA 1700 DDR4",
+      "sku": "79268",
+      "url_key": "placa-madre-asus-prime-h610m-d-lga-1700-ddr4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_prime_h610m_d_lga_1700_ddr4_79268_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 707000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 707000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B550M Pro4 AM4 DDR4",
+      "sku": "78792",
+      "url_key": "placa-madre-asrock-b550m-pro4-am4-ddr4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b550m_pro4_am4_ddr4_78792_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 907999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 907999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte A520M K V2 AM4 DDR4 Micro ATX",
+      "sku": "112539",
+      "url_key": "placa-madre-gigabyte-a520m-k-v2-am4-ddr4-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_a520m_k_v2_am4_ddr4_micro_atx_112539_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 430000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 430000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B550M K AM4 DDR4 Micro ATX",
+      "sku": "112364",
+      "url_key": "placa-madre-gigabyte-b550m-k-am4-ddr4-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b550m_k_am4_ddr4_micro_atx_112364_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 606000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 689000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 83000.01,
+            "percent_off": 12.05
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI MPG B550 Gaming Plus AM4 DDR4",
+      "sku": "106408",
+      "url_key": "placa-m-e-msi-mpg-b550-gaming-plus-am4-ddr4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_msi_mpg_b550_gaming_plus_am4_ddr4_106408_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1385000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1385000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Asus Prime A520M-E AM4 DDR4",
+      "sku": "101213",
+      "url_key": "placa-madre-asus-prime-a520m-e-am4-ddr4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_prime_a520m_e_am4_ddr4_101213_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 617000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 617000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B450M-HDV R4.0 AM4 DDR4",
+      "sku": "58526",
+      "url_key": "placa-madre-asrock-b450m-hdv-r4-0-am4-ddr4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/2/g2nFAXhtvFbqat8KdrINEZ5ME0TI1haNX4P.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 528000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 528000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B550M-HDV AM4 DDR4",
+      "sku": "55828",
+      "url_key": "placa-madre-asrock-b550m-hdv-am4-ddr4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_b550m_hdv_am4_ddr4_55828_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 698000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 698000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B650M Pro RS AM5 DDR5 Micro ATX Wi-Fi",
+      "sku": "158871",
+      "url_key": "placa-madre-asrock-b650m-pro-rs-wifi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/158871-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1065000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1332000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 267000,
+            "percent_off": 20.05
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte X870E Eagle X3D 7 AM5 DDR5 ATX Wi-Fi",
+      "sku": "154683",
+      "url_key": "placa-madre-x870e-eagle-x3d-wi-fi-7-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2673000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2673000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS B650EM Max Gaming AM5 DDR5 Micro ATX Wi-Fi",
+      "sku": "155939",
+      "url_key": "placa-madre-asus-b650em-max-gaming-wi-fi-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/y/aydGlDQkn99lXqdm8VZmWs2xpfwTWsIulcb.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1412000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1412000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI Pro A620AM-B Evo AM5 DDR5 Micro ATX",
+      "sku": "155500",
+      "url_key": "placa-madre-msi-pro-a620am-b-evo-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Y/v/Yv8BciBwI9VaqmxxDvM9PapgvI3Allmfxjl.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 555000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 555000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI Pro B840-S Evo AM5 DDR5 ATX",
+      "sku": "155498",
+      "url_key": "placa-madre-msi-pro-b840-s-evo-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/E/C/ECgaU3nRhW9a0Q6Ppxc0KpkOcau9efbXuMB.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1216000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1216000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B840M-H AM5 DDR5 Micro ATX",
+      "sku": "154314",
+      "url_key": "placa-madre-gigabyte-b840m-h-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/e/g/egtMse003m3oD2dASxPZUw7fVn5XDF1zgDA.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 724000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 724000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B860M-X LGA 1851 DDR5 Micro ATX",
+      "sku": "153729",
+      "url_key": "placa-madre-asrock-b860m-x-lga-1851-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_1_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1109000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1109000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI B850M-B Gen4 AM5 DDR5 Micro ATX",
+      "sku": "153225",
+      "url_key": "placa-madre-msi-b850m-b-gen4-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/w/ww1JpVNpSPFXoY7nLzu3MeQuDfTrrFktdrk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 900000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1055000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 155000,
+            "percent_off": 14.69
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte X870E Aorus Master X3D ICE AM5 DDR5 ATX",
+      "sku": "153322",
+      "url_key": "placa-madre-gigabyte-x870e-aorus-master-x3d-ice-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/x/E/xEZqLsEkNTAzyjFOL1uWXeV9p6AoJfz1tPr.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4551000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5265000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 714000,
+            "percent_off": 13.56
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI B850M Gaming Wi-Fi 6E AM5 DDR5 Micro ATX",
+      "sku": "153187",
+      "url_key": "placa-madre-asus-b850m-gaming-wifi6e-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/X/dX2MamrzsCo4iN74awHQkBMMS2ZuFburOSV.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1256000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1474000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 218000,
+            "percent_off": 14.79
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte X870E Aorus Master X3D AM5 DDR5 ATX",
+      "sku": "153083",
+      "url_key": "placa-madre-gigabyte-x870e-aorus-master-x3d-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/o/T/oTkyGVmRmxs8P1BUzIuHajpZGYiGdoaJfqq.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5632000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5632000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI B840 Gaming Plus AM5 DDR5 ATX Wi-Fi",
+      "sku": "151405",
+      "url_key": "placa-madre-msi-b840-gaming-plus-wifi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/7/1738322314_1876006-xddddddd.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1248000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1248000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS TUF Gaming B650E-E AM5 DDR5 ATX Wi-Fi",
+      "sku": "150832",
+      "url_key": "placa-madre-asus-tuf-gaming-b650e-e-wi-fi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/150832-ma-ph-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1690000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1690000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock X870 Nova AM5 DDR5 ATX Wi-Fi",
+      "sku": "150363",
+      "url_key": "placa-madre-asrock-x870-nova-wi-fi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/150363-ma-ph-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2309000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2566000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 257000.01,
+            "percent_off": 10.02
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS Prime B850M-A AM5 DDR5 Micro ATX",
+      "sku": "150032",
+      "url_key": "placa-madre-asus-prime-b850m-a-h-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_prime_b850m_a_am5_ddr5_150032_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1064000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1064000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock A620AM-X AM5 DDR5 Micro ATX Wi-Fi",
+      "sku": "149941",
+      "url_key": "placa-madre-asrock-am5-a620am-x-wifi",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_a620am_x_wifi_am5_ddr5_149941_0004.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 841000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 841000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS Prime B650M-F AM5 DDR5 Micro ATX",
+      "sku": "149807",
+      "url_key": "placa-madre-asus-prime-am5-b650m-f-matx-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_prime_am5_b650m_f_matx_ddr5_149807_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 707000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 707000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850M-X AM5 DDR5 Micro ATX",
+      "sku": "149146",
+      "url_key": "placa-madre-asrock-am5-b850m-x-matx-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_am5_b850m_x_matx_ddr5_149146_0002.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1161999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1161999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock A620AM-X AM5 DDR5 Micro ATX",
+      "sku": "148631",
+      "url_key": "placxa-madre-asrock-a620am-x-am5-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asrock_a620am_x_am5_ddr5_matx_148631_0001.jpeg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 465000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 465000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte X870 AORUS ELITE X3D ICE AM5 DDR5 ATX Wi-Fi",
+      "sku": "168098",
+      "url_key": "placa-madre-gigabyte-x870-aorus-elite-x3d-ice-am5-ddr5-atx-wi-fi",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-gigabyte-x870-aorus-elite-x3d-ice-am5-ddr5-atx-wi-fi_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3111000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3111000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte H810M K GEN5 LGA 1851 DDR5",
+      "sku": "168052",
+      "url_key": "placa-madre-gigabyte-h810m-k-gen5-lga-1851-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-gigabyte-h810m-k-gen5-lga-1851-ddr5_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte X870M AORUS ELITE WIFI7 ICE AM5 DDR5 Micro ATX",
+      "sku": "168047",
+      "url_key": "placa-madre-gigabyte-x870m-aorus-elite-wifi7-ice-am5-ddr5-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-gigabyte-x870m-aorus-elite-wifi7-ice-am5-ddr5-micro-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2038000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2038000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B860M-H2 LGA 1851 DDR5 Micro-ATX",
+      "sku": "167745",
+      "url_key": "placa-madre-asrock-b860m-h2-lga-1851-ddr5-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-asrock-b860m-h2-lga-1851-ddr5-micro-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 885000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 885000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B650M Pro X3D WiFi AM5 DDR5 Micro-ATX",
+      "sku": "167746",
+      "url_key": "placa-madre-asrock-b650m-pro-x3d-wifi-am5-ddr5-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-asrock-b650m-pro-x3d-wifi-am5-ddr5-micro-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1475000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1475000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte Z890 EAGLE PLUS LGA1851 DDR5 ATX",
+      "sku": "166351",
+      "url_key": "placa-madre-gigabyte-z890-eagle-plus-lga1851-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-gigabyte-z890-eagle-plus-lga1851-ddr5-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2047000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2047000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Asus TUF GAMING B850-PRO WIFI7 W NEO AM5 DDR5 ATX",
+      "sku": "165095",
+      "url_key": "placa-madre-asus-tuf-gaming-b850-pro-wifi7-w-neo-am5-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-asus-tuf-gaming-b850-pro-wifi7-w-neo-am5-ddr5-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2566000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2566000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850 Rock WiFi 7 AM5 DDR5 ATX",
+      "sku": "164600",
+      "url_key": "placa-madre-asrock-b850-rock-wifi-7-am5-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-asrock-b850-rock-wifi-7-am5-ddr5-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1341000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1341000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B850M Challenger AM5 DDR5 Micro-ATX",
+      "sku": "164292",
+      "url_key": "placa-madre-asrock-b850m-challenger-am5-ddr5-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-asrock-b850m-challenger-am5-ddr5-micro-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1270000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1270000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B550 Rock WiFi AM4 DDR4 ATX",
+      "sku": "164283",
+      "url_key": "placa-madre-asrock-b550-rock-wifi-am4-ddr4-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-asrock-b550-rock-wifi-am4-ddr4-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1055000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1055000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASRock B550M-ITX/ac AM4 DDR4 Mini-ITX",
+      "sku": "164290",
+      "url_key": "placa-madre-asrock-b550m-itx-ac-am4-ddr4-mini-itx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-asrock-b550m-itx-ac-am4-ddr4-mini-itx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1136000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1136000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre B550M WiFi AM4 DDR4 Micro ATX",
+      "sku": "163582",
+      "url_key": "placa-madre-b550m-wifi-am4-ddr4-micro-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-b550m-wifi-am4-ddr4-micro-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ROG STRIX X870E-A GAMING WIFI7 NEO AM5 DDR5 ATX",
+      "sku": "163651",
+      "url_key": "placa-madre-rog-strix-x870e-a-gaming-wifi7-neo-am5-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-rog-strix-x870e-a-gaming-wifi7-neo-am5-ddr5-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4907000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4907000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte B760M D3HP LGA1700 DDR5 ATX",
+      "sku": "163419",
+      "url_key": "placa-madre-gigabyte-b760m-d3hp-lga1700-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-gigabyte-b760m-d3hp-lga1700-ddr5-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 984000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 984000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI PRO B850M-A WIFI AM5 DDR5 mATX",
+      "sku": "163127",
+      "url_key": "placa-madre-msi-pro-b850m-a-wifi-am5-ddr5-matx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-msi-pro-b850m-a-wifi-am5-ddr5-matx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2494000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2494000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte X870 AORUS ELITE X3D AM5 DDR5 ATX",
+      "sku": "162137",
+      "url_key": "placa-madre-gigabyte-x870-aorus-elite-x3d-am5-ddr5-atx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-gigabyte-x870-aorus-elite-x3d-am5-ddr5-atx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3129000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3129000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI MAG X870E Gaming Plus Max WiFi AM5 DDR5",
+      "sku": "162402",
+      "url_key": "placa-madre-msi-mag-x870e-gaming-plus-max-wifi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-msi-mag-x870e-gaming-plus-max-wifi-am5-ddr5_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2673000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2673000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre MSI MAG X870E Gaming Max WiFi AM5 DDR5",
+      "sku": "162683",
+      "url_key": "placa-madre-msi-mag-x870e-gaming-max-wifi-am5-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-msi-mag-x870e-gaming-max-wifi-am5-ddr5_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2494000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2494000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre Gigabyte Z890 Eagle 7 Plus LGA 1851 DDR5 ATX Wi-Fi",
+      "sku": "136857",
+      "url_key": "placa-madre-gigabyte-z890-eagle-wi-fi-7-lga-1851-ddr5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_z890_eagle_wi_fi_7_lga_1851_ddr5_atx_136857_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2226000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2226000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa Madre ASUS TUF Gaming B760-PLUS LGA 1700 DDR5 ATX Wi-Fi (90MB1ERO-MVAAYO)",
+      "sku": "128644",
+      "url_key": "placa-madre-asus-tuf-gaming-b760-plus-wi-fi-d4-lga-1700-ddr4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/-/b-760_plus.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1386000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1386000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

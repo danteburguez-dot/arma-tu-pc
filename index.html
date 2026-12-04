@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arma tu PC · Vinader Computación</title>
+  <meta name="description" content="Catálogo estático de componentes de PC con datos reales scrapeados (Vinader Computación, Nissei, ComprasParaguai). Compatibilidad, ofertas, gamas, niveles de precio. Sin build, sin CDN.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="logo">🛠️</span>
+        <div>
+          <h1>Arma tu PC</h1>
+          <p class="sub">Catálogo de componentes · centrado en <strong>Vinader Computación</strong></p>
+        </div>
+      </div>
+      <div class="snapshot" id="snapshot">cargando…</div>
+    </div>
+    <nav class="views" id="views" aria-label="Vistas">
+      <button data-view="arma" class="active">🔧 Armar PC</button>
+      <button data-view="catalogo">📦 Catálogo</button>
+      <button data-view="vendedores">🏪 Vendedores</button>
+      <button data-view="ofertas">🏷️ Ofertas</button>
+      <button data-view="gamas">🎚️ Gamas</button>
+      <button data-view="niveles">📊 Niveles</button>
+      <button data-view="fuentes">ℹ️ Fuentes</button>
+    </nav>
+  </header>
+
+  <section class="searchbar" id="searchbar">
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input id="q" type="search" autocomplete="off" placeholder="Buscar… (/) ej: ryzen 5, i5, DDR5, RTX, RX, NVMe, M.2, AM5, fuente 650W" aria-label="Búsqueda">
+      <span class="kbd">/</span>
+    </div>
+    <div class="filters" id="filters">
+      <label>Categoría <select id="f-cat"><option value="">Todas</option></select></label>
+      <label>Nivel <select id="f-tier"><option value="">Todos</option><option value="barato">Barato</option><option value="intermedio">Intermedio</option><option value="caro">Caro</option><option value="sin_nivel">Sin nivel</option></select></label>
+      <label>Vendedor <select id="f-vendor"><option value="">Todos</option></select></label>
+      <label>Fuente <select id="f-source"><option value="">Todas</option></select></label>
+      <label class="chk"><input type="checkbox" id="f-offer"> Solo ofertas</label>
+      <label class="chk"><input type="checkbox" id="f-verified"> Solo compatibilidad inferida</label>
+      <button id="f-clear" type="button">Limpiar</button>
+    </div>
+  </section>
+
+  <main id="view" class="view"></main>
+
+  <footer class="foot">
+    <p>Datos reales scrapeados de 4 fuentes; snapshot <span id="snap2"></span>. Precios originales + moneda; USD aprox. con tasa real no inventada. Compatibilidad inferida; verificá con el vendedor. Sin inventar.</p>
+    <p>App estática · sin build · sin CDN · funciona en <code>file://</code>. Ver <code>README.md</code>.</p>
+  </footer>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

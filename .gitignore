@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+Thumbs.db
+tools/raw/_vspa-productos.mjs
+# snapshots crudos se commitean para re-ejecución offline; ajustar si no se desea

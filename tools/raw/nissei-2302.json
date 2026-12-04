@@ -1,0 +1,30 @@
+{
+  "total_count": 1,
+  "items": [
+    {
+      "name": "Almohadilla Térmica Thermalright Extreme Odyssey II 0.5mm - Gris",
+      "sku": "159767",
+      "url_key": "almohadilla-termica-thermalright-extreme-odyssey-ii-0-5mm-gris",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/1597670.5.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 80000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 80000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

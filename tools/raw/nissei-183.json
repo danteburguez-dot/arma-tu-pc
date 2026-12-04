@@ -1,0 +1,2430 @@
+{
+  "total_count": 97,
+  "items": [
+    {
+      "name": "Placa de Video PNY Nvidia RTX A6000 48 GB GDDR6 ECC VCNRTXA6000 (900-5G133-1700-000)",
+      "sku": "165281",
+      "url_key": "placa-de-video-pny-nvidia-rtx-a6000-48-gb-gddr6-ecc-vcnrtxa6000-900-5g133-1700-000",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/4/O/4OauWywgGzG42YRyJVtWkI5xOpAZodQCb5y.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 51753000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 51753000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS GeForce RTX 5080 ProArt OC 16 GB GDDR7 (PROART-RTX5080-O16G)",
+      "sku": "167387",
+      "url_key": "placa-de-video-asus-geforce-rtx-5080-proart-oc-16-gb-gddr7-proart-rtx5080-o16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/o/l/oltUAdwHqkrbOAJfw5DuNfMCSTxMReiujOh.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 20102999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 20102999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PELADN GeForce RTX 3050 Gaming 6 GB GDDR6",
+      "sku": "163960",
+      "url_key": "placa-de-video-peladn-geforce-rtx-3050-gaming-6-gb-gddr6",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/2/n/2nBkJLtYwZ9wtyQi09hvO8tK7hmbqTCdf9V.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2325000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2325000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cable de Extensión Jonsbo DY-2 MB24 Pin ARGB para Tarjeta Gráfica - Blanco",
+      "sku": "152329",
+      "url_key": "cable-de-extension-jonsbo-dy-2-mb24-pin-argb-para-tarjeta-grafica-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/n/OnUQTGcqb843zQJX4RIBkXM1B62J5Ei7Q4Q.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cable de Extensión Jonsbo DY-2 GPU 12+4 Pin (12VHPWR) ARGB para Tarjeta Gráfica - Blanco",
+      "sku": "152326",
+      "url_key": "cable-de-extension-jonsbo-dy-2-gpu-12-4-pin-12vhpwr-argb-para-tarjeta-grafica-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Z/B/ZBGizj3f4xIvzrmsiE7sL6Dsahrazw5Txo7.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cable de Extensión Jonsbo DY-2 GPU 2x8 Pin ARGB para Tarjeta Gráfica - Blanco",
+      "sku": "152328",
+      "url_key": "cable-de-extension-jonsbo-dy-2-gpu-2x8-pin-argb-para-tarjeta-grafica-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/L/n/Ln9rSW8h0uSNjZYpiunDsWvt7yLdmx4yXUe.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cable de Extensión Jonsbo DY-2 GPU 3x8 Pin ARGB para Tarjeta Gráfica - Blanco",
+      "sku": "152327",
+      "url_key": "cable-de-extension-jonsbo-dy-2-gpu-3x8-pin-argb-para-tarjeta-grafica-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/0/u0P7NnRCV9sohOvBnJudKUFJz5I1lah6FgY.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5050 Windforce OC 8 GB GDDR6 (GV-N5050WF2OC-8GD)",
+      "sku": "158714",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5050-windforce-oc-8-gb-gddr6-gv-n5050wf2oc-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/y/lygoYFW2rMkuVSAhQA0ZxfV1xxa3fYSbqpz.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2990000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2990000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Biostar Extreme Gaming GeForce GTX 1050 4 GB GDDR5 - Negro (VN1055XF41)",
+      "sku": "158609",
+      "url_key": "placa-de-video-biostar-extreme-gaming-geforce-gtx-1050-4-gb-gddr5-negro-vn1055xf41",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/W/b/Wb8K22sG6jAFFiOIPprWIQcET2ogU6Zy0c6.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1215000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1215000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Biostar Extreme Gaming GeForce GTX 1050 Ti 4 GB GDDR5 - Negro (VN1055TF41)",
+      "sku": "158455",
+      "url_key": "placa-de-video-biostar-extreme-gaming-geforce-gtx-1050-ti-4-gb-gddr5-negro-vn1055tf41",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/H/V/HV7W9BAvPBU7Qy2DXOnkPADWZmIS3Qll24F.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1375000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1375000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video MSI RTX 5060 Ti Ventus 2X OC Edition Plus 8 GB GDDR7",
+      "sku": "155846",
+      "url_key": "placa-de-video-msi-rtx-5060-ti-ventus-2x-oc-plus-8gb-gddr7-2617mhz-dual-fan",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/4/A/4A10z9XsaqimBxdp3ifteMdUP1B2CjguFxq.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5138000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5150000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 12000,
+            "percent_off": 0.23
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce GT 710 2 GB DDR3 (GV-N710D3-2GL)",
+      "sku": "154924",
+      "url_key": "placa-de-video-gigabyte-geforce-gt-710-2-gb-ddr3-gv-n710d3-2gl",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/G/4/G4YeMse3E9IjWDMz5abnUcrGBMYeSgKHJvy.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 572000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 635000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 63000,
+            "percent_off": 9.92
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Zotac Gaming Dual GeForce RTX 5060 Ti Twin Edge OC Edition 8 GB GDDR7 (ZT-B50610H-10A)",
+      "sku": "154438",
+      "url_key": "placa-de-video-zotac-gaming-dual-geforce-rtx-5060-ti-twin-edge-oc-edition-8gb-gddr7-zt-b50610h-10a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/0/F/0FOJWu8BEbeWlZlib9hGgHAoEiUG1fhZyTf.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4251000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4251000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PNY Nvidia GeForce RTX 5080 OC Edition 16 GB GDDR7",
+      "sku": "153961",
+      "url_key": "placa-de-video-pny-nvidia-geforce-rtx-5080-oc-edition-16-gb-gddr7",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/H/U/HUmo5OLqguJteLYHPGH1E09PJbn44Hxmp1F.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 18680000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 18680000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Biostar VN2103NHG6 GeForce 210 1 GB GDDR3",
+      "sku": "153428",
+      "url_key": "placa-de-video-biostar-vn2103nhg6-geforce-210-1-gb-gddr3",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/F/1/F1OjmSH9QPboZuXUsO0cYAdVD7ydaiPUAg5.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 260000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 260000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Biostar VN7313TH41 GeForce GT730 4 GB GDDR3",
+      "sku": "153919",
+      "url_key": "placa-de-video-biostar-vn7313th41-geforce-gt730-4-gb-gddr3",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/z/TzWjMDg35LHqfweAvnligWMxBvvTj7qbNMJ.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 500000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 500000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Biostar Radeon RX 560 Gaming 4 GB GDDR5 (VA5615RF41)",
+      "sku": "152745",
+      "url_key": "placa-de-video-biostar-radeon-rx-560-gaming-4-gb-gddr5-va5615rf41",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/U/OUIQvXsgE3flVoDjoofEUHd9OtWvjT11nv4.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 900000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 900000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video MSI Nvidia GeForce RTX 3050 LP 6 GB OC Edition GDDR6",
+      "sku": "123887",
+      "url_key": "placa-de-video-msi-nvidia-geforce-rtx-3050-lp-6-gb-oc-edition-gddr6",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_msi_nvidia_geforce_rtx_3050_lp_6_gb_oc_edition_gddr6_123887_0005.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2300000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2300000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PowerColor Radeon RX 9050 Reaper 8 GB GDDR6 (RX9050 8G-A)",
+      "sku": "167698",
+      "url_key": "placa-de-video-powercolor-radeon-rx-9050-reaper-8-gb-gddr6-rx9050-8g-a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-powercolor-radeon-rx-9050-reaper-8-gb-gddr6-rx9050-8g-a_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3084000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3084000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PNY NVIDIA RTX PRO 4000 Blackwell 24 GB GDDR7 ECC (VCNRTXPRO4000B-PB) - Negro",
+      "sku": "167733",
+      "url_key": "placa-de-video-pny-nvidia-rtx-pro-4000-blackwell-24-gb-gddr7-ecc-vcnrtxpro4000b-pb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-pny-nvidia-rtx-pro-4000-blackwell-24-gb-gddr7-ecc-vcnrtxpro4000b-pb-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 33251000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 33251000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 3050 WINDFORCE OC V2 8 GB GDDR6 (GV-N3050WF2OCV2-8GD)",
+      "sku": "167626",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-3050-windforce-oc-v2-8-gb-gddr6-gv-n3050wf2ocv2-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-3050-windforce-oc-v2-8-gb-gddr6-gv-n3050wf2ocv2-8gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3262999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3262999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 AORUS ARI 8 GB GDDR7 (GV-N5060AORUS-ARI-8GD)",
+      "sku": "167664",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5060-aorus-ari-8-gb-gddr7-gv-n5060aorus-ari-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5060-aorus-ari-8-gb-gddr7-gv-n5060aorus-ari-8gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5051000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5051000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 WINDFORCE MAX OC V2 8 GB GDDR7 (GV-N5060WF2MAX-OCV2-8GD)",
+      "sku": "167614",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5060-windforce-max-oc-v2-8-gb-gddr7-gv-n5060wf2max-ocv2-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5060-windforce-max-oc-v2-8-gb-gddr7-gv-n5060wf2max-ocv2-8gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4818000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4818000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Zotac GeForce RTX 5080 GeForce RTX 5080 SOLID CORE OC 16 GB GDDR7 (ZT-B50800J2-10)",
+      "sku": "167061",
+      "url_key": "placa-de-video-zotac-geforce-rtx-5080-geforce-rtx-5080-solid-core-oc-16-gb-gddr7-zt-b50800j2-10",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-zotac-geforce-rtx-5080-geforce-rtx-5080-solid-core-oc-16-gb-gddr7-zt-b50800j2-10_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 17858000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 17858000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Ti AORUS INFINITY 16 GB GDDR7 (GV-N507TAORUS-IF-16GD)",
+      "sku": "166948",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5070-ti-aorus-infinity-16-gb-gddr7-gv-n507taorus-if-16gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5070-ti-aorus-infinity-16-gb-gddr7-gv-n507taorus-if-16gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 14740000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 14740000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS GeForce RTX 5060 Dual EVO OC Edition 8 GB GDDR7 (DUAL-RTX5060-O8G-EVO)",
+      "sku": "166754",
+      "url_key": "placa-de-video-asus-geforce-rtx-5060-dual-evo-oc-edition-8-gb-gddr7-dual-rtx5060-o8g-evo",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-asus-geforce-rtx-5060-dual-evo-oc-edition-8-gb-gddr7-dual-rtx5060-o8g-evo_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4961000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4961000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS GeForce RTX 5070 Dual OC Edition 12 GB GDDR7 (DUAL-RTX5070-O12G) (90YV0H17-M0AA00)",
+      "sku": "166629",
+      "url_key": "placa-de-video-asus-geforce-rtx-5070-dual-oc-edition-12-gb-gddr7-dual-rtx5070-o12g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-asus-geforce-rtx-5070-dual-oc-edition-12-gb-gddr7-dual-rtx5070-o12g_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8447000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8447000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Zotac GeForce RTX 5080 GAMING RTX 5080 SOLID OC White Edition 16 GB GDDR7 (ZT-B50800Q-10ASKU)",
+      "sku": "166528",
+      "url_key": "placa-de-video-zotac-geforce-rtx-5080-gaming-rtx-5080-solid-oc-white-edition-16-gb-gddr7-zt-b50800q-10asku",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-zotac-geforce-rtx-5080-gaming-rtx-5080-solid-oc-white-edition-16-gb-gddr7-zt-b50800q-10asku_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 17858000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 17858000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS GeForce RTX 5060 Dual OC Edition Advanced 8 GB GDDR7 (90YV0PS0-M0NA00)",
+      "sku": "164759",
+      "url_key": "placa-de-video-asus-geforce-rtx-5060-dual-oc-edition-advanced-8-gb-gddr7-90yv0ps0-m0na00",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-asus-geforce-rtx-5060-dual-oc-edition-advanced-8-gb-gddr7-90yv0ps0-m0na00_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3766000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4715000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 949000.01,
+            "percent_off": 20.13
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Biostar GeForce GTX 1660 Ti 6 GB GDDR6 (VN1666TF69)",
+      "sku": "164704",
+      "url_key": "placa-de-video-biostar-geforce-gtx-1660-ti-6-gb-gddr6-vn1666tf69",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-biostar-geforce-gtx-1660-ti-6-gb-gddr6-vn1666tf69_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1990000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1990000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PowerColor Radeon RX 9060 XT Reaper 8 GB GDDR6 (RX9060XT 8G-A)",
+      "sku": "164723",
+      "url_key": "placa-de-video-powercolor-radeon-rx-9060-xt-reaper-8-gb-gddr6-rx9060xt-8g-a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-powercolor-radeon-rx-9060-xt-reaper-8-gb-gddr6-rx9060xt-8g-a_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3690000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3690000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Palit GeForce RTX 3050 StormX 6 GB GDDR6 (NE63050018JE-1072F)",
+      "sku": "164083",
+      "url_key": "placa-de-video-palit-geforce-rtx-3050-stormx-6-gb-gddr6-ne63050018je-1072f",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-palit-geforce-rtx-3050-stormx-6-gb-gddr6-ne63050018je-1072f_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1826000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2150000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 324000.01,
+            "percent_off": 15.07
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Zotac GeForce RTX 5090 SOLID OC 32 GB GDDR7 (ZT-B50900J-10)",
+      "sku": "163881",
+      "url_key": "placa-de-video-zotac-geforce-rtx-5090-solid-oc-32-gb-gddr7-zt-b50900j-10",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-zotac-geforce-rtx-5090-solid-oc-32-gb-gddr7-zt-b50900j-10_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 79461000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 79461000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS Radeon RX 9070 PRIME-RX9070-O -EVO 16 GB GDDR6 (PRIME-RX9070-O16G-EVO)",
+      "sku": "163959",
+      "url_key": "placa-de-video-asus-radeon-rx-9070-prime-rx9070-o-evo-16-gb-gddr6-prime-rx9070-o16g-evo",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-asus-radeon-rx-9070-prime-rx9070-o-evo-16-gb-gddr6-prime-rx9070-o16g-evo_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6575000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6575000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte Radeon RX 9070 GRE Gaming OC 12 GB GDDR6 (GV-R907GREGAMING-OC-12GD)",
+      "sku": "163868",
+      "url_key": "placa-de-video-gigabyte-radeon-rx-9070-gre-gaming-oc-12-gb-gddr6-gv-r907gregaming-oc-12gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-radeon-rx-9070-gre-gaming-oc-12-gb-gddr6-gv-r907gregaming-oc-12gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5600000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5600000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 Ti WINDFORCE 8G 8 GB GDDR7 (GV-N506TWF2-8GD)",
+      "sku": "162769",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5060-ti-windforce-8g-8-gb-gddr7-gv-n506twf2-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5060-ti-windforce-8g-8-gb-gddr7-gv-n506twf2-8gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4101000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4101000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5080 AORUS INFINITY WOOD 16 GB GDDR7 (GV-N5080AORUSIF-WD-16GD)",
+      "sku": "163051",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5080-aorus-infinity-wood-16-gb-gddr7-gv-n5080aorusif-wd-16gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5080-aorus-infinity-wood-16-gb-gddr7-gv-n5080aorusif-wd-16gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 21443000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 21443000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 EAGLE MAX OC 8 GB GDDR7 (GV-N5060EAGLEMAX-OC-8GD)",
+      "sku": "162765",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5060-eagle-max-oc-8-gb-gddr7-gv-n5060eaglemax-oc-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5060-eagle-max-oc-8-gb-gddr7-gv-n5060eaglemax-oc-8gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4908000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4908000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 GAMING OC V2 8 GB GDDR7 (GV-N5060GAMING-OCV2-8GD)",
+      "sku": "162763",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5060-gaming-oc-v2-8-gb-gddr7-gv-n5060gaming-ocv2-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5060-gaming-oc-v2-8-gb-gddr7-gv-n5060gaming-ocv2-8gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4997000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4997000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 Ti WINDFORCE MAX OC 8 GB GDDR7 (GV-N506TWF2MAX-OC-8GD)",
+      "sku": "162764",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5060-ti-windforce-max-oc-8-gb-gddr7-gv-n506twf2max-oc-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5060-ti-windforce-max-oc-8-gb-gddr7-gv-n506twf2max-oc-8gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4101000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4101000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 AERO OC 8 GB GDDR7 (GV-N5060AERO-OC-8GD)",
+      "sku": "162761",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5060-aero-oc-8-gb-gddr7-gv-n5060aero-oc-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-gigabyte-geforce-rtx-5060-aero-oc-8-gb-gddr7-gv-n5060aero-oc-8gd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3676000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3676000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS Radeon RX 9060 XT 8 GB GDDR6 (DUAL-RX9060XT-8G)",
+      "sku": "162841",
+      "url_key": "placa-de-video-asus-radeon-rx-9060-xt-8-gb-gddr6-dual-rx9060xt-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-asus-radeon-rx-9060-xt-8-gb-gddr6-dual-rx9060xt-8g_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4075000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4075000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Zotac GeForce RTX 5070 Twin Edge OC RTX 5070 Twin Edge OC 12 GB GDDR7 (ZT-B50700H-10A)",
+      "sku": "161803",
+      "url_key": "placa-de-video-zotac-geforce-rtx-5070-twin-edge-oc-rtx-5070-twin-edge-oc-12-gb-gddr7-zt-b50700h-10a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-zotac-geforce-rtx-5070-twin-edge-oc-rtx-5070-twin-edge-oc-12-gb-gddr7-zt-b50700h-10a_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6891000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6891000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Palit GeForce RTX 5060 Infinity 2 OC 8 GB GDDR7 (NE75060V19P1-GB2063L)",
+      "sku": "161863",
+      "url_key": "placa-de-video-palit-geforce-rtx-5060-infinity-2-oc-8-gb-gddr7-ne75060v19p1-gb2063l",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-palit-geforce-rtx-5060-infinity-2-oc-8-gb-gddr7-ne75060v19p1-gb2063l_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4215000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4215000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS Radeon RX 9070 GRE ATS OC Edition 12 GB GDDR6 (ATS-RX9070GRE-O12G)",
+      "sku": "160480",
+      "url_key": "placa-de-video-asus-radeon-rx-9070-gre-ats-oc-edition-12-gb-gddr6-ats-rx9070gre-o12g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/6/160480-imagen-01-es-20260908.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5790000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5790000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS Dual GeForce RTX 5060 Ti 8 GB GDDR7 (90YV0MP2-M0AA00)",
+      "sku": "141971",
+      "url_key": "placa-de-video-asus-rtx5060-ti-dual-oc-8gb-gddr7-2632mhz-2fan-90yv0mp2-m0na00",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asus_dual_geforce_rtx_5060_ti_8_gb_gddr7_90yv0mp2_m0na00_141971_0006_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4950000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4950000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Gaming OC Edition 12 GB GDDR7 (GV-N5070GAMING OC-12GD)",
+      "sku": "138249",
+      "url_key": "vga-gigabyte-rtx5070-gaming-oc-black-12gb-gddr7-2512mhz-3fan-gv-n5070gaming-oc-12gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5070_gaming_oc_edition_12_gb_gddr7_gv_n5070gaming_oc_12gd_138249_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8390000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8390000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 3050 Windforce OC V2 6 GB GDDR6 (GV-N3050WF2OCV2-6GD)",
+      "sku": "136039",
+      "url_key": "vvga-gigabyte-rtx3050-windforce-oc-v2-6gb-gddr6-1477mhz-2fan-gv-n3050wf2ocv2-6gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_3050_windforce_oc_v2_6_gb_gddr6_gv_n3050wf2ocv2_6gd_136039_0004_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2390000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2390000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video MSI GeForce RTX 5060 Ti Ventus 2X OC Black Plus 16 GB GDDR7 (912-V535-088)",
+      "sku": "150714",
+      "url_key": "placa-de-video-msi-geforce-rtx-5060-ti-ventus-2x-oc-black-plus-16-gb-gddr7-912-v535-088",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/g/vga_16gb_msi_rtx5060ti_ventus_2x_oc_black_plus_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7100000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7100000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Asrock Radeon RX 9070 XT Challenger 16 GB GDDR6",
+      "sku": "146818",
+      "url_key": "placa-de-video-asrock-radeon-rx9070-xt-challenger-16gb-gddr6-256bit-2970mhz-3fan",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asrock_radeon_rx_9070_xt_challenger_16_gb_gddr6_146818_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8395000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8395000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Asrock Radeon RX 9060 XT Steel Legend OC Edition 16 GB GDDR6",
+      "sku": "146106",
+      "url_key": "placa-de-video-asrock-radeon-rx-9060-xt-steel-legend-oc-16gb-gddr6",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asrock_radeon_rx_9060_xt_steel_legend_oc_edition_16_gb_gddr6_146106_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5350000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5350000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Zotac Gaming GeForce RTX 5060 Twin Edge OC Edition 8 GB GDDR7 (ZT-B50600H-10M)",
+      "sku": "143540",
+      "url_key": "placa-de-video-zotac-rtx-5060-gaming-twin-edge-oc-8gb-gddr7-128bit-2527mhz-2fan-zt-b50600h-10m",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_zotac_gaming_geforce_rtx_5060_twin_edge_oc_edition_8_gb_gddr7_zt_b50600h_10m_143540_0003_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4800000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4800000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Ti WINDFORCE OC Edition SFF 16 GB GDDR7",
+      "sku": "143396",
+      "url_key": "placa-de-video-gigabyte-rtx-5070-ti-windforce-oc-sff-16gb-gddr7-2497mhz-3fan-gv-n507twf3oc-3gta-br-py",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5070_ti_windforce_oc_edition_sff_16_gbdr7_143396_0001_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 10656000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 13229000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 2573000,
+            "percent_off": 19.45
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Aero OC Edition 12 GB GDDR7 (GV-N5070AERO OC-12GD) - Blanco",
+      "sku": "143395",
+      "url_key": "placa-de-video-gigabyte-rtx-5070-aero-oc-white-12gb-gddr7-2588mhz-3fan-gv-n5070aero-oc-12gd-3gta-br-p",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5070_aero_oc_edition_12_gb_gddr7_gv_n5070aero_oc_12gd_blanco_143395_0001_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8840000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8840000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video MSI GeForce RTX 5060 Shadow 2X OC Edition 8 GB GDDR7",
+      "sku": "143012",
+      "url_key": "placa-de-video-msi-rtx-5060-shadow-2x-oc-8gb-gddr7-128bit-2527mhz-2fan",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_msi_geforce_rtx_5060_shadow_2x_oc_edition_8_gb_gddr7_143012_0001_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4700000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4700000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PowerColor Radeon RX 9060 XT Reaper OC 16 GB GDDR6",
+      "sku": "142915",
+      "url_key": "placa-de-video-powercolor-radeon-rx-9060-xt-reaper-oc-16-gb-gddr6",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_powercolor_radeon_rx_9060_xt_reaper_oc_16_gb_gddr6_142915_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4200000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4200000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PowerColor Radeon RX 9060 XT Hellhound OC 16 GB GDDR6",
+      "sku": "142913",
+      "url_key": "placa-de-video-powercolor-radeon-rx-9060-xt-hellhound-oc-16-gb-gddr6",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_powercolor_radeon_rx_9060_xt_hellhound_oc_16_gb_gddr6_142913_0004_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5498000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5498000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Sapphire AMD Radeon RX 9060 XT Gaming Pulse OC 16 GB GDDR6 (11350-03-20G)",
+      "sku": "141715",
+      "url_key": "placa-de-video-sapphire-amd-radeon-rx-9060-xt-gaming-pulse-oc-16-gb-gddr6-11350-03-20g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_sapphire_amd_radeon_rx_9060_xt_gaming_pulse_oc_16_gb_gddr6_11350_03_20g_141715_0003_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4526000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5676000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1149999.99,
+            "percent_off": 20.26
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Asrock Radeon RX 9060 XT Challenger OC Edition 16 GB GDDR6 - Negro",
+      "sku": "141609",
+      "url_key": "placa-de-video-asrock-radeon-rx9060-xt-challenger-oc-edition-16-gb-gddr6-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asrock_radeon_rx9060_xt_challenger_oc_edition_16_gb_gddr6_negro_141609_0003_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5703000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5703000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Zotac Gaming GeForce RTX 5060 AMP 8 GB GDDR7 (ZT-B50600F-10M)",
+      "sku": "141311",
+      "url_key": "placa-de-video-zotac-rtx5060-amp-oc-8gb-gddr7-2550mhz-3fan-zt-b50600f-10m",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_zotac_gaming_geforce_rtx_5060_amp_8_gb_gddr7_zt_b50600f_10m_141311_0003_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4872000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4872000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5090 Windforce OC Edition 32 GB GDDR7 (GV-N5090WF3OC-32GD)",
+      "sku": "141276",
+      "url_key": "placa-de-video-gigabyte-rtx5090-windforce-oc-32gb-gddr7-2467mhz-3fan-gv-n5090wf3oc-32gd-3gta-br-py",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5090_windforce_oc_edition_32_gb_gddr7_gv_n5090wf3oc_32gd_141276_0004_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 72092000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 75886000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 3794000,
+            "percent_off": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 Ti Eagle OC Edition 8 GB GDDR7 (GV-N506TEAGLE OC-8GD)",
+      "sku": "141274",
+      "url_key": "vga-gigabyte-rtx5060-ti-eagle-oc-8gb-gddr7-2617mhz-3fan-gv-n506teagle-oc-8gd-3gta-br-py",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5060_ti_eagle_oc_edition_8_gb_gddr7_gv_n506teagle_oc_8gd_141274_0004_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4201000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4201000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 Gaming OC Edition 8 GB GDDR7 (GV-N5060GAMING OC-8GD)",
+      "sku": "141273",
+      "url_key": "tarjeta-de-video-gigabyte-rtx5060-gaming-oc-8gb-gddr7-2497mhz-3fan-gv-n5060gaming-oc-8gd-3gta-br-py",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5060_gaming_oc_edition_8_gb_gddr7_gv_n5060gaming_oc_8gd_141273_0005_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3251000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4997000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1745999.99,
+            "percent_off": 34.94
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 Eagle OC Edition 8 GB GDDR7 (GV-N5060EAGLE OC-8GD)",
+      "sku": "141271",
+      "url_key": "placa-de-video-gigabyte-rtx5060-eagle-oc-8gb-gddr7-2497mhz-2fan-gv-n5060eagle-oc-8gd-3gta-br-py",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5060_eagle_oc_edition_8_gb_gddr7_gv_n5060eagle_oc_8gd_141271_0004_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3436000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4600000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1164000,
+            "percent_off": 25.3
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5060 Ti Windforce OC 8 GB GDDR6 (GV-N506TWF2OC-8GD)",
+      "sku": "140739",
+      "url_key": "vga-gigabyte-rtx5060-ti-windforce-8gb-gddr7-2572mhz-2fan-gv-n506twf2-8gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5060_ti_windforce_8_gb_gddr6_gv_n506twf2_8gd_140739_0003_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4101000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4101000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASRock Radeon RX 7600 Challenger OC Edition 8 GB GDDR6",
+      "sku": "140331",
+      "url_key": "vga-asrock-rx7600-challenger-oc-8gb-gddr6-2695mhz-2fan",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asrock_radeon_rx_7600_challenger_oc_edition_8_gb_gddr6_140331_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2666000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3150000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 484000,
+            "percent_off": 15.37
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PowerColor Radeon RX 9070 Reaper XT 16 GB GDDR6",
+      "sku": "140223",
+      "url_key": "vga-power-color-radeon-rx9070-xt-reaper-16gb-gddr6-2970mhz-3fan",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_powercolor_radeon_rx_9070_reaper_xt_16_gb_gddr6_140223_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7751000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7751000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PNY Quadro Nvidia T400 4 GB GDDR6",
+      "sku": "139995",
+      "url_key": "vga-pny-quadro-rtx-t400-4gb-gddr6-64-bit-30w-1fan-vcnt4004gb-pb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_pny_quadro_nvidia_t400_4_gb_gddr6_139995_0001_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1725000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1725000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Eagle ICE SFF OC Edition 12 GB GDDR7",
+      "sku": "139904",
+      "url_key": "vga-gigabyte-rtx5070-eagle-oc-ice-sff-wh-12gb-gddr7-2512mhz-3fan-3gta-br-py",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5070_eagle_ice_sff_oc_edition_12_gb_gddr7_139904_0002_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7391000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7391000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS GeForce RTX 5060 Ti Prime 8 GB GDDR7 - (90YV0MP1-MVAA00)",
+      "sku": "139819",
+      "url_key": "placa-de-video-asus-geforce-rtx-5060-ti-prime-8gb-gddr7-90yv0mp1-m0na00",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asus_geforce_rtx_5060_ti_prime_8_gb_gddr7_90yv0mp1_mvaa00_139819_0003_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4790000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4790000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5090 Gaming OC 32 GB GDDR7 (GV-N5090GAMING OC-32GD)",
+      "sku": "139262",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5090-gaming-oc-32-gb-gddr7-gv-n5090gaming-oc-32gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5090_gaming_oc_32_gb_gddr7_gv_n5090gaming_oc_32gd_139262_0008.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 80355000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 80355000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASRock Intel Arc B570 Challenger OC 10 GB GDDR6",
+      "sku": "138951",
+      "url_key": "placa-de-video-asrock-intel-arc-b570-challenger-oc-10-gb-gddr6",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asrock_intel_arc_b570_challenger_oc_10_gb_gddr6_138951_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2650000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2650000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Onix Odyssey Intel Arc B580 12 GB GDDR6 (8346-00178)",
+      "sku": "138879",
+      "url_key": "vga-onix-intel-arc-b580-odyssey-12gb-gddr6-2670mhz",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_onix_odyssey_intel_arc_b580_12_gb_gddr6_8346_00178_138879_0003.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3175000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3175000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Ti Gaming OC Edition 16 GB GDDR7 (GV-N507TGAMING OC-16GD)",
+      "sku": "138253",
+      "url_key": "vga-gigabyte-rtx5070-ti-gaming-black-16gb-gddr7-2452mhz-3fan-gv-n507tgaming-oc-16gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5070_ti_gaming_oc_edition_16_gb_gddr7_gv_n507tgaming_oc_16gd_138253_0004.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 13625000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 13625000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Eagle SFF OC Edition 12 GB GDDR7 (GV-N5070EAGLE OC-12GD)",
+      "sku": "138248",
+      "url_key": "vga-gigabyte-rtx5070-eagle-oc-sff-black-12gb-gddr7-2512mhz-3fan-gv-n5070eagle-oc-12gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5070_eagle_sff_oc_edition_12_gb_gddr7_gv_n5070eagle_oc_12gd_138248_0001.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8025000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8447000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 422000,
+            "percent_off": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video MSI GeForce RTX 5070 Ti Shadow 3X OC Edition 16 GB GDDR7",
+      "sku": "137891",
+      "url_key": "vga-msi-rtx5070-ti-shadow-3x-oc-16gb-gddr7-2497mhz-3fan-912-v531-097",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_msi_geforce_rtx_5070_ti_shadow_3x_oc_edition_16_gb_gddr7_137891_0002.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 12865000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 13150000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 284999.99,
+            "percent_off": 2.17
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Asus Radeon RX 9070 XT Prime OC Edition 16 GB GDDR7 (90YV0L71-M0NA00)",
+      "sku": "137888",
+      "url_key": "vga-asus-radeon-rx9070-xt-prime-oc-edition-16gb-gddr6-3030mhz-3fan-90yv0l71-m0na00",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asus_radeon_rx_9070_xt_prime_oc_edition_16_gb_gddr7_90yv0l71_m0na00_137888_0003.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8550000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8550000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Asus RTX 5070 Ti Prime OC Edition 16 GB GDDR7 (90YV0MF0-M0NA00)",
+      "sku": "137810",
+      "url_key": "vga-asus-rtx5070-ti-prime-oc-edition-16gb-gddr7-2527mhz-3fan-90yv0mf0-m0na00",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asus_rtx_5070_ti_prime_oc_edition_16_gb_gddr7_90yv0mf0_m0na00_137810_0002.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 13500000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 13500000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Ti Eagle OC Edition SFF 16 GB GDDR7 RGB - Black (GV-N507TEAGLE OC-16GD)",
+      "sku": "137291",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5070-ti-eagle-oc-edition-sff-16-gb-gddr7-rgb-black-gv-n507teagle-oc-16gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5070_ti_eagle_oc_edition_sff_16_gb_gddr7_rgb_black_gv_n507teagle_oc_16gd_137291_0009.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 12897999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 13500000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 602000,
+            "percent_off": 4.46
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte Aero OC Edition GeForce RTX 5070 Ti 16 GB GDDR7 RGB - White (GV-N507TAERO OC-16GD)",
+      "sku": "137290",
+      "url_key": "placa-de-video-gigabyte-aero-oc-edition-geforce-rtx-5070-ti-16-gb-gddr7-rgb-white-gv-n507taero-oc-16gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_aero_oc_edition_geforce_rtx_5070_ti_16_gb_gddr7_rgb_white_gv_n507taero_oc_16gd_137290_0000.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 11380000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 11380000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASRock Radeon RX 9070 Challenger 16 GB GDDR6 (RX 9070CL)",
+      "sku": "137252",
+      "url_key": "vga-asrok-radeon-rx9070-challenger-16gb-gddr6-2520mhz-3fan-rx9070cl",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asrock_radeon_rx_9070_challenger_16_gb_gddr6_rx9070cl_137252_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5400000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6350000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 950000,
+            "percent_off": 14.96
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Biostar Radeon RX 580 Gaming 8 GB GDDR6 - Blanco",
+      "sku": "137249",
+      "url_key": "vga-biostar-radeon-rx580-gaming-white-8g-gddr5-1274mhz-2fan-va5825rq82",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_biostar_radeon_rx_580_gaming_8_gb_gddr6_blanco_137249_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1256000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1256000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video MSI GeForce RTX 5070 Ti Ventus 3X OC Edition 16 GB GDDR7 (G507T-16V3C)",
+      "sku": "137128",
+      "url_key": "vga-msi-rtx5070-ti-ventus-3x-oc-16gb-gddr7-2497mhz-3fan",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_msi_geforce_rtx_5070_ti_ventus_3x_oc_edition_16_gb_gddr7_g507t_16v3c_137128_0004_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 13150000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 13150000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Keepdata Dragonfly Radeon RX 580 Gaming 8 GB GDDR5 (KDRX580-8GD5W) - Blanco",
+      "sku": "136849",
+      "url_key": "placa-de-video-keepdata-dragonfly-radeon-rx580-gaming-8-gb-gddr5-kdrx580-8gd5w",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_keepdata_dragonfly_radeon_rx580_gaming_8_gb_gddr5_kdrx580_8gd5w_blanco_136849_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1365000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1365000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Keepdata Dragonfly Radeon RX 580 Gaming 8 GB GDDR5 (KDRX580-8GD5B) - Negro",
+      "sku": "136821",
+      "url_key": "placa-de-video-keepdata-dragonfly-radeon-rx580-gaming-8-gb-gddr5-kdrx580-8gd5b-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_keepdata_dragonfly_radeon_rx580_gaming_8_gb_gddr5_kdrx580_8gd5b_negro_136821_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1365000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1365000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video ASUS Prime OC Edition GeForce RTX 5070 12 GB GDDR7 (90YV0M10-M0NA00)",
+      "sku": "136454",
+      "url_key": "placa-de-video-asus-prime-oc-edition-geforce-rtx-5070-12-gb-gddr7-90yv0m10-m0na00",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asus_prime_oc_edition_geforce_rtx_5070_12_gb_gddr7_90yv0m10_m0na00_136454_0001_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8650000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8650000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte Gaming GeForce RTX 5080 OC Edition 16 GB GDDR7 (GV-N5080GAMING OC-16GD)",
+      "sku": "135900",
+      "url_key": "vga-gigabyte-rtx5080-gaming-oc-16gb-gddr7-2730mhz-3fan-gv-n5080gaming-oc-16gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_gaming_geforce_rtx_5080_oc_edition_16_gb_gddr7_gv_n5080gaming_oc_16gd_135900_0001_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 15001000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 17654000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 2653000,
+            "percent_off": 15.03
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5080 Windforce OC SFF 16 GB GDDR7 (GV-N5080WF3OC-16GD)",
+      "sku": "135182",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5080-windforce-oc-sff-16-gb-gddr7-gv-n5080wf3oc-16gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5080_windforce_oc_sff_16_gb_gddr7_gv_n5080wf3oc_16gd_135182_0005_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 17207000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 17207000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5080 AERO OC SFF 16 GB GDDR7 (GV-N5080AERO OC-16GD)",
+      "sku": "135119",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-5080-aero-oc-sff-16-gb-gddr7-gv-n5080aero-oc-16gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5080_aero_oc_sff_16_gb_gddr7_gv_n5080aero_oc_16gd_135119_0008_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 15612000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 15612000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 3060 Windforce OC 12 GB GDDR6 (GV-N3060WF2OC-12GD)",
+      "sku": "114665",
+      "url_key": "placa-de-video-gigabyte-geforce-rtx-3060-windforce-oc-12-gb-gddr6-gv-n3060wf2oc-12gd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_3060_windforce_oc_12_gb_gddr6_gv_n3060wf2oc_12gd_114665_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4193000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4193000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video MSI GeForce RTX 5070 Inspire 3X OC Edition 12 GB GDDR7",
+      "sku": "151930",
+      "url_key": "placa-de-video-msi-geforce-rtx-5070-inspire-3x-oc-edition-12-gb-gddr7",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/3/t3LeHsngshgA2N2DeJNbgFhFhiSQk1Rbeqt.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7491000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7491000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Asus Dual GeForce RTX 5060 Ti OC Edition 16 GB GDDR7",
+      "sku": "150790",
+      "url_key": "placa-de-video-asus-dual-geforce-rtx-5060-ti-oc-edition-16-gb-gddr7",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/S/S/SS2N1gnwUit2QoZh94gAjEcTCrpLN0gVSws.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7600000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7600000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Zotac Gaming GeForce RTX 5070 Ti Solid SFF OC Edition 16 GB GDDR7 (ZT-B50710J3-10P)",
+      "sku": "150033",
+      "url_key": "vga-zotac-rtx5070-ti-solid-sff-oc-16gb-gddr7-2482mhz-3fan-zt-b50710j3-10p",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/2/w/2wnfujuAUznDioLxbA08pfhDphQEfy.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 13318000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 15775000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 2457000,
+            "percent_off": 15.58
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video XFX AMD Radeon RX 580 GTS XXX Edition 8 GB GDDR5",
+      "sku": "150088",
+      "url_key": "placa-de-video-xfx-readeon-rx580-gts-8gb-gddr5-1386mhz-2fan-rx-580s85dd6",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/I/cIXLNefiFjbCyDro0oi9X9wwFys3fnM1uNT.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1200000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1200000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video MSI GeForce RTX 5050 Ventus 2X OC Edition 8 GB GDDR6",
+      "sku": "150123",
+      "url_key": "placa-de-video-msi-geforce-rtx-5050-ventus-2x-oc-edition-8-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_msi_geforce_rtx_5050_ventus_2x_oc_edition_8_gb_150123_0004.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3051000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3051000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Asus AMD Radeon RX 9060 XT Dual 16 GB GDDR6 - Black (DUAL-RX 9060XT-16G)",
+      "sku": "149324",
+      "url_key": "placa-de-video-asus-amd-radeon-rx-9060-xt-dual-16-gb-gddr6-black-dual-rx9060xt-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asus_amd_radeon_rx_9060_xt_dual_16_gb_gddr6_black_dual_rx9060xt_16g_149324_0003.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5783000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5783000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video Gigabyte GeForce RTX 5070 Ti Eagle Ice OC Edition 16 GB GDDR7 - Blanco",
+      "sku": "149206",
+      "url_key": "placa-de-video-gigabyte-rtx5070-ti-eagle-oc-ice-sff-white-16gb-gddr7-2542mhz-3fan",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5070_ti_eagle_ice_oc_edition_16_gb_gddr7_blanco_149206_0001.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 13184000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 13184000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

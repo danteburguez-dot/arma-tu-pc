@@ -1,0 +1,3830 @@
+{
+  "total_count": 153,
+  "items": [
+    {
+      "name": "SSD 2.5&quot; SanDisk WD Green SATA 545/450 MB/s 500 GB - (WDS500G5G0A)",
+      "sku": "148467",
+      "url_key": "ssd-2-5-sandisk-wd-green-sata-545-450-mb-s-500-gb-wds500g5g0a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_sandisk_wd_green_sata_545_450_mb_s_500_gb_wds500g5g0a_148467_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 567999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 567999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital WD Red Plus NAS 10 TB (WD100EFGX)",
+      "sku": "147772",
+      "url_key": "disco-duro-interno-western-digital-wd-red-plus-nas-10-tb-wd100efgx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_wd_red_plus_nas_10_tb_wd100efgx_147772_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4130000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4130000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital WD Red Plus NAS 12 TB (WD120EFGX)",
+      "sku": "147717",
+      "url_key": "disco-duro-interno-western-digital-wd-red-plus-nas-12-tb-wd120efgx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_wd_red_plus_nas_12_tb_wd120efgx_147717_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4916000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4916000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Skyhawk 4 TB (ST4000VX016)",
+      "sku": "144484",
+      "url_key": "disco-duro-interno-seagate-skyhawk-4tb-st4000vx016",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_skyhawk_4tb_st4000vx016_144484_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1770000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1770000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Lexar NM790 7400/6500 MB/s 1 TB - Negro (LNM790X001T-RNNNG)",
+      "sku": "144421",
+      "url_key": "ssd-1tb-m-2-nvme-lexar-nm790-nvme-pcie-gen4x4-7400-6500mb-s-lnm790x001t-rnnng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_lexar_nm790_7400_6500_mb_s_1_tb_negro_lnm790x001t_rnnng_144421_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2207999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2207999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Lexar NQ100 SATA 550 MB/s 2 TB - Gris (LNQ100X002T-RNNNG)",
+      "sku": "144250",
+      "url_key": "ssd-2tb-2-5-lexar-nq100-sata-550mb-s-lnq100x002t-rnnng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_lexar_nq100_sata_550_mb_s_2_tb_gris_lnq100x002t_rnnng_144250_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1556000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1556000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Western Digital Green SATA 545/450 MB/s 1 TB - Negro/Verde (WDS100T5G0A)",
+      "sku": "143359",
+      "url_key": "ssd-2-5-western-digital-green-sata-545-mb-s-1-tb-verde-negro-wds100t5g0a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_western_digital_green_sata_545_450_mb_s_1_tb_negro_verde_wds100t5g0a_143359_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1100000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1100000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk Plus SATA 545/505 MB/s 250 GB - Negro (SDSSDA-250G-G28)",
+      "sku": "143354",
+      "url_key": "ssd-2-5-sandisk-plus-sata-545-505-mb-s-250-gb-negro-sdssda-250g-g28",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_sandisk_plus_sata_545_505_mb_s_250_gb_negro_sdssda_250g_g28_143354_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 411000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 411000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Western Digital WD Black SN8100 PCIe 5X4 14900/14000 MB/s 4 TB - (WDS400T1X0M)",
+      "sku": "140554",
+      "url_key": "ssd-m-2-nvme-western-digital-wd-black-sn8100-pcie-5x4-14900-1400mb-s-4-tb-wds400t1x0m",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_western_digital_wd_black_sn8100_pcie_5x4_14900_14000mb_s_4_tb_wds400t1x0m_140554_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7142000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7142000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Lexar SATA 3 550 MB/s 256 GB (LNS100-256RBNA)",
+      "sku": "138100",
+      "url_key": "ssd-2-5-lexar-sata-3-550-mb-s-256-gb-lns100-256rbna",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_lexar_sata_3_550_mb_s_256_gb_lns100_256rbna_138100_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 508000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 508000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Lexar NQ100 SATA 3 550 MB/s 240 GB (LNQ100X240G-RNNNG)",
+      "sku": "137969",
+      "url_key": "ssd-2-5-lexar-nq100-sata-3-550-mb-s-240-gb-lnq100x240g-rnnng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_lexar_nq100_sata_3_550_mb_s_240_gb_lnq100x240g_rnnng_137969_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Western Digital Black SN7100 6800/5800 MB/s 500 GB - (WDS500G4X0E)",
+      "sku": "136423",
+      "url_key": "ssd-m-2-nvme-western-digital-black-sn7100-6800-5800mb-s-500-gb-wds500g3x0g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_western_digital_black_sn7100_6800_5800mb_s_500_gb_wds500g4x0e_136423_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1207000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1207000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Skyhawk AI 8 TB (ST8000VE001)",
+      "sku": "135560",
+      "url_key": "disco-duro-interno-seagate-skyhawk-ai-8-tb-st8000ve001",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_skyhawk_ai_8_tb_st8000ve001_135560_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3022000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3022000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Skyhawk 2 TB (ST2000VX017)",
+      "sku": "135230",
+      "url_key": "disco-duro-interno-seagate-skyhawk-2-tb-st2000vx017",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_skyhawk_2_tb_st2000vx017_135230_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Keepdata SATA 3 550/500 MB/s 512 GB (KDS512G-L21)",
+      "sku": "135036",
+      "url_key": "ssd-2-5-keepdata-sata-3-550-500-mb-s-512-gb-kds512g-l21",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_keepdata_sata_3_550_500_mb_s_512_gb_kds512g_l21_135036_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 482000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 482000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Keepdata SATA 3 550/500 MB/s 256 GB (KDS256G-L21)",
+      "sku": "134964",
+      "url_key": "ssd-2-5-keepdata-sata-3-550-500-mb-s-256-gb-kds256g-l21",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_keepdata_sata_3_550_500_mb_s_256_gb_kds256g_l21_134964_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 268000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 268000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Kingston SNV3S/2000G 6000/5000 MB/s 2 TB",
+      "sku": "133807",
+      "url_key": "ssd-m-2-kingston-snv3s-2000g-6000-5000mb-s-2-tb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_kingston_snv3s_2000g_6000_5000mb_s_2_tb_133807_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2378000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2378000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Kingston SNV3S/500G 5000/3000 MB/s 500 GB",
+      "sku": "132955",
+      "url_key": "ssd-500gb-m-2-nvme-kingston-nv3-pcie-4x4-5000-3000mb-s-snv3s-500g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_kingston_snv3s_500g_5000_3000mb_s_500_gb_132955_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 774000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 774000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Kingston SNV3S/1000G 6000/4000 MB/s 1 TB",
+      "sku": "132953",
+      "url_key": "ssd-1tb-m-2-nvme-kingston-nv3-pcie-4x4-6000-4000mb-s-snv3s-1000g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_kingston_snv3s_1000g_6000_4000mb_s_1_tb_132953_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1232000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1232000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Western Digital WD Green SN3000 NVMe 2400/1500 MB/s 1 TB WDS100T4G0E",
+      "sku": "132446",
+      "url_key": "ssd-m-2-western-digital-wd-green-sn3000-nvme-1-tb-wds100t4g0e",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_western_digital_wd_green_sn3000_nvme_1_tb_wds100t4g0e_132446_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1161999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1161999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Western Digital WD Green SN3000 NVMe 2400/1500 MB/s 500 GB WDS500G4G0E",
+      "sku": "132445",
+      "url_key": "ssd-m-2-western-digital-wd-green-sn350-nvme-500-gb-wds500g4g0e",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_western_digital_wd_green_sn3000_nvme_500_gb_wds500g4g0e_132445_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 698000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 698000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital Purple Pro 12 TB (WD122PURP)",
+      "sku": "131817",
+      "url_key": "hd-int-western-digital-12tb-wd122purp-purple-pro-7200rpm-gta-brasil",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_purple_pro_12_tb_wd122purp_131817_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5515000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5515000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital Purple Pro 10 TB (WD102PURP)",
+      "sku": "131816",
+      "url_key": "hd-int-western-digital-10tb-wd102purp-purple-pro-7200rpm-gta-brasil",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_purple_pro_10_tb_wd102purp_131816_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4693000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4693000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Skyhawk AI ST10000VE001 10 TB",
+      "sku": "131256",
+      "url_key": "disco-duro-interno-seagate-skyhawk-ai-st10000ve001-10-tb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_skyhawk_ai_st10000ve001_10_tb_131256_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3656000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3656000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD FTX 2.5&quot; SATA 530/400 MB/s 240 GB",
+      "sku": "130707",
+      "url_key": "ssd-ftx-2-5-sata-530-400mb-s-240-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_ftx_2_5_sata_530_400mb_s_240_gb_130707_0002.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 261000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 261000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD FTX 2.5&quot; SATA 550/470 MB/s 480 GB",
+      "sku": "130638",
+      "url_key": "ssd-ftx-2-5-sata-550-470mb-s-480-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_ftx_2_5_sata_550_470mb_s_480_gb_130638_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 530000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 530000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate IronWolf NAS 8 TB (ST8000VN004)",
+      "sku": "129068",
+      "url_key": "disco-duro-interno-seagate-ironwolf-nas-8-tb-st8000vn004",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_ironwolf_nas_8_tb_st8000vn004_129068_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3120000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3120000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Skyhawk Surveillance 6 TB (ST6000VX009)",
+      "sku": "127832",
+      "url_key": "disco-duro-interno-seagate-skyhawk-surveillance-6-tb-st6000vx009",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_skyhawk_surveillance_6_tb_st6000vx009_127832_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2207999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2207999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Western Digital Black SN850X GEN4X4 7300/6600 MB/s 4 TB (WDS400T2X0E)",
+      "sku": "126378",
+      "url_key": "ssd-m-2-nvme-western-digital-wd-black-sn850x-7300-6600-mb-s-4-tb-wds400t2x0e",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_western_digital_black_sn850x_gen4x4_7300_6600mb_s_4_tb_wds400t2x0e_126378_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5498000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5498000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital Red NAS 2 TB (WD20EFPX)",
+      "sku": "121779",
+      "url_key": "disco-duro-interno-western-digital-red-nas-2-tb-wd20efpx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_red_nas_2_tb_wd20efpx_121779_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro de Vigilancia Western Digital WD Purple 8 TB (WD85PURZ)",
+      "sku": "121414",
+      "url_key": "disco-duro-de-vigilancia-western-digital-wd-purple-8-tb-wd85purz",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_de_vigilancia_western_digital_wd_purple_8_tb_wd85purz_121414_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3573000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3573000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital WD Red Pro Nas 18 TB (WD181KFGX)",
+      "sku": "120330",
+      "url_key": "disco-duro-interno-western-digital-wd-red-pro-nas-18-tb-wd181kfgx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_wd_red_pro_nas_18_tb_wd181kfgx_120330_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7750000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7750000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital WD Red Plus NAS 8 TB (WD80EFPX)",
+      "sku": "120329",
+      "url_key": "disco-duro-interno-western-digital-wd-red-plus-nas-8-tb-wd80efpx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_wd_red_plus_nas_8_tb_wd80efpx_120329_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3477000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3477000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Sandisk Plus 3200/3200 MB/s 2 TB (SDSSDA3N-2T00-G26)",
+      "sku": "116518",
+      "url_key": "ssd-m-2-nvme-sandisk-plus-3200-3200-mb-s-2-tb-sdssda3n-2t00-g26",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_sandisk_plus_3200_3200_mb_s_2_tb_sdssda3n_2t00_g26_116518_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1958000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1958000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro de Vigilancia Western Digital WD Purple 1 TB (WD11PURZ)",
+      "sku": "115254",
+      "url_key": "disco-duro-de-vigilancia-western-digital-wd-purple-1-tb-wd11purz",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_de_vigilancia_western_digital_wd_purple_1_tb_wd11purz_115254_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 938000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 938000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro de Vigilancia Western Digital WD Purple 2 TB (WD23PURZ)",
+      "sku": "111645",
+      "url_key": "disco-duro-de-vigilancia-western-digital-wd-purple-2-tb-wd23purz",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_de_vigilancia_western_digital_wd_purple_2_tb_wd23purz_111645_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1109000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1109000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro de Vigilancia Western Digital WD Purple 6 TB (WD64PURZ)",
+      "sku": "111442",
+      "url_key": "disco-duro-interno-western-digital-purple-surveillance-6-tb-wd64purz",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_de_vigilancia_western_digital_wd_purple_6_tb_wd64purz_111442_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2727000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2727000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Gaveta MTek EN-2521TCA para SSD/HDD 2.5&quot; - Negro",
+      "sku": "80796",
+      "url_key": "gaveta-mtek-en-2521tca-para-ssd-hdd-2-5-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gaveta_mtek_en_2521tca_para_ssd_hdd_2_5_negro_80796_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 90000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 90000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Keepdata Turbo 2400/1700 MB/s 256 GB (KDNV256G-J12)",
+      "sku": "79309",
+      "url_key": "ssd-m-2-nvme-keepdata-turbo-2400-1700-mb-s-256-gb-kdnv256g-j12",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_keepdata_turbo_2400_1700_mb_s_256_gb_kdnv256g_j12_79309_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Keepdata KDM256G-J12 500/320 MB/s 256 GB",
+      "sku": "67294",
+      "url_key": "ssd-m-2-keepdata-kdm256g-j12-500-320-mb-s-256-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_keepdata_kdm256g_j12_500_320_mb_s_256_gb_67294_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 303000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 303000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Kingston A400 SATA 500/450 MB/s SA400S37/960G 960 GB",
+      "sku": "41639",
+      "url_key": "ssd-2-5-kingston-a400-sata-500-450-mb-s-sa400s37-960g-960-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/4/a400_1_1_4.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1189000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1189000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Barracuda 4 TB",
+      "sku": "37804",
+      "url_key": "disco-duro-interno-seagate-barracuda-4-tb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/a/barracudahd_4.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1404000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1404000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Kingston A400 SATA 500/350 MB/s SA400S37/240G 240 GB",
+      "sku": "31744",
+      "url_key": "ssd-2-5-kingston-a400-sata-500-350-mb-s-sa400s37-240g-240-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/4/a400_1_1_2.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 447000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 447000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Kingston A400 SATA 500/450 MB/s SA400S37/480G 480 GB",
+      "sku": "31431",
+      "url_key": "ssd-2-5-kingston-a400-sata-500-450-mb-s-sa400s37-480g-480-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/4/a400_1_1_3.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 713000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 713000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk Plus 530/440 MB/s 240 GB SDSSDA-240G-G26",
+      "sku": "23982",
+      "url_key": "ssd-2-5-sandisk-plus-530-440-mb-s-240-gb-sdssda-240g-g26",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/a/sandisk-ssd_2.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 518000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 518000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Sandisk Plus 2400/1500 MB/s 500 GB (SDSSDA3N-500G-G26)",
+      "sku": "116542",
+      "url_key": "ssd-m-2-nvme-sandisk-plus-3000-3000-mb-s-500-gb-sdssda3n-500g-g26",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_sandisk_plus_3000_3000_mb_s_500_gb_sdssda3n_500g_g26_116542_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 707000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 707000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Memoria Lexar Workflow WF740 1800 MB/s CF Express Tipo-B 4.0 - Gris/Negro (LPWF740N-6ANGL)",
+      "sku": "144258",
+      "url_key": "workflow-lexar-lector-de-memoria-wf740-cf-express-4-0-type-b-1800mb-s-lpwf740n-6angl",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_memoria_lexar_workflow_wf740_1800_mb_s_cf_express_tipo_b_4_0_gris_negro_lpwf740n_6angl_144258_0003.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 589999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 589999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjeta SD Lexar Professional Workflow Doble Ranura - (LPWF720N-4ANGL)",
+      "sku": "144257",
+      "url_key": "lector-de-tarjeta-sd-lexar-professional-workflow-doble-ranura-lpwf720n-4angl",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_tarjeta_sd_lexar_professional_workflow_doble_ranura_lpwf720n_4angl_144257_0009.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 671000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 671000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Memoria Lexar Workflow 312 MB/s - Gris/Negro (LPWF710N-4ANGL)",
+      "sku": "144255",
+      "url_key": "workflow-lexar-lector-de-memoria-sd-micro-sd-312mb-s-lpwf710n-4angl",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_memoria_lexar_workflow_312_mb_s_gris_negro_lpwf710n_4angl_144255_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 313000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 313000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjeta Lexar Professional RW550 USB-C - Negro (LRW550U-RNBNG)",
+      "sku": "141678",
+      "url_key": "lector-de-tarjeta-lexar-professional-rw550-usb-c-negro-lrw550u-rnbng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_tarjeta_lexar_professional_rw550_usb_c_negro_lrw550u_rnbng_141678_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjeta Lexar USB 2 en 1 - Negro (LRW450UB)",
+      "sku": "138579",
+      "url_key": "lector-de-tarjeta-lexar-usb-2-en-1-negro-lrw450ub",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_tarjeta_lexar_usb_2_en_1_negro_lrw450ub_138579_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 130000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 130000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjeta UGreen CM184 USB-C - Gray",
+      "sku": "136754",
+      "url_key": "lector-de-tarjeta-ugreen-cm184-usb-2-en-1-gray",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_tarjeta_ugreen_cm184_usb_c_gray_136754_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjetas Lexar Professional USB 2 en 1 - Negro (LRW300U-BNBNG)",
+      "sku": "128372",
+      "url_key": "lector-de-tarjetas-lexar-professional-usb-2-en-1-negro-lrw300u-bnbng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_tarjetas_lexar_professional_usb_2_en_1_negro_lrw300u_bnbng_128372_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 76000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 76000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Memoria Lexar RW530 2 en 1 USB-C - Negro/Gris (LRW530U-RNBNG)",
+      "sku": "125852",
+      "url_key": "lector-de-memoria-lexar-rw530-2-en-1-usb-c-negro-gris-lrw530u-rnbng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_memoria_lexar_rw530_2_en_1_usb_c_negro_gris_lrw530u_rnbng_125852_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 394000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 394000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjetas Ugreen 2 en 1 USB-C OTG 50706 - Silver",
+      "sku": "124813",
+      "url_key": "lector-de-tarjetas-ugreen-2-en-1-usb-c-otg-50706-silver",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_tarjetas_ugreen_2_en_1_usb_c_otg_50706_silver_124813_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 97000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 97000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjetas Multifunción Ugreen 80191 - Negro",
+      "sku": "124812",
+      "url_key": "lector-de-tarjetas-multifuncion-ugreen-80191-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_tarjetas_multifuncion_ugreen_80191_negro_124812_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjetas Ugreen 2 en 1 USB 3.0 SD/TF 20250 - Negro",
+      "sku": "124811",
+      "url_key": "lector-de-tarjetas-ugreen-2-en-1-usb-3-0-sd-tf-20250-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_tarjetas_ugreen_2_en_1_usb_3_0_sd_tf_20250_negro_124811_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 73000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 73000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Memoria Baseus Lite Series BS-OH069 Dual-Slot Reader - Gris/Negro (WKQX060113)",
+      "sku": "112427",
+      "url_key": "lector-de-memoria-baseus-lite-series-bs-oh069-dual-slot-reader-gris-negro-wkqx060113",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_memoria_baseus_lite_series_bs_oh069_dual_slot_reader_gris_negro_wkqx060113_112427_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 116000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 116000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Memoria Mtek CR-620 6 en 1 - Negro",
+      "sku": "104874",
+      "url_key": "lector-de-memoria-mtek-cr-620-6-en-1-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_memoria_mtek_cr_620_6_en_1_negro_104874_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 54000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 54000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk USB-C 3.2 ",
+      "sku": "PC-159982",
+      "url_key": "pendrive-sandisk-usb-c-3-2",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/4/B/4Bt1ddT76wL2MAsAjUsQaZX1LG97z4gqxi9.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 211000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 211000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk USB-C 3.2 128 GB - Negro (SDCZB-128G-G46)",
+      "sku": "159982",
+      "url_key": "pendrive-sandisk-usb-c-128-gb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/X/d/Xd3BYwXFi8grJ5vAiJVQH860NyFmIFmJu4x.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 211000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 211000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk USB-C 3.2 256 GB - Negro (SDCZB-256G-G46)",
+      "sku": "159983",
+      "url_key": "pendrive-sandisk-usb-c-256-gb-negro-sdczb-256g-g46",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/V/j/VjYC9i1vY5O2Sq8fw5KSG912jtLiyRy95VO.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 374000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 374000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital Ultrastar DC HC555 SATA 16 TB (WUH722016CLE6L4)",
+      "sku": "159867",
+      "url_key": "disco-duro-interno-western-digital-ultrastar-dc-hc555-sata-16-tb-wuh722016cle6l4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/I/vIie6ayhXEtrPy5dHQXHnh0ueQ9xTXIqWKg.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6462000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6462000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital Ultrastar DC HC555 SATA 18 TB (WUH722018CLE6L4)",
+      "sku": "159884",
+      "url_key": "disco-duro-interno-western-digital-ultrastar-dc-hc555-sata-18-tb-wuh722018cle6l4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/U/vUT0y73zTq6BHVu3ERvppsISCikFeI15VtB.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8268000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8268000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital Ultrastar DC HC555 SATA 20 TB (WUH722020CLE6L4)",
+      "sku": "159885",
+      "url_key": "disco-duro-interno-western-digital-ultrastar-dc-hc555-sata-20-tb-wuh722020cle6l4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Q/6/Q68SlH3bO6nnld3CIgc8x7LUBvYBgk0l3Ur.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 11128000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 11128000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Externo Toshiba Canvio Ready HD 4 TB - Black",
+      "sku": "159878",
+      "url_key": "disco-duro-externo-toshiba-canvio-ready-hd-4-tb-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/r/d/rd7VldW0IPFWqGNI8X99hFhkaG3C68mLJok.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1457000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1457000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate IronWolf NAS 4 TB 3.5&quot; SATA III 7200 RPM 256MB (ST4000VN006)",
+      "sku": "158604",
+      "url_key": "disco-duro-interno-seagate-ironwolf-nas-4-tb-3-5-sata-iii-7200-rpm-256mb-st4000vn006",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_ironwolf_nassss.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2172000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2172000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk 320 545 MB/s SATA III",
+      "sku": "PC-157890",
+      "url_key": "ssd-2-5-sandisk-320-545-mb-s-sata-iii",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Z/T/ZTQIXxDzmeKpDYImuhftj9CpL1U903nyPNY.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 500999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 500999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk 320 545 MB/s SATA III 250 GB (SDSS31250GBB-000G0)",
+      "sku": "157834",
+      "url_key": "ssd-2-5-sandisk-320-545-mb-s-sata-iii-250-gb-sdss31250gbb-000g0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/J/Q/JQzw1tdLq87PUCFSQlYaZpMm9llPIkx8Pqi.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 500999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 500999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk 320 545 MB/s SATA III 500 GB (SDSS31500GBB-000G0SSD)",
+      "sku": "157890",
+      "url_key": "ssd-sandisk-320-545-mb-s-sata-iii-500-gb-sdss31500gbb-000g0ssd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/n/inDkQekBVdVzVrIG57Oya48VwFOE1mc2lfo.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Exos Enterprise 7E10 10 TB (ST10000NM017B)",
+      "sku": "157816",
+      "url_key": "disco-duro-interno-seagate-exos-enterprise-7e10-10-tb-st10000nm017b",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/N/C/NC44kmrupfgygVXoyrFNv46XAZmx0zsVVMK.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3656000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3656000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX 7100M 7250/6900 MB/s 2 TB - Negro (SDSP71200TAT-000E0)",
+      "sku": "157668",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-7100m-7250-6900-mb-s-2-tb-negro-sdsp71200tat-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Z/U/ZUPQhMtaG2ZoY46j80FRU4DWfNIEz80lXff.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4004000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4004000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX PRO 8100 14900/14000 MB/s 2 TB con Disipador - Negro (SDSP82200TAH-000E0) X",
+      "sku": "157674",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-pro-8100-14900-14000-mb-s-2-tb-con-disipador-negro-sdsp82200tah-000e0-x",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/M/0/M0EEwZOgOipO1YOvAnhwQa0GnDAkfqNFtGk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5140000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5140000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX PRO 8100 14900/14000 MB/s 2 TB - Negro",
+      "sku": "157676",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-pro-8100-14900-14000-mb-s-2-tb-con-disipador-negro-sdsp82200tah-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/z/6zGtfkCkkphGcvaOHPVLNJFFLVD2lBDMzba.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4979000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4979000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Lexar NQ790 7000/6000 MB/s 1 TB (LNQ790X001T-RNNNG)",
+      "sku": "154507",
+      "url_key": "ssd-m-2-nvme-lexar-nq790-7000-6000-mb-s-1-tb-lnq790x001t-rnnng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/3/K/3KGDKaNDNTD40cQwehZ126XQT2ENVe6WELc.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2207999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2207999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Lexar NQ790 6400/2900 MB/s 512 GB (LNQ790X512G-RNNNG)",
+      "sku": "154558",
+      "url_key": "ssd-m-2-nvme-lexar-nq790-6400-2900-mb-s-512-gb-lnq790x512g-rnnng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/y/iywk41FLUHdsPZpKe298VBGEiITcS9Rd3Js.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1250999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1250999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Lexar NM790 7200/4400 MB/s 512 GB (LNM790X512G-RNNNG)",
+      "sku": "154556",
+      "url_key": "ssd-m-2-nvme-lexar-nm790-7200-4400-mb-s-512-gb-lnm790x512g-rnnng",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/M/v/MvfqeEvoNkNP1HFVQh0SQsImZGsAsq9Bqj2.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1278000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1278000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Tarjetas Hikvision DS-K1F100-D8E USB - Negro",
+      "sku": "150923",
+      "url_key": "lector-de-tarjetas-hikvision-ds-k1f100-d8e-usb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/y/y/yyyy_3_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX Pro 8100 14900/11000 MB/s 1 TB con Disipador - Negro",
+      "sku": "153054",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-pro-8100-14900-11000mb-s-1-tb-con-disipador-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/K/1/K119dp9y3P8jiAtW5bwPq9Oz7d18Ho.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2834000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2834000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX Pro 8100 PCIe 5x 4 14900/11000 MB/s 1 TB - Negro (SDSP82100TAN-000E0)",
+      "sku": "153053",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-pro-850x-pcie-5x-4-14900-11000mb-s-1-tb-negro-sdsp82100tan-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/F/e/FegvnhMXIzCC3HhR0DGFZBpMMDpHko.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2664000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2664000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX 7100 PCIe 4x 4 7250/6900 MB/s 1 TB - Negro (SDSP71100TAT-000E0)",
+      "sku": "153049",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-7100-pcie-4x-4-7250-6900mb-s-1-tb-negro-sdsp71100tat-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/T/dTokuuL0mTZHj7ICSbXlwZZMt3jqkhzsFC7.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2021000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2021000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk FIFA World Cup 2026 USB-C",
+      "sku": "PC-151833",
+      "url_key": "pendrive-sandisk-fifa-world-cup-2026-usb-c",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/D/Q/DQC8dci0dJp8JlIsIwivI4wGWhmH0nqyEC1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk FIFA World Cup 2026 USB-C 64 GB - (SDCZIA-064G-G46)",
+      "sku": "151833",
+      "url_key": "pendrive-sandisk-fifa-world-cup-2026-usb-c-64-gb-sdczia-064g-g46",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_fifa_world_cup_2026_usb-c_128_gb_-_sdczia-128g-g46_ssddd_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX 7100 PCIe 4x 4 7250/6900 MB/s 1 TB - Negro (SDSP71100TAN-000E0)",
+      "sku": "153048",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-7100-7250-6900mb-s-1-tb-negro-sdsp71100tan-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/8/i/8ikttT2UT3xMLXoY0HywPfU3oZTTh5AN1Ww.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2020000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2020000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX 7100 PCIe 4x 4 6800/5800 MB/s 500 GB - Negro (SDSP71500GAN-000E0)",
+      "sku": "153047",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-7100-6800-5800mb-s-500-gb-negro-sdsp71500gan-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/5/E/5EqGQwfsBBxPzSVuv5IvFFIYhfuMfLVH6gT.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1078000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1078000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus 5100 PCIe 4x 4 6600/5600 MB/s 500 GB - (SDSP51500GAN-000E0)",
+      "sku": "153027",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-5100-pcie-4x-4-6600-5600mb-s-500-gb-sdsp51500gan-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/k/gkZWkfaVo84MSXbALdTEvv20eAwJreYOkLL.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 856000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 856000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital Red Plus NAS",
+      "sku": "PC-147772",
+      "url_key": "disco-duro-interno-western-digital-red-plus-nas",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_red_plus_nas_PC-147772_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4130000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4130000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Western Digital Green SATA 545 MB/s - Negro/Verde",
+      "sku": "PC-143320",
+      "url_key": "ssd-2-5-western-digital-green-sata-negro-verde",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_western_digital_green_sata_negro_verde_PC-143320_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1100000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1100000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD Externo Portátil SanDisk Extreme Pro USB-C a USB-A 2000-2000MB/s",
+      "sku": "PC-140934",
+      "url_key": "ssd-externo-portatil-sandisk-extreme-pro-usb-c-a-usb-a-2000-2000mb-s",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_externo_portatil_sandisk_extreme_pro_usb_c_a_usb_a_2000_2000mb_s_PC-140934_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2003000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2003000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive Sandisk Creator USB-C - Celeste",
+      "sku": "PC-140921",
+      "url_key": "pendrive-sandisk-creator-usb-c-celeste",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_creator_usb_c_celeste_PC-140921_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 0,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 0,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive Sandisk Creator Phone Drive - Blue/Lilac Purple",
+      "sku": "PC-140822",
+      "url_key": "pendrive-sandisk-creator-phone-drive-blue-lilac-purple",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_creator_phone_drive_blue_lilac_purple_PC-140822_0002_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 636000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 636000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Western Digital WD Black SN8100 PCIe 5X4 900 MB/s",
+      "sku": "PC-140546",
+      "url_key": "ssd-m-2-nvme-western-digital-wd-black-sn8100-pcie-5x4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_western_digital_wd_black_sn8100_pcie_5x4_PC-140546_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7142000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7142000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Phone Drive USB-C 3.2 a USB-A",
+      "sku": "PC-134578",
+      "url_key": "pendrive-sandisk-phone-drive-usb-c-3-2-a-usb-a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_phone_drive_usb_c_3_2_a_usb_a_PC-134578_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 676000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 676000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Keepdata SATA 3 550/500 MB/s",
+      "sku": "PC-134964",
+      "url_key": "ssd-2-5-keepdata-sata-3-550-500-mb-s",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_keepdata_sata_3_550_500_mb_s_PC-134964_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 268000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 268000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z410 Ultra Shift USB 3.2",
+      "sku": "PC-134236",
+      "url_key": "pendrive-sandisk-z410-ultra-shift-usb-3-2",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_z410_ultra_shift_usb_3_2_PC-134236_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 0,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 0,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Kingston SNV3S NV3 PCIE 4X4",
+      "sku": "PC-132953",
+      "url_key": "ssd-m-2-kingston-snv3s-nv3-pcie-4x4",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_kingston_snv3s_nv3_pcie_4x4_PC-132953_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 774000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 774000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Western Digital WD Green SN3000 NVMe 2400/1500 MB/s",
+      "sku": "PC-132446",
+      "url_key": "ssd-m-2-western-digital-wd-green-sn3000-nvme",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_western_digital_wd_green_sn3000_nvme_PC-132446_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 698000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 698000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital Purple Pro",
+      "sku": "PC-131817",
+      "url_key": "disco-duro-interno-western-digital-purple-pro-10-tb-wd102purp",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_purple_pro_PC-131817_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4693000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4693000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Skyhawk AI",
+      "sku": "PC-131256",
+      "url_key": "disco-duro-interno-seagate",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_skyhawk_ai_PC-131256_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3656000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3656000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro de Vigilancia Western Digital WD Purple",
+      "sku": "PC-121414",
+      "url_key": "disco-duro-de-vigilancia-western-digital-wd-purple",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/wester_8_tb_1_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1109000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1109000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital WD Red Plus NAS",
+      "sku": "PC-120329",
+      "url_key": "disco-duro-interno-western-digital-wd-red-plus-nas",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_3_5_.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2789000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2789000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital WD Red Pro Nas",
+      "sku": "PC-120330",
+      "url_key": "disco-duro-interno-western-digital-wd-red-pro-nas",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_6_12_.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7750000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7750000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Sandisk Plus (SDSSDA3N-G26)",
+      "sku": "PC-116548",
+      "url_key": "ssd-m-2-nvme-sandisk-plus-sdssda3n-g26",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/c/pc-116548-sdssda3n-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 707000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 707000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Externo Seagate Expansion Desktop (STKP)",
+      "sku": "PC-115336",
+      "url_key": "disco-duro-externo-seagate-expansion-desktop-stkp",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/r/br-102720-1_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2637000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2637000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Keepdata Turbo 2400/1700 MB/s",
+      "sku": "PC-79264",
+      "url_key": "ssd-m-2-nvme-keepdata-turbo",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/7/9/79264.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 402999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 Keepdata",
+      "sku": "PC-67294",
+      "url_key": "ssd-m-2-keepdata",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/c/pc-67294.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 303000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 303000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z410 Ultra Shift USB 3.0",
+      "sku": "PC-56166",
+      "url_key": "pendrive-sandisk-z410-ultra-shift-usb-3-0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_z410_ultra_shift_usb_3_0_PC-56166_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z600 Ultra Cruzer Glide ",
+      "sku": "PC-20815",
+      "url_key": "pendrive-sandisk-z600-ultra-cruzer-glide",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sin_t_tulo-3_2_2.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 75000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 75000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; Kingston A400 SATA 500 MB/s",
+      "sku": "PC-31741",
+      "url_key": "ssd-2-5-kingston-a400-sata",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/4/a400_1_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 447000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 447000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Barracuda",
+      "sku": "PC-27795",
+      "url_key": "disco-duro-interno-seagate-barracuda",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/a/barracudahd.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1404000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1404000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk Plus",
+      "sku": "PC-23982",
+      "url_key": "ssd-2-5-sandisk-plus",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/a/sandisk-ssd.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 518000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 518000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z50 Cruzer Blade",
+      "sku": "PC-82785",
+      "url_key": "pendrive-sandisk-z50-cruzer-blade",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/a/sandisk_sdcz50_016g_b35_cruzer_blade_usb_flash_752248_4_1_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 50000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 50000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD Externo Portátil Lexar SL500 USB-C 2000-1800 MB/s 1 TB Edición AFA (LSL500X001T-RNXNU)",
+      "sku": "167096",
+      "url_key": "ssd-externo-portatil-lexar-sl500-usb-c-2000-1800-mb-s-1-tb-edicion-afa-lsl500x001t-rnxnu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd-externo-portatil-lexar-sl500-usb-c-2000-1800-mb-s-1-tb-edicion-afa-lsl500x001t-rnxnu_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1600000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1600000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD Externo Portátil Lexar Air Elite Legends USB-C 390-400 MB/s 512 GB Edición AFA (LSL260X512G-BNXNU)",
+      "sku": "167094",
+      "url_key": "ssd-externo-portatil-lexar-air-elite-legends-usb-c-390-400-mb-s-512-gb-edicion-afa-lsl260x512g-bnxnu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd-externo-portatil-lexar-air-elite-legends-usb-c-390-400-mb-s-512-gb-edicion-afa-lsl260x512g-bnxnu_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 624000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 624000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tarjeta SD SanDisk Ultra GO 190 MB/s 256 GB (SDSDUGN-256G-GN6IN)",
+      "sku": "164115",
+      "url_key": "pendrive-sandisk-190-mb-s-256-gb-sdsdugn-256g-gn6in",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive-sandisk-190-mb-s-256-gb-sdsdugn-256g-gn6in_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 518000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 518000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tarjeta SD SanDisk Ultra GO 190 MB/s 128 GB (SDSDUGN-128G-GN6IN)",
+      "sku": "165464",
+      "url_key": "pendrive-sandisk-190-mb-s-128-gb-sdsdugn-128g-gn6in",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive-sandisk-190-mb-s-128-gb-sdsdugn-128g-gn6in_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 199000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 199000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tarjeta de Expansión SanDisk Optimus GX C50 para Xbox 512 GB - Negro (SDCEOGN-512G-GNAGX)",
+      "sku": "164463",
+      "url_key": "tarjeta-de-expansion-sandisk-optimus-gx-c50-para-xbox-512-gb-negro-sdceogn-512g-gnagx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/a/tarjeta-de-expansion-sandisk-optimus-gx-c50-para-xbox-512-gb-negro-sdceogn-512g-gnagx_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1018999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1018999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z530 Extreme Fit USB-C 3.2 Gen 1 400 MB/s 256 GB (SDCZ530-256G-G46)",
+      "sku": "146288",
+      "url_key": "pendrive-sandisk-z530-extreme-fit-usb-c-3-2-gen-1-400-mb-s-256-gb-sdcz530-256g-g46",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive-sandisk-z530-extreme-fit-usb-c-3-2-gen-1-400-mb-s-256-gb-sdcz530-256g-g46_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 508000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 508000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z530 Extreme Fit USB-C 3.2 Gen 1 400 MB/s 128 GB (SDCZ530-128G-G46)",
+      "sku": "146257",
+      "url_key": "pendrive-sandisk-z530-extreme-fit-usb-c-3-2-gen-1-400-mb-s-128-gb-sdcz530-128g-g46",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive-sandisk-z530-extreme-fit-usb-c-3-2-gen-1-400-mb-s-128-gb-sdcz530-128g-g46_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 268000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 268000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z530 Extreme Fit USB-C 3.2 Gen 1 300 MB/s 64 GB (SDCZ530-064G-G46)",
+      "sku": "146208",
+      "url_key": "pendrive-sandisk-z530-extreme-fit-usb-c-3-2-gen-1-300-mb-s-64-gb-sdcz530-064g-g46",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive-sandisk-z530-extreme-fit-usb-c-3-2-gen-1-300-mb-s-64-gb-sdcz530-064g-g46_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 159000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 159000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z530 Extreme Fit USB-C 3.2 Gen 1 400 MB/s 512 GB (SDCZ530-512G-G46)",
+      "sku": "146287",
+      "url_key": "pendrive-sandisk-z530-extreme-fit-usb-c-3-2-gen-1-400-mb-s-512-gb-sdcz530-512g-g46",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive-sandisk-z530-extreme-fit-usb-c-3-2-gen-1-400-mb-s-512-gb-sdcz530-512g-g46_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1109000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1109000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "USB-C a Lector de Tarjetas SD - Apple MW653AM/A",
+      "sku": "162357",
+      "url_key": "usb-c-a-lector-de-tarjetas-sd-apple-mw653am-a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/s/usb-c-a-lector-de-tarjetas-sd-apple-mw653am-a_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 365000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 365000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Externo 2.5&quot; USB 3.0 Toshiba Canvio Ready 1 TB - Negro (HDTP310XK3AA)",
+      "sku": "161804",
+      "url_key": "disco-duro-externo-2-5-usb-3-0-toshiba-canvio-ready-1-tb-negro-hdtp310xk3aa",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco-duro-externo-2-5-usb-3-0-toshiba-canvio-ready-1-tb-negro-hdtp310xk3aa_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 823000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 823000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Externo 2.5&quot; USB 3.0 Toshiba Canvio Ready 2 TB - Negro (HDTP320XK3AA)",
+      "sku": "161817",
+      "url_key": "disco-duro-externo-2-5-usb-3-0-toshiba-canvio-ready-2-tb-negro-hdtp320xk3aa",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco-duro-externo-2-5-usb-3-0-toshiba-canvio-ready-2-tb-negro-hdtp320xk3aa_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 937000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 937000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Seagate Surveillance 1 TB (ST1000VX013)",
+      "sku": "149499",
+      "url_key": "disco-duro-interno-seagate-surveillance-1-tb-st1000vx013",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_seagate_surveillance_1_tb_st1000vx013_149499_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 947000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 947000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Sandisk WD Blue SN5100 7100 MB/s 1 TB (WDS100T5B0E)",
+      "sku": "142643",
+      "url_key": "ssd-m-2-nvme-sandisk-wd-blue-sn5100-7100-mb-s-1-tb-wds100t5b0e",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_sandisk_wd_blue_sn5100_7100_mb_s_1_tb_wds100t5b0e_142643_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1341000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1341000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Sandisk WD Blue SN5100",
+      "sku": "PC-142630",
+      "url_key": "ssd-m-2-nvme-sandisk-wd-blue-sn5100",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_sandisk_wd_blue_sn5100_PC-142630_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1341000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1341000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Western Digital Black SN7100 7250/6900 MB/s 4 TB - (WDS400T4X0E)",
+      "sku": "136411",
+      "url_key": "ssd-m-2-nvme-western-digital-black-sn7100-7250-6900mb-s-4-tb-wds400t4x0e",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_western_digital_black_sn7100_7250_6900mb_s_4_tb_wds400t4x0e_136411_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5578000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5578000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Western Digital Black SN7100 7250/6900 MB/s 2 TB - (WDS200T4X0E)",
+      "sku": "136410",
+      "url_key": "ssd-m-2-nvme-western-digital-black-sn7100-7250-6900mb-s-2-tb-wds200t4x0e",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_m_2_nvme_western_digital_black_sn7100_7250_6900mb_s_2_tb_wds200t4x0e_136410_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2986000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2986000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk WD Green SATA 545/450 MB/s 250 GB - (WDS250G5G0A)",
+      "sku": "148532",
+      "url_key": "ssd-250gb-2-5-wd-green-sata-545-450mb-s-wds250g5g0a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_2_5_sandisk_wd_green_sata_545_450_mb_s_250_gb_wds250g5g0a_148532_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 354000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 354000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Ultra Z460 USB-C 256 GB - Negro (SDCZ460-256G-G46)",
+      "sku": "143313",
+      "url_key": "pendrive-sandisk-ultra-z460-usb-c-256-gb-negro-sdcz460-256g-g46",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_ultra_z460_usb_c_256_gb_negro_sdcz460_256g_g46_143313_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 244000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 244000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive Sandisk Creator Phone Drive (SDIXD0N-256G-GN6TP) 256 GB - Blue/Lilac Purple",
+      "sku": "140822",
+      "url_key": "pendrive-sandisk-creator-phone-drive-sdixd0n-256g-gn6tp-256-gb-blue-lilac-purple",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_creator_phone_drive_sdixd0n_256g_gn6tp_256_gb_blue_lilac_purple_140822_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 636000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 636000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Phone Drive USB-C 3.2 a USB-A 512 GB - Black (SDDDC6-512G-G46)",
+      "sku": "135080",
+      "url_key": "pendrive-sandisk-phone-drive-usb-c-3-2-a-usb-a-512-gb-black-sdddc6-512g-g46",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_phone_drive_usb_c_3_2_a_usb_a_512_gb_black_sdddc6_512g_g46_135080_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 676000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 676000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD Externo Portátil SanDisk Extreme Pro USB-C a USB-A 2000-2000MB/s 1 TB - (SDSSDE81C-1T00-G25)",
+      "sku": "140933",
+      "url_key": "ssd-externo-portatil-sandisk-extreme-pro-usb-c-a-usb-a-2000-2000mb-s-1-tb-sdssde81c-1t00-g25",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_externo_portatil_sandisk_extreme_pro_usb_c_a_usb_a_2000_2000mb_s_1_tb_sdssde81c_1t00_g25_140933_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2003000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2003000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Externo portatil Seagate 4 TB USB 3.0 STGX4000400 - Negro",
+      "sku": "120877",
+      "url_key": "disco-duro-externo-portatil-seagate-4-tb-usb-3-0-stgx4000400-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_externo_portatil_seagate_4_tb_usb_3_0_stgx4000400_negro_120877_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1627000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1627000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Externo portatil Seagate 1 TB USB 3.0 STGX1000400 - Negro",
+      "sku": "120876",
+      "url_key": "disco-duro-externo-portatil-seagate-1-tb-usb-3-0-stgx1000400-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_externo_portatil_seagate_1_tb_usb_3_0_stgx1000400_negro_120876_0002.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 912000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 912000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Western Digital WD Red Pro NAS 255 MB/s 14 TB (WD142KFGX)",
+      "sku": "118270",
+      "url_key": "disco-duro-interno-western-digital-wd-red-pro-nas-14-tb-wd142kfgx",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_interno_western_digital_wd_red_pro_nas_14_tb_wd142kfgx_118270_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5050000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5050000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z50 Cruzer Blade 32 GB - Negro ",
+      "sku": "88420",
+      "url_key": "pendrive-sandisk-z50-cruzer-blade-32-gb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/l/blande_3.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 75000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 75000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z50 Cruzer Blade 16 GB - Negro ",
+      "sku": "82788",
+      "url_key": "pendrive-sandisk-z50-cruzer-blade-16-gb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/l/blande_2.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 59000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 59000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z50 Cruzer Blade 8 GB - Negro ",
+      "sku": "82786",
+      "url_key": "pendrive-sandisk-z50-cruzer-blade-8-gb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/l/blande_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 50000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 50000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Externo 2.5&quot; Toshiba Canvio Basics HDTB540XK3CA 4 TB - Negro",
+      "sku": "112208",
+      "url_key": "disco-duro-externo-2-5-toshiba-canvio-basics-hdtb540xk3ca-4-tb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_externo_2_5_toshiba_canvio_basics_hdtb540xk3ca_4_tb_negro_112208_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1457000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1457000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Externo Seagate Expansion Desktop 8 TB (STKP8000400)",
+      "sku": "102110",
+      "url_key": "disco-duro-externo-seagate-expansion-desktop-8-tb-stkp8000400",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_externo_seagate_expansion_desktop_8_tb_stkp8000400_102110_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2637000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2637000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z410 Ultra Shift USB 3.2 128 GB (SDCZ410-128G-G46) - Negro",
+      "sku": "56166",
+      "url_key": "pendrive-sandisk-z410-ultra-shift-usb-3-0-128-gb-sdcz410-128g-g46-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/l/flBXtNuAivLuZO1BVHR330ipiDfgAKdlW4Q.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 155000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 155000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z410 Ultra Shift USB 3.0 64 GB (SDCZ410-064G-G46) - Negro",
+      "sku": "56163",
+      "url_key": "pendrive-sandisk-z410-ultra-shift-usb-3-0-64-gb-sdcz410-064g-g46-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_sandisk_z410_ultra_shift_usb_3_0_64_gb_sdcz410_064g_g46_negro_56163_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD Externo SanDisk Portátil Type-C 520-400MB/s 2 TB (SDSSDE30-2T00-G26)",
+      "sku": "124398",
+      "url_key": "ssd-externo-sandisk-portatil-type-c-520-400mb-s-2-tb-sdssde30-2t00-g26",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_externo_sandisk_portatil_type_c_520_400mb_s_2_tb_sdssde30_2t00_g26_124398_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2307000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2307000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD Portátil Sandisk 520 MB/s 1 TB USB-C a USB-A (SDSSDE30-1T00-G26)",
+      "sku": "121580",
+      "url_key": "ssd-portatil-sandisk-520-mb-s-1-tb-sdssde30-1t00-g26",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/s/ssd_portatil_sandisk_520_mb_s_1_tb_usb_c_a_usb_a_sdssde30_1t00_g26_121580_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1261000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1261000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z50 Cruzer Blade 128 GB - Negro ",
+      "sku": "21648",
+      "url_key": "pendrive-sandisk-z50-cruzer-blade-128-gb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/l/blande_5.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 139000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 139000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z600 Ultra Cruzer Glide  128 GB - Negro",
+      "sku": "20819",
+      "url_key": "pendrive-sandisk-z600-ultra-cruzer-glide-128-gb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sin_t_tulo-3_2_4_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 149000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 149000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z600 Ultra Cruzer Glide  32 GB - Negro/Rojo",
+      "sku": "20818",
+      "url_key": "pendrive-sandisk-z600-ultra-cruzer-glide-32gb-negro-rojo",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sin_t_tulo-3_2_4.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 75000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 75000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z600 Ultra Cruzer Glide  64 GB - Negro/Rojo",
+      "sku": "20817",
+      "url_key": "pendrive-sandisk-z600-ultra-cruzer-glide-64-gb-negro-rojo",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sin_t_tulo-3_2_5.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 79000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 79000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive SanDisk Z50 Cruzer Blade 64 GB - Negro",
+      "sku": "07112",
+      "url_key": "pendrive-sandisk-z50-cruzer-blade-64-gb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/l/blande_4.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 82000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 82000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pendrive Lexar JumpDrive V40 USB-A 32 GB - Negro (LJDV40-32GAB)",
+      "sku": "146423",
+      "url_key": "pendrive-lexar-jumpdrive-v40-usb-a-32-gb-negro-ljdv40-32gab",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/e/pendrive_lexar_jumpdrive_v40_usb_a_32_gb_negro_ljdv40_32gab_146423_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 70000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 70000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro de Vigilancia Western Digital WD Purple 4 TB 5400 rpm (WD44PURZ)",
+      "sku": "146731",
+      "url_key": "disco-duro-de-vigilancia-western-digital-wd-purple-4-tb-5400-rpm-wd44purz",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco_duro_de_vigilancia_western_digital_wd_purple_4_tb_5400_rpm_wd44purz_146731_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1806000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1806000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

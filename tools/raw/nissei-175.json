@@ -1,0 +1,2830 @@
+{
+  "total_count": 113,
+  "items": [
+    {
+      "name": "Memoria RAM para Notebook DDR5 SO-DIMM Corsair Vengeance 16 GB 4800 MHz CMSX16GX5M1A4800C40 - Negro",
+      "sku": "146072",
+      "url_key": "memoria-ram-ddr5-corsair-vengeance-4800-mt-s-16-gb-negro-cmsx16gx5m1a4800c40",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_corsair_vengeance_4800_mhz_16_gb_negro_cmsx16gx5m1a4800c40_146072_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2306000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2306000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Corsair Vengeance 32 GB 2666 MHz CMSX32GX4M1A2666C18 - Negro",
+      "sku": "146071",
+      "url_key": "memoria-ram-ddr4-corsair-vengeance-2666-mhz-32-gb-negro-cmsx32gx4m1a2666c18",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_corsair_vengeance_2666_mhz_32_gb_negro_cmsx32gx4m1a2666c18_146071_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1565000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1565000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 Corsair Vengeance RGB 32 GB (2 x 16 GB) 6000 MHz CMH32GX5M2E6000C36W - White",
+      "sku": "146060",
+      "url_key": "memoria-ram-ddr5-corsair-vengeance-rgb-6000-mhz-32-gb-2-x-16-gb-white-cmh32gx5m2e6000c36w",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_corsair_vengeance_rgb_6000_mhz_32_gb_2_x_16_gb_white_cmh32gx5m2e6000c36w_146060_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5595000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5595000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Corsair Vengeance RGB 32 GB 5200 MHz CMH32GX5M1B5200Z40",
+      "sku": "146055",
+      "url_key": "memoria-ram-ddr5-corsair-vengeance-rgb-5200-mt-s-32-gb-negro-amd-expo-intel-xmp-cmh32gx5m1b5200z40",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_corsair_vengeance_rgb_5200_mhz_32_gb_negro_amd_expo_intel_xmp_cmh32gx5m1b5200z40_146055_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4799000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4799000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Corsair Vengeance LPX 16 GB 2666 MHz CMK16GX4M1A2666C16 - Black",
+      "sku": "145618",
+      "url_key": "memoria-ram-ddr4-corsair-vengeance-lpx-2666-mhz-16-gb-black-cmk16gx4m1a2666c16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_corsair_vengeance_lpx_2666_mhz_16_gb_black_cmk16gx4m1a2666c16_145618_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 ECC Crucial Pro 16 GB 5600 MHz CP16G56C46U5 - Negro",
+      "sku": "140852",
+      "url_key": "memoria-ram-ddr5-crucial-pro-5600-mhz-16-gb-negro-cp16g56c46u5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_crucial_pro_5600_mhz_16_gb_negro_cp16g56c46u5_140852_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2405000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2405000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 16 GB 3600 MHz RGB KDHRGB36C18B/16G - Negro",
+      "sku": "140121",
+      "url_key": "memoria-ram-ddr4-keepdata-3600-mhz-16-gb-dragonfly-rgb-negro-kdhrgb36c18b-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_3600_mhz_16_gb_dragonfly_rgb_negro_kdhrgb36c18b_16g_140121_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1438000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1438000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Keepdata 8 GB 5600 MHz KD56N46/8G",
+      "sku": "139833",
+      "url_key": "memoria-ram-ddr5-keepdata-5600-mhz-8-gb-kd56n46-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_keepdata_5600_mhz_8_gb_kd56n46_8g_139833_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1215000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1215000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Kingston ValueRAM 16 GB 5600 MHz KVR56U46BS8-16",
+      "sku": "138077",
+      "url_key": "memoria-ram-ddr5-kingston-5600-mhz-16-gb-kvr56u46bs8-16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_kingston_5600_mhz_16_gb_kvr56u46bs8_16_138077_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2217000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2217000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Adata 16 GB 3200 MHz RGB AX4U320016G16A-SWHD35G - Blanco",
+      "sku": "137745",
+      "url_key": "memoria-ram-ddr4-adata-3200-mhz-1-gb-xpg-spectrix-d35g-rgb-ax4u320016g16a-swhd35g-white",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_adata_3200_mhz_1_gb_xpg_spectrix_d35g_rgb_ax4u320016g16a_swhd35g_blanco_137745_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1386000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1386000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Adata Premier 32 GB 3200 MHz AD4U320032G22-SGN - Negro",
+      "sku": "136352",
+      "url_key": "memoria-ram-ddr4-adata-premier-3200-mhz-32-gb-ad4u320032g22-sgn-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_adata_premier_3200_mhz_32_gb_ad4u320032g22_sgn_negro_136352_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2212000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2458000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 246000,
+            "percent_off": 10.01
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 Adata Premier 5600 MHz 16 GB AD5S560016G-S - Negro",
+      "sku": "136351",
+      "url_key": "memoria-ram-para-notebook-ddr5-adata-premier-5600-mhz-16-gb-ad5s560016g-s-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_para_notebook_ddr5_adata_premier_5600_mhz_16_gb_ad5s560016g_s_negro_136351_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2485000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2485000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 Adata Premier 4800 MHz 16 GB AD5S560016G-S - Negro",
+      "sku": "136347",
+      "url_key": "memoria-ram-para-notebook-ddr5-adata-premier-4800-mhz-16-gb-ad5s560016g-s-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_para_notebook_ddr5_adata_premier_4800_mhz_16_gb_ad5s560016g_s_negro_136347_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2101000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2101000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Corsair Vengeance RGB Pro 8 GB 3200 MHz CMW8GX4M1E3200C16",
+      "sku": "135469",
+      "url_key": "mem-nb-ddr4-8gb-3200mhz-1x8-corsair-vengeance-rgb-pro-cmw8gx4m1e3200c16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_corsair_3200_mhz_8_gb_vengeance_rgb_pro_1x8_negro_cmw8gx4m1e3200c16_135469_0003_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Kingston Fury Beast 16 GB 3600 MHz RGB KF436C18BB2A-16 - Negro",
+      "sku": "134779",
+      "url_key": "memoria-ram-ddr4-kingston-3600-mhz-16-gb-fury-beast-rgb-kf436c18bb2a-16-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_kingston_3600_mhz_16_gb_fury_beast_rgb_kf436c18bb2a_16_negro_134779_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1600000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1600000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 Keepdata 5600 MHz 32 GB KD56S46/32G",
+      "sku": "134342",
+      "url_key": "memoria-ram-para-notebook-ddr5-keepdata-5600-mhz-32-gb-kd56s46-32g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_para_notebook_ddr5_keepdata_5600_mhz_32_gb_kd56s46_32g_134342_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3575000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3575000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 Keepdata 5600 MHz 8 GB KD56S46/8G",
+      "sku": "134317",
+      "url_key": "memoria-ram-para-notebook-ddr5-keepdata-5600-mhz-8-gb-kd56s46-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_para_notebook_ddr5_keepdata_5600_mhz_8_gb_kd56s46_8g_134317_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1144000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1144000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Kingston Fury Beast 32 GB 6000 MHz KF560C36BBE-32 - Negro",
+      "sku": "133297",
+      "url_key": "memoria-ram-ddr5-kingston-6000-mhz-32-gb-fury-beast-kf560c36bbe-32-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_kingston_6000_mhz_32_gb_fury_beast_kf560c36bbe_32_negro_133297_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4058000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4058000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 Kingston 6000 MHz 16 GB Fury Impact KF560S38IB-16 - Negro",
+      "sku": "133289",
+      "url_key": "memoria-ram-para-notebook-ddr5-kingston-6000-mhz-16-gb-fury-impact-kf560s38ib-16-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_para_notebook_ddr5_kingston_6000_mhz_16_gb_fury_impact_kf560s38ib_16_negro_133289_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2548000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2548000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Kingston Fury Beast 16 GB 3200 MHz RGB KF432C16BB12A/16 - Negro",
+      "sku": "131114",
+      "url_key": "memoria-ram-ddr4-kingston-3200-mhz-16-gb-fury-beast-rgb-kf432c16bb12a-16-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_kingston_3200_mhz_16_gb_fury_beast_rgb_kf432c16bb12a_16_negro_131114_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1422000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1422000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Kingston Fury Beast 8 GB 3600 MHz RGB KF436C17BB2A/8 - Negro",
+      "sku": "128856",
+      "url_key": "memoria-ram-ddr4-kingston-3600-mhz-8-gb-fury-beast-kf436c17bb2a-8-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_kingston_3600_mhz_8_gb_fury_beast_kf436c17bb2a_8_negro_128856_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 876000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 876000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 Keepdata 4800 MHz 32 GB KD48S40/32G",
+      "sku": "127706",
+      "url_key": "mem-nb-ddr5-32gb-4800mhz-keepdata-kd48s40-32g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_para_notebook_ddr5_keepdata_4800_mhz_32_gb_kd48s40_32g_127706_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3486000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3486000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 SO-DIMM Keepdata 16 GB 4800 MHz KD48S40/16G",
+      "sku": "127705",
+      "url_key": "memoria-ram-ddr5-keepdata-4800-mhz-16-gb-kd48s40-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_keepdata_4800_mhz_16_gb_kd48s40_16g_127705_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1966000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1966000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Keepdata 8 GB 4800 MHz KD48N40/8G",
+      "sku": "127701",
+      "url_key": "memoria-ram-ddr5-keepdata-4800-mhz-8-gb-kd48n40-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_keepdata_4800_mhz_8_gb_kd48n40_8g_127701_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1215000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1215000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 Keepdata 4800 MHz 8 GB KD48S40/8G",
+      "sku": "127690",
+      "url_key": "mem-nb-ddr5-8gb-4800mhz-keepdata-kd48s40-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_para_notebook_ddr5_keepdata_4800_mhz_8_gb_kd48s40_8g_127690_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1108000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1108000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Adata GAMMIX D35 16 GB 3200 MHz AX4U320016G16A-SBKD35 - Negro",
+      "sku": "125933",
+      "url_key": "memoria-ram-ddr4-adata-3200-mhz-16-gb-xpg-gammix-d35-ax4u320016g16a-sbkd35-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_adata_3200_mhz_16_gb_xpg_gammix_d35_ax4u320016g16a_sbkd35_negro_125933_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1207000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1207000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Adata GAMMIX D35 8 GB 3200 MHz AX4U32008G16A-SBKD35 - Negro",
+      "sku": "125932",
+      "url_key": "memoria-ram-ddr4-adata-3200-mhz-8-gb-xpg-gammix-d35-ax4u32008g16a-sbkd35-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_adata_3200_mhz_8_gb_xpg_gammix_d35_ax4u32008g16a_sbkd35_negro_125932_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 666000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 666000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Adata 16 GB 3200 MHz RGB AX4U320016G16A-SBKD35G - Negro",
+      "sku": "125930",
+      "url_key": "memoria-ram-ddr4-adata-3200-mhz-16-gb-xpg-spectrix-d35g-rgb-ax4u320016g16a-sbkd35g-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_adata_3200_mhz_16_gb_xpg_spectrix_d35g_rgb_ax4u320016g16a_sbkd35g_negro_125930_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1332000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1332000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Crucial 8 GB 3200 MHz CB8GU3200",
+      "sku": "121566",
+      "url_key": "memoria-ram-ddr4-crucial-cb8gu3200-3200-mhz-8-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_crucial_cb8gu3200_3200_mhz_8_gb_121566_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 670000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 670000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 Crucial CB8GS3200 3200 MHz 8 GB",
+      "sku": "121565",
+      "url_key": "memoria-ram-ddr4-crucial-cb8gs3200-2666-mhz-8-gb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_para_notebook_ddr4_crucial_cb8gs3200_3200_mhz_8_gb_121565_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 670000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 670000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Kingston Fury Beast 32 GB 3200 MHz RGB KF432C16BB2A/32",
+      "sku": "118713",
+      "url_key": "memoria-ram-ddr4-kingston-3200-mhz-32-gb-fury-beast-kf432c16bb2a-32",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_kingston_3200_mhz_32_gb_fury_beast_kf432c16bb2a_32_118713_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2548000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2548000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Kingston Fury Beast 32 GB 6000 MHz RGB KF560C36BBEA-32",
+      "sku": "118237",
+      "url_key": "memoria-ram-ddr5-kingston-6000-mhz-32-gb-fury-beast-rgb-kf560c36bbea-32",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_kingston_6000_mhz_32_gb_fury_beast_rgb_kf560c36bbea_32_118237_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4782000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4782000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Kingston Fury Beast 16 GB 3600 MHz KF436C18BB/16 - Negro",
+      "sku": "115445",
+      "url_key": "memoria-ram-ddr4-kingston-3600-mhz-16-gb-fury-beast-kf436c18bb-16-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_kingston_3600_mhz_16_gb_fury_beast_kf436c18bb_16_negro_115445_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1351000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1422000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 71000.01,
+            "percent_off": 4.99
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Kingston Fury Impact 16 GB 3200 MHz KF432S20IB/16 - Negro",
+      "sku": "112260",
+      "url_key": "memoria-ram-ddr4-so-dimm-kingston-fury-impact-3200-mhz-16-gb-kf432s20ib-16-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_kingston_fury_impact_3200_mhz_16_gb_kf432s20ib_16_negro_112260_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1207000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1207000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Kingston Fury Impact 32 GB 3200 MHz KF432S20IB/32 - Negro",
+      "sku": "112191",
+      "url_key": "memoria-ram-ddr4-so-dimm-kingston-fury-impact-3200-mhz-32-gb-kf432s20ib-32-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_kingston_fury_impact_3200_mhz_32_gb_kf432s20ib_32_negro_112191_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2117999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2117999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR3 SO-DIMM Keepdata 4 GB 1600 MHz KD16S11/4G",
+      "sku": "110412",
+      "url_key": "memoria-ram-ddr3-so-dimm-keepdata-1600-mhz-4-gb-kd16s11-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3_so_dimm_keepdata_1600_mhz_4_gb_kd16s11_4g_110412_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR3 SO-DIMM Keepdata 8 GB 1600 MHz KD16S11/8G",
+      "sku": "110407",
+      "url_key": "memoria-ram-ddr3-so-dimm-keepdata-1600-mhz-8-gb-kd16s11-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3_so_dimm_keepdata_1600_mhz_8_gb_kd16s11_8g_110407_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 32 GB 3200 MHz KD32S22/32G",
+      "sku": "100867",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-3200-mhz-32-gb-kd32s22-32g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_3200_mhz_32_gb_kd32s22_32g_100867_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1787000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1787000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 4 GB 3200 MHz KD32N22/4G",
+      "sku": "81633",
+      "url_key": "memoria-ram-ddr4-keepdata-3200-mhz-4-gb-kd32n22-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_3200_mhz_4_gb_kd32n22_4g_81633_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 259000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 259000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Kingston 16 GB 3200 MHz KVR32S22D8/16",
+      "sku": "73606",
+      "url_key": "memoria-ram-ddr4-so-dimm-kingston-3200-mhz-16-gb-kvr32s22d8-16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_kingston_3200_mhz_16_gb_kvr32s22d8_16_73606_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1064000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1064000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 4 GB 3200 MHz KD32S22/4G",
+      "sku": "72520",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-3200-mhz-4-gb-kd32s22-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_3200_mhz_4_gb_kd32s22_4g_72520_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 259000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 259000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Kingston 32 GB 3200 MHz KVR32S22D8/32",
+      "sku": "71656",
+      "url_key": "memoria-ram-ddr4-so-dimm-kingston-3200-mhz-32-gb-kvr32s22d8-32",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_kingston_3200_mhz_32_gb_kvr32s22d8_32_71656_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2502999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2502999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Kingston 16 GB 3200 MHz KVR32S22S8/16",
+      "sku": "71655",
+      "url_key": "memoria-ram-ddr4-so-dimm-kingston-3200-mhz-16-gb-kvr32s22s8-16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_kingston_3200_mhz_16_gb_kvr32s22s8_16_71655_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1243000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1243000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Kingston Fury Beast 16 GB 3200 MHz KF432C16BB/16 - Negro",
+      "sku": "70940",
+      "url_key": "memoria-ram-ddr4-kingston-3200-mhz-16-gb-fury-beast-kf432c16bb-16-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_kingston_3200_mhz_16_gb_fury_beast_kf432c16bb_16_negro_70940_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1430000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1430000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Crucial 16 GB 2666 MHz CT16G4DFRA266",
+      "sku": "69941",
+      "url_key": "memoria-ram-ddr4-crucial-2666-mhz-16-gb-ct16g4dfra266",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_crucial_2666_mhz_16_gb_ct16g4dfra266_69941_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1046000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1046000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 16 GB 3200 MHz KD32S22/16G",
+      "sku": "68646",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-3200-mhz-16-gb-kd32s22-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_3200_mhz_16_gb_kd32s22_16g_68646_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 16 GB 2666 MHz KD26S19/16G",
+      "sku": "66728",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-2666-mhz-16-gb-kd26s19-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_2666_mhz_16_gb_kd26s19_16g_66728_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 16 GB 2400 MHz KD24S17/16G",
+      "sku": "66727",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-2400-mhz-16-gb-kd24s17-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_2400_mhz_16_gb_kd24s17_16g_66727_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR2 SO-DIMM Keepdata 2 GB 800 MHz KD800S6/2G",
+      "sku": "66725",
+      "url_key": "memoria-ram-ddr2-so-dimm-keepdata-800-mhz-2-gb-kd800s6-2g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr2_so_dimm_keepdata_800_mhz_2_gb_kd800s6_2g_66725_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 44000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 44000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 16 GB 3200 MHz KD32N22/16G",
+      "sku": "66723",
+      "url_key": "memoria-ram-ddr4-keepdata-3200-mhz-16-gb-kd32n22-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_3200_mhz_16_gb_kd32n22_16g_66723_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 16 GB 2666 MHz KD26N19/16G",
+      "sku": "66722",
+      "url_key": "memoria-ram-ddr4-keepdata-2666-mhz-16-gb-kd26n19-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_2666_mhz_16_gb_kd26n19_16g_66722_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR4 G.SKILL Trident Z RGB 32 GB (2 x 16 GB) 3600 MHz F4-3600C18D-32GTZR",
+      "sku": "168223",
+      "url_key": "kit-memoria-ram-ddr4-g-skill-trident-z-rgb-32-gb-2-x-16-gb-3600-mhz-f4-3600c18d-32gtzr",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auvngrXHOcdxRbUisL7GG3niC8j0uf7TMpo.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2450000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2450000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata Dragonfly 8 GB 3200 MHz RGB KDHRGB32C18B/8G - Black",
+      "sku": "167676",
+      "url_key": "memoria-ram-ddr4-keepdata-dragonfly-8-gb-3200-mhz-rgb-kdhrgb32c18b-8g-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/n/gnr7NIlpBQBvmAi5dMXLHg31XypoteeVsZZ.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 527000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 527000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata Dragonfly 8 GB 3200 MHz RGB KDHRGB32C18W/8G - White",
+      "sku": "167667",
+      "url_key": "memoria-ram-ddr4-keepdata-dragonfly-8-gb-3200-mhz-rgb-kdhrgb32c18w-8g-white",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/T/nTuiWVO2N0zjfH8sLja8upBIyixyEKHVvpd.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 527000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 527000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 KLEVV Bolt V 32 GB (2 x 16 GB) 6000 MHz CL30 KD5AGUA80-60A300H - Charcoal Gray",
+      "sku": "167332",
+      "url_key": "kit-memoria-ram-ddr5-klevv-bolt-v-32-gb-2-x-16-gb-6000-mhz-cl30-kd5agua80-60a300h-charcoal-gray",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/o/h/ohbCFNBRMdEjTFniNKdlfEvt8r0cYJzZUrR.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4604000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4604000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 KLEVV 32 GB 3200 MHz para Notebook - Negro (KD4BGSA80-32N220A)",
+      "sku": "164607",
+      "url_key": "memoria-ram-ddr4-klevv-32-gb-3200-mhz-para-notebook-negro-kd4bgsa80-32n220a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/V/aVkT7VbvXHm21ymCifB1uaTp0PlDi7x44t5.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1824000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1824000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4  KLEVV 16 GB 3200 MHz para Notebook - Negro (KD4AGSA80-32N220A)",
+      "sku": "164020",
+      "url_key": "memoria-ram-ddr4-klevv-16-gb-3200-mhz-para-notebook-negro-kd4agsa80-32n220a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/7/u/7uO4VE2NzKUMf0XoOFWP64MbPqrgLqYlWMO.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 921000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 921000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR5 SO-DIMM Klevv 32 GB 5600 MHz KD5BGSA80-56G460A - Negro",
+      "sku": "164242",
+      "url_key": "memoria-ram-para-notebook-ddr5-so-dimm-klevv-32-gb-5600-mhz-kd5bgsa80-56g460a-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/9/s9vp0067pbHRHDimUMsaQU7wrETiFLEbiMQ.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3978000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3978000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 ECC ADATA XPG Lancer Blade RGB 16 GB 5600 MHz RGB - Black",
+      "sku": "163888",
+      "url_key": "memoria-ram-ddr5-ecc-adata-xpg-lancer-blade-rgb-16-gb-5600-mhz-rgb-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/G/s/GsviUSdb1VRM5c2dLRVsGtPuMCvXSOuaxZy.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2405000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2405000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Lexar THOR OC 8 GB 6000 MHz - Black",
+      "sku": "163873",
+      "url_key": "memoria-ram-ddr5-lexar-thor-oc-8-gb-6000-mhz-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/C/0/C0jRER9BQXVGhdEvWYWS8rS6SldbkKBtm2O.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1243000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1243000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 KLEVV BOLT V 32 GB (2 x 16 GB) 6000 MHz KD5AGUA80-60A300I - White",
+      "sku": "158228",
+      "url_key": "kit-memoria-ram-ddr5-klevv-bolt-v-6000-mhz-32-gb-2-x-16-gb-white-kd5agua80-60a300i",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/5/O56o50TBss7o8rvl00jTHEsG7ixIJBFxQpd.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4559000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4559000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 KLEVV FIT V 32 GB (2 x 16 GB) 6000 MHz KD5AGU880-60A300F - White",
+      "sku": "158223",
+      "url_key": "kit-memoria-ram-ddr5-klevv-fit-v-6000-mhz-32-gb-2-x-16-gb-white-kd5agu880-60a300f",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/m/imyDhsaffTXLpH3N3j2VHJQjX2RkD807O0H.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4461000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4461000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 Corsair Vengeance RGB 32 GB (2 x 16 GB) 6000 MHz CMH32GX5M2E6000C36 - Black",
+      "sku": "156173",
+      "url_key": "memoria-ram-ddr5-corsair-vengeance-rgb-6000-mhz-32-gb-2-x-16-gb-black-cmh32gx5m2e6000c36",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/C/2/C2m09Be0i6Zntro4YRAcG7KD9llpT0YUubc.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5265000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5265000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR4 PNY XLR8 32 GB (2 x 16 GB) 3600 MHz RGB MD32GK2D4360018XRGB - Negro",
+      "sku": "155680",
+      "url_key": "kit-memoria-ram-ddr4-pny-xlr8-gaming-3600mhz-32gb-epic-x-rgb-2x16gb-negro-md32gk2d4360018xrgb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/155680-imagen-04-es-20260909-c_2.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2458000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2458000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR4 Corsair Vengeance LPX 32 GB (2 x 16 GB) 3600 MHz CMK32GX4M2D3600C18 - Negro",
+      "sku": "154466",
+      "url_key": "kit-memoria-ram-ddr4-corsair-vengeance-lpx-3600-mhz-32-gb-2-x-16-gb-negro-cmk32gx4m2d3600c18",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/a/aaySEsFvanUwKcR10CEhoT8ehRrxJozyV2o.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2986000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2986000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Adata 16 GB 5600 MHz RGB AX5U5600C4616G-SAMRBK - Negro",
+      "sku": "154068",
+      "url_key": "memoria-ram-ddr5-adata-xpg-armax-5600-mhz-16-gb-rgb-negro-ax5u5600c4616g-samrbk",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/9/l/9lJc8Axd7sGMiBUAST2oFMphUCY0kTc5cQ6.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2450000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2450000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR4 Corsair Vengeance RGB Pro 32 GB (2 x 16 GB) 3200 MHz CMW32GX4M2E3200C16 - Black",
+      "sku": "154031",
+      "url_key": "memoria-ram-ddr4-corsair-vengeance-rgb-pro-3200-mhz-32-gb-2-x-16-gb-black-cmw32gx4m2e3200c16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/W/I/WItKYsIKIVT76mYq1DmG7GyaNJZWjepRkYg.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2869000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2869000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Corsair Vengeance RGB 16 GB 3200 MHz CMG16GX4M1E3200C16 - Black",
+      "sku": "154050",
+      "url_key": "memoria-ram-ddr4-corsair-vengeance-rgb-rs-3200-mhz-16-gb-black-cmg16gx4m1e3200c16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/n/bnryogR7i32vvm1ApNZoNYsq4WyT3nyP0UY.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1331000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1331000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR4 Corsair Vengeance RGB 32 GB (2 x 16 GB) 3200 MHz CMG32GX4M2E3200C16 - Black",
+      "sku": "154049",
+      "url_key": "memoria-ram-ddr4-corsair-vengeance-rgb-rs-3200-mhz-32-gb-2-x-16-gb-black-cmg32gx4m2e3200c16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/8/s85oFtHiBlpDUmY0WA09omMvMfU0NLJBaAz.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2744000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2744000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR4 Corsair Vengeance LPX 32 GB (2 x 16 GB) 3200 MHz CMK32GX4M2E3200C16 - Black",
+      "sku": "153980",
+      "url_key": "memoria-ram-ddr4-corsair-vengeance-lpx-3200-mhz-32-gb-2-x-16-gb-black-cmk32gx4m2e3200c16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/h/ghQCeeQtC71vIjei373lBevVGuBUPbxyxSB.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2655000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2655000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Corsair Vengeance LPX 8 GB 3200 MHz CMK8GX4M1Z3200C16 - Negro",
+      "sku": "154051",
+      "url_key": "memoria-ram-ddr4-corsair-vengeance-lpx-3200-mhz-8-gb-negro-cmk8gx4m1z3200c16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/a/6aZy6YIJXgoeutKLGEOWgslk7xLnf9ztl13.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 724000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 724000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Corsair Vengeance LPX 8 GB 3200 MHz CMK8GX4M1E3200C16 - Negro",
+      "sku": "152710",
+      "url_key": "memoria-ram-ddr4-corsair-vengeance-lpx-3200-mhz-8-gb-cmk8gx4m1e3200c16-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/I/u/IuVeTIwYlkcDWobvguUIF6vw11PTQDqTGk6.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 724000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 724000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Corsair Vengeance 8 GB 3200 MHz CMSX8GX4M1A3200C22 - Negro",
+      "sku": "152800",
+      "url_key": "memoria-ram-ddr4-sodimm-corsair-vengeance-3200-mhz-8-gb-cmsx8gx4m1a3200c22-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/y/sylLb8Pxl0EdPH8CdUasPrCuETa1sf9VOOU.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 706000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 706000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR4 Patriot Viper Steel 32 GB (2 x 16 GB) 3600 MHz PVS432G360C8K - Gunmetal Grey",
+      "sku": "152612",
+      "url_key": "kit-memoria-ram-ddr4-patriot-viper-steel-3600-mhz-32-gb-2-x-16-gb-gunmetal-grey-pvs432g360c8k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_kit_patriot.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2226000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2226000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Adata 16 GB 5600 MHz AX5U5600C4616G-SAMB - Negro",
+      "sku": "152617",
+      "url_key": "memoria-ram-ddr5-adata-xpg-armax-5600-mhz-16-gb-negro-ax5u5600c4616g-samb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/X/6Xj7CjibkKOd06Jt9eO2dh0iW6wgCnS8UK1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2226000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2226000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 ECC Adata Lancer Blade 32 GB 5600 MHz AX5U5600C4632G-SLABBK - Negro",
+      "sku": "152618",
+      "url_key": "memoria-ram-ddr5-adata-xpg-lancer-blade-5600-mhz-32-gb-negro-ax5u5600c4632g-slabbk",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/I/X/IXCRm4hDCGKhvX7zUB7CjRs6DCQylQssuXO.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4282000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4282000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 Corsair Vengeance 3200 MHz 16 GB - Negro (CMSX16GX4M1A3200C22)",
+      "sku": "152615",
+      "url_key": "memoria-ram-para-notebook-ddr4-corsair-3200-mhz-vengeance-16-gb-negro-cmsx16gx4m1a3200c22",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/6/w6GCAg2QCijY0wtA98qGxM3I3dig3f8u26H.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1090000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1090000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Patriot Signature 16 GB 3200 MHz PSD416G32002S",
+      "sku": "151084",
+      "url_key": "memoria-ram-ddr4-patriot-3200-mt-s-16-gb-psd416g32002s",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/z/5/z54vcAh3pQ3uKdSEimYy1bp0srw1eno4QZk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 885000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 885000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 ECC Adata Lancer Blade 16 GB 5600 MHz AX5U5600C4616G-SLABBK",
+      "sku": "150130",
+      "url_key": "memoria-ram-ddr5-adata-xpg-lancer-blade-5600-mhz-ax5u5600c4616g-slabbk-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr5_adata_xpg_lancer_blade_5600_mhz_ax5u5600c4616g_slabbk_negro_150130_0004.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2450000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2450000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Kingston Fury Beast 16 GB 3200 MHz KF432C16BB1/16 - Negro",
+      "sku": "126680",
+      "url_key": "memoria-ram-ddr4-kingston-3200mhz-16gb-fury-beast-kf432c16bb1-16-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_kingston_3200_mhz_16_gb_fury_beast_kf432c16bb1_16_negro_126680_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1431000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1431000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 16 GB 2400 MHz KD24N17/16G",
+      "sku": "66721",
+      "url_key": "memoria-ram-ddr4-keepdata-2400-mhz-16-gb-kd24n17-16g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_2400_mhz_16_gb_kd24n17_16g_66721_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 KLEVV HYNIX Urbane V RGB 32 GB (2 x 16 GB) 6000 MHz - Blanco",
+      "sku": "166170",
+      "url_key": "kit-memoria-ram-ddr5-klevv-urbane-v-rgb-32-gb-2-x-16-gb-6000-mhz-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/J/Z/JZ4hKBY528uFsylTUxHHjWEZGSJmLgwyO6f.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4603000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4603000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 SO-DIMM KLEVV Standard 8 GB 3200 MHz para Notebook - Negro (KD48GS880-32N220A)",
+      "sku": "166169",
+      "url_key": "memoria-ram-ddr4-so-dimm-klevv-standard-8-gb-3200-mhz-para-notebook-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/8/O8OXrfBhTTygnWuUuqG98SXjq3WeiuIgLkL.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 581000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 581000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 XPG LANCER BLADE RGB 16 GB (1 x 16 GB) 5600 MT/s AX5U5600C4616G-SLABRWH - Blanco",
+      "sku": "166431",
+      "url_key": "memoria-ram-ddr5-xpg-lancer-blade-rgb-16-gb-1-x-16-gb-5600-mt-s-ax5u5600c4616g-slabrwh-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria-ram-ddr5-xpg-lancer-blade-rgb-16-gb-1-x-16-gb-5600-mt-s-ax5u5600c4616g-slabrwh-blanco_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2449000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2449000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 Klevv HYNIX 16 GB 5600 MHz KD5AGUA80-56G460A - Negro",
+      "sku": "164143",
+      "url_key": "memoria-ram-ddr5-klevv-16-gb-5600-mhz-kd5agua80-56g460a-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/S/O/SO7YD5Rm5bU5jot2NWtgOyLRusRyO5CyRjz.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2315000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2315000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 Corsair DOMINATOR RGB DDR5 32 GB (2 x 16 GB) 6200 MHz CMT32GX5M2E6200C36 - Black",
+      "sku": "163934",
+      "url_key": "kit-memoria-ram-ddr5-corsair-dominator-rgb-ddr5-32-gb-2-x-16-gb-6200-mhz-cmt32gx5m2e6200c36-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit-memoria-ram-ddr5-corsair-dominator-rgb-ddr5-32-gb-2-x-16-gb-6200-mhz-cmt32gx5m2e6200c36-black_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6185000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6185000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR4 Corsair VENGEANCE LPX 16 GB (2 x 8 GB) 3200 MHz CMK16GX4M2E3200C16 - Black",
+      "sku": "163916",
+      "url_key": "kit-memoria-ram-ddr4-corsair-vengeance-lpx-16-gb-2-x-8-gb-3200-mhz-cmk16gx4m2e3200c16-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit-memoria-ram-ddr4-corsair-vengeance-lpx-16-gb-2-x-8-gb-3200-mhz-cmk16gx4m2e3200c16-black_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1564000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1564000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 KLEVV FIT V 16 GB (1 x 16 GB) 6000 MHz KD5AGU880-60A300Q - Blanco",
+      "sku": "161752",
+      "url_key": "memoria-ram-ddr5-klevv-fit-v-16-gb-1-x-16-gb-6000-mhz-kd5agu880-60a300q-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria-ram-ddr5-klevv-fit-v-16-gb-1-x-16-gb-6000-mhz-kd5agu880-60a300q-blanco_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2315000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2315000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 KLEVV FIT V 16 GB (1 x 16 GB) 6000 MHz KD5AGU880-60A300K - Negro",
+      "sku": "161605",
+      "url_key": "memoria-ram-ddr5-klevv-fit-v-16-gb-1-x-16-gb-6000-mhz-kd5agu880-60a300k-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria-ram-ddr5-klevv-fit-v-16-gb-1-x-16-gb-6000-mhz-kd5agu880-60a300k-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2405000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2405000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 Corsair VENGEANCE DDR5 32 GB (2 x 16 GB) 6400 MHz CMK32GX5M2B6400C32",
+      "sku": "162850",
+      "url_key": "kit-memoria-ram-ddr5-corsair-vengeance-ddr5-32-gb-2-x-16-gb-6400-mhz-cmk32gx5m2b6400c32",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit-memoria-ram-ddr5-corsair-vengeance-ddr5-32-gb-2-x-16-gb-6400-mhz-cmk32gx5m2b6400c32_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6033000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6033000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 Corsair VENGEANCE DDR5 48 GB (2 x 24 GB) 7000 MHz CMK48GX5M2B7000C40",
+      "sku": "162857",
+      "url_key": "kit-memoria-ram-ddr5-corsair-vengeance-ddr5-48-gb-2-x-24-gb-7000-mhz-cmk48gx5m2b7000c40",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit-memoria-ram-ddr5-corsair-vengeance-ddr5-48-gb-2-x-24-gb-7000-mhz-cmk48gx5m2b7000c40_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7356000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7356000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 Corsair VENGEANCE DDR5 32 GB (2 x 16 GB) 7000 MHz CMK32GX5M2X7000C34",
+      "sku": "162852",
+      "url_key": "kit-memoria-ram-ddr5-corsair-vengeance-ddr5-32-gb-2-x-16-gb-7000-mhz-cmk32gx5m2x7000c34",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit-memoria-ram-ddr5-corsair-vengeance-ddr5-32-gb-2-x-16-gb-7000-mhz-cmk32gx5m2x7000c34_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6247000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6247000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Memoria RAM DDR5 KLEVV FIT V 32 GB (2 x 16 GB) 6000 MHz KD5AGU880-60A300L - Black",
+      "sku": "158216",
+      "url_key": "kit-memoria-ram-ddr5-klevv-fit-v-6000-mhz-32-gb-2-x-16-gb-black-kd5agu880-60a300l",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/x/c/xcvwGmar4Rbww70tNf9l18dgwVutftEDrxI.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4461000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4461000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR5 ECC Patriot Signature 16 GB (2 x 8 GB) 4800 MHz PSD516G4800K",
+      "sku": "153309",
+      "url_key": "memoria-ram-para-notebook-ddr5-udimm-patriot-signature-4800-mhz-16-gb-2-x-8gb-psd516g4800k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/2/62d484d1cc66928a7d6dfe6b_signatureddr5_f_web-p-500.jpeg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2190000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2190000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 8 GB 3200 MHz KD32S22/8G",
+      "sku": "66047",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-3200-mhz-8-ghz-kd32s22-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_3200_mhz_8_ghz_kd32s22_8g_66047_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 447000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 447000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 8 GB 3200 MHz KD32N22/8G",
+      "sku": "66044",
+      "url_key": "memoria-ram-ddr4-keepdata-3200-mhz-8-gb-kd32n22-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_3200_mhz_8_gb_kd32n22_8g_66044_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 8 GB 2666 MHz KD26S19/8G",
+      "sku": "65206",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-2666-mhz-8-gb-kd26s19-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_2666_mhz_8_gb_kd26s19_8g_65206_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 8 GB 2400 MHz KD24S17/8G",
+      "sku": "65205",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-2400-mhz-8-gb-kd24s17-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_2400_mhz_8_gb_kd24s17_8g_65205_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR3 SO-DIMM Keepdata 8 GB 1600 MHz KD16LS11/8G",
+      "sku": "65201",
+      "url_key": "memoria-ram-ddr3l-so-dimm-keepdata-1600-mhz-8-gb-kd16ls11-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3l_so_dimm_keepdata_1600_mhz_8_gb_kd16ls11_8g_65201_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR3 Keepdata 8 GB 1600 MHz KD16N11/8G",
+      "sku": "65127",
+      "url_key": "memoria-ram-ddr3-keepdata-1600-mhz-8-gb-kd16n11-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3_keepdata_1600_mhz_8_gb_kd16n11_8g_65127_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR3 Keepdata 8 GB 1333 MHz KD13N9/8G",
+      "sku": "65126",
+      "url_key": "memoria-ram-ddr3-keepdata-1333-mhz-8-gb-kd13n9-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3_keepdata_1333_mhz_8_gb_kd13n9_8g_65126_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR3 SO-DIMM Keepdata 8 GB 1333 MHz KD13S9/8G",
+      "sku": "64347",
+      "url_key": "memoria-ram-ddr3-so-dimm-keepdata-1333-mhz-8-gb-kd13s9-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3_so_dimm_keepdata_1333_mhz_8_gb_kd13s9_8g_64347_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR3 Keepdata 4 GB 1333 MHz KD13N9/4G",
+      "sku": "64342",
+      "url_key": "memoria-ram-ddr3-keepdata-1333-mhz-4-gb-kd13n9-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3_keepdata_1333_mhz_4_gb_kd13n9_4g_64342_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR3 SO-DIMM Keepdata 4 GB 1333 MHz KD13S9/4G",
+      "sku": "64337",
+      "url_key": "memoria-ram-ddr3-so-dimm-keepdata-1333-mhz-4-gb-kd13s9-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3_so_dimm_keepdata_1333_mhz_4_gb_kd13s9_4g_64337_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR3 SO-DIMM Keepdata 4 GB 1600 MHz KD16LS11/4G",
+      "sku": "64333",
+      "url_key": "memoria-ram-ddr3l-so-dimm-keepdata-1600-mhz-4-gb-kd16ls11-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3l_so_dimm_keepdata_1600_mhz_4_gb_kd16ls11_4g_64333_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR3 Keepdata 4 GB 1600 MHz KD16N11/4G",
+      "sku": "64294",
+      "url_key": "memoria-ram-ddr3-keepdata-1600-mhz-4-gb-kd16n11-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr3_keepdata_1600_mhz_4_gb_kd16n11_4g_64294_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 89000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 4 GB 2666 MHz KD26S19/4G",
+      "sku": "62268",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-2666-mhz-4-gb-kd26s19-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_2666_mhz_4_gb_kd26s19_4g_62268_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 241000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 241000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Keepdata 4 GB 2400 MHz KD24S17/4G",
+      "sku": "62267",
+      "url_key": "memoria-ram-ddr4-so-dimm-keepdata-2400-mhz-4-gb-kd24s17-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_keepdata_2400_mhz_4_gb_kd24s17_4g_62267_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 241000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 241000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 8 GB 2666 MHz KD26N19/8G",
+      "sku": "62266",
+      "url_key": "memoria-ram-ddr4-keepdata-2666-mhz-8-gb-kd26n19-8g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_2666_mhz_8_gb_kd26n19_8g_62266_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 438000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 4 GB 2400 MHz KD24N17/4G",
+      "sku": "62261",
+      "url_key": "memoria-ram-ddr4-keepdata-2400-mhz-4-gb-kd24n17-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_2400_mhz_4_gb_kd24n17_4g_62261_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 241000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 241000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Keepdata 4 GB 2666 MHz KD26N19/4G",
+      "sku": "61968",
+      "url_key": "memoria-ram-ddr4-keepdata-2666-mhz-4-gb-kd26n19-4g",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_keepdata_2666_mhz_4_gb_kd26n19_4g_61968_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 241000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 241000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM para Notebook DDR4 SO-DIMM Crucial 8 GB 2666 MHz CT8G4SFRA266",
+      "sku": "57184",
+      "url_key": "memoria-ram-ddr4-so-dimm-crucial-2666-mhz-8-gb-ct8g4sfra266",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_so_dimm_crucial_2666_mhz_8_gb_ct8g4sfra266_57184_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 670000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 670000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Memoria RAM DDR4 Kingston 16 GB 3200 MHz KVR32N22D8/16",
+      "sku": "52828",
+      "url_key": "memoria-ram-ddr4-kingston-3200-mhz-16-gb-kvr32n22d8-16",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/e/memoria_ram_ddr4_kingston_3200_mhz_16_gb_kvr32n22d8_16_52828_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1100000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1100000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

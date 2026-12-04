@@ -1,0 +1,1730 @@
+{
+  "total_count": 69,
+  "items": [
+    {
+      "name": "Kit de Ventiladores Cougar Apolar 120 ARGB para CPU - 3 unidades",
+      "sku": "PC-124882",
+      "url_key": "kit-de-coolers-cougar-apolar-120-argb-para-cpu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_de_coolers_cougar_apolar_120_argb_para_cpu_3_unidades_PC-124882_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 725000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 725000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias AURA GL240 LCD IPS 4&quot; ARGB 240 mm para CPU - Negro",
+      "sku": "159675",
+      "url_key": "cooler-liquido-gamdias-aura-gl240-lcd-ips-4-argb-240-mm-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/5/u/5uQKYfGiVe1KKDkQPZAFbES9VYNgMm2uNwF.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 678999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 171000.01,
+            "percent_off": 20.12
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias AURA GL240 LCD IPS 4&quot; ARGB 240 mm para CPU - Blanco",
+      "sku": "159676",
+      "url_key": "cooler-liquido-gamdias-aura-gl240-lcd-ips-4-argb-240-mm-para-cpu-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/M/U/MU8QxhaISwSaSMCSpwUh1EvAomgEdPbdBKk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 859000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 859000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias AURA GL360 LCD IPS 4&quot; ARGB 360 mm para CPU - Negro",
+      "sku": "159647",
+      "url_key": "cooler-liquido-gamdias-aura-gl360-lcd-ips-4-argb-360-mm-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/L/wLL8t8AcKH99DglcDu2DtYsf1I32xF59I8z.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 769000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1028000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 258999.99,
+            "percent_off": 25.19
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias AURA GL360 LCD IPS 4&quot; ARGB 360 mm para CPU - Blanco",
+      "sku": "159672",
+      "url_key": "cooler-liquido-gamdias-aura-gl360-lcd-ips-4-argb-360-mm-para-cpu-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/a/kaDpykFuWP86lKXFDPzMIiZYcG721fOkf8a.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 905000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1064000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 159000.01,
+            "percent_off": 14.94
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias CHIONE E4-240 V2 ARGB 240 mm con Pantalla Digital para CPU - Negro",
+      "sku": "159673",
+      "url_key": "cooler-liquido-gamdias-chione-e4-240-v2-argb-240-mm-con-pantalla-digital-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/S/wSSRzPaPx5fHClFWwPhuOQyAqZsWtjc0ofN.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 550000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 733000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 183000,
+            "percent_off": 24.97
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias CHIONE E4-360 V2 ARGB 360 mm con Pantalla Digital para CPU - Negro",
+      "sku": "159447",
+      "url_key": "cooler-liquido-gamdias-chione-e4-360-v2-argb-360-mm-con-pantalla-digital-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/Q/TQffqD8DNU7xmFfZmayIv0qGMIg6uqxy3Pk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Ventilador Corsair RS120 ARGB PWM 120 mm - Negro",
+      "sku": "163979",
+      "url_key": "ventilador-corsair-rs120-argb-pwm-120-mm-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/h/P/hP3icEEpfZ2urTXx6pHWyzvEf6UOFGVnbqR.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 269000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 269000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Be Quiet! Pure Loop 3 240 mm - Negro (BW027EU)",
+      "sku": "160996",
+      "url_key": "cooler-liquido-be-quiet-pure-loop-3-240-mm-negro-bw027eu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/V/k/VkfTmEXNX3IhJS8tdw16eTNCcEf1vJ7iAvk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 751000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 751000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Be Quiet! Pure Loop 3 360 mm - Negro (BW029EU)",
+      "sku": "161014",
+      "url_key": "cooler-liquido-be-quiet-pure-loop-3-360-mm-negro-bw029eu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/4/H/4HlMsOHaGfkeosqcZ2pFbBuaZqgq8EtrZ5l.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 939000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 939000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Be Quiet! Pure Loop 3 LX ARGB 360 mm - Negro",
+      "sku": "161016",
+      "url_key": "cooler-liquido-be-quiet-pure-loop-3-lx-argb-360-mm-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/G/kGGOhqy9OVOpUIpUY2WXT10h9kbBoUrXY7f.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1091000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1091000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler para CPU Be Quiet! Pure Rock Slim 3 100 mm - Negro (BK047)",
+      "sku": "160999",
+      "url_key": "cooler-para-cpu-be-quiet-pure-rock-slim-3-100-mm-negro-bk047",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/h/h/hhhy30oiwfwfXraOLrcE04J351ud8VgAOaz.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 165000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 197000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 32000,
+            "percent_off": 16.24
+          }
+        }
+      }
+    },
+    {
+      "name": "Ventilador Jonsbo FR-606B ARGB PWM 120 mm - Negro",
+      "sku": "152252",
+      "url_key": "ventilador-jonsbo-fr-606b-argb-pwm-120-mm-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/z/6zffPq5gKhQofBwZuIAPxhgIj0Yj0OsIlQz.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Ventilador Jonsbo FR-606W ARGB PWM 120 mm - Blanco",
+      "sku": "152253",
+      "url_key": "ventilador-jonsbo-fr-606w-argb-pwm-120-mm-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/B/R/BR0p7RNxhExdfE4hvgVtwdTUFhLFhleRBe6.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Ventilador Jonsbo HF2-120W ARGB 120 mm - Blanco",
+      "sku": "152257",
+      "url_key": "ventilador-jonsbo-hf2-120w-argb-120-mm-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/W/G/WGAoTCdmxfvO2moCwH0xMD7F8bPGEL8QBYD.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 108000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 108000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Ventilador Jonsbo SL-120W ARGB 120 mm - Blanco",
+      "sku": "152264",
+      "url_key": "ventilador-jonsbo-sl-120w-argb-120-mm-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/o/R/oRrUOecyumm19485QX4KEJFTx2ccc51X0wN.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Jonsbo TF3-360SCB Pantalla Digital ARGB 397 mm para CPU - Negro",
+      "sku": "152313",
+      "url_key": "cooler-liquido-jonsbo-tf3-360scb-pantalla-digital-argb-397-mm-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/F/fFtaonW5aLKaREXO4M3TXTilm6dw5vFoFfi.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1600000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1869000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 269000.01,
+            "percent_off": 14.39
+          }
+        }
+      }
+    },
+    {
+      "name": "Radiador para Cooler Líquido Jonsbo TF3-360SCBN Pantalla Digital 360 mm para CPU - Negro",
+      "sku": "159765",
+      "url_key": "cooler-liquido-jonsbo-tf3-360scbn-pantalla-digital-360-mm-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/7/Z/7ZLMRrzY1PWaWDIUCwdPekhGUujV0NVPwYd.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1153000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1153000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Jonsbo TF3-360SCW Pantalla Digital ARGB 397 mm para CPU - Blanco",
+      "sku": "152314",
+      "url_key": "cooler-liquido-jonsbo-tf3-360scw-pantalla-digital-argb-397-mm-para-cpu-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/3/w3Xj0OcSt9MiCFKYYLZoCbZRX5YBDB56889.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1299000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1869000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 570000,
+            "percent_off": 30.5
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler para CPU Jonsbo HP-400S 103 mm - Blanco",
+      "sku": "152232",
+      "url_key": "cooler-para-cpu-jonsbo-hp-400s-103-mm-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/z/X/zXMj7js5toH67604bOUpX8MHKekk1Ym0aQk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 170000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 170000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler para CPU Jonsbo HP-600 ARGB 120 mm - Blanco",
+      "sku": "152235",
+      "url_key": "cooler-para-cpu-jonsbo-hp-600-argb-120-mm-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/P/I/PIzE6tc1Vj5LOFLFJqHA5FX1D1MlmSHFrmv.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 199000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 304000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 105000.01,
+            "percent_off": 34.54
+          }
+        }
+      }
+    },
+    {
+      "name": "Pasta Térmica FTX THP-412 4g 1.2 W/m.k",
+      "sku": "FX-129428",
+      "url_key": "pasta-termica-ftx-thp-412-4g-1-2-w-m-k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/a/pasta-termica-ftx-thp-412-4g-1-2-w-m-k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 31000.12,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 31000.12,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pasta Térmica FTX THP-252PLUS 2g 5.2 W/m.k",
+      "sku": "FX-129435",
+      "url_key": "pasta-termica-ftx-thp-252plus-2g-5-2-w-m-k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/a/pasta-termica-ftx-thp-252plus-2g-5-2-w-m-k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 34999.97,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 34999.97,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pasta Térmica FTX THP-212 2g 1.2 W/m.k",
+      "sku": "FX-129350",
+      "url_key": "pasta-termica-ftx-thp-212-2g-1-2-w-m-k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/a/pasta-termica-ftx-thp-212-2g-1-2-w-m-k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 23999.83,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 23999.83,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Módulo de Ventilación para Techo 2 Turbinas 220V",
+      "sku": "FX-29827",
+      "url_key": "modulo-de-ventilacion-para-techo-2-turbinas-220v",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/o/modulo-de-ventilacion-para-techo-2-turbinas-220v_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 255999.9,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 255999.9,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Ventilador Lian Li UNI FAN TL Wireless LCD 120 mm PWM - Negro",
+      "sku": "159790",
+      "url_key": "kit-ventilador-lian-li-uni-fan-tl-wireless-lcd-120-mm-pwm-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/M/TMEIzmmAn9PIyHvvuAxWMel1keqobV.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1297000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1297000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Thermalright Core Matrix 360 ARGB V2 - Blanco",
+      "sku": "159769",
+      "url_key": "cooler-liquido-thermalright-core-matrix-360-argb-v2-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/r/t/rtrZa0JURmb5V1KwKyNF1rqX86jtaui9gvp.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 680000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 680000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Corsair Icue Link Titan RX RGB AIO",
+      "sku": "PC-155839",
+      "url_key": "cooler-liquido-corsair-icue-link-titan-rx-rgb-aio",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_3_-_2026-05-08t113014.329.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1743000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1743000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Corsair Icue Link Titan RX RGB AIO - Negro (CW-9061018-WW)",
+      "sku": "155839",
+      "url_key": "cooler-liquido-corsair-icue-link-titan-rx-rgb-aio-negro-cw-9061018-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_3_-_2026-05-08t113250.452.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1743000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1743000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Thermalright Levita Vision 360 ARGB para CPU",
+      "sku": "PC-157471",
+      "url_key": "cooler-liquido-thermalright-levita-vision-360-argb-para-cpu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_5_-_2026-05-08t091152.334.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1985999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1985999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Thermalright Levita Vision 360 ARGB para CPU - Black",
+      "sku": "157471",
+      "url_key": "cooler-liquido-thermalright-levita-vision-360-argb-para-cpu-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_5_-_2026-05-08t091152.334_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1985999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1985999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Corsair Nautilus 240 RS ARGB 240 mm para CPU",
+      "sku": "PC-152775",
+      "url_key": "cooler-liquido-corsair-nautilus-240-rs-argb-240-mm-para-cpu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/i/Oi3CYaJeaaPyCvei00FG2q2khDKULeKXYD2.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 796000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 796000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido TRYX Stage 360 ARGB AIO 360 mm para CPU",
+      "sku": "PC-153956",
+      "url_key": "cooler-liquido-tryx-stage-360-argb-aio-360-mm-para-cpu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/L/i/LitMsp8VboTIs3objHZlycQkLIGfogMcjAm.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1199000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1332000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 133000,
+            "percent_off": 9.98
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido TRYX Stage 360 ARGB AIO 360 mm para CPU - Negro",
+      "sku": "153958",
+      "url_key": "cooler-liquido-tryx-stage-360-argb-aio-360-mm-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/3/e/3epZdI4kVM479xbbr5T8V2WJF8mcTR71DFg.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1199000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1332000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 133000,
+            "percent_off": 9.98
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Corsair RS120 ARGB 120 mm PWM - Black 3 unidades (CO-9050181-WW)",
+      "sku": "154022",
+      "url_key": "cooler-corsair-rs120-argb-120-mm-pwm-black-3-unidades-co-9050181-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/3/R/3R2c4WrWm2RWgywibFEqvpznS6OY8oA86Lg.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 626000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 626000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Corsair RS120 MAX 120 mm PWM - Black 3 piezas (CO-9050171-WW)",
+      "sku": "152699",
+      "url_key": "cooler-corsair-rs120-max-120-mm-pwm-black-3-piezas-co-9050171-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/W/P/WPud082MBYTuZWXn512MWyyAMPAoOhC80nH.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 295000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 626000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 331000,
+            "percent_off": 52.88
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Corsair iCUE H100I Elite Capellix XT RGB 240 mm para CPU - White (CW-9060072-WW)",
+      "sku": "152772",
+      "url_key": "cooler-liquido-corsair-icue-h100i-elite-capellix-xt-rgb-240-mm-para-cpu-white-cw-9060072-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/R/4/R4csHYQ4VG5VddWMMMhxLC7574FAQlv2JLu.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1341000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1341000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Corsair Nautilus 240 RS ARGB 240 mm para CPU - Black (CW-9060092-WW)",
+      "sku": "152698",
+      "url_key": "cooler-liquido-corsair-nautilus-240-rs-argb-240-mm-para-cpu-black-cw-9060092-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/E/1EzlfwGsbPT0sTTSTVPDxDQwT7DD2Tz3iEX.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 796000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 796000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL360 Digital ARGB 360 mm para CPU",
+      "sku": "PC-139619",
+      "url_key": "cooler-liquido-gamdias-aura-gl360-digital-argb-para-cpu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl360_digital_argb_360_mm_para_cpu_PC-139619_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Gamdias Notus M1-1201 ARGB para Gabinete",
+      "sku": "PC-139662",
+      "url_key": "cooler-gamdias-notus-m1-1201-argb-para-gabinete",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_gamdias_notus_m1_1201_argb_para_gabinete_PC-139662_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 73000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 73000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Tryx Panorama SE 360 ARGB para CPU",
+      "sku": "PC-139005",
+      "url_key": "cooler-liquido-tryx-panorama-se-360-argb-para-cpu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_tryx_panorama_se_360_argb_para_cpu_PC-139005_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2495000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3120000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 625000,
+            "percent_off": 20.03
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL240 V2 ARGB 120 mm PWM para CPU",
+      "sku": "PC-131598",
+      "url_key": "cooler-liquido-gamdias-aura-gl240-v2-argb-120-mm-pwm",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl240_v2_argb_120_mm_pwm_para_cpu_PC-131598_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 460000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 460000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL360 V2 ARGB 120 mm PWM para CPU",
+      "sku": "PC-131595",
+      "url_key": "cooler-liquido-gamdias-aura-gl360-v2-argb-120-mm-pwm",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl360_v2_argb_120_mm_pwm_para_cpu_PC-131595_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 765000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 765000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Cougar Apolar 120 ARGB para CPU",
+      "sku": "PC-124881",
+      "url_key": "cooler-cougar-fan-apolar-120-argb-para-cpu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_cougar_apolar_120_argb_para_cpu_PC-124881_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 206000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 206000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Thermalright Aqua Elite 360 ARGB V3 para CPU",
+      "sku": "PC-119115",
+      "url_key": "cooler-liquido-thermalright-aqua-elite-360-argb-v3-para-cpu",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/1/119115_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 0,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 0,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler para CPU Thermalright Assassin X 120 Refined SE ARGB",
+      "sku": "PC-117934",
+      "url_key": "cooler-para-cpu-thermalright-assassin-x-120-refined-se-argb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/r/br-117934-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 0,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 0,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Corsair Nautilus 360 RS LCD - Negro",
+      "sku": "152780",
+      "url_key": "cooler-liquido-corsair-nautilus-360-rs-lcd-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler-liquido-corsair-nautilus-360-rs-lcd-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1636000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1636000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Ventilador Thermalright para PC Frozen Horizon 360 Digital ARGB - Negro",
+      "sku": "163456",
+      "url_key": "ventilador-thermalright-para-pc-frozen-horizon-360-digital-argb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/e/ventilador-thermalright-para-pc-frozen-horizon-360-digital-argb-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 671000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 671000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Corsair iCUE LINK TITAN 240 RX RGB AIO - Negro",
+      "sku": "163343",
+      "url_key": "cooler-liquido-corsair-icue-link-titan-240-rx-rgb-aio-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler-liquido-corsair-icue-link-titan-240-rx-rgb-aio-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1035000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1386000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 351000,
+            "percent_off": 25.32
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Thermalright Magic Qube 360 ARGB - Negro",
+      "sku": "163457",
+      "url_key": "cooler-liquidothermalright-magic-qube-360-argb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler-liquidothermalright-magic-qube-360-argb-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 680000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 680000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Ventilador Thermalright para PC TL-C12B-S V3 ARGB 120mm - Negro",
+      "sku": "163458",
+      "url_key": "ventilador-thermalright-para-pc-tl-c12b-s-v3-argb-120mm-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/e/ventilador-thermalright-para-pc-tl-c12b-s-v3-argb-120mm-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Ventilador Thermalright para PC TL-S12W ARGB 120mm - Blanco",
+      "sku": "163461",
+      "url_key": "ventilador-thermalright-para-pc-tl-s12w-argb-120mm-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/e/ventilador-thermalright-para-pc-tl-s12w-argb-120mm-blanco_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 62999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 62999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido CORSAIR NAUTILUS RS ARGB 360 mm - Negro",
+      "sku": "152774",
+      "url_key": "cooler-liquido-corsair-nautilus-rs-argb-360-mm-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler-liquido-corsair-nautilus-rs-argb-360-mm-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1144000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1144000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Thermaltake LA360 360 mm - ARGB Sync (CL-W459-PL12SW-A)",
+      "sku": "161839",
+      "url_key": "cooler-liquido-thermaltake-la360-360-mm-argb-sync-cl-w459-pl12sw-a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler-liquido-thermaltake-la360-360-mm-argb-sync-cl-w459-pl12sw-a_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 716000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 716000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido para CPU Corsair iCUE H100i ELITE LCD XT 240 mm PWM - Negro (CW-9060074-WW)",
+      "sku": "148443",
+      "url_key": "cooler-liquido-para-cpu-corsair-icue-h100i-elite-lcd-xt-240-mm-pwm-negro-cw-9060074-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_para_cpu_corsair_icue_h100i_elite_lcd_xt_240_mm_pwm_negro_cw_9060074_ww_148443_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1788000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2101000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 313000,
+            "percent_off": 14.9
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Corsair iCUE SP140 Elite RGB 140 mm PWM - White 2 unidades (CO-9050139-WW)",
+      "sku": "145672",
+      "url_key": "cooler-corsair-icue-sp140-elite-rgb-140-mm-pwm-white-2-unidades-co-9050139-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_corsair_icue_sp140_elite_rgb_140_mm_pwm_white_2_unidades_co_9050139_ww_145672_0005.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 197000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 295000,
+            "percent_off": 59.96
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Corsair iCUE H115i Elite Capellix XT RGB para CPU - Black (CW-9060069-WW)",
+      "sku": "144897",
+      "url_key": "cooler-liquido-corsair-icue-h115i-elite-capellix-xt-rgb-para-cpu-black-cw-9060069-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_corsair_icue_h115i_elite_capellix_xt_rgb_para_cpu_black_cw_9060069_ww_144897_0006.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1431000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1609000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 178000,
+            "percent_off": 11.06
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Gamdias Notus M1-1201 ARGB para Gabinete - Negro",
+      "sku": "139662",
+      "url_key": "cooler-gamdias-notus-m1-1201-argb-para-gabinete-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_gamdias_notus_m1_1201_argb_para_gabinete_negro_139662_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 73000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 73000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Gamdias Notus M1-1203 ARGB para Gabinete - Negro 3 piezas",
+      "sku": "139625",
+      "url_key": "cooler-gamdias-notus-m1-1203-argb-para-gabinete-negro-3-piezas",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_gamdias_notus_m1_1203_argb_para_gabinete_negro_3_piezas_139625_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 190000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 190000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL360 Lite ARGB 360 mm para CPU - Negro",
+      "sku": "139623",
+      "url_key": "cooler-liquido-gamdias-aura-gl360-lite-argb-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl360_lite_argb_360_mm_para_cpu_negro_139623_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 491000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 491000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL360 Digital ARGB 360 mm para CPU - Blanco",
+      "sku": "139619",
+      "url_key": "cooler-liquido-gamdias-aura-gl360-digital-argb-para-cpu-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl360_digital_argb_360_mm_para_cpu_blanco_139619_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL240 Lite ARGB para CPU - Negro",
+      "sku": "139586",
+      "url_key": "cooler-liquido-gamdias-aura-gl240-lite-argb-para-cpu-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl240_lite_argb_para_cpu_negro_139586_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 504000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 504000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Tryx Panorama SE 360 ARGB para CPU - Black",
+      "sku": "139004",
+      "url_key": "cooler-liquido-tryx-panorama-se-360-argb-para-cpu-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_tryx_panorama_se_360_argb_para_cpu_black_139004_0002_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2495000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3120000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 625000,
+            "percent_off": 20.03
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL240 V2 ARGB 240 mm PWM para CPU - Negro",
+      "sku": "131599",
+      "url_key": "cooler-liquido-gamdias-aura-gl240-v2-argb-120-mm-pwm-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl240_v2_argb_240_mm_pwm_para_cpu_negro_131599_0006.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 491000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 491000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL240 V2 ARGB 240 mm PWM para CPU - Blanco",
+      "sku": "131598",
+      "url_key": "cooler-liquido-gamdias-aura-gl240-v2-argb-120-mm-pwm-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl240_v2_argb_240_mm_pwm_para_cpu_blanco_131598_0009.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 460000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 460000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido Gamdias Aura GL360 V2 ARGB 360 mm PWM para CPU - Negro",
+      "sku": "131597",
+      "url_key": "cooler-liquido-gamdias-aura-gl360-v2-argb-120-mm-pwm-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_gamdias_aura_gl360_v2_argb_360_mm_pwm_para_cpu_negro_131597_0004.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 765000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 765000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit de Ventiladores Cougar Apolar 120 ARGB para CPU - Blanco 3 unidades",
+      "sku": "124882",
+      "url_key": "kit-de-coolers-cougar-apolar-120-argb-para-cpu-3-unidades",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_de_coolers_cougar_apolar_120_argb_para_cpu_blanco_3_unidades_124882_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 725000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 725000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Cougar Apolar 120 ARGB para CPU - Blanco",
+      "sku": "124881",
+      "url_key": "cooler-cougar-apolar-120-argb-para-cpu-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_cougar_apolar_120_argb_para_cpu_blanco_124881_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 206000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 206000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cooler Líquido MTEK ARGB MWC-240 - 240MM",
+      "sku": "58868",
+      "url_key": "cooler-liquido-mtek-argb-mwc-240-240mm",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler_liquido_mtek_argb_mwc_240_240mm_58868_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 394000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 394000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

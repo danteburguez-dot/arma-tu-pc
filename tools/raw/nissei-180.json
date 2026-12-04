@@ -1,0 +1,1255 @@
+{
+  "total_count": 50,
+  "items": [
+    {
+      "name": "Procesador Intel Core Ultra 5-250KF LGA 1851 18 Núcleos 3.3 GHz (Sin Cooler)",
+      "sku": "156983",
+      "url_key": "procesador-cpu-intel-core-ultra-5-250kf-plus-5-3-ghz-lga-1851-30-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/R/OR7tuFZkk4fe4arvoIMa08CC0RV9Y5FVtPs.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1859000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1859000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 9 9950X3D2 Dual Edition AM5 16 Núcleos hasta 5.6 GHz 192 MB 3D V-Cache",
+      "sku": "156562",
+      "url_key": "procesador-cpu-amd-ryzen-r9-9950x3d2-5-6-ghz-am5-192-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/k/mkW3mqzWYcQXUluxpkk8ke1BanmKUMgg9xH.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8700000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 8700000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 7 9850X3D AM5 8 Núcleos hasta 5.6 GHz 96 MB 3D V-Cache (Sin Cooler)",
+      "sku": "154353",
+      "url_key": "procesador-cpu-amd-ryzen-7-9850x3d-4-7-ghz-am5-96-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/X/n/XnZxGFcvXeAQ8NLQfwnmpAtth3T2P98PV90.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3791000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4590000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 798999.99,
+            "percent_off": 17.41
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i5-12500 LGA 1700 6 Núcleos 3.0 GHz",
+      "sku": "152943",
+      "url_key": "procesador-cpu-intel-core-i5-12500-3-0-ghz-lga-1700-18-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/E/1/E1HhY2cnOIAEhyKyC5d2Vyo635tgz9uHWoW.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2125000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2125000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador de Composición Blackmagic Ultimatte 12 HD Mini (ULTMKEY12/A/HDM)",
+      "sku": "102370",
+      "url_key": "procesador-de-composicion-blackmagic-ultimatte-12-hd-mini-ultmkey12-a-hdm",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_de_composicion_blackmagic_ultimatte_12_hd_mini_ultmkey12_a_hdm_102370_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4171000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4171000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 5600GE AM4 6 Núcleos hasta 4.4 GHz",
+      "sku": "167102",
+      "url_key": "procesador-amd-ryzen-5-5600ge-am4-6-nucleos-hasta-4-4-ghz",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador-amd-ryzen-5-5600ge-am4-6-nucleos-hasta-4-4-ghz_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1835000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1835000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i5-12400 LGA 1700 6 núcleos hasta 4.4 GHz (Sin caja / Sin Cooler)",
+      "sku": "150934",
+      "url_key": "procesador-intel-core-i5-12400-lga-1700-6-nucleos-hasta-4-4-ghz-sin-caja-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador-intel-core-i5-12400-lga-1700-6-nucleos-hasta-4-4-ghz-sin-caja-sin-cooler_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1230000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1688999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 458999.99,
+            "percent_off": 27.18
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 7600X3D AM5 6 Núcleos hasta 4.7 GHz 96 MB 3D V-Cache (Sin Cooler)",
+      "sku": "161582",
+      "url_key": "procesador-amd-ryzen-5-7600x3d-am5-6-nucleos-hasta-4-7-ghz-96-mb-3d-v-cache-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador-amd-ryzen-5-7600x3d-am5-6-nucleos-hasta-4-7-ghz-96-mb-3d-v-cache-sin-cooler_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2825000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2825000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 3 3200G AM4 4 Núcleos hasta 4.0 GHz",
+      "sku": "53841",
+      "url_key": "procesador-cpu-amd-ryzen-3-3200g-3-6-ghz-6-mb-con-graficos-radeon-vega-8",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_3_3200g_3_6_ghz_6_mb_con_graficos_radeon_vega_8_53841_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 625000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 625000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i3-10100F LGA 1200 4 Núcleos hasta 4.3 GHz (Con Cooler)",
+      "sku": "57874",
+      "url_key": "procesador-cpu-intel-core-i3-10100f-3-6-ghz-lga-1200-6-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i3_10100f_3_6_ghz_lga_1200_6_mb_con_cooler_57874_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 699999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 699999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 7 5700G AM4 8 Núcleos hasta 4.6 GHz",
+      "sku": "67488",
+      "url_key": "procesador-cpu-amd-ryzen-7-5700g-3-8-ghz-20-mb-con-graficos-radeon",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_7_5700g_3_8_ghz_20_mb_con_graficos_radeon_67488_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1900000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1900000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i5-12600KF LGA 1700 10 Núcleos (Sin Cooler)",
+      "sku": "73038",
+      "url_key": "procesador-cpu-intel-core-i5-12600kf-2-8-ghz-lga-1700-20-mb-bx8071512600kf",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i5_12600kf_2_8_ghz_lga_1700_20_mb_bx8071512600kf_73038_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1595000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1595000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i5-12400 LGA 1700 6 Núcleos (Con Cooler)",
+      "sku": "74198",
+      "url_key": "procesador-cpu-intel-core-i5-12400-2-50-ghz-lga-1700-18-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i5_12400_2_50_ghz_lga_1700_18_mb_con_cooler_74198_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1326000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1695000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 368999.99,
+            "percent_off": 21.77
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i7-12700 LGA 1700 12 Núcleos (Con Cooler)",
+      "sku": "74507",
+      "url_key": "procesador-cpu-intel-core-i7-12700-2-1-ghz-lga-1700-25-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i7_12700_2_1_ghz_lga_1700_25_mb_con_cooler_74507_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2791000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2791000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i3-12100F LGA 1700 4 Núcleos (Con Cooler)",
+      "sku": "75369",
+      "url_key": "procesador-cpu-intel-core-i3-12100f-3-3-ghz-lga-1700-12-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/d/ld0005914913_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1100000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1100000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 5500 AM4 6 Núcleos hasta 4.2 GHz (Con Cooler)",
+      "sku": "77529",
+      "url_key": "procesador-cpu-ryzen-5-5500-3-6-ghz-19-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_5500_3_6_ghz_19_mb_con_cooler_77529_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 635000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 790000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 155000,
+            "percent_off": 19.62
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 7 5700X AM4 8 Núcleos hasta 4.6 GHz (Sin Cooler)",
+      "sku": "77487",
+      "url_key": "procesador-cpu-amd-ryzen-7-5700x-3-4-ghz-36-mb-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_7_5700x_3_4_ghz_36_mb_sin_cooler_77487_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1371000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1850000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 478999.99,
+            "percent_off": 25.89
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i3-12100 LGA 1700 4 Núcleos (Con Cooler)",
+      "sku": "77081",
+      "url_key": "procesador-cpu-intel-core-i3-12100-3-30-ghz-lga-1700-12-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i3_12100_3_30_ghz_lga_1700_12_mb_con_cooler_77081_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 990000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1041000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 51000,
+            "percent_off": 4.9
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i9-12900 LGA 1700 16 Núcleos (Con Cooler)",
+      "sku": "77715",
+      "url_key": "procesador-cpu-intel-core-i9-12900-2-4-ghz-lga-1700-30-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i9_12900_2_4_ghz_lga_1700_30_mb_con_cooler_77715_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3950000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3950000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i9-12900K LGA 1700 16 Núcleos (Sin Cooler)",
+      "sku": "77713",
+      "url_key": "procesador-cpu-intel-core-i9-12900k-3-2-ghz-lga-1700-30-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i9_12900k_3_2_ghz_lga_1700_30_mb_77713_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3150000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3150000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i9-12900KF LGA 1700 16 Núcleos (Sin Cooler)",
+      "sku": "77711",
+      "url_key": "procesador-cpu-intel-core-i9-12900kf-3-2-ghz-lga-1700-30-mb-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i9_12900kf_3_2_ghz_lga_1700_30_mb_sin_cooler_77711_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3100000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3100000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 7 5800X3D AM4 8 Núcleos hasta 4.5 GHz 96 MB 3D V-Cache (Sin Cooler)",
+      "sku": "86288",
+      "url_key": "procesador-cpu-amd-ryzen-7-5800x3d-3-4-ghz-100-mb-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_7_5800x3d_3_4_ghz_100_mb_sin_cooler_86288_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3370000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3370000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 4500 AM4 6 Núcleos hasta 4.1 GHz",
+      "sku": "100009",
+      "url_key": "procesador-cpu-amd-ryzen-5-4500-3-6-ghz-11-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_4500_3_6_ghz_11_mb_100009_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 745000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 745000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 7600X AM5 6 Núcleos hasta 5.3 GHz (Sin Cooler)",
+      "sku": "102498",
+      "url_key": "procesador-cpu-amd-ryzen-5-7600x-4-7-ghz-38-mb-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_7600x_4_7_ghz_38_mb_sin_cooler_102498_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1246000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1750000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 504000,
+            "percent_off": 28.8
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 7 7700X AM5 8 Núcleos hasta 5.4 GHz (Sin Cooler)",
+      "sku": "102643",
+      "url_key": "procesador-cpu-amd-ryzen-7-7700x-4-5-ghz-40-mb-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_7_7700x_4_5_ghz_40_mb_sin_cooler_102643_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2325000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2325000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 7 7800X3D AM5 8 Núcleos hasta 5.0 GHz 96 MB 3D V-Cache (Sin Cooler)",
+      "sku": "110641",
+      "url_key": "processador-cpu-amd-ryzen-7-7800x3d-4-2-ghz-am5-104-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_7_7800x3d_4_2_ghz_am5_104_mb_110641_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3550000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3550000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i7-14700K LGA 1700 20 Núcleos hasta 5.6 GHz (Sin Cooler)",
+      "sku": "116810",
+      "url_key": "procesador-cpu-intel-core-i5-14700k-2-5-ghz-lga-1700-24-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i7_14700k_2_5_ghz_lga_1700_24_mb_116810_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3242000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3485000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 243000,
+            "percent_off": 6.97
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i7-14700KF LGA 1700 20 Núcleos hasta 5.6 GHz (Sin Cooler)",
+      "sku": "116808",
+      "url_key": "procesador-cpu-intel-core-i7-14700kf-2-6-ghz-lga-1700-24-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i7_14700kf_2_6_ghz_lga_1700_24_mb_116808_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2156000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3349999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1193999.99,
+            "percent_off": 35.64
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i9-14900K LGA 1700 24 Núcleos hasta 5.8 GHz (Sin Cooler)",
+      "sku": "116811",
+      "url_key": "procesador-cpu-intel-core-i9-14900k-2-4-ghz-lga-1700-32-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i9_14900k_2_4_ghz_lga_1700_32_mb_116811_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4125000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4125000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i7-14700F LGA 1700 20 Núcleos hasta 5.4 GHz (Con Cooler)",
+      "sku": "119286",
+      "url_key": "procesador-cpu-intel-core-i7-14700f-2-ghz-lga-1700-33-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i7_14700f_2_1_ghz_lga_1700_33_mb_con_cooler_119286_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2776000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2776000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i9-14900F LGA 1700 24 Núcleos hasta 5.8 GHz (Con Cooler)",
+      "sku": "119698",
+      "url_key": "procesador-cpu-intel-core-i9-14900f-2-0-ghz-lga-1700-36-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i9_14900f_2_0_ghz_lga_1700_36_mb_con_cooler_119698_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4304000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4790000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 485999.99,
+            "percent_off": 10.15
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i3-14100F LGA 1700 4 Núcleos hasta 4.7 GHz (Con Cooler)",
+      "sku": "119252",
+      "url_key": "procesador-cpu-intel-core-i3-14100f-3-5-ghz-lga-1700-12-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i3_14100f_3_5_ghz_lga_1700_12_mb_con_cooler_119252_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1125000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1125000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 8500G AM5 6 Núcleos 3.5 GHz",
+      "sku": "120080",
+      "url_key": "cpu-amd-am4-ryzen-r5-8500g-3-5ghz-16mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_8500g_3_5_ghz_16_mb_con_graficos_radeon_120080_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1300000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1300000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 8600G AM5 6 Núcleos 4.3 GHz",
+      "sku": "120081",
+      "url_key": "cpu-amd-am4-ryzen-r5-8600g-4-3ghz-16mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_8600g_4_3_ghz_16_mb_120081_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1450000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1450000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i5-14400F LGA 1700 10 Núcleos hasta 4.7 GHz",
+      "sku": "119664",
+      "url_key": "cpu-intel-i5-14400f-2-5ghz-20mb-lga1700",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i5_14400f_2_5_ghz_20_mb_119664_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1700000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1700000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 7 5700 AM4 8 Núcleos hasta 4.6 GHz",
+      "sku": "120073",
+      "url_key": "procesador-cpu-amd-ryzen-7-5700-3-8-ghz-20-mb-con-graficos-radeon",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_7_5700_3_8_ghz_16_mb_120073_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1540000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1540000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core i5-14400 LGA 1700 10 Núcleos hasta 4.7 GHz",
+      "sku": "119288",
+      "url_key": "procesador-cpu-intel-core-i5-14400-2-5-ghz-20-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_i5_14400_2_5_ghz_20_mb_119288_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1815000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1815000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 8400F AM5 6 Núcleos hasta 4.7 GHz (Con Cooler)",
+      "sku": "124223",
+      "url_key": "procesador-cpu-amd-ryzen-5-8400f-4-2-ghz-16-mb-con-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_8400f_4_2_ghz_16_mb_con_cooler_124223_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1249999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1249999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 7 9700X AM5 8 Núcleos 3.8 GHz (Sin Cooler)",
+      "sku": "127801",
+      "url_key": "cpu-amd-am5-ryzen-r7-9700x-3-8ghz-40mb-s-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_7_9700x_3_8_ghz_40_mb_sin_cooler_127801_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2645999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2645999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 9600X AM5 6 Núcleos hasta 5.4 GHz (Sin Cooler)",
+      "sku": "127768",
+      "url_key": "procesador-cpu-amd-ryzen-5-9600x-3-9-ghz-38-mb-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_9600x_3_9_ghz_38_mb_sin_cooler_127768_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1541000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2050000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 509000,
+            "percent_off": 24.83
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 9 9900X AM5 12 Núcleos hasta 5.6 GHz (Sin Cooler)",
+      "sku": "128067",
+      "url_key": "procesador-cpu-amd-ryzen-9-9900x-4-4-ghz-86-mb-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_9_9900x_4_4_ghz_86_mb_sin_cooler_128067_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3800000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3800000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 9 5900XT AM4 16 Núcleos hasta 4.8 GHz (Sin Cooler)",
+      "sku": "128251",
+      "url_key": "cpu-amd-am4-ryzen-r9-5900xt-3-3ghz-64mb-s-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_9_5900xt_3_3_ghz_64_mb_sin_cooler_128251_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2850000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2850000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 5600XT AM4 6 Núcleos hasta 4.6 GHz",
+      "sku": "130599",
+      "url_key": "cpu-amd-am4-ryzen-r5-5600xt-3-5ghz-32mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_5600xt_3_5_ghz_32_mb_130599_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1290000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1290000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 5 5600T AM4 6 Núcleos hasta 4.5 GHz",
+      "sku": "131469",
+      "url_key": "procesador-cpu-amd-ryzen-5-5600t-3-5-ghz-am4-32-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_5_5600t_3_5_ghz_am4_32_mb_131469_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1413000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1413000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core Ultra 5-245KF FCLGA 1851 14 Núcleos 3.6 GHz (Sin Cooler)",
+      "sku": "131882",
+      "url_key": "cpu-intel-ultra-5-245kf-4-2ghz-lga1851-24mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_ultra_5_245kf_5_2_ghz_lga_1851_24_mb_131882_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1790000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1790000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core Ultra 5-225F LGA 1851 10 Núcleos 2.7 GHz",
+      "sku": "133732",
+      "url_key": "procesador-cpu-intel-core-ultra-5-225f-4-9-ghz-lga-1851-20-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_ultra_5_225f_4_9_ghz_lga_1851_20_mb_133732_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1290000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1290000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel 265 LGA 1851 20 Núcleos",
+      "sku": "136455",
+      "url_key": "cpu-intel-ultra-7-265-5-3ghz-lga1851-30mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_ultra_7_265_5_3_ghz_lga_1851_30_mb_136455_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3265000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3265000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 9 9950X3D AM5 16 Núcleos hasta 5.7 GHz 128 MB 3D V-Cache (Sin Cooler)",
+      "sku": "136699",
+      "url_key": "procesador-cpu-amd-ryzen-9-9950x3d-4-3-ghz-am5-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_9_9950x3d_4_3_ghz_am5_sin_cooler_136699_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6400000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6400000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador AMD Ryzen 9 9900X3D AM5 12 Núcleos hasta 5.5 GHz 128 MB 3D V-Cache (Sin Cooler)",
+      "sku": "136690",
+      "url_key": "procesador-cpu-amd-ryzen-9-9900x3d-4-4-ghz-am5-sin-cooler",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_amd_ryzen_9_9900x3d_4_4_ghz_am5_sin_cooler_136690_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5190000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5190000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Procesador Intel Core Ultra 9-285K LGA 1851 hasta 5.7 GHz (Sin Cooler)",
+      "sku": "131884",
+      "url_key": "procesador-cpu-intel-core-ultra-9-285k-3-7-ghz-lga-1851-36-mb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_core_ultra_9_285k_3_7_ghz_lga_1851_36_mb_131884_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3586000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4739000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1153000,
+            "percent_off": 24.33
+          }
+        }
+      }
+    }
+  ]
+}

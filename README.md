@@ -1,0 +1,102 @@
+# Arma tu PC · Catálogo estático de componentes
+
+App **estática**, **sin build**, **sin CDN**. UI en **español**. Centrada en **Vinader Computación** como vendedor principal.
+Funciona abriendo `index.html` directamente (`file://`) **o** servida por GitHub Pages / cualquier servidor estático.
+
+## Archivos
+
+```
+index.html      App shell (carga datos.js + app.js)
+app.js          Lógica: búsqueda difusa, filtros, compatibilidad, perfiles, vistas
+styles.css      Estilos
+datos.json      Dataset real (snapshot) — ver meta
+datos.js        Fallback generado `window.DATOS = {...}` para file:// (NO editar a mano)
+tools/scrape.mjs        Scraper re-ejecutable (Node, sin dependencias)
+tools/raw/              Snapshots crudos cacheados (re-ejecución offline)
+tools/scrape-report.json Reporte de acceso por fuente + conteos
+.nojekyll       GitHub Pages sin Jekyll
+README.md       Este archivo
+```
+
+## Snapshot de datos
+
+- **Fecha de snapshot:** ver `datos.json → meta.snapshot_date` y la cabecera de la app.
+- **Re-ejecutar scraper:** `node tools/scrape.mjs`  (live; cae a cache local en `tools/raw/`)
+- **Offline (solo cache):** `node tools/scrape.mjs --offline`
+- **Ajustes:** `CP_MAX_PAGES=5 CP_SELLER_FETCH=... node tools/scrape.mjs`
+
+El scraper regenera `datos.json`, `datos.js` y `tools/scrape-report.json`. **Reemplaza cualquier `datos.js` curado anterior.**
+
+## Restricción estricta de datos
+
+Solo **productos reales** de **4 fuentes**; **nunca** se inventan partes, precios, nombres, vendedores, ofertas ni URLs.
+Si una fuente no se puede alcanzar/renderizar, se **reporta honestamente** y se usa solo lo reachable.
+Precio **original + moneda** siempre conservados (`price_raw`, `price`, `currency`).
+
+| # | Fuente | URL | Notas |
+|---|--------|-----|-------|
+| 1 | ComprasParaguai | https://www.comprasparaguai.com.br/ | Comparador; Informática; US$ + R$; lista vendedores cuando hay ofertas; categorías PC-part; paginación `?page=N`. |
+| 2 | Nissei | https://nissei.com/py/ | Magento 2 **GraphQL** `/py/graphql`; "Componentes de PC" (id=316); PYG (+USD toggle en el sitio); **Promociones** (`regular_price>final_price`); vendedor **Nissei**. |
+| 3 | Vinader Computación (sitio) | https://vinadercomputacion.com/ | **No es WordPress/WooCommerce**: SPA **React/Vite**; JSON público **`/productos.json`**; `/wp-json/*` devuelve la SPA; vendedor Vinader Computación; PYG. |
+| 4 | Vinader Computación (SPA Render) | https://vinader-computacion.onrender.com/#/ | SPA con **hash router**; catálogo local **`datos.js`** (`PRODUCTOS`); `#/catalogo`, `#/producto/:id`; vendedor Vinader Computación; **Gs (PYG)**. |
+
+### Lo que NO se pudo acceder (honestidad)
+
+Ver `datos.json → meta.sources[*].status` y `tools/scrape-report.json`. Notas conocidas:
+
+- **Fuente 3** es alcanzable y su JSON público se obtiene (1669 productos reales), pero **no tiene categorías de componentes PC** (sus categorías son CELULARES, NOTEBOOK, MONITOR, IMPRESORA, UPS, PERIFERICOS, REDES, TONER, TINTAS, TABLETS, TELEVISORES, COMPUTADORA…); **0 productos PC-part** de esta fuente en el dataset. No es WP/WooCommerce; `/wp-json/wc/v3` y `/wp-json/wc/store/v1` no exponen JSON (devuelven la SPA). Sin ofertas activas (`oferta=false`, `precioAnterior=null`).
+- **Fuente 1**: productos sin ofertas activas ⇒ `sellers=[]`, `vendor=null`. No se inventan vendedores. Cuando hay ofertas, se extraen vendedores reales (`advertiser`) del `#container-ofertas`/`#compare`. Paginación `CP_MAX_PAGES` (default 3); se reportan páginas totales del sitio.
+- **Tipo de cambio**: **nunca inventado**. Tasa real de **open.er-api.com** (base USD; `https://open.er-api.com/v6/latest/USD`); cache local; si no hay red ni cache, `price_usd_approx=null`. Conversión **aproximada**; el dato oficial es precio original + moneda. `price_usd_approx` NO es precio de la fuente.
+
+## Campos por item (`datos.json → items[]`)
+
+`id, name_full, name_normalized, category, category_es, brand, gama{line,tier,tier_inferred,note}, vendor, seller, sellers[], source, source_name, source_url, product_url, image_url, price_raw, price, currency, price_usd_approx, price_usd_note, price_alt, availability, stock, offer{is_offer,old_price,old_currency,discount_pct,savings,badge,until}, compat{socket,ram_type,ddr,gb,tb,watts,tdp,length_mm,form_factor,storage_iface,sata,nvme,sata_nvme_raw}, compat_status, is_notebook_ram, sku, extra_text, specs, subcat, price_level{category,global,label_category,label_global,comparison_currency,insufficient}`.
+
+**Categoría (PC-part):** `cpu, mother, gpu, ram, storage, case, cooler, psu, thermal_paste, other`. Nomenclatura oficial completa preservada en `name_full`; copia normalizada para búsqueda en `name_normalized`.
+
+**Gama** = línea de producto + **tier inferido** `entry/mid/high` (`tier_inferred:true`). **compat_status** = `inferida|parcial|no_verificada`. **"compatibilidad no verificada"** cuando faltan datos; no se oculta.
+
+## Niveles de precio (tercios)
+
+`meta.price_levels`. Comparación en **una moneda** (USD aprox.). **Tertiles** → **Barato / Intermedio / Caro**, **por categoría Y global**. Categoría con **<3 items con precio → `insufficient`**. Cortes reales publicados. No es precio oficial.
+
+## Compatibilidad (app)
+
+Agrupa por tipo. Al elegir piezas, los slots restantes muestran **solo piezas compatibles**; lo dudoso se marca **"compatibilidad no verificada"** en vez de ocultar.
+
+- **Socket** CPU ↔ placa (AM4/AM5/LGA…); **DDR** (DDR4/DDR5…) placa ↔ RAM.
+- **Recomendación PSU**: ~(100 base + TDP CPU + TDP GPU) ×1.2, redondeado a 50W, mín. 450W. TDP muchas veces no está en el nombre ⇒ no verificado.
+- **Cooler**: socket + **TDP**; **Gabinete**: largo GPU + **formato** (ATX/mATX/ITX) mother ↔ case; **storage** SATA/NVMe.
+- **Perfiles:** 🎮 Gamer · 🎨 Diseño 3D · 🎬 Edición de video · 📺 Streaming · 💼 Oficina · 🤖 IA local — **resaltado + orden**, no filtra fuera piezas reales. **No atado a un modelo de CPU específico** (genérico).
+- **Presupuesto total** (USD aprox. + original por moneda + # piezas).
+
+## Búsqueda
+
+**Instantánea**, **difusa** (substring + subsecuencia + tolerancia a errores/typos, `Levenshtein`), **ignora ™/®**, sin acentos, **resultados agrupados** por categoría. Tecla **`/`** enfoca. **Alias:** `r7`→ryzen 7, `r5`, `r9`, `i5`→core i5, `i7`, `i9`, `DDR5`, `DDR4`, `RTX`, `RX`, `NVMe`, `M.2`, `SATA`, `AM4`, `AM5`, `LGA1700`, `LGA1851`, `80 Plus`, … **Filtros:** nivel, categoría, vendedor, **solo ofertas**, fuente.
+
+## Vistas
+
+**Armar PC** · **Catálogo** · **Vendedores** · **Ofertas** · **Gamas** · **Niveles** · **Fuentes**.
+
+## Verificación
+
+```
+node --check app.js
+node --check datos.js
+node --check tools/scrape.mjs
+node -e "JSON.parse(require('fs').readFileSync('datos.json','utf8'))"
+```
+
+## Publicar (GitHub Pages)
+
+```bash
+git init
+gh auth status                 # requiere sesión con scope repo
+gh repo create arma-tu-pc --public --source=. --remote=origin --push
+gh api -X POST repos/{owner}/arma-tu-pc/pages -f 'source[branch]=main' -f 'source[path]=/'
+# o: Settings → Pages → Branch main / root
+```
+`.nojekyll` incluido. Sin secretos. Si `gh` no está autenticado o el push falla, el repo queda listo localmente con instrucciones; **no se inventa URL pública**.
+
+---
+Datos reales · snapshot disclosed · nada inventado. Verificá siempre con el vendedor antes de comprar.

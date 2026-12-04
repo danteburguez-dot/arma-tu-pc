@@ -1,0 +1,528 @@
+{
+  "generated_at": "2026-12-04T17:09:31.979Z",
+  "snapshot_date": "2026-12-04",
+  "offline": false,
+  "sources": {
+    "vinader_www": {
+      "source": "Vinader Computación (sitio)",
+      "url": "https://vinadercomputacion.com/",
+      "reachable": true,
+      "rendered": true,
+      "method": "SPA React/Vite detectado; JSON público /productos.json",
+      "items_pc_parts": 0,
+      "total_seen": 1669,
+      "offers_seen": 0,
+      "sellers_seen": 0,
+      "notes": [
+        "GET /wp-json/ -> HTTP 200, content-type text/html (no es WP REST si devuelve la SPA).",
+        "GET /wp-json/wc/store/v1/products?per_page=1 -> HTTP 200 <!doctype html> <html lang=\"es-PY\"> <head> <meta chars…",
+        "GET /wp-json/wc/v3/products?per_page=1 -> HTTP 200 <!doctype html> <html lang=\"es-PY\"> <head> <meta chars…",
+        "Fuente alcanzada y JSON público obtenido (1669 productos reales), pero NINGÚN producto cae en categorías de componentes PC (cpu, mother, gpu, ram, storage, case, cooler, psu, thermal_paste, other). Categorías reales: CELULARES, COMPUTADORA, IMPRESORA, MONITOR, NOTEBOOK, PERIFERICOS, REDES, TABLETS, TELEVISORES, TINTAS, TONER, UPS. Sin ofertas activas (oferta=false)."
+      ],
+      "error": null,
+      "vendor": "Vinader Computación",
+      "currency_seen": [
+        "PYG"
+      ],
+      "platform": "spa-react-vite",
+      "wp_json_checked": true,
+      "categories": [
+        {
+          "name": "TONER",
+          "count": 395
+        },
+        {
+          "name": "CELULARES",
+          "count": 214
+        },
+        {
+          "name": "REDES",
+          "count": 204
+        },
+        {
+          "name": "NOTEBOOK",
+          "count": 203
+        },
+        {
+          "name": "IMPRESORA",
+          "count": 126
+        },
+        {
+          "name": "MONITOR",
+          "count": 114
+        },
+        {
+          "name": "UPS",
+          "count": 103
+        },
+        {
+          "name": "COMPUTADORA",
+          "count": 100
+        },
+        {
+          "name": "TELEVISORES",
+          "count": 63
+        },
+        {
+          "name": "TABLETS",
+          "count": 62
+        },
+        {
+          "name": "PERIFERICOS",
+          "count": 58
+        },
+        {
+          "name": "TINTAS",
+          "count": 27
+        }
+      ]
+    },
+    "vinader_spa": {
+      "source": "Vinader Computación (SPA Render)",
+      "url": "https://vinader-computacion.onrender.com/#/",
+      "reachable": true,
+      "rendered": true,
+      "method": "SPA hash router; catálogo local datos.js (PRODUCTOS)",
+      "items_pc_parts": 15,
+      "total_seen": 48,
+      "offers_seen": 0,
+      "sellers_seen": 0,
+      "notes": [
+        "GET / -> HTTP 200; hash router; carga datos.js + app.js."
+      ],
+      "error": null,
+      "vendor": "Vinader Computación",
+      "currency_seen": [
+        "PYG"
+      ],
+      "router": "hash (#/catalogo, #/producto/:id)",
+      "rendered_with_browser_if_needed": true,
+      "categories": [
+        {
+          "name": "componentes",
+          "count": 15
+        },
+        {
+          "name": "notebooks",
+          "count": 6
+        },
+        {
+          "name": "perifericos",
+          "count": 5
+        },
+        {
+          "name": "monitores",
+          "count": 3
+        },
+        {
+          "name": "impresoras",
+          "count": 3
+        },
+        {
+          "name": "redes",
+          "count": 3
+        },
+        {
+          "name": "celulares",
+          "count": 3
+        },
+        {
+          "name": "computadoras",
+          "count": 2
+        },
+        {
+          "name": "ups",
+          "count": 2
+        },
+        {
+          "name": "tablets",
+          "count": 2
+        },
+        {
+          "name": "televisores",
+          "count": 2
+        },
+        {
+          "name": "insumos",
+          "count": 2
+        }
+      ]
+    },
+    "nissei": {
+      "source": "Nissei",
+      "url": "https://nissei.com/py/",
+      "reachable": true,
+      "rendered": true,
+      "method": "Magento 2 GraphQL (/py/graphql); categoría Componentes de PC (id=316)",
+      "items_pc_parts": 743,
+      "total_seen": 743,
+      "offers_seen": 100,
+      "sellers_seen": 743,
+      "notes": [],
+      "error": null,
+      "categories": [
+        {
+          "category_id": "180",
+          "name": "Procesadores (CPU)",
+          "mapped_category": "cpu",
+          "pages_scraped": 1,
+          "total_count": 50,
+          "items": 50
+        },
+        {
+          "category_id": "179",
+          "name": "Placas Madre",
+          "mapped_category": "mother",
+          "pages_scraped": 1,
+          "total_count": 96,
+          "items": 96
+        },
+        {
+          "category_id": "183",
+          "name": "Tarjetas Gráficas",
+          "mapped_category": "gpu",
+          "pages_scraped": 1,
+          "total_count": 97,
+          "items": 97
+        },
+        {
+          "category_id": "175",
+          "name": "Memorias RAM",
+          "mapped_category": "ram",
+          "pages_scraped": 2,
+          "total_count": 113,
+          "items": 113
+        },
+        {
+          "category_id": "192",
+          "name": "Almacenamiento",
+          "mapped_category": "storage",
+          "pages_scraped": 2,
+          "total_count": 153,
+          "items": 153
+        },
+        {
+          "category_id": "2269",
+          "name": "Almacenamiento Interno",
+          "mapped_category": "storage",
+          "pages_scraped": 1,
+          "total_count": 0,
+          "items": 0
+        },
+        {
+          "category_id": "174",
+          "name": "Gabinetes y Soportes",
+          "mapped_category": "case",
+          "pages_scraped": 1,
+          "total_count": 76,
+          "items": 76
+        },
+        {
+          "category_id": "1012",
+          "name": "Coolers y Ventilación",
+          "mapped_category": "cooler",
+          "pages_scraped": 1,
+          "total_count": 69,
+          "items": 69
+        },
+        {
+          "category_id": "173",
+          "name": "Fuentes de Alimentación (PSU)",
+          "mapped_category": "psu",
+          "pages_scraped": 1,
+          "total_count": 88,
+          "items": 88
+        },
+        {
+          "category_id": "2302",
+          "name": "Pastas y Almohadillas Térmicas",
+          "mapped_category": "thermal_paste",
+          "pages_scraped": 1,
+          "total_count": 1,
+          "items": 1
+        }
+      ],
+      "vendor": "Nissei",
+      "currency_seen": [
+        "PYG"
+      ],
+      "promotions_note": "Promociones = descuento real regular_price>final_price; ver offer.is_offer."
+    },
+    "comprasparaguai": {
+      "source": "ComprasParaguai",
+      "url": "https://www.comprasparaguai.com.br/",
+      "reachable": true,
+      "rendered": true,
+      "method": "HTML listing scrape (server-rendered)",
+      "items_pc_parts": 479,
+      "total_seen": 479,
+      "offers_seen": 0,
+      "sellers_seen": 2922,
+      "notes": [
+        "/memoria-ram/: 43 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "/placa-mae/: 27 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "/processador/: 24 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "/placa-de-video/: 20 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "/hd-ssd/: 43 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "/gabinete-kit/: 20 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "/cooler/: 35 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "/fonte/: 18 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "/pasta-termica/: 4 páginas en el sitio; se scrapearon 3 (CP_MAX_PAGES=3).",
+        "Product pages consultadas: 479/479; vendedores reales extraídos (advertiser): 2922; ofertas con descuento explícito: 0.",
+        "Seller/ofertas: el comparador lista vendedores cuando hay ofertas activas; se parsea #container-ofertas / #compare. Productos sin oferta => sellers=[] y se reporta honestamente."
+      ],
+      "error": null,
+      "categories": [
+        {
+          "path": "/memoria-ram/",
+          "mapped_category": "ram",
+          "pages_scraped": 3,
+          "total_pages": 43,
+          "items": 60
+        },
+        {
+          "path": "/placa-mae/",
+          "mapped_category": "mother",
+          "pages_scraped": 3,
+          "total_pages": 27,
+          "items": 60
+        },
+        {
+          "path": "/processador/",
+          "mapped_category": "cpu",
+          "pages_scraped": 3,
+          "total_pages": 24,
+          "items": 60
+        },
+        {
+          "path": "/placa-de-video/",
+          "mapped_category": "gpu",
+          "pages_scraped": 3,
+          "total_pages": 20,
+          "items": 60
+        },
+        {
+          "path": "/hd-ssd/",
+          "mapped_category": "storage",
+          "pages_scraped": 3,
+          "total_pages": 43,
+          "items": 59
+        },
+        {
+          "path": "/gabinete-kit/",
+          "mapped_category": "case",
+          "pages_scraped": 3,
+          "total_pages": 20,
+          "items": 60
+        },
+        {
+          "path": "/cooler/",
+          "mapped_category": "cooler",
+          "pages_scraped": 3,
+          "total_pages": 35,
+          "items": 60
+        },
+        {
+          "path": "/fonte/",
+          "mapped_category": "psu",
+          "pages_scraped": 3,
+          "total_pages": 18,
+          "items": 60
+        },
+        {
+          "path": "/pasta-termica/",
+          "mapped_category": "thermal_paste",
+          "pages_scraped": 3,
+          "total_pages": 4,
+          "items": 0
+        },
+        {
+          "path": "/placa-pci/",
+          "mapped_category": "other",
+          "pages_scraped": 3,
+          "total_pages": 3,
+          "items": 0
+        }
+      ]
+    }
+  },
+  "notes": [],
+  "fx": {
+    "available": true,
+    "base": "USD",
+    "source": "https://open.er-api.com/v6/latest/USD",
+    "time_last_update_utc": "Fri, 04 Dec 2026 00:02:32 +0000",
+    "fetched_at": "2026-12-04T17:09:32.816Z",
+    "snapshot_used_date": "2026-12-04",
+    "rates": {
+      "USD": 1,
+      "AED": 3.6725,
+      "AFN": 66.542876,
+      "ALL": 82.785236,
+      "AMD": 359.971441,
+      "ANG": 1.79,
+      "AOA": 926.858119,
+      "ARS": 1617.5855,
+      "AUD": 1.510229,
+      "AWG": 1.79,
+      "AZN": 1.700151,
+      "BAM": 1.807428,
+      "BBD": 2,
+      "BDT": 124.823133,
+      "BGN": 1.807428,
+      "BHD": 0.376,
+      "BIF": 3009.116783,
+      "BMD": 1,
+      "BND": 1.294313,
+      "BOB": 11.938125,
+      "BRL": 5.61644,
+      "BSD": 1,
+      "BTN": 93.088337,
+      "BWP": 14.548574,
+      "BYN": 3.032056,
+      "BZD": 2,
+      "CAD": 1.426579,
+      "CDF": 2299.860123,
+      "CHF": 0.851098,
+      "CLF": 0.025844,
+      "CLP": 1021.515905,
+      "CNH": 6.660305,
+      "CNY": 6.673478,
+      "COP": 3469.772467,
+      "CRC": 442.961153,
+      "CUP": 24,
+      "CVE": 101.898442,
+      "CZK": 22.491944,
+      "DJF": 177.721,
+      "DKK": 6.903529,
+      "DOP": 61.372377,
+      "DZD": 138.288656,
+      "EGP": 53.886006,
+      "ERN": 15,
+      "ETB": 161.982777,
+      "EUR": 0.924132,
+      "FJD": 2.304659,
+      "FKP": 0.770892,
+      "FOK": 6.903527,
+      "GBP": 0.770898,
+      "GEL": 2.589426,
+      "GGP": 0.770892,
+      "GHS": 11.892557,
+      "GIP": 0.770892,
+      "GMD": 74.775792,
+      "GNF": 8859.636949,
+      "GTQ": 7.652089,
+      "GYD": 209.152596,
+      "HKD": 7.833872,
+      "HNL": 26.92844,
+      "HRK": 6.962806,
+      "HTG": 131.12766,
+      "HUF": 341.257697,
+      "IDR": 18438.224926,
+      "ILS": 3.258592,
+      "IMP": 0.770892,
+      "INR": 93.087307,
+      "IQD": 1516.127004,
+      "IRR": 1872548.772532,
+      "ISK": 126.538504,
+      "JEP": 0.770892,
+      "JMD": 158.253452,
+      "JOD": 0.709,
+      "JPY": 160.740462,
+      "KES": 130.18491,
+      "KGS": 87.439354,
+      "KHR": 4081.492337,
+      "KID": 1.51023,
+      "KMF": 454.638798,
+      "KRW": 1319.701788,
+      "KWD": 0.311179,
+      "KYD": 0.833333,
+      "KZT": 457.203999,
+      "LAK": 22513.039641,
+      "LBP": 89500,
+      "LKR": 332.751466,
+      "LRD": 163.694566,
+      "LSL": 17.376225,
+      "LYD": 6.494798,
+      "MAD": 10.14982,
+      "MDL": 18.506966,
+      "MGA": 4611.228485,
+      "MKD": 56.642207,
+      "MMK": 2101.457203,
+      "MNT": 3645.331811,
+      "MOP": 8.069148,
+      "MRU": 40.889217,
+      "MUR": 46.976041,
+      "MVR": 15.437724,
+      "MWK": 1742.449078,
+      "MXN": 19.681736,
+      "MYR": 4.167902,
+      "MZN": 63.719966,
+      "NAD": 17.376225,
+      "NGN": 1366.173231,
+      "NIO": 36.824322,
+      "NOK": 9.862011,
+      "NPR": 148.941339,
+      "NZD": 1.854053,
+      "OMR": 0.384497,
+      "PAB": 1,
+      "PEN": 3.479633,
+      "PGK": 4.555222,
+      "PHP": 64.134547,
+      "PKR": 276.32362,
+      "PLN": 4.100559,
+      "PYG": 6369.764574,
+      "QAR": 3.64,
+      "RON": 4.934883,
+      "RSD": 108.692154,
+      "RUB": 82.716219,
+      "RWF": 1482.223673,
+      "SAR": 3.75,
+      "SBD": 8.059714,
+      "SCR": 13.923663,
+      "SDG": 511.556955,
+      "SEK": 10.361103,
+      "SGD": 1.294314,
+      "SHP": 0.770892,
+      "SLE": 22.985433,
+      "SLL": 22985.433097,
+      "SOS": 571.025391,
+      "SRD": 37.222327,
+      "SSP": 6082.108529,
+      "STN": 22.641018,
+      "SYP": 121.774402,
+      "SZL": 17.376225,
+      "THB": 33.839513,
+      "TJS": 9.317696,
+      "TMT": 3.500167,
+      "TND": 3.090917,
+      "TOP": 2.417123,
+      "TRY": 50.972374,
+      "TTD": 6.762256,
+      "TVD": 1.51023,
+      "TWD": 32.938641,
+      "TZS": 2679.523104,
+      "UAH": 45.322342,
+      "UGX": 4115.911829,
+      "UYU": 40.862859,
+      "UZS": 12014.908128,
+      "VES": 935.4819,
+      "VND": 26230.546575,
+      "VUV": 122.243172,
+      "WST": 2.806554,
+      "XAF": 606.185064,
+      "XCD": 2.7,
+      "XCG": 1.79,
+      "XDR": 0.748297,
+      "XOF": 606.185064,
+      "XPF": 110.277466,
+      "YER": 236.596879,
+      "ZAR": 17.373025,
+      "ZMW": 21.15759,
+      "ZWG": 2,
+      "ZWL": 2
+    },
+    "note": "Tasa real de https://open.er-api.com/v6/latest/USD (actualizada Fri, 04 Dec 2026 00:02:32 +0000); snapshot 2026-12-04; cache recién descargada. CONVERSIÓN APROXIMADA — NO se inventan tasas; el precio original + moneda es el dato oficial.",
+    "approximate": true
+  }
+}
