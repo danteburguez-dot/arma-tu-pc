@@ -264,17 +264,35 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {} };
+  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tabla' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function safeImg(u) { u = String(u || ''); return (/^https?:\/\//i.test(u) || /^data:image\//i.test(u)) ? u : ''; }
   function safeHref(u) { u = String(u || ''); return /^https?:\/\//i.test(u) ? u : '#'; }
 
+  function fxRate(cur) { var m = (DATA && DATA.meta && DATA.meta.fx && DATA.meta.fx.rates) || {}; return m[cur] != null ? m[cur] : null; }
+  function usdOf(it) { return typeof it.price_usd_approx === 'number' ? it.price_usd_approx : null; }
+  function fmtPrice(it) {
+    var c = state.currency;
+    if (c === 'original') return it.price_raw || (it.price != null && it.price > 0 ? it.price + ' ' + (it.currency || '') : 's/ precio');
+    var usd = usdOf(it); if (usd == null || usd <= 0) return 's/ precio';
+    if (c === 'usd') return 'US$ ' + usd.toFixed(2);
+    if (c === 'pyg') { var p = fxRate('PYG'); return p ? 'Gs ' + Math.round(usd * p).toLocaleString('es-PY') : 'US$ ' + usd.toFixed(2); }
+    if (c === 'brl') { var b = fxRate('BRL'); return b ? 'R$ ' + (usd * b).toFixed(2) : 'US$ ' + usd.toFixed(2); }
+    return 's/ precio';
+  }
+  function fmtAmount(usd) {
+    if (typeof usd !== 'number' || !isFinite(usd)) return '—';
+    if (state.currency === 'pyg') { var p = fxRate('PYG'); return p ? 'Gs ' + Math.round(usd * p).toLocaleString('es-PY') : 'US$ ' + usd.toFixed(2); }
+    if (state.currency === 'brl') { var b = fxRate('BRL'); return b ? 'R$ ' + (usd * b).toFixed(2) : 'US$ ' + usd.toFixed(2); }
+    return 'US$ ' + usd.toFixed(2);
+  }
+  function priceVal(it) { var u = usdOf(it); return (u != null && u > 0) ? u : 1e9; } // siempre normalizado a USD para ordenar sin mezclar monedas
   function money(it) {
-    var raw = it.price_raw || (it.price != null ? (it.price + ' ' + (it.currency || '')) : 'sin precio');
-    var usd = typeof it.price_usd_approx === 'number' ? it.price_usd_approx : null;
-    return '<div class="price"><span class="raw">' + esc(raw) + '</span>' + (usd != null ? '<br><span class="usd">≈ US$ ' + usd.toFixed(2) + ' (aprox.)</span>' : '<br><span class="usd">sin tasa real</span>') + '</div>';
+    var main = fmtPrice(it);
+    var raw = it.price_raw || '';
+    return '<div class="price"><span class="raw">' + esc(main) + '</span>' + (raw && raw !== main ? '<br><span class="usd">' + esc(raw) + '</span>' : '') + '</div>';
   }
   function tierLabel(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.label_global : l.label_category; return v || 'Sin nivel'; }
   function tierKey(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.global : l.category; return v || 'sin_nivel'; }
@@ -291,6 +309,16 @@
       else if (k !== state.tier) return false;
     }
     return true;
+  }
+
+  function sortItems(items, relevanciaFallback) {
+    var s = state.sort;
+    if (s === 'relevancia' && relevanciaFallback) return relevanciaFallback(items);
+    if (s === 'precio-asc') return items.slice().sort(function (a, b) { return priceVal(a) - priceVal(b); });
+    if (s === 'precio-desc') return items.slice().sort(function (a, b) { return priceVal(b) - priceVal(a); });
+    if (s === 'descuento') return items.slice().sort(function (a, b) { var da = (b.offer && b.offer.discount_pct) || 0, db = (a.offer && a.offer.discount_pct) || 0; return da - db || priceVal(a) - priceVal(b); });
+    if (s === 'nombre') return items.slice().sort(function (a, b) { return (a.name_full || '').localeCompare(b.name_full || '', 'es'); });
+    return items.slice().sort(function (a, b) { return priceVal(a) - priceVal(b); }); // relevancia sin búsqueda = precio asc
   }
 
   function card(it, opts) {
@@ -383,6 +411,39 @@
     root.innerHTML = html;
   }
 
+  function specsStr(it) {
+    var c = it.compat || {};
+    var parts = [];
+    if (c.socket) parts.push(c.socket);
+    if (c.ddr || c.ram_type) parts.push((c.ddr || c.ram_type).toUpperCase());
+    if (c.form_factor) parts.push(c.form_factor);
+    if (c.watts) parts.push(c.watts + 'W');
+    if (c.tdp) parts.push('TDP ' + c.tdp + 'W');
+    if (c.storage_iface) parts.push(c.storage_iface.toUpperCase());
+    if (c.gb) parts.push(c.gb + 'GB');
+    if (c.tb) parts.push(c.tb + 'TB');
+    if (c.length_mm) parts.push(c.length_mm + 'mm');
+    return parts.join(' · ') || '—';
+  }
+
+  function renderTabla(items) {
+    var html = '<div class="table-wrap"><table class="cat-table"><thead><tr><th>Categoría</th><th>Componente (nomenclatura)</th><th>Especificaciones</th><th>Precio</th><th>Proveedor</th><th></th></tr></thead><tbody>';
+    html += items.map(function (it) {
+      var url = safeHref(it.product_url);
+      var vendor = it.vendor || (it.sellers && it.sellers[0] ? it.sellers[0].seller : '—');
+      var tk = tierKey(it, 'category');
+      return '<tr class="tier-' + tk + '">' +
+        '<td><span class="badge">' + CAT_ICON[it.category] + ' ' + esc(CAT_ES[it.category]) + '</span></td>' +
+        '<td class="t-name">' + esc(it.name_full) + '</td>' +
+        '<td class="t-specs muted">' + esc(specsStr(it)) + '</td>' +
+        '<td class="t-price">' + esc(fmtPrice(it)) + (it.offer && it.offer.is_offer ? ' <span class="badge oferta">-' + esc(it.offer.discount_pct != null ? it.offer.discount_pct : '') + '%</span>' : '') + '</td>' +
+        '<td class="t-vendor">' + esc(vendor) + '</td>' +
+        '<td><a class="btn-ficha" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Ver ficha ↗</a></td>' +
+        '</tr>';
+    }).join('') + '</tbody></table></div>';
+    return html;
+  }
+
   function renderCatalogo(root) {
     var q = state.q.trim();
     var items = ITEMS.filter(passesFilters);
@@ -390,25 +451,30 @@
       items = items.map(function (it) { return { it: it, score: fuzzyScore(q, it.name_full + ' ' + it.brand + ' ' + (it.vendor || '')) }; })
         .filter(function (x) { return x.score > 0.18; }).sort(function (a, b) { return b.score - a.score; }).map(function (x) { return x.it; });
     } else {
-      items.sort(function (a, b) { return (typeof a.price_usd_approx === 'number' ? a.price_usd_approx : 1e9) - (typeof b.price_usd_approx === 'number' ? b.price_usd_approx : 1e9); });
+      items = sortItems(items);
     }
-    var byCat = {}; CAT_ORDER.forEach(function (c) { byCat[c] = []; });
-    items.forEach(function (it) { (byCat[it.category] = byCat[it.category] || []).push(it); });
     var html = '<h1>📦 Catálogo</h1><p class="muted">' + items.length + ' de ' + ITEMS.length + ' productos' + (q ? ' · búsqueda difusa con tolerancia a errores, ignora ™/®, alias' : '') + '</p>';
     if (!items.length) { root.innerHTML = html + '<div class="empty">Sin resultados. Probá con otros términos o limpiá filtros.</div>'; return; }
-    CAT_ORDER.forEach(function (c) {
-      var arr = byCat[c]; if (!arr || !arr.length) return;
-      html += '<div class="group"><h3>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + ' <span class="muted">(' + arr.length + ')</span></h3><div class="grid">' + arr.map(function (it) { return card(it); }).join('') + '</div></div>';
-    });
+    if (state.vista === 'tabla') {
+      html += renderTabla(items);
+    } else {
+      var byCat = {}; CAT_ORDER.forEach(function (c) { byCat[c] = []; });
+      items.forEach(function (it) { (byCat[it.category] = byCat[it.category] || []).push(it); });
+      CAT_ORDER.forEach(function (c) {
+        var arr = byCat[c]; if (!arr || !arr.length) return;
+        html += '<div class="group"><h3>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + ' <span class="muted">(' + arr.length + ')</span></h3><div class="grid">' + arr.map(function (it) { return card(it); }).join('') + '</div></div>';
+      });
+    }
     root.innerHTML = html;
   }
 
   function renderOfertas(root) {
     var items = ITEMS.filter(function (it) { return it.offer && it.offer.is_offer; }).filter(passesFilters);
     var q = state.q.trim(); if (q) items = items.filter(function (it) { return fuzzyScore(q, it.name_full) > 0.18; });
-    items.sort(function (a, b) { return (b.offer.discount_pct || 0) - (a.offer.discount_pct || 0); });
+    items = sortItems(items, function (arr) { return arr.slice().sort(function (a, b) { return ((b.offer && b.offer.discount_pct) || 0) - ((a.offer && a.offer.discount_pct) || 0); }); });
     var html = '<h1>🏷️ Ofertas</h1><p class="muted">' + items.length + ' productos reales con descuento detectado (precio anterior &gt; precio actual en la fuente). Nada inventado.</p>';
-    html += items.length ? '<div class="grid">' + items.map(function (it) { return card(it); }).join('') + '</div>' : '<div class="empty">Sin ofertas con el filtro actual.</div>';
+    if (!items.length) { root.innerHTML = html + '<div class="empty">Sin ofertas con el filtro actual.</div>'; return; }
+    html += state.vista === 'tabla' ? renderTabla(items) : '<div class="grid">' + items.map(function (it) { return card(it); }).join('') + '</div>';
     root.innerHTML = html;
   }
 
@@ -567,7 +633,7 @@
     var psu = selected.psu, psuW = psu ? wattsOf(psu) : null;
     if (psuW != null) compatNotes.push({ ok: psuW >= recW, txt: 'Fuente ' + psuW + 'W vs recomendado ~' + recW + 'W' }); else if (psu) compatNotes.push({ ok: null, txt: 'Watts fuente no verificados; recomendado ~' + recW + 'W' });
 
-    html += '<div class="panel budget"><b>Presupuesto</b><br><span class="total">≈ US$ ' + totalUsd.toFixed(2) + '</span> <span class="muted">(USD aprox.)</span>' +
+    html += '<div class="panel budget"><b>Presupuesto</b><br><span class="total">≈ ' + esc(fmtAmount(totalUsd)) + '</span> <span class="muted">(aprox.)</span>' +
       (hasAll ? '' : ' <span class="badge noverif">algunos sin tasa real</span>') +
       '<br><span class="muted">Precio original por moneda:</span> ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(rawByCur[c].toFixed(2)) + ' ' + esc(c); }).join(' + ') : '—') +
       '<br><span class="muted">' + chosen.length + ' piezas · PSU recomendado ~' + recW + 'W</span>' +
@@ -587,7 +653,39 @@
         }).join('') : '<span class="muted" style="font-size:11px">—</span>') + '</div></div>';
     }).join('') + '</div>' +
     '<div><div class="panel"><b>Estado de compatibilidad</b>' + (compatNotes.length ? '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Elegí piezas para ver el estado.</p>') + '<div class="note warn-note">Compatibilidad inferida del nombre/specs. “compatibilidad no verificada” = datos insuficientes; no se oculta. Verificá siempre con el vendedor. PSU recomendado ~' + recW + 'W.</div></div></div></div>';
-    root.innerHTML = html;
+    // Sugerencias automáticas: al elegir 3+ componentes, recomendar qué agregar
+    var chosenCount = chosen.length;
+    var sugHtml = '';
+    if (chosenCount >= 3) {
+      var remainingSlots = SLOTS.filter(function (s) { return !selected[s]; });
+      var profLabel = (PROFILES.filter(function (p) { return p.key === profile; })[0] || {}).label || 'actual';
+      sugHtml += '<div class="panel sug-panel"><b>💡 Sugerencias para tu PC</b><p class="muted" style="font-size:12px">Según el perfil ' + esc(profLabel) + ' y lo que ya elegiste, podés agregar (nomenclatura · precio · vendedor):</p>';
+      remainingSlots.forEach(function (slot) {
+        var recs = slotItems(slot, '').filter(function (e) { return e.compat.ok; });
+        var top = recs.slice(0, 3);
+        if (!top.length) return;
+        sugHtml += '<div class="sug-group"><h4>' + CAT_ICON[slot] + ' ' + esc(CAT_ES[slot]) + '</h4>';
+        top.forEach(function (e) {
+          var it = e.it;
+          var vendor = it.vendor || (it.sellers && it.sellers[0] ? it.sellers[0].seller : '');
+          var priceTxt = fmtPrice(it);
+          sugHtml += '<div class="sug-row">' +
+            '<button class="sug-add" data-pick="' + esc(it.id) + '" data-slot="' + slot + '" title="Agregar a ' + esc(CAT_ES[slot]) + '">➕</button>' +
+            '<span class="sug-name" title="' + esc(it.name_full) + '">' + esc(it.name_full) + '</span>' +
+            '<span class="sug-price">' + esc(priceTxt) + '</span>' +
+            '<span class="sug-vendor">' + esc(vendor || '—') + '</span>' +
+            '</div>';
+        });
+        sugHtml += '</div>';
+      });
+      if (!remainingSlots.length) sugHtml += '<div class="muted" style="font-size:12px">🎉 Ya completaste todos los slots.</div>';
+      sugHtml += '</div>';
+    } else {
+      var falta = 3 - chosenCount;
+      sugHtml = '<div class="note">💡 Elegí <b>' + falta + ' componente' + (falta !== 1 ? 's' : '') + ' más</b> para recibir sugerencias automáticas de qué podés agregar a tu PC (mínimo 3).</div>';
+    }
+
+    root.innerHTML = html + sugHtml;
   }
 
   /* ============================ ROUTER ============================ */
@@ -628,10 +726,11 @@
   }
 
   function clearFilters() {
-    state.q = ''; state.cat = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false;
+    state.q = ''; state.cat = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false; state.currency = 'usd'; state.sort = 'relevancia';
     document.getElementById('q').value = '';
     document.getElementById('f-cat').value = ''; document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-source').value = '';
     document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
+    document.getElementById('f-cur').value = 'usd'; document.getElementById('f-sort').value = 'relevancia';
     render();
   }
 
@@ -646,6 +745,9 @@
     document.getElementById('f-source').addEventListener('change', function (e) { state.source = e.target.value; render(); });
     document.getElementById('f-offer').addEventListener('change', function (e) { state.offerOnly = e.target.checked; render(); });
     document.getElementById('f-verified').addEventListener('change', function (e) { state.verifiedOnly = e.target.checked; render(); });
+    document.getElementById('f-cur').addEventListener('change', function (e) { state.currency = e.target.value; render(); });
+    document.getElementById('f-sort').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
+    document.getElementById('f-vista').addEventListener('change', function (e) { state.vista = e.target.value; render(); });
     document.getElementById('f-clear').addEventListener('click', clearFilters);
 
     // tecla "/" foco en búsqueda

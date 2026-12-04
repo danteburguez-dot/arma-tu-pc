@@ -190,3 +190,29 @@ th{color:var(--muted);font-weight:600;background:var(--surface)}
   .nav-inner{gap:10px}
   .links a{font-size:13px;padding:6px 8px}
 }
+
+/* ---------- vista tabla (catálogo / ofertas) ---------- */
+.cat-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.cat-table th,.cat-table td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cat-table th{color:var(--muted);font-weight:600;background:var(--surface);position:sticky;top:0}
+.cat-table tbody tr:hover{background:var(--card)}
+.cat-table .t-name{font-weight:600;font-size:13px;line-height:1.4;min-width:260px}
+.cat-table .t-specs{font-size:12px;white-space:nowrap}
+.cat-table .t-price{font-weight:700;white-space:nowrap}
+.cat-table .t-vendor{font-size:12px;color:var(--txt);white-space:nowrap}
+.btn-ficha{display:inline-block;font-size:12px;color:#04121a;background:var(--grad);border-radius:7px;padding:4px 10px;font-weight:700;white-space:nowrap}
+.btn-ficha:hover{filter:brightness(1.1);color:#04121a}
+.table-wrap{overflow-x:auto}
+
+/* ---------- sugerencias (Armar PC) ---------- */
+.sug-panel{margin-top:14px}
+.sug-group{margin:10px 0}
+.sug-group h4{margin:0 0 6px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
+.sug-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line);font-size:12.5px}
+.sug-row:last-child{border-bottom:0}
+.sug-name{font-weight:600;line-height:1.35}
+.sug-price{font-weight:700;white-space:nowrap}
+.sug-vendor{color:var(--muted);white-space:nowrap}
+.sug-add{background:var(--grad);color:#04121a;border:0;border-radius:7px;padding:3px 10px;font-weight:800;font-size:13px}
+.sug-add:hover{filter:brightness(1.1)}
+@media(max-width:640px){.sug-row{grid-template-columns:auto 1fr auto;}.sug-vendor{grid-column:2/-1}}
