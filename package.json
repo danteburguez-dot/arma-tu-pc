@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "jimp": "^2.3.0"
+  }
+}

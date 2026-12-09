@@ -39,6 +39,16 @@
       <input id="q" type="search" autocomplete="off" placeholder="Buscar componentes… (/) ej: ryzen 7, i5, RTX 5070, DDR5 32GB, AM5, NVMe, fuente 750W" aria-label="Búsqueda">
       <span class="kbd">/</span>
     </div>
+    <div class="imgsearch" id="imgsearch">
+      <button id="img-btn" type="button" class="img-btn">📷 Buscar por imagen</button>
+      <input id="img-file" type="file" accept="image/*" hidden>
+      <div class="imgsearch-box" id="imgsearch-box" hidden>
+        <img id="img-prev" alt="Vista previa" hidden>
+        <input id="img-comment" type="text" autocomplete="off" placeholder="Comentario opcional (marca, modelo, color…)">
+        <button id="img-go" type="button">Buscar</button>
+        <button id="img-clear" type="button" title="Quitar imagen" aria-label="Quitar imagen">✕</button>
+      </div>
+    </div>
     <div class="filters" id="filters">
       <label>Categoría <select id="f-cat"><option value="">Todas</option></select></label>
       <label>Nivel <select id="f-tier"><option value="">Todos</option><option value="barato">Barato</option><option value="intermedio">Intermedio</option><option value="caro">Caro</option><option value="sin_nivel">Sin nivel</option></select></label>
@@ -70,6 +80,7 @@
   </footer>
 
   <script src="datos.js"></script>
+  <script src="imagehash.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

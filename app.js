@@ -270,7 +270,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas' };
+  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -352,6 +352,69 @@
   }
   function offerBtn(it) {
     return '<a class="btn-ficha" href="' + esc(offersHref(it)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(offersTitle(it)) + '">' + esc(offersLabel(it)) + '</a>';
+  }
+
+  /* ---------- búsqueda por imagen (huellas visuales) ---------- */
+  var IMAGE_HASH = (typeof window !== 'undefined' && window.IMAGE_HASH) ? window.IMAGE_HASH : {};
+
+  // misma función que tools/imagehash.mjs: dHash 256-bit + color promedio
+  function hashPixels(data, w, h) {
+    var S = 16, gw = S + 1, gh = S;
+    var gray = [];
+    for (var by = 0; by < gh; by++) {
+      for (var bx = 0; bx < gw; bx++) {
+        var x0 = Math.floor(bx * w / gw), x1 = Math.max(x0 + 1, Math.floor((bx + 1) * w / gw));
+        var y0 = Math.floor(by * h / gh), y1 = Math.max(y0 + 1, Math.floor((by + 1) * h / gh));
+        var sum = 0, n = 0;
+        for (var y = y0; y < y1; y++) {
+          for (var x = x0; x < x1; x++) {
+            var i = (y * w + x) * 4;
+            sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+            n++;
+          }
+        }
+        gray.push(n ? sum / n : 0);
+      }
+    }
+    var bits = 0n, idx = 0;
+    for (var by2 = 0; by2 < gh; by2++) {
+      for (var bx2 = 0; bx2 < gw - 1; bx2++) {
+        if (gray[by2 * gw + bx2] > gray[by2 * gw + bx2 + 1]) bits |= (1n << BigInt(idx));
+        idx++;
+      }
+    }
+    var r = 0, g = 0, bl = 0, nn = 0;
+    for (var yy = 0; yy < h; yy++) {
+      for (var xx = 0; xx < w; xx++) {
+        var ii = (yy * w + xx) * 4;
+        r += data[ii]; g += data[ii + 1]; bl += data[ii + 2]; nn++;
+      }
+    }
+    return { hash: bits.toString(16).padStart(64, '0'), r: Math.round(r / nn), g: Math.round(g / nn), b: Math.round(bl / nn) };
+  }
+
+  function hamming(a, b) {
+    if (!a || !b || a.length !== b.length) return 256;
+    var d = 0;
+    for (var i = 0; i < a.length; i++) {
+      var x = parseInt(a[i], 16) ^ parseInt(b[i], 16);
+      while (x) { d += x & 1; x >>= 1; }
+    }
+    return d;
+  }
+
+  function colorDist(a, b) { return Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b); }
+
+  function imageMatches(sig) {
+    var list = [];
+    for (var id in IMAGE_HASH) {
+      var parts = String(IMAGE_HASH[id]).split(',');
+      var ih = { hash: parts[0], r: +parts[1] || 0, g: +parts[2] || 0, b: +parts[3] || 0 };
+      var d = hamming(sig.hash, ih.hash);
+      list.push({ id: id, dist: d, color: colorDist(sig, ih) });
+    }
+    list.sort(function (a, b) { return (a.dist - b.dist) || (a.color - b.color); });
+    return list;
   }
 
   function fxRate(cur) { var m = (DATA && DATA.meta && DATA.meta.fx && DATA.meta.fx.rates) || {}; return m[cur] != null ? m[cur] : null; }
@@ -554,6 +617,44 @@
   }
 
   function renderCatalogo(root) {
+    // búsqueda por imagen: prioritaria sobre el texto
+    if (state.img && state.img.sig) {
+      var rank = imageMatches(state.img.sig);
+      var comment = (state.img.comment || '').trim();
+      var seen = {};
+      var visual = rank.filter(function (r) { return r.dist <= 24; }).map(function (r) { return BYID[r.id]; }).filter(Boolean);
+      var visualTop = visual.slice(0, 40);
+      var htmlImg = '<h1>📷 Búsqueda por imagen</h1>';
+      htmlImg += '<div class="imgsearch-banner">' + (state.img.preview ? '<img class="thumb" src="' + esc(state.img.preview) + '" alt="imagen buscada">' : '') +
+        '<div><b>' + visual.length + ' coincidencia' + (visual.length !== 1 ? 's' : '') + ' visual' + (visual.length !== 1 ? 'es' : '') + '</b>' +
+        (comment ? ' con comentario “' + esc(comment) + '”' : '') +
+        '<br><span class="muted">Las más parecidas a la imagen; ordenadas por similitud visual.</span></div>' +
+        '<button class="link" data-clear-img>Quitar imagen</button></div>';
+      var final = [];
+      if (comment) {
+        var withComment = visualTop.filter(function (it) { return fuzzyScore(comment, it.name_full + ' ' + it.brand + ' ' + (it.vendor || '')) > 0.18; });
+        var textOnly = ITEMS.filter(function (it) { return fuzzyScore(comment, it.name_full + ' ' + it.brand) > 0.18; });
+        withComment.forEach(function (it) { seen[it.id] = 1; final.push(it); });
+        visualTop.forEach(function (it) { if (!seen[it.id]) { seen[it.id] = 1; final.push(it); } });
+        textOnly.forEach(function (it) { if (!seen[it.id]) { seen[it.id] = 1; final.push(it); } });
+      } else {
+        final = visualTop;
+      }
+      if (!final.length) { root.innerHTML = htmlImg + '<div class="empty">No encontré componentes parecidos a esa imagen. Probá con otra foto o agregá un comentario (marca, modelo).</div>'; return; }
+      if (state.vista === 'tabla') {
+        root.innerHTML = htmlImg + renderTabla(final);
+      } else {
+        var byC = {}; final.forEach(function (it) { (byC[it.category] = byC[it.category] || []).push(it); });
+        var body = '';
+        CAT_ORDER.forEach(function (c) {
+          var arr = byC[c]; if (!arr || !arr.length) return;
+          body += '<div class="group"><h3>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + ' <span class="muted">(' + arr.length + ')</span></h3><div class="grid">' + arr.map(function (it) { return card(it); }).join('') + '</div></div>';
+        });
+        root.innerHTML = htmlImg + body;
+      }
+      return;
+    }
+
     var q = state.q.trim();
     var items = ITEMS.filter(passesFilters);
     if (q) {
@@ -811,7 +912,7 @@
   /* ============================ ROUTER ============================ */
   var ROUTES = { inicio: 1, armar: 1, catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1, guia: 1, fuentes: 1, contacto: 1 };
   function viewFromHash() { var h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES[h] ? h : 'inicio'; }
-  function go(v) { if (!ROUTES[v]) v = 'inicio'; location.hash = '#/' + v; }
+  function go(v) { if (!ROUTES[v]) v = 'inicio'; var target = '#/' + v; if (location.hash === target) { render(); } else { location.hash = target; } }
 
   function render() {
     state.view = viewFromHash();
@@ -884,6 +985,52 @@
     document.getElementById('f-vista').addEventListener('change', function (e) { state.vista = e.target.value; render(); });
     document.getElementById('f-clear').addEventListener('click', clearFilters);
 
+    // ---- búsqueda por imagen ----
+    function resetImgUI() {
+      var box = document.getElementById('imgsearch-box'); if (box) box.hidden = true;
+      var prev = document.getElementById('img-prev'); if (prev) { prev.hidden = true; prev.removeAttribute('src'); }
+      var file = document.getElementById('img-file'); if (file) file.value = '';
+    }
+    function clearImg() { state.img = null; resetImgUI(); render(); }
+    document.getElementById('img-btn').addEventListener('click', function () { document.getElementById('img-file').click(); });
+    document.getElementById('img-file').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var dataUrl = reader.result;
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var w = img.naturalWidth, h = img.naturalHeight;
+            var c = document.createElement('canvas'); c.width = w; c.height = h;
+            var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+            var d = ctx.getImageData(0, 0, w, h).data;
+            var sig = hashPixels(d, w, h);
+            state.img = { sig: sig, preview: dataUrl, comment: '' };
+            var prev = document.getElementById('img-prev'); prev.src = dataUrl; prev.hidden = false;
+            var box = document.getElementById('imgsearch-box'); box.hidden = false;
+            document.getElementById('img-comment').value = '';
+            go('catalogo');
+          } catch (err) {
+            clearImg();
+            alert('No pude leer esa imagen. Probá con una foto JPG o PNG.');
+          }
+        };
+        img.onerror = function () { clearImg(); alert('No pude cargar esa imagen.'); };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+    function runImgSearch() {
+      if (!state.img) return;
+      state.img.comment = document.getElementById('img-comment').value;
+      go('catalogo');
+    }
+    document.getElementById('img-go').addEventListener('click', runImgSearch);
+    document.getElementById('img-clear').addEventListener('click', clearImg);
+    document.getElementById('img-comment').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runImgSearch(); } });
+
     // tecla "/" foco en búsqueda
     document.addEventListener('keydown', function (e) {
       if (e.key === '/' && !/input|textarea/i.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); if (document.getElementById('searchbar').style.display === 'none') go('catalogo'); setTimeout(function () { q.focus(); }, 30); }
@@ -899,6 +1046,7 @@
       if ((t = e.target.closest('[data-cat]'))) { state.q = ''; state.cat = t.getAttribute('data-cat'); clearOtherFiltersKeepCat(); return; }
       if ((t = e.target.closest('[data-eg]'))) { state.q = t.getAttribute('data-eg'); state.cat = t.getAttribute('data-egcat') || ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false; go('catalogo'); return; }
       if ((t = e.target.closest('#hero-go'))) { state.q = (document.getElementById('hero-q') || {}).value || ''; state.cat = ''; go('catalogo'); return; }
+      if ((t = e.target.closest('[data-clear-img]'))) { state.img = null; document.getElementById('imgsearch-box').hidden = true; document.getElementById('img-prev').hidden = true; document.getElementById('img-prev').removeAttribute('src'); render(); return; }
     });
     document.getElementById('view').addEventListener('input', function (e) {
       var inp = e.target.closest('[data-slotq]'); if (inp) { var slot = inp.getAttribute('data-slotq'); state.slotQ[slot] = inp.value; render(); var again = document.querySelector('[data-slotq="' + slot + '"]'); if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }

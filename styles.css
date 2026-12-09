@@ -219,7 +219,19 @@ th{color:var(--muted);font-weight:600;background:var(--surface)}
 .sug-add{background:var(--grad);color:#04121a;border:0;border-radius:7px;padding:3px 10px;font-weight:800;font-size:13px}
 .sug-add:hover{filter:brightness(1.1)}
 
-/* ---------- miniaturas de componentes ---------- */
+/* ---------- búsqueda por imagen ---------- */
+.imgsearch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.img-btn{background:#0b1220;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.img-btn:hover{border-color:var(--acc)}
+.imgsearch-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.imgsearch-box img{width:40px;height:40px;object-fit:cover;border-radius:6px;background:#000}
+.imgsearch-box input[type=text]{flex:1;min-width:180px;background:#0b1220;border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:6px 9px;font-size:12.5px;outline:none}
+.imgsearch-box button{border:0;border-radius:7px;padding:6px 12px;font-weight:700;font-size:12.5px;cursor:pointer}
+#img-go{background:var(--grad);color:#04121a}
+#img-clear{background:#2a2f3a;color:#fff;padding:6px 10px}
+.imgsearch-banner{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.imgsearch-banner .thumb{width:52px;height:52px;object-fit:cover}
+.imgsearch-banner .link{margin-left:auto;color:var(--acc);font-weight:600;cursor:pointer;background:none;border:0;font-size:13px}
 .thumb{width:42px;height:42px;object-fit:contain;background:#0b1220;border-radius:7px;flex:0 0 auto}
 .thumb.sm{width:34px;height:34px;border-radius:6px}
 .thumb.ph{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
