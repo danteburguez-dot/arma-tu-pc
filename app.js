@@ -818,6 +818,8 @@
     var elCur = document.getElementById('f-cur'); if (elCur && elCur.value !== state.currency) elCur.value = state.currency;
     var elSort = document.getElementById('f-sort'); if (elSort && elSort.value !== state.sort) elSort.value = state.sort;
     var elVista = document.getElementById('f-vista'); if (elVista && elVista.value !== state.vista) elVista.value = state.vista;
+    // reflejar la búsqueda activa en la caja de búsqueda (p. ej. buscada desde Inicio)
+    var elQ = document.getElementById('q'); if (elQ && elQ.value !== state.q) elQ.value = state.q;
     window.scrollTo(0, 0);
 
     if (state.view === 'inicio') renderInicio(root);
