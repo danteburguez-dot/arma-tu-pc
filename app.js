@@ -99,8 +99,14 @@
     var best = 0;
     for (var c = 0; c < candidates.length; c++) {
       var toks = candidates[c].split(' ').filter(Boolean); if (!toks.length) continue;
-      var score = 0, matched = 0;
-      for (var i = 0; i < toks.length; i++) { var m = tokenMatch(toks[i], t); score += m; if (m > 0) matched++; }
+      var score = 0, matched = 0, hardFail = false;
+      for (var i = 0; i < toks.length; i++) {
+        var m = tokenMatch(toks[i], t);
+        // tokens con números (32gb, 5070, 750w, am5…) son obligatorios: si no están, descartar
+        if (m === 0 && /\d/.test(toks[i])) { hardFail = true; break; }
+        score += m; if (m > 0) matched++;
+      }
+      if (hardFail) continue;
       var frac = matched / toks.length;
       var s = (score / toks.length) * (0.5 + 0.5 * frac);
       if (t.indexOf(candidates[c]) !== -1) s += 0.5;
@@ -475,7 +481,7 @@
     html += '<h1>Armá tu <span class="grad">PC</span> sin errores de compatibilidad</h1>';
     html += '<p class="hero-sub">Buscá cualquier componente —GPU, CPU, RAM, placa madre y más— con búsqueda inteligente, compará precios por nivel, mirá las ofertas y armá tu PC con piezas compatibles.</p>';
     html += '<div class="hero-search"><span class="search-ico">🔍</span><input id="hero-q" type="search" autocomplete="off" placeholder="Probá: Ryzen 7 · RTX 5070 · DDR5 32GB · AM5 · fuente 750W…" aria-label="Búsqueda principal"><button id="hero-go" type="button">Buscar</button></div>';
-    html += '<div class="hero-examples">' + ['Ryzen 7', 'RTX 5070', 'DDR5 32GB', 'AM5', 'NVMe 1TB', 'fuente 750W'].map(function (e) { return '<button class="chip" data-eg="' + esc(e) + '">' + esc(e) + '</button>'; }).join('') + '</div>';
+    html += '<div class="hero-examples">' + [['Ryzen 7', 'cpu'], ['RTX 5070', 'gpu'], ['DDR5 32GB', 'ram'], ['AM5', 'mother'], ['NVMe 1TB', 'storage'], ['fuente 750W', 'psu']].map(function (e) { return '<button class="chip" data-eg="' + esc(e[0]) + '" data-egcat="' + e[1] + '">' + esc(e[0]) + '</button>'; }).join('') + '</div>';
     html += '</div></section>';
 
     html += '<section class="stats">';
@@ -820,6 +826,13 @@
     var elVista = document.getElementById('f-vista'); if (elVista && elVista.value !== state.vista) elVista.value = state.vista;
     // reflejar la búsqueda activa en la caja de búsqueda (p. ej. buscada desde Inicio)
     var elQ = document.getElementById('q'); if (elQ && elQ.value !== state.q) elQ.value = state.q;
+    // reflejar filtros elegidos desde Inicio (chips) o desde el inicio
+    var elCat = document.getElementById('f-cat'); if (elCat && elCat.value !== state.cat) elCat.value = state.cat;
+    var elTier = document.getElementById('f-tier'); if (elTier && elTier.value !== state.tier) elTier.value = state.tier;
+    var elVend = document.getElementById('f-vendor'); if (elVend && elVend.value !== state.vendor) elVend.value = state.vendor;
+    var elSrc = document.getElementById('f-source'); if (elSrc && elSrc.value !== state.source) elSrc.value = state.source;
+    var elOff = document.getElementById('f-offer'); if (elOff && elOff.checked !== state.offerOnly) elOff.checked = state.offerOnly;
+    var elVer = document.getElementById('f-verified'); if (elVer && elVer.checked !== state.verifiedOnly) elVer.checked = state.verifiedOnly;
     window.scrollTo(0, 0);
 
     if (state.view === 'inicio') renderInicio(root);
@@ -884,7 +897,7 @@
       if ((t = e.target.closest('[data-pick]'))) { var slot = t.getAttribute('data-slot'); var id = t.getAttribute('data-pick'); state.selected[slot] = BYID[id]; render(); return; }
       if ((t = e.target.closest('[data-clear-slot]'))) { delete state.selected[t.getAttribute('data-clear-slot')]; render(); return; }
       if ((t = e.target.closest('[data-cat]'))) { state.q = ''; state.cat = t.getAttribute('data-cat'); clearOtherFiltersKeepCat(); return; }
-      if ((t = e.target.closest('[data-eg]'))) { state.q = t.getAttribute('data-eg'); state.cat = ''; go('catalogo'); return; }
+      if ((t = e.target.closest('[data-eg]'))) { state.q = t.getAttribute('data-eg'); state.cat = t.getAttribute('data-egcat') || ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false; go('catalogo'); return; }
       if ((t = e.target.closest('#hero-go'))) { state.q = (document.getElementById('hero-q') || {}).value || ''; state.cat = ''; go('catalogo'); return; }
     });
     document.getElementById('view').addEventListener('input', function (e) {
