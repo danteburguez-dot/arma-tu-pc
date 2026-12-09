@@ -264,7 +264,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tabla' };
+  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tabla' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -385,6 +385,11 @@
     if (state.cat && it.category !== state.cat) return false;
     if (state.vendor && (it.vendor || '') !== state.vendor && !(it.sellers || []).some(function (s) { return s.seller === state.vendor; })) return false;
     if (state.source && it.source !== state.source) return false;
+    if (state.offers) {
+      var n = it.offers_count != null ? it.offers_count : (it.sellers || []).length;
+      if (state.offers === '3-10') { if (n < 3 || n > 10) return false; }
+      else if (state.offers === 'multi') { if (n < 2) return false; }
+    }
     if (state.offerOnly && !(it.offer && it.offer.is_offer)) return false;
     if (state.verifiedOnly && it.compat_status === 'no_verificada') return false;
     if (state.tier) {
@@ -839,9 +844,9 @@
   }
 
   function clearFilters() {
-    state.q = ''; state.cat = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false; state.currency = 'usd'; state.sort = 'relevancia';
+    state.q = ''; state.cat = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false; state.currency = 'usd'; state.sort = 'relevancia';
     document.getElementById('q').value = '';
-    document.getElementById('f-cat').value = ''; document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-source').value = '';
+    document.getElementById('f-cat').value = ''; document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-offers').value = ''; document.getElementById('f-source').value = '';
     document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
     document.getElementById('f-cur').value = 'usd'; document.getElementById('f-sort').value = 'relevancia';
     render();
@@ -855,6 +860,7 @@
     document.getElementById('f-cat').addEventListener('change', function (e) { state.cat = e.target.value; render(); });
     document.getElementById('f-tier').addEventListener('change', function (e) { state.tier = e.target.value; render(); });
     document.getElementById('f-vendor').addEventListener('change', function (e) { state.vendor = e.target.value; render(); });
+    document.getElementById('f-offers').addEventListener('change', function (e) { state.offers = e.target.value; render(); });
     document.getElementById('f-source').addEventListener('change', function (e) { state.source = e.target.value; render(); });
     document.getElementById('f-offer').addEventListener('change', function (e) { state.offerOnly = e.target.checked; render(); });
     document.getElementById('f-verified').addEventListener('change', function (e) { state.verifiedOnly = e.target.checked; render(); });
@@ -890,9 +896,9 @@
   }
 
   function clearOtherFiltersKeepCat() {
-    state.q = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false;
+    state.q = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false;
     document.getElementById('q').value = '';
-    document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-source').value = '';
+    document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-offers').value = ''; document.getElementById('f-source').value = '';
     document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
     go('catalogo');
   }
