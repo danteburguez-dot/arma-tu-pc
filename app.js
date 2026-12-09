@@ -270,7 +270,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tabla' };
+  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
