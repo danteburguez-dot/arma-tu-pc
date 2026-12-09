@@ -1,17 +1,18 @@
-# Arma tu PC · Catálogo de componentes · Vinader Computación
+# Arma tu PC · Catálogo de componentes y dispositivos · Vinader Computación
 
-App **estática**, **sin build**, **sin CDN**. UI en **español**. Centrada en **Vinader Computación** como vendedor principal.
+App **estática**, **sin build**, **sin CDN**. UI en **español**. Centrada en **Vinader Computación** como vendedor principal. Catálogo de **más de 4.000 productos reales** (componentes de PC + dispositivos y periféricos) de 4 fuentes.
 Sitio de **página única con navegación por secciones** (hash routing): Inicio · Armar PC · Catálogo · Ofertas · Vendedores · Gamas · Guía · Contacto.
 Funciona abriendo `index.html` directamente (`file://`) **o** servida por GitHub Pages / cualquier servidor estático.
 
 ## Archivos
 
 ```
-index.html      App shell (carga datos.js + app.js)
-app.js          Lógica: búsqueda difusa, filtros, compatibilidad, perfiles, vistas
+index.html      App shell (carga imagehash.js + app.js; datos.js solo como fallback para file://)
+app.js          Lógica: búsqueda difusa, búsqueda por imagen, filtros, compatibilidad, perfiles, vistas
 styles.css      Estilos
 datos.json      Dataset real (snapshot) — ver meta
 datos.js        Fallback generado `window.DATOS = {...}` para file:// (NO editar a mano)
+imagehash.js    Huellas visuales (dHash 256-bit + color) para buscar por imagen
 SECURITY.md     Controles de seguridad aplicados y reporte de vulnerabilidades
 tools/scrape.mjs        Scraper re-ejecutable (Node, sin dependencias)
 tools/raw/              Snapshots crudos cacheados (re-ejecución offline)
@@ -38,23 +39,24 @@ Precio **original + moneda** siempre conservados (`price_raw`, `price`, `currenc
 | # | Fuente | URL | Notas |
 |---|--------|-----|-------|
 | 1 | ComprasParaguai | https://www.comprasparaguai.com.br/ | Comparador; Informática; US$ + R$; lista vendedores cuando hay ofertas; categorías PC-part; paginación `?page=N`. |
-| 2 | Nissei | https://nissei.com/py/ | Magento 2 **GraphQL** `/py/graphql`; "Componentes de PC" (id=316); PYG (+USD toggle en el sitio); **Promociones** (`regular_price>final_price`); vendedor **Nissei**. |
-| 3 | Vinader Computación (sitio) | https://vinadercomputacion.com/ | **No es WordPress/WooCommerce**: SPA **React/Vite**; JSON público **`/productos.json`**; `/wp-json/*` devuelve la SPA; vendedor Vinader Computación; PYG. |
+| 2 | Nissei | https://nissei.com/py/ | Magento 2 **GraphQL** `/py/graphql`; componentes de PC **y dispositivos** (monitores, notebooks, periféricos, redes, impresoras, audio, TVs, consolas, UPS…); PYG (+USD toggle en el sitio); **Promociones** (`regular_price>final_price`); vendedor **Nissei**. |
+| 3 | Vinader Computación (sitio) | https://vinadercomputacion.com/ | **No es WordPress/WooCommerce**: SPA **React/Vite**; JSON público **`/productos.json`** (1.669 productos reales); `/wp-json/*` devuelve la SPA; vendedor Vinader Computación; PYG. Aporta componentes y dispositivos (notebooks, monitores, periféricos, redes, impresoras, UPS, TVs, tablets, celulares). |
 | 4 | Vinader Computación (SPA Render) | https://vinader-computacion.onrender.com/#/ | SPA con **hash router**; catálogo local **`datos.js`** (`PRODUCTOS`); `#/catalogo`, `#/producto/:id`; vendedor Vinader Computación; **Gs (PYG)**. |
 
 ### Lo que NO se pudo acceder (honestidad)
 
 Ver `datos.json → meta.sources[*].status` y `tools/scrape-report.json`. Notas conocidas:
 
-- **Fuente 3** es alcanzable y su JSON público se obtiene (1669 productos reales), pero **no tiene categorías de componentes PC** (sus categorías son CELULARES, NOTEBOOK, MONITOR, IMPRESORA, UPS, PERIFERICOS, REDES, TONER, TINTAS, TABLETS, TELEVISORES, COMPUTADORA…); **0 productos PC-part** de esta fuente en el dataset. No es WP/WooCommerce; `/wp-json/wc/v3` y `/wp-json/wc/store/v1` no exponen JSON (devuelven la SPA). Sin ofertas activas (`oferta=false`, `precioAnterior=null`).
-- **Fuente 1**: productos sin ofertas activas ⇒ `sellers=[]`, `vendor=null`. No se inventan vendedores. Cuando hay ofertas, se extraen vendedores reales (`advertiser`) del `#container-ofertas`/`#compare`. Paginación `CP_MAX_PAGES` (default 3); se reportan páginas totales del sitio.
+- **Fuente 3** es alcanzable y su JSON público se obtiene (**1.669 productos reales**). Aporta **1.193 dispositivos/componentes** (NOTEBOOK, MONITOR, PERIFERICOS, REDES, IMPRESORA, UPS, TELEVISORES, TABLETS, CELULARES, COMPUTADORA); se excluyen solo TONER/TINTAS (consumibles). No es WP/WooCommerce; `/wp-json/wc/v3` y `/wp-json/wc/store/v1` no exponen JSON (devuelven la SPA). Sin ofertas activas (`oferta=false`, `precioAnterior=null`).
+- **Fuente 1**: productos sin ofertas activas ⇒ `sellers=[]`, `vendor=null`. No se inventan vendedores. Cuando hay ofertas, se extraen vendedores reales (`advertiser`) del `#container-ofertas`/`#compare`. Presupuesto de páginas por categoría en `CP_CATEGORIES`; se reportan páginas totales del sitio. Se descartan fichas con 1–2 vendedores (regla de negocio).
+- **Accesorios obvios** (fundas, cables, soportes, trípodes, figuras coleccionables…) se excluyen del catálogo de dispositivos para no mezclarlos con el dispositivo en sí.
 - **Tipo de cambio**: **nunca inventado**. Tasa real de **open.er-api.com** (base USD; `https://open.er-api.com/v6/latest/USD`); cache local; si no hay red ni cache, `price_usd_approx=null`. Conversión **aproximada**; el dato oficial es precio original + moneda. `price_usd_approx` NO es precio de la fuente.
 
 ## Campos por item (`datos.json → items[]`)
 
-`id, name_full, name_normalized, category, category_es, brand, gama{line,tier,tier_inferred,note}, vendor, seller, sellers[], source, source_name, source_url, product_url, image_url, price_raw, price, currency, price_usd_approx, price_usd_note, price_alt, availability, stock, offer{is_offer,old_price,old_currency,discount_pct,savings,badge,until}, compat{socket,ram_type,ddr,gb,tb,watts,tdp,length_mm,form_factor,storage_iface,sata,nvme,sata_nvme_raw}, compat_status, is_notebook_ram, sku, extra_text, specs, subcat, price_level{category,global,label_category,label_global,comparison_currency,insufficient}`.
+`id, name_full, category, brand, gama{line,tier}, vendor, sellers[], source, source_name, product_url, image_url, price_raw, price, currency, price_usd_approx, offer{is_offer,old_price,old_currency,discount_pct,savings,badge,until}|null, compat{…}, compat_status, is_notebook_ram, price_level{c,g}`.
 
-**Categoría (PC-part):** `cpu, mother, gpu, ram, storage, case, cooler, psu, thermal_paste, other`. Nomenclatura oficial completa preservada en `name_full`; copia normalizada para búsqueda en `name_normalized`.
+**Categorías:** componentes `cpu, mother, gpu, ram, storage, case, cooler, psu, thermal_paste`; dispositivos `monitor, peripheral, notebook, desktop, audio, printer, network, tablet, tv, console, camera, projector, ups, phone`; `other`. Nomenclatura oficial completa preservada en `name_full`. `sellers[]` guarda solo nombres únicos (la web no usa precios por vendedor). `price_level.c/g` = nivel Barato/Intermedio/Caro por categoría/global.
 
 **Gama** = línea de producto + **tier inferido** `entry/mid/high` (`tier_inferred:true`). **compat_status** = `inferida|parcial|no_verificada`. **"compatibilidad no verificada"** cuando faltan datos; no se oculta.
 
@@ -77,6 +79,10 @@ Agrupa por tipo. Al elegir piezas, los slots restantes muestran **solo piezas co
 **Instantánea**, **difusa** (substring + subsecuencia + tolerancia a errores/typos en palabras largas, `Levenshtein`), **ignora ™/®**, sin acentos, **resultados agrupados** por categoría. Tecla **`/`** enfoca. **Alias:** `r7`→ryzen 7, `r5`, `r9`, `i5`→core i5, `i7`, `i9`, `DDR5`, `DDR4`, `RTX`, `RX`, `NVMe`, `M.2`, `SATA`, `AM4`, `AM5`, `LGA1700`, `LGA1851`, `80 Plus`, … **Filtros:** nivel, categoría, vendedor, **solo ofertas**, fuente.
 
 > Precisión: los **números se matchean por coincidencia exacta** (evita falsos positivos tipo `5070` vs `7600X`) y la tolerancia a typos aplica **solo a palabras largas** (evita que `rtx` confunda `atx`). Por eso `rtx 5070` devuelve solo GPUs RTX y `5800x3d` devuelve solo ese CPU.
+
+### Búsqueda por imagen
+
+En la barra de búsqueda se puede **subir una foto** del producto. La huella visual (`dHash` 256-bit + color promedio, precalculada en `imagehash.js`) se compara contra las imágenes reales del catálogo y se ordenan las más parecidas. El **comentario opcional** refina con búsqueda de texto y suma coincidencias. Funciona mejor con la misma foto o ángulos casi idénticos; no usa ningún modelo de visión externo.
 
 ## Secciones (páginas)
 

@@ -1,5 +1,5 @@
 {
-  "total_count": 76,
+  "total_count": 73,
   "items": [
     {
       "name": "Soporte para Monitor Individual Next Level Racing NLR-R010 34&quot;",
@@ -77,6 +77,31 @@
       }
     },
     {
+      "name": "Gabinete Gamer Satellite Case ATX Mid Tower (K880) - Negro",
+      "sku": "141705",
+      "url_key": "gabinete-gamer-satellite-k880-6-cooler-rgb-e-atx-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gabinete_gamer_satellite_k880_6_cooler_rgb_e_atx_negro_141705_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 671000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 671000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Gabinete Gamer Satellite Case ATX Mid Tower (K51) - Negro",
       "sku": "141651",
       "url_key": "gabinete-gamer-satellite-k51-8-cooler-rgb-e-atx-negro",
@@ -112,7 +137,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 715000,
+            "value": 796000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -120,8 +145,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 81000,
-            "percent_off": 10.18
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -172,31 +197,6 @@
           "discount": {
             "amount_off": 0,
             "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Gabinete Gamer Gamdias NESO P1 E-ATX Full Tower - Blanco",
-      "sku": "139585",
-      "url_key": "gabinete-gamer-gamdias-neso-p1-full-tower-blanco",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gabinete_gamer_gamdias_neso_p1_full_tower_blanco_139585_0008_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1111000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1587000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 476000,
-            "percent_off": 29.99
           }
         }
       }
@@ -302,31 +302,6 @@
       }
     },
     {
-      "name": "Gabinete Gamer Cougar FV270 RGB E-ATX Mid Tower Panorámico - Negro",
-      "sku": "127661",
-      "url_key": "gabinete-cougar-fv270-rgb-4-fan-plataforma-black",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gabinete_cougar_fv270_rgb_plataforma_negro_127661_0001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 2016000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 2016000.01,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Gabinete Gamer Cougar FV270 RGB E-ATX Mid Tower Panorámico - Blanco",
       "sku": "127660",
       "url_key": "gabinete-cougar-fv270-rgb-4-fan-plataforma-white",
@@ -362,7 +337,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1100000,
+            "value": 1690000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -370,8 +345,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 590000,
-            "percent_off": 34.91
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -387,7 +362,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 666000.01,
+            "value": 1105000.01,
             "currency": "PYG"
           },
           "regular_price": {
@@ -395,8 +370,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 439000,
-            "percent_off": 39.73
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -412,7 +387,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 455000,
+            "value": 902000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -420,8 +395,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 447000,
-            "percent_off": 49.56
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -512,7 +487,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 199000,
+            "value": 322000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -520,8 +495,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 123000,
-            "percent_off": 38.2
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -587,7 +562,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 239000,
+            "value": 396000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -595,8 +570,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 157000,
-            "percent_off": 39.65
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -667,6 +642,31 @@
           },
           "regular_price": {
             "value": 233000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Gabinete Gamer Satellite 1101K RGB - Negro",
+      "sku": "100655",
+      "url_key": "gabinete-gamer-satellite-1101k-rgb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gabinete_gamer_satellite_1101k_rgb_negro_100655_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 355000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 355000,
             "currency": "PYG"
           },
           "discount": {
@@ -902,31 +902,6 @@
       }
     },
     {
-      "name": "Gabinete Gamer be quiet! LIGHT BASE 500 ATX Mid Tower - Negro (BGW83)",
-      "sku": "161006",
-      "url_key": "gabinete-gamer-be-quiet-light-base-500-atx-mid-tower-negro-bgw83",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/9/i9s6hGu74xC0Aq1Fe27ywY25tQ6KBuqK82m.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 974999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 974999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Gabinete Gamer be quiet! Light Base 500 LX ATX Mid Tower - Negro (BGW85)",
       "sku": "161007",
       "url_key": "gabinete-gamer-be-quiet-light-base-500-lx-atx-mid-tower-negro-bgw85",
@@ -937,7 +912,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 905000,
+            "value": 1252000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -945,8 +920,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 347000.01,
-            "percent_off": 27.72
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1012,7 +987,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 864999.99,
+            "value": 1332000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1020,8 +995,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 467000.01,
-            "percent_off": 35.06
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1062,11 +1037,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 349999.65,
+            "value": 346999.95,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 349999.65,
+            "value": 346999.95,
             "currency": "PYG"
           },
           "discount": {
@@ -1087,11 +1062,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 339999.66,
+            "value": 338000.11,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 339999.66,
+            "value": 338000.11,
             "currency": "PYG"
           },
           "discount": {
@@ -1112,11 +1087,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 339999.66,
+            "value": 338000.11,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 339999.66,
+            "value": 338000.11,
             "currency": "PYG"
           },
           "discount": {
@@ -1137,11 +1112,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 425000.32,
+            "value": 421999.88,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 425000.32,
+            "value": 421999.88,
             "currency": "PYG"
           },
           "discount": {
@@ -1162,11 +1137,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 425000.32,
+            "value": 421999.88,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 425000.32,
+            "value": 421999.88,
             "currency": "PYG"
           },
           "discount": {
@@ -1187,7 +1162,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 279000.01,
+            "value": 434000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1195,8 +1170,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 154999.99,
-            "percent_off": 35.71
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1312,7 +1287,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 775000,
+            "value": 1297000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1320,8 +1295,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 522000.01,
-            "percent_off": 40.25
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1452,31 +1427,6 @@
       }
     },
     {
-      "name": "Soporte para Monitor Kolke KVS-784 17&quot; a 32&quot; Articulado - Negro",
-      "sku": "155152",
-      "url_key": "soporte-para-monitor-kolke-kvs-784-17-a-32-articulado-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/z/kzHrn2kBPr2JSENhYDMIaqZEmTVcSdFYPXv.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 251000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 251000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Gabinete ASUS ProArt PA401 Wood Edition ATX Mid Tower - Negro",
       "sku": "154254",
       "url_key": "gabinete-asus-proart-pa401-wood-edition-negro",
@@ -1537,7 +1487,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 539000,
+            "value": 832000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1545,8 +1495,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 293000,
-            "percent_off": 35.22
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1567,31 +1517,6 @@
           },
           "regular_price": {
             "value": 769000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Gabinete Gamer Lian Li LANCOOL 217 E-ATX Mid Tower - Blanco",
-      "sku": "151342",
-      "url_key": "gabinete-gamer-lian-li-lancool-217-inf-3-coolers-mid-tower-blanco",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/9/u9tXtXHfUPV0DqfecROGEa2WKrzNvnNjzLy.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1118000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1118000,
             "currency": "PYG"
           },
           "discount": {
@@ -1737,7 +1662,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1100000,
+            "value": 1690000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1745,8 +1670,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 590000,
-            "percent_off": 34.91
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1802,31 +1727,6 @@
       }
     },
     {
-      "name": "Gabinete Gigabyte C102 GLASS ICE Micro-ATX Mid Tower (GB-C102GI) - Blanco",
-      "sku": "166318",
-      "url_key": "gabinete-gigabyte-c102-glass-ice-micro-atx-mid-tower-gb-c102gi-blanco",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gabinete-gigabyte-c102-glass-ice-micro-atx-mid-tower-gb-c102gi-blanco_001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 345000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 345000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Gabinete Gamer Gigabyte C201 PANORAMIC ICE Micro-ATX Mid Tower (GB-C201PI) - Blanco",
       "sku": "166319",
       "url_key": "gabinete-gamer-gigabyte-c201-panoramic-ice-micro-atx-mid-tower-gb-c201pi-blanco",
@@ -1837,7 +1737,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 429000,
+            "value": 572000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1845,8 +1745,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 143000,
-            "percent_off": 25
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1883,6 +1783,31 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gabinete-gamer-corsair-frame-4000d-lcd-rs-argb-premium-atx-mid-tower-panoramico-cc-9011327-ww-blanco_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2861000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2861000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Gabinete Corsair FRAME 4000D LCD RS ARGB (CC-9011326-WW) - Negro",
+      "sku": "156268",
+      "url_key": "gabinete-corsair-frame-4000d-lcd-rs-argb-cc-9011326-ww-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gabinete-corsair-frame-4000d-lcd-rs-argb-cc-9011326-ww-negro_001.jpg"
       },
       "price_range": {
         "minimum_price": {

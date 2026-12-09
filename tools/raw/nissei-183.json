@@ -1,5 +1,5 @@
 {
-  "total_count": 97,
+  "total_count": 94,
   "items": [
     {
       "name": "Placa de Video PNY Nvidia RTX A6000 48 GB GDDR6 ECC VCNRTXA6000 (900-5G133-1700-000)",
@@ -712,7 +712,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 3766000,
+            "value": 4715000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -720,8 +720,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 949000.01,
-            "percent_off": 20.13
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -742,6 +742,31 @@
           },
           "regular_price": {
             "value": 1990000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Placa de Video PowerColor Radeon RX 9070 GRE Reaper 12 GB GDDR6 (RX9070GRE 12G-A)",
+      "sku": "164724",
+      "url_key": "placa-de-video-powercolor-radeon-rx-9070-gre-reaper-12-gb-gddr6-rx9070gre-12g-a",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-de-video-powercolor-radeon-rx-9070-gre-reaper-12-gb-gddr6-rx9070gre-12g-a_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5500000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5500000,
             "currency": "PYG"
           },
           "discount": {
@@ -787,7 +812,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1826000,
+            "value": 2150000.01,
             "currency": "PYG"
           },
           "regular_price": {
@@ -795,8 +820,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 324000.01,
-            "percent_off": 15.07
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1202,31 +1227,6 @@
       }
     },
     {
-      "name": "Placa de Video MSI GeForce RTX 5060 Ti Ventus 2X OC Black Plus 16 GB GDDR7 (912-V535-088)",
-      "sku": "150714",
-      "url_key": "placa-de-video-msi-geforce-rtx-5060-ti-ventus-2x-oc-black-plus-16-gb-gddr7-912-v535-088",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/g/vga_16gb_msi_rtx5060ti_ventus_2x_oc_black_plus_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 7100000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 7100000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Placa de Video Asrock Radeon RX 9070 XT Challenger 16 GB GDDR6",
       "sku": "146818",
       "url_key": "placa-de-video-asrock-radeon-rx9070-xt-challenger-16gb-gddr6-256bit-2970mhz-3fan",
@@ -1242,31 +1242,6 @@
           },
           "regular_price": {
             "value": 8395000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Placa de Video Asrock Radeon RX 9060 XT Steel Legend OC Edition 16 GB GDDR6",
-      "sku": "146106",
-      "url_key": "placa-de-video-asrock-radeon-rx-9060-xt-steel-legend-oc-16gb-gddr6",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asrock_radeon_rx_9060_xt_steel_legend_oc_edition_16_gb_gddr6_146106_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 5350000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 5350000.01,
             "currency": "PYG"
           },
           "discount": {
@@ -1312,7 +1287,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 10656000,
+            "value": 11946000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1320,8 +1295,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 2573000,
-            "percent_off": 19.45
+            "amount_off": 1283000,
+            "percent_off": 9.7
           }
         }
       }
@@ -1437,7 +1412,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 4526000.01,
+            "value": 5392000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1445,8 +1420,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 1149999.99,
-            "percent_off": 20.26
+            "amount_off": 284000,
+            "percent_off": 5
           }
         }
       }
@@ -1552,31 +1527,6 @@
       }
     },
     {
-      "name": "Placa de Video Gigabyte GeForce RTX 5060 Gaming OC Edition 8 GB GDDR7 (GV-N5060GAMING OC-8GD)",
-      "sku": "141273",
-      "url_key": "tarjeta-de-video-gigabyte-rtx5060-gaming-oc-8gb-gddr7-2497mhz-3fan-gv-n5060gaming-oc-8gd-3gta-br-py",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_gigabyte_geforce_rtx_5060_gaming_oc_edition_8_gb_gddr7_gv_n5060gaming_oc_8gd_141273_0005_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 3251000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 4997000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 1745999.99,
-            "percent_off": 34.94
-          }
-        }
-      }
-    },
-    {
       "name": "Placa de Video Gigabyte GeForce RTX 5060 Eagle OC Edition 8 GB GDDR7 (GV-N5060EAGLE OC-8GD)",
       "sku": "141271",
       "url_key": "placa-de-video-gigabyte-rtx5060-eagle-oc-8gb-gddr7-2497mhz-2fan-gv-n5060eagle-oc-8gd-3gta-br-py",
@@ -1587,7 +1537,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 3436000.01,
+            "value": 4492000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1595,8 +1545,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 1164000,
-            "percent_off": 25.3
+            "amount_off": 108000.01,
+            "percent_off": 2.35
           }
         }
       }
@@ -1637,7 +1587,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 2666000,
+            "value": 3150000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1645,8 +1595,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 484000,
-            "percent_off": 15.37
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1837,7 +1787,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 13625000,
+            "value": 13154000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1845,8 +1795,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 0,
-            "percent_off": 0
+            "amount_off": 471000,
+            "percent_off": 3.46
           }
         }
       }
@@ -1897,31 +1847,6 @@
           "discount": {
             "amount_off": 284999.99,
             "percent_off": 2.17
-          }
-        }
-      }
-    },
-    {
-      "name": "Placa de Video Asus Radeon RX 9070 XT Prime OC Edition 16 GB GDDR7 (90YV0L71-M0NA00)",
-      "sku": "137888",
-      "url_key": "vga-asus-radeon-rx9070-xt-prime-oc-edition-16gb-gddr6-3030mhz-3fan-90yv0l71-m0na00",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asus_radeon_rx_9070_xt_prime_oc_edition_16_gb_gddr7_90yv0l71_m0na00_137888_0003.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 8550000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 8550000.01,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
           }
         }
       }
@@ -2012,7 +1937,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 5400000,
+            "value": 6157000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -2020,8 +1945,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 950000,
-            "percent_off": 14.96
+            "amount_off": 192999.99,
+            "percent_off": 3.04
           }
         }
       }
@@ -2162,7 +2087,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 15001000,
+            "value": 16080000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -2170,8 +2095,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 2653000,
-            "percent_off": 15.03
+            "amount_off": 1574000,
+            "percent_off": 8.92
           }
         }
       }
@@ -2187,11 +2112,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 17207000,
+            "value": 17653000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 17207000,
+            "value": 17653000,
             "currency": "PYG"
           },
           "discount": {

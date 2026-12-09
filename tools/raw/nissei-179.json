@@ -1,5 +1,5 @@
 {
-  "total_count": 96,
+  "total_count": 93,
   "items": [
     {
       "name": "Placa Madre Gigabyte X870 Aorus Stealth ICE AM5 DDR5 ATX",
@@ -212,7 +212,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 2346000,
+            "value": 2941000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -220,8 +220,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 595000,
-            "percent_off": 20.23
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -312,7 +312,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 965000,
+            "value": 1207000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -320,8 +320,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 242000,
-            "percent_off": 20.05
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -612,7 +612,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1846000,
+            "value": 2213000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -620,8 +620,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 612999.99,
-            "percent_off": 24.93
+            "amount_off": 246000,
+            "percent_off": 10
           }
         }
       }
@@ -702,31 +702,6 @@
       }
     },
     {
-      "name": "Placa Madre MSI B850 Gaming Plus AM5 DDR5 ATX Wi-Fi",
-      "sku": "134421",
-      "url_key": "placa-madre-msi-b850-gaming-plus-wi-fi-am5-ddr5",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_msi_b850_gaming_plus_wi_fi_am5_ddr5_134421_0002.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1501999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1501999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Placa Madre ASRock B850M PRO RS AM5 DDR5 Micro ATX Wi-Fi",
       "sku": "134407",
       "url_key": "mb-asrock-am5-b850m-pro-rs-wifi-hdmi-dp-usb3-2-m-2-ddr5-matx",
@@ -787,7 +762,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 2411000,
+            "value": 2776000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -795,8 +770,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 673000,
-            "percent_off": 21.82
+            "amount_off": 308000,
+            "percent_off": 9.99
           }
         }
       }
@@ -812,7 +787,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 2370999.99,
+            "value": 2485000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -820,8 +795,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 114000.01,
-            "percent_off": 4.59
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -887,7 +862,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 2645999.99,
+            "value": 3178000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -895,8 +870,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 867000,
-            "percent_off": 24.68
+            "amount_off": 335000,
+            "percent_off": 9.54
           }
         }
       }
@@ -987,7 +962,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1476000,
+            "value": 1666000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -995,8 +970,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 375000,
-            "percent_off": 20.26
+            "amount_off": 185000,
+            "percent_off": 9.99
           }
         }
       }
@@ -1302,31 +1277,6 @@
       }
     },
     {
-      "name": "Placa Madre Gigabyte B550M K AM4 DDR4 Micro ATX",
-      "sku": "112364",
-      "url_key": "placa-madre-gigabyte-b550m-k-am4-ddr4-micro-atx",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_b550m_k_am4_ddr4_micro_atx_112364_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 606000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 689000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 83000.01,
-            "percent_off": 12.05
-          }
-        }
-      }
-    },
-    {
       "name": "Placa Madre MSI MPG B550 Gaming Plus AM4 DDR4",
       "sku": "106408",
       "url_key": "placa-m-e-msi-mpg-b550-gaming-plus-am4-ddr4",
@@ -1437,7 +1387,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1065000,
+            "value": 1332000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1445,8 +1395,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 267000,
-            "percent_off": 20.05
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1662,7 +1612,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1256000,
+            "value": 1474000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1670,8 +1620,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 218000,
-            "percent_off": 14.79
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1942,31 +1892,6 @@
           },
           "regular_price": {
             "value": 760000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Placa Madre Gigabyte X870M AORUS ELITE WIFI7 ICE AM5 DDR5 Micro ATX",
-      "sku": "168047",
-      "url_key": "placa-madre-gigabyte-x870m-aorus-elite-wifi7-ice-am5-ddr5-micro-atx",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa-madre-gigabyte-x870m-aorus-elite-wifi7-ice-am5-ddr5-micro-atx_001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 2038000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 2038000,
             "currency": "PYG"
           },
           "discount": {

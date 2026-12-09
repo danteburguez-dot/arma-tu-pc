@@ -1,0 +1,730 @@
+{
+  "total_count": 29,
+  "items": [
+    {
+      "name": "Nobreak UPS APC SRV1KI-E 1000VA 900W - Negro",
+      "sku": "164897",
+      "url_key": "nobreak-ups-apc-srv1ki-e-1000va-900w-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/E/iEoYYtF5iq5aPo6Wt80af3nlsZGJfhc15WK.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3531000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3531000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC Easy UPS BVG700I-MSN 700 VA 360 W 230v - Negro",
+      "sku": "162480",
+      "url_key": "ups-apc-easy-ups-bvg700i-msn-700-va-360-w-230v-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/x/x/xxHcrc7Dr2fEH2f0Ve8j8KkZumVpZy5ySc0.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 510000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 510000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC BVG1600I-MSN 1600 VA 900 W 220v - Negro",
+      "sku": "161024",
+      "url_key": "ups-apc-bvg1600i-msn-1600-va-900-w-230v-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/y/mymBcAkqnaLDKgaU8guvpvqeKp90YN.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Estabilizador de Voltaje Siera SVR",
+      "sku": "PC-160288",
+      "url_key": "estabilizador-de-voltaje-siera-svr",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/g/tgpZIISXUMeyIgUBc81q4GaGJtoy49DvAiE.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 269000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 269000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Estabilizador de Voltaje Siera SVR1000 1000 VA",
+      "sku": "160249",
+      "url_key": "estabilizador-de-voltaje-siera-svr1000-1000-va",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/b/nbFI23QAcCyalftb3T3eN7mdgP5DhgXLSiE.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 269000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 269000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Estabilizador de Voltaje Siera SVR5000 5000 VA",
+      "sku": "160288",
+      "url_key": "estabilizador-de-voltaje-siera-svr5000-5000-va",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/K/Y/KYg2CKsXnnwo51Td7IHgoxkvffJOG3L2zyN.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC Easy SRV1KRI-E 1000 VA 900 W 230v - Negro + Kit Rail",
+      "sku": "159741",
+      "url_key": "ups-apc-easy-srv1kri-e-1000-va-900-w-230v-kit-rail",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/c/scqzohaiCk9XmzaMfi6RbBI3oiIAqTs9rxy.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3397000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4022000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 625000,
+            "percent_off": 15.54
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC Easy SRV3KRI-E 3000 VA 2700 W 230v - Negro + Kit Rail",
+      "sku": "159750",
+      "url_key": "ups-apc-easy-srv3kri-e-3000-va-2700-w-230v-kit-rail",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/d/fdnmkCjaeg5scN7FLZPwrDpiMBa3cavJhUw.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 7598000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 7598000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC BVG2200I-MSN 2200 VA 1200 W 220v - Black",
+      "sku": "159265",
+      "url_key": "ups-apc-bvg2200i-msn-2200-va-1200-w-220v-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/4/9/490psheJAbpksaGT904scvJ2QxbaHv8v6zN.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1296000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1296000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Regulador Automático de Voltaje Forza 6000VA/3000 W 3 NEMA Universal",
+      "sku": "158194",
+      "url_key": "regulador-automatico-de-voltaje-forza-6000va-3000-w-3-nema-universal",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_12_-_2026-05-25t155708.003.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 769000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 769000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Soporte Generico G-TELES-UPS Acero Laminado en Frío SPCC - Plata",
+      "sku": "ELE-118274",
+      "url_key": "gu-generico-universal-g-teles-ups-acero-laminado-en-frio-spcc-plata-ele-118274",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/u/guias-telescopicas-generico-universal-g-teles-ups-acero-laminado-en-frio-spcc-plata_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 272000.03,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 272000.03,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Canalización Accesorios Argo SNMP-CARD Protocolo SNMP - Verde",
+      "sku": "ELE-128613",
+      "url_key": "tarjeta-argo-net-snmp-card-verde-ele-128613",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/a/tarjeta-argo-net-snmp-card-protocolo-snmp-verde_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 793999.8,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 793999.8,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS Argo 1000 VA / 900 W - Negro",
+      "sku": "ELE-123334",
+      "url_key": "argo-argo-net-arn-1k-online-1000-va-900-w-negro-ele-123334",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sistema-de-alimentacion-ininterrumpida-argo-net-arn-1k-online-1000-va-900-w-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1674999.81,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1674999.81,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS Argo ARGO-2K-ON 2000 VA 1800 W - Negro",
+      "sku": "ELE-123335",
+      "url_key": "argo-argo-net-argo-2k-on-negro-ele-123335",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sistema-de-energia-ininterrumpida-argo-net-argo-2k-on-2000-va-1800-w-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2751000.37,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2751000.37,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS Monofásica Argo ARGO-3K-ON 3000 VA 2700 W - Negro",
+      "sku": "ELE-123336",
+      "url_key": "argo-argo-net-argo-3k-on-negro-ele-123336",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/p/ups-monofasica-argo-net-argo-3k-on-3000-va-onda-senoidal-pura-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3469000.1,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3469000.1,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Mini UPS APC CP12036LI 36 W 12v para Routers - Blanco/Negro",
+      "sku": "155305",
+      "url_key": "nobreak-ups-apc-ds-ups2000-36-w-12v-blanco-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/2/b2i4dJztjiDc5pdzmo4AbXLlf4L7uQGdEr2.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 630000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 630000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC Easy SRV6KI 6000 VA 230v - Negro",
+      "sku": "152928",
+      "url_key": "nobreak-ups-apc-easy-srv6ki-6000-va-230v-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/y/pyEcp6ghyp2YW9KFEwlF1b78ULrnTGXfJqP.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 15464000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 15464000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Filtro de Energía Kalop + 4 Tomadas - Blanco",
+      "sku": "LM-KA2931",
+      "url_key": "filtro-de-energia-kalop-4-tomadas-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/i/filtro_de_energia_kalop_4_tomadas_blanco_LM-KA2931_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 77000.22,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 77000.22,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Filtro de Energía 3 Schuko + 6 Tomadas - Blanco 3 metros",
+      "sku": "LM-CO711004",
+      "url_key": "filtro-de-energia-3-schuko-6-tomadas-blanco-3-metros",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/i/filtro_de_energia_3_schuko_6_tomadas_blanco_3_metros_LM-CO711004_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 111000.04,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 111000.04,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS Infosec X1 700 VA NEMA HV 360 W - 220v",
+      "sku": "105332",
+      "url_key": "ups-infosec-x1-700-nema-hv-360w-220v",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/p/ups_infosec_x1_700va_nema_hv_350w_220v_105332_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 206000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 233000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 27000,
+            "percent_off": 11.59
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC SRV3KI-E 3000 VA 2700 W 220v",
+      "sku": "140326",
+      "url_key": "nobreak-ups-apc-srv3ki-3000va-on-line-220v-para-datacenters-empresas-proteccion-total",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/o/nobreak_ups_apc_srv3ki_3000va_220v_140326_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6347000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6347000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC Easy On-Line RM SRV2KRI 2000 VA 1600 W 220v",
+      "sku": "140139",
+      "url_key": "ups-apc-easy-on-line-rm-srv2kri-2000va-1600w-lcd-220v",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/o/nobreak_ups_apc_easy_on_line_rm_srv2kri_2000_va_1600_220v_140139_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4066000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4067000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1000,
+            "percent_off": 0.02
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit De Riel de Unidad UPS APC Easy 700 mm para SRV1KRI-E/SRV2KRI-E/SRV3KRI-E",
+      "sku": "140004",
+      "url_key": "rail-apc-easy-kit-srvrk1-700mm",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_de_riel_de_unidad_ups_apc_easy_700_mm_140004_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 90000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 188000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 98000,
+            "percent_off": 52.13
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS Infosec E7 One 3000 RT NEMA HV On-Line 3000 VA Monofásica 220v - Negro",
+      "sku": "105358",
+      "url_key": "ups-infosec-e7-one-3000-rt-nema-hv-on-line-3000va-monofasico-220v-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/p/ups_infosec_e7_one_3000_rt_nema_hv_on_line_3000va_monofasico_220v_negro_105358_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4112000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5274000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1161999.99,
+            "percent_off": 22.03
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS Infosec E4 LCD PRO 1000 NEMA HV On-Line 1000 VA Monofásica 220v - Negro",
+      "sku": "105351",
+      "url_key": "ups-infosec-e7-one-1000-rt-nema-hv-on-line-1000va-monofasico-220v-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/p/ups_infosec_e4_lcd_pro_1000_nema_hv_on_line_1000va_monofasico_220v_negro_105351_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2235000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2762000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 527000,
+            "percent_off": 19.08
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APS Power Vista 1200 720 W 220v - Negro",
+      "sku": "70967",
+      "url_key": "ups-aps-power-vista-1200-720-w-220v-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/p/ups_aps_power_vista_1200_720_w_220v_negro_70967_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 662000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 680000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 18000,
+            "percent_off": 2.65
+          }
+        }
+      }
+    },
+    {
+      "name": "Filtro de Energía Satellite A-R05 1.5M",
+      "sku": "40286",
+      "url_key": "filtro-de-energia-satellite-a-r05",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/4/0/40286-1_3.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 68000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS APC BR1500GI USB 10 Salidas 1.5 kVA 865 W 220v - Negro",
+      "sku": "147050",
+      "url_key": "ups-nobreak-apc-br1500gi-usb-10-salidas-1-5kva-865-w-220v-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/u/p/ups_nobreak_apc_br1500gi_usb_10_salidas_1_5kva_865_w_220v_negro_147050_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3308000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4067000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 759000,
+            "percent_off": 18.66
+          }
+        }
+      }
+    },
+    {
+      "name": "UPS Siera 650 VA Interactiva 220v - Negro",
+      "sku": "149257",
+      "url_key": "nobreak-ups-siera-650va-interactiva-220v-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/o/nobreak_ups_siera_650va_interactiva_220v_negro_149257_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 340000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 340000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

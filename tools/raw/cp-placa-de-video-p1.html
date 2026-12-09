@@ -182,17 +182,19 @@
 
 
 	
-		<!-- Google tag (gtag.js) -->
 		
-			<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
-			<script>
-				window.dataLayer = window.dataLayer || [];
-				function gtag(){dataLayer.push(arguments);}
-				gtag('js', new Date());
+<!-- Google tag (gtag.js) -->
 
-				gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false });
-			</script>
-		
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false, 'traffic_type': 'site' });
+	</script>
+
+
 
 		<!-- Clarity -->
 		<script type="text/javascript">
@@ -1132,7 +1134,7 @@
                                 US$ 1.040,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 6.000,80
+                                R$ 6.011,20
                             </div>
                         </div>
                     </div>
@@ -2417,7 +2419,7 @@
                                 US$ 209,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 1.205,93
+                                R$ 1.208,02
                             </div>
                         </div>
                     </div>
@@ -2946,7 +2948,7 @@
                                 US$ 810,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 4.673,70
+                                R$ 4.681,80
                             </div>
                         </div>
                     </div>
@@ -3424,13 +3426,13 @@
                 <div class="btn-toggle-calculator btn-toggle-calculator-js">
                     <span class="cotacao-pill hidden-xs">
                         <span class="cotacao-label">Dólar hoje:</span>
-                        <strong>R$ 5,77</strong>
-                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 1.41%</span>
+                        <strong>R$ 5,78</strong>
+                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 0.52%</span>
                         <i class="icon icon-arrow-down cotacao-chevron"></i>
                     </span>
                     <span class="cotacao-pill visible-xs-inline">
                         <strong>US$</strong>
-                        R$ 5,77
+                        R$ 5,78
                     </span>
                 </div>
                 <div class="dolar-calculadora">
@@ -3528,19 +3530,19 @@
                                 <div class="valor-cambio-flags flex">
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_brasil.png" alt="Real Brasil" width="20">
-                                        <span class="cotacao-real">R$ 5,77</span>
+                                        <span class="cotacao-real">R$ 5,78</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_paraguai.png" alt="Guarani Paraguay" width="20">
-                                        <span class="cotacao-guarani">G$ 6.250,00</span>
+                                        <span class="cotacao-guarani">G$ 6.240,00</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_argentina.png" alt="Peso Argentina" width="20">
-                                        <span class="cotacao-peso" data-cotacao="1760.0">ARS 1.760</span>
+                                        <span class="cotacao-peso" data-cotacao="1740.0">ARS 1.740</span>
                                     </div>
                                 </div>
                                 <p class="atualizacao-cotacao text-left">
-                                    <small>Atualizado em: 04 de Dezembro de 2026 às 12:45</small>
+                                    <small>Atualizado em: 09 de Dezembro de 2026 às 10:45</small>
                                 </p>
                             </div>
                         </div>
@@ -4021,6 +4023,16 @@
                                 </label>
                             </li>
                         
+                            <li onclick="removeFiltro('/placa-de-video/?loja=roma-shopping')">
+                                <input type="checkbox" onclick="removeFiltro('/placa-de-video/?loja=roma-shopping')"
+                                       id="filtro-Roma Shopping"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Roma Shopping"
+                                       class="label-after-checkbox label-span-value">
+                                    Roma Shopping
+                                </label>
+                            </li>
+                        
                             <li onclick="removeFiltro('/placa-de-video/?loja=avanza')">
                                 <input type="checkbox" onclick="removeFiltro('/placa-de-video/?loja=avanza')"
                                        id="filtro-Avanza"
@@ -4041,16 +4053,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/placa-de-video/?loja=tecnotienda')">
-                                <input type="checkbox" onclick="removeFiltro('/placa-de-video/?loja=tecnotienda')"
-                                       id="filtro-TecnoTienda"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-TecnoTienda"
-                                       class="label-after-checkbox label-span-value">
-                                    TecnoTienda
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/placa-de-video/?loja=prime-shop')">
                                 <input type="checkbox" onclick="removeFiltro('/placa-de-video/?loja=prime-shop')"
                                        id="filtro-Prime Shop"
@@ -4058,6 +4060,16 @@
                                 <label for="filtro-Prime Shop"
                                        class="label-after-checkbox label-span-value">
                                     Prime Shop
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/placa-de-video/?loja=tecnotienda')">
+                                <input type="checkbox" onclick="removeFiltro('/placa-de-video/?loja=tecnotienda')"
+                                       id="filtro-TecnoTienda"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-TecnoTienda"
+                                       class="label-after-checkbox label-span-value">
+                                    TecnoTienda
                                 </label>
                             </li>
                         
@@ -4109,16 +4121,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/placa-de-video--star/')">
-                                <input type="checkbox" onclick="removeFiltro('/placa-de-video--star/')"
-                                       id="filtro-Star"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Star"
-                                       class="label-after-checkbox label-span-value">
-                                    Star
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/placa-de-video--zotac/')">
                                 <input type="checkbox" onclick="removeFiltro('/placa-de-video--zotac/')"
                                        id="filtro-Zotac"
@@ -4126,6 +4128,16 @@
                                 <label for="filtro-Zotac"
                                        class="label-after-checkbox label-span-value">
                                     Zotac
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/placa-de-video--star/')">
+                                <input type="checkbox" onclick="removeFiltro('/placa-de-video--star/')"
+                                       id="filtro-Star"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Star"
+                                       class="label-after-checkbox label-span-value">
+                                    Star
                                 </label>
                             </li>
                         
@@ -4189,16 +4201,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/placa-de-video--xfx/')">
-                                <input type="checkbox" onclick="removeFiltro('/placa-de-video--xfx/')"
-                                       id="filtro-XFX"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-XFX"
-                                       class="label-after-checkbox label-span-value">
-                                    XFX
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/placa-de-video--powercolor/')">
                                 <input type="checkbox" onclick="removeFiltro('/placa-de-video--powercolor/')"
                                        id="filtro-PowerColor"
@@ -4206,6 +4208,16 @@
                                 <label for="filtro-PowerColor"
                                        class="label-after-checkbox label-span-value">
                                     PowerColor
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/placa-de-video--xfx/')">
+                                <input type="checkbox" onclick="removeFiltro('/placa-de-video--xfx/')"
+                                       id="filtro-XFX"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-XFX"
+                                       class="label-after-checkbox label-span-value">
+                                    XFX
                                 </label>
                             </li>
                         
@@ -4269,6 +4281,16 @@
                                 </label>
                             </li>
                         
+                            <li onclick="removeFiltro('/placa-de-video--la-perla/')">
+                                <input type="checkbox" onclick="removeFiltro('/placa-de-video--la-perla/')"
+                                       id="filtro-La Perla"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-La Perla"
+                                       class="label-after-checkbox label-span-value">
+                                    La Perla
+                                </label>
+                            </li>
+                        
                             <li onclick="removeFiltro('/placa-de-video--galax/')">
                                 <input type="checkbox" onclick="removeFiltro('/placa-de-video--galax/')"
                                        id="filtro-Galax"
@@ -4324,8 +4346,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/placa-de-video/?precomax=549&precomin=300">
-                                                De $300 a $549</a>&nbsp;<span class="quantidade-filtros">(72)</span>
+                                            <a href="/placa-de-video/?precomax=539&precomin=300">
+                                                De $300 a $539</a>&nbsp;<span class="quantidade-filtros">(61)</span>
                                         </li>
                                         
                                     
@@ -4335,8 +4357,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/placa-de-video/?precomax=729&precomin=550">
-                                                De $550 a $729</a>&nbsp;<span class="quantidade-filtros">(61)</span>
+                                            <a href="/placa-de-video/?precomax=729&precomin=540">
+                                                De $540 a $729</a>&nbsp;<span class="quantidade-filtros">(65)</span>
                                         </li>
                                         
                                     
@@ -4346,8 +4368,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/placa-de-video/?precomax=1479&precomin=730">
-                                                De $730 a $1479</a>&nbsp;<span class="quantidade-filtros">(66)</span>
+                                            <a href="/placa-de-video/?precomax=1419&precomin=730">
+                                                De $730 a $1419</a>&nbsp;<span class="quantidade-filtros">(63)</span>
                                         </li>
                                         
                                     
@@ -4357,8 +4379,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/placa-de-video/?precomin=1480">
-                                                $1480 ou mais</a>&nbsp;<span class="quantidade-filtros">(65)</span>
+                                            <a href="/placa-de-video/?precomin=1420">
+                                                $1420 ou mais</a>&nbsp;<span class="quantidade-filtros">(67)</span>
                                         </li>
                                         
                                     
@@ -4400,7 +4422,7 @@
 
                                 1GB
                                 <span class="quantidade-filtros">
-                                    (27)
+                                    (28)
                                 </span>
                             </li>
                         
@@ -4422,7 +4444,7 @@
 
                                 4GB
                                 <span class="quantidade-filtros">
-                                    (40)
+                                    (39)
                                 </span>
                             </li>
                         
@@ -4444,7 +4466,7 @@
 
                                 8GB
                                 <span class="quantidade-filtros">
-                                    (105)
+                                    (93)
                                 </span>
                             </li>
                         
@@ -4466,7 +4488,7 @@
 
                                 16GB
                                 <span class="quantidade-filtros">
-                                    (95)
+                                    (88)
                                 </span>
                             </li>
                         
@@ -4489,17 +4511,6 @@
                                 10GB
                                 <span class="quantidade-filtros">
                                     (4)
-                                </span>
-                            </li>
-                        
-                            <li onclick="removeFiltro('/placa-de-video/?filtro18=7923')">
-                                <input type="checkbox" onclick="removeFiltro('/placa-de-video/?filtro18=7923')"
-                                   id="filtro-20GB"
-                                   class="checkbox-before-label" >
-
-                                20GB
-                                <span class="quantidade-filtros">
-                                    (1)
                                 </span>
                             </li>
                         
@@ -4535,7 +4546,7 @@
 
                                 PCI-Express
                                 <span class="quantidade-filtros">
-                                    (238)
+                                    (233)
                                 </span>
                             </li>
                         
@@ -4560,7 +4571,7 @@
 
                                 DDR3
                                 <span class="quantidade-filtros">
-                                    (50)
+                                    (51)
                                 </span>
                             </li>
                         
@@ -4593,7 +4604,7 @@
 
                                 GDDR5
                                 <span class="quantidade-filtros">
-                                    (25)
+                                    (24)
                                 </span>
                             </li>
                         
@@ -4626,7 +4637,7 @@
 
                                 GDDR6
                                 <span class="quantidade-filtros">
-                                    (126)
+                                    (114)
                                 </span>
                             </li>
                         
@@ -4648,7 +4659,7 @@
 
                                 GDDR7
                                 <span class="quantidade-filtros">
-                                    (133)
+                                    (129)
                                 </span>
                             </li>
                         
@@ -4673,7 +4684,7 @@
 
                                 ATI / AMD
                                 <span class="quantidade-filtros">
-                                    (14)
+                                    (13)
                                 </span>
                             </li>
                         
@@ -4684,7 +4695,7 @@
 
                                 Nvidia
                                 <span class="quantidade-filtros">
-                                    (247)
+                                    (240)
                                 </span>
                             </li>
                         
@@ -4706,7 +4717,7 @@
 
                                 Radeon
                                 <span class="quantidade-filtros">
-                                    (52)
+                                    (51)
                                 </span>
                             </li>
                         
@@ -4753,7 +4764,7 @@
             
                 
                     <h1 class="content-title">Placa de Video</h1>
-                    <span class="content-span">(396 Resultados)</span>
+                    <span class="content-span">(377 Resultados)</span>
                 
             
         </div>
@@ -4996,7 +5007,7 @@
                                                     US$&nbsp;149,89<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 864,87<br/>
+                                                    R$ 866,36<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5006,7 +5017,7 @@
                                         
                                             <a href="/placa-de-video-keepdata-dragonfly-radeon-rx580-8gb-gddr5-pci-express_59213/">
                                                 <button type="button" class="btn btn-blue">
-                                                    17 OFERTAS
+                                                    18 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -5071,7 +5082,7 @@
                                                     US$&nbsp;101,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 582,77<br/>
+                                                    R$ 583,78<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5146,7 +5157,7 @@
                                                     US$&nbsp;528,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 3.046,56<br/>
+                                                    R$ 3.051,84<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5221,7 +5232,7 @@
                                                     US$&nbsp;72,70<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 419,48<br/>
+                                                    R$ 420,21<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5232,6 +5243,609 @@
                                             <a href="/placa-de-video-keepdata-geforce-gtx750-4gb-ddr5-pci-express_48888/">
                                                 <button type="button" class="btn btn-blue">
                                                     8 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050-4gb-gddr5-pci-express_68218/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_biostar_extreme_gaming_geforce_gtx1050_4gb_gddr5_pci_express_199215_44ba91e0-f33f-4cce-ba08-786b71ce8deb.avif" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo Biostar Extreme Gaming GeForce GTX1050 4GB GDDR5 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050-4gb-gddr5-pci-express_68218/">
+                                            
+                                                Placa de Vídeo Biostar Extreme Gaming GeForce GTX1050 4GB GDDR5 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;135,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 780,30<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050-4gb-gddr5-pci-express_68218/">
+                                                <button type="button" class="btn btn-blue">
+                                                    8 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-asus-dual-radeon-rx-9060-xt-8gb-gddr6-pci-express_69193/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_asus_dual_radeon_rx_9060_xt_8gb_gddr6_pci_express_200926_ad10e40e-4881-455a-89f0-4acb80e1d9e6.avif" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo Asus Dual Radeon RX 9060 XT 8GB GDDR6 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-asus-dual-radeon-rx-9060-xt-8gb-gddr6-pci-express_69193/">
+                                            
+                                                Placa de Vídeo Asus Dual Radeon RX 9060 XT 8GB GDDR6 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             A Asus Dual Radeon RX 9060 XT marca o ponto de entrada da AMD na nova g...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;460,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 2.658,80<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-asus-dual-radeon-rx-9060-xt-8gb-gddr6-pci-express_69193/">
+                                                <button type="button" class="btn btn-blue">
+                                                    8 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-asus-dual-geforce-rtx5060-oc-advanced-8gb-gddr7-pci-express_71545/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_asus_dual_geforce_rtx5060_oc_advanced_8gb_gddr7_pci_express_205045_617c6d96-e599-4596-8293-79796cde4e0a.avif" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo Asus Dual GeForce RTX5060 OC Advanced 8GB GDDR7 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-asus-dual-geforce-rtx5060-oc-advanced-8gb-gddr7-pci-express_71545/">
+                                            
+                                                Placa de Vídeo Asus Dual GeForce RTX5060 OC Advanced 8GB GDDR7 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;529,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 3.057,62<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-asus-dual-geforce-rtx5060-oc-advanced-8gb-gddr7-pci-express_71545/">
+                                                <button type="button" class="btn btn-blue">
+                                                    8 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-powercolor-reaper-radeon-rx-9060-xt-8gb-gddr6-pci-express_71550/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_powercolor_reaper_radeon_rx_9060_xt_8gb_gddr6_pci_express_205057_34fcf67e-7c24-4df4-a371-a05df20d2cae.avif" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo PowerColor Reaper Radeon RX 9060 XT 8GB GDDR6 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-powercolor-reaper-radeon-rx-9060-xt-8gb-gddr6-pci-express_71550/">
+                                            
+                                                Placa de Vídeo PowerColor Reaper Radeon RX 9060 XT 8GB GDDR6 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;423,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 2.444,94<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-powercolor-reaper-radeon-rx-9060-xt-8gb-gddr6-pci-express_71550/">
+                                                <button type="button" class="btn btn-blue">
+                                                    8 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                        <!--Mobile-->
+                        
+                        <!--Mobile-->
+
+                        <!--Decktop-->
+                        
+                            
+                                
+
+
+                            
+                            <div id="ads-block-3"></div>
+                            
+                            <div class="banner-container banner-reserva" data-slot="ads-block-3" data-formato="728x90" hidden></div>
+                        
+                        <!--Decktop-->
+
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-msi-geforce-rtx3060-ventus-2x-oc-12gb-gddr6-pci-express_37222/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_msi_geforce_rtx3060_ventus_2x_oc_12gb_gddr6_pci_express_139262_200x200.jpg" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo MSI GeForce RTX3060 Ventus 2X OC 12GB GDDR6 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-msi-geforce-rtx3060-ventus-2x-oc-12gb-gddr6-pci-express_37222/">
+                                            
+                                                Placa de Vídeo MSI GeForce RTX3060 Ventus 2X OC 12GB GDDR6 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;465,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 2.687,70<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-msi-geforce-rtx3060-ventus-2x-oc-12gb-gddr6-pci-express_37222/">
+                                                <button type="button" class="btn btn-blue">
+                                                    7 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-palit-geforce-rtx3050-stormx-6gb-gddr6-pci-express_55575/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_palit_geforce_rtx3050_stormx_6gb_gddr6_pci_express_178586_200x200.jpg" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo Palit GeForce RTX3050 StormX 6GB GDDR6 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-palit-geforce-rtx3050-stormx-6gb-gddr6-pci-express_55575/">
+                                            
+                                                Placa de Vídeo Palit GeForce RTX3050 StormX 6GB GDDR6 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Otimize seu espaço sem sacrificar o desempenho usando a GeForce RTX 305...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;243,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 1.404,54<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-palit-geforce-rtx3050-stormx-6gb-gddr6-pci-express_55575/">
+                                                <button type="button" class="btn btn-blue">
+                                                    7 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-gigabyte-geforce-rtx5070ti-eagle-oc-sff-16gb-gddr7-pci-express_60659/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_gigabyte_geforce_rtx5070ti_eagle_oc_sff_16gb_gddr7_pci_express_187594_a7e035b4-f4ef-4f0c-b53e-11c80ef1376f.webp" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo Gigabyte GeForce RTX5070TI Eagle OC SFF 16GB GDDR7 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-gigabyte-geforce-rtx5070ti-eagle-oc-sff-16gb-gddr7-pci-express_60659/">
+                                            
+                                                Placa de Vídeo Gigabyte GeForce RTX5070TI Eagle OC SFF 16GB GDDR7 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             O sistema de resfriamento WINDFORCE oferece desempenho térmico excepcio...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;1.443,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 8.340,54<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-gigabyte-geforce-rtx5070ti-eagle-oc-sff-16gb-gddr7-pci-express_60659/">
+                                                <button type="button" class="btn btn-blue">
+                                                    7 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-msi-geforce-rtx5060-ventus-2x-oc-8gb-gddr7-pci-express_60999/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_msi_geforce_rtx5060_ventus_2x_oc_8gb_gddr7_pci_express_188232_d90f4cf1-bbf0-45b4-baf8-6f61bb8e35a4.webp" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo MSI GeForce RTX5060 Ventus 2X OC 8GB GDDR7 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-msi-geforce-rtx5060-ventus-2x-oc-8gb-gddr7-pci-express_60999/">
+                                            
+                                                Placa de Vídeo MSI GeForce RTX5060 Ventus 2X OC 8GB GDDR7 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             A VENTUS foca no essencial para enfrentar qualquer desafio. Sua solução...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;539,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 3.115,42<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-msi-geforce-rtx5060-ventus-2x-oc-8gb-gddr7-pci-express_60999/">
+                                                <button type="button" class="btn btn-blue">
+                                                    7 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -5296,7 +5910,7 @@
                                                     US$&nbsp;544,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 3.138,88<br/>
+                                                    R$ 3.144,32<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5306,7 +5920,7 @@
                                         
                                             <a href="/placa-de-video-zotac-geforce-rtx5060-twin-edge-oc-8gb-gddr7-pci-express_62553/">
                                                 <button type="button" class="btn btn-blue">
-                                                    8 OFERTAS
+                                                    7 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -5371,7 +5985,7 @@
                                                     US$&nbsp;439,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 2.533,03<br/>
+                                                    R$ 2.537,42<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5380,609 +5994,6 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/placa-de-video-msi-geforce-rtx5050-ventus-2x-oc-8gb-gddr6-pci-express_64665/">
-                                                <button type="button" class="btn btn-blue">
-                                                    8 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050-4gb-gddr5-pci-express_68218/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_biostar_extreme_gaming_geforce_gtx1050_4gb_gddr5_pci_express_199215_44ba91e0-f33f-4cce-ba08-786b71ce8deb.avif" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Biostar Extreme Gaming GeForce GTX1050 4GB GDDR5 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050-4gb-gddr5-pci-express_68218/">
-                                            
-                                                Placa de Vídeo Biostar Extreme Gaming GeForce GTX1050 4GB GDDR5 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;135,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 778,95<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050-4gb-gddr5-pci-express_68218/">
-                                                <button type="button" class="btn btn-blue">
-                                                    8 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050ti-4gb-gddr5-pci-express_68219/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_biostar_extreme_gaming_geforce_gtx1050ti_4gb_gddr5_pci_express_199216_2135757f-8848-4c60-a81c-e755bc1c89fa.avif" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Biostar Extreme Gaming GeForce GTX1050TI 4GB GDDR5 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050ti-4gb-gddr5-pci-express_68219/">
-                                            
-                                                Placa de Vídeo Biostar Extreme Gaming GeForce GTX1050TI 4GB GDDR5 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;156,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 900,12<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050ti-4gb-gddr5-pci-express_68219/">
-                                                <button type="button" class="btn btn-blue">
-                                                    8 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                        <!--Mobile-->
-                        
-                        <!--Mobile-->
-
-                        <!--Decktop-->
-                        
-                            
-                                
-
-
-                            
-                            <div id="ads-block-3"></div>
-                            
-                            <div class="banner-container banner-reserva" data-slot="ads-block-3" data-formato="728x90" hidden></div>
-                        
-                        <!--Decktop-->
-
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-asus-dual-radeon-rx-9060-xt-8gb-gddr6-pci-express_69193/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_asus_dual_radeon_rx_9060_xt_8gb_gddr6_pci_express_200926_ad10e40e-4881-455a-89f0-4acb80e1d9e6.avif" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Asus Dual Radeon RX 9060 XT 8GB GDDR6 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-asus-dual-radeon-rx-9060-xt-8gb-gddr6-pci-express_69193/">
-                                            
-                                                Placa de Vídeo Asus Dual Radeon RX 9060 XT 8GB GDDR6 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             A Asus Dual Radeon RX 9060 XT marca o ponto de entrada da AMD na nova g...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;460,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 2.654,20<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-asus-dual-radeon-rx-9060-xt-8gb-gddr6-pci-express_69193/">
-                                                <button type="button" class="btn btn-blue">
-                                                    8 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-powercolor-reaper-radeon-rx-9060-xt-8gb-gddr6-pci-express_71550/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_powercolor_reaper_radeon_rx_9060_xt_8gb_gddr6_pci_express_205057_34fcf67e-7c24-4df4-a371-a05df20d2cae.avif" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo PowerColor Reaper Radeon RX 9060 XT 8GB GDDR6 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-powercolor-reaper-radeon-rx-9060-xt-8gb-gddr6-pci-express_71550/">
-                                            
-                                                Placa de Vídeo PowerColor Reaper Radeon RX 9060 XT 8GB GDDR6 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;423,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 2.440,71<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-powercolor-reaper-radeon-rx-9060-xt-8gb-gddr6-pci-express_71550/">
-                                                <button type="button" class="btn btn-blue">
-                                                    8 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-msi-geforce-rtx3060-ventus-2x-oc-12gb-gddr6-pci-express_37222/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_msi_geforce_rtx3060_ventus_2x_oc_12gb_gddr6_pci_express_139262_200x200.jpg" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo MSI GeForce RTX3060 Ventus 2X OC 12GB GDDR6 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-msi-geforce-rtx3060-ventus-2x-oc-12gb-gddr6-pci-express_37222/">
-                                            
-                                                Placa de Vídeo MSI GeForce RTX3060 Ventus 2X OC 12GB GDDR6 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;465,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 2.683,05<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-msi-geforce-rtx3060-ventus-2x-oc-12gb-gddr6-pci-express_37222/">
-                                                <button type="button" class="btn btn-blue">
-                                                    7 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-keepdata-geforce-gt740-2gb-ddr5-pci-express_48886/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_keepdata_geforce_gt740_2gb_ddr5_pci_express_165065_200x200.jpg" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Keepdata GeForce GT740 2GB DDR5 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-keepdata-geforce-gt740-2gb-ddr5-pci-express_48886/">
-                                            
-                                                Placa de Vídeo Keepdata GeForce GT740 2GB DDR5 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             A Placa de Vídeo KDGT740-2GD5 da Keepdata é uma escolha excepcional par...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;49,70<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 286,77<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-keepdata-geforce-gt740-2gb-ddr5-pci-express_48886/">
-                                                <button type="button" class="btn btn-blue">
-                                                    7 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-keepdata-geforce-gtx960-4gb-ddr5-pci-express_48889/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_keepdata_geforce_gtx960_4gb_ddr5_pci_express_165071_200x200.jpg" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Keepdata GeForce GTX960 4GB DDR5 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-keepdata-geforce-gtx960-4gb-ddr5-pci-express_48889/">
-                                            
-                                                Placa de Vídeo Keepdata GeForce GTX960 4GB DDR5 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             A Placa de Vídeo Keepdata é uma escolha excepcional para quem busca des...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;77,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 444,29<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-keepdata-geforce-gtx960-4gb-ddr5-pci-express_48889/">
-                                                <button type="button" class="btn btn-blue">
-                                                    7 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-biostar-extreme-geforce-rtx3060-12gb-gddr6-pci-express_60663/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_biostar_extreme_geforce_rtx3060_12gb_gddr6_pci_express_187605_69c7faf6-d0fb-4a20-9e9d-3881d11a9a8e.webp" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Biostar Extreme GeForce RTX3060 12GB GDDR6 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-biostar-extreme-geforce-rtx3060-12gb-gddr6-pci-express_60663/">
-                                            
-                                                Placa de Vídeo Biostar Extreme GeForce RTX3060 12GB GDDR6 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             Aumente o seu desempenho com a Biostar GeForce RTX 3060 Extreme Gaming,...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;474,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 2.734,98<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-biostar-extreme-geforce-rtx3060-12gb-gddr6-pci-express_60663/">
                                                 <button type="button" class="btn btn-blue">
                                                     7 OFERTAS
                                                 </button>
@@ -6049,7 +6060,7 @@
                                                     US$&nbsp;874,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 5.042,98<br/>
+                                                    R$ 5.051,72<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6058,6 +6069,81 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/placa-de-video-asus-dual-geforce-rtx5060ti-oc-16gb-gddr7-pci-express_66103/">
+                                                <button type="button" class="btn btn-blue">
+                                                    7 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-de-video-biostar-rx-560-4gb-gddr5-pci-express_67067/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_biostar_rx_560_4gb_gddr5_pci_express_197558_2f03fb62-d758-4a49-bada-1d06c75b9623.avif" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo Biostar RX 560 4GB GDDR5 PCI-Express">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-de-video-biostar-rx-560-4gb-gddr5-pci-express_67067/">
+                                            
+                                                Placa de Vídeo Biostar RX 560 4GB GDDR5 PCI-Express
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             A Placa de Vídeo Biostar Radeon RX 560 é a escolha ideal para entusiast...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;100,50<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 580,89<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/placa-de-video-biostar-rx-560-4gb-gddr5-pci-express_67067/">
                                                 <button type="button" class="btn btn-blue">
                                                     7 OFERTAS
                                                 </button>
@@ -6120,7 +6206,7 @@
                                                     US$&nbsp;55,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 317,35<br/>
+                                                    R$ 317,90<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6150,10 +6236,10 @@
                             <div class="promocao-produtos-item-text">
 
                                 <div class="promocao-item-img">
-                                    <a href="/placa-de-video-asus-dual-geforce-rtx5060-oc-advanced-8gb-gddr7-pci-express_71545/">
+                                    <a href="/placa-de-video-palit-geforce-rtx5060-infinity-2-oc-8gb-gddr7-pci-express_67505/">
                                         
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_asus_dual_geforce_rtx5060_oc_advanced_8gb_gddr7_pci_express_205045_617c6d96-e599-4596-8293-79796cde4e0a.avif" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Asus Dual GeForce RTX5060 OC Advanced 8GB GDDR7 PCI-Express">
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_palit_geforce_rtx5060_infinity_2_8gb_gddr7_pci_express_198208_4d38f47f-fbd9-4c45-a0ae-8edcabea70a2.avif" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo Palit GeForce RTX5060 Infinity 2 OC 8GB GDDR7 PCI-Express">
                                         
                                     </a>
 
@@ -6163,15 +6249,19 @@
 
                                 <div class="promocao-item-info">
                                     <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-asus-dual-geforce-rtx5060-oc-advanced-8gb-gddr7-pci-express_71545/">
+                                        <a class="truncate" href="/placa-de-video-palit-geforce-rtx5060-infinity-2-oc-8gb-gddr7-pci-express_67505/">
                                             
-                                                Placa de Vídeo Asus Dual GeForce RTX5060 OC Advanced 8GB GDDR7 PCI-Express
+                                                Placa de Vídeo Palit GeForce RTX5060 Infinity 2 OC 8GB GDDR7 PCI-Express
                                             
                                         </a>
                                     </div>
                                     <div class="hidden-xs">
                                         
                                     </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             A GeForce RTX 5060 Infinity 2 OC vem com overclock de fábrica, oferecen...<br/>
+                                        </div>
                                     
 
                                     
@@ -6188,10 +6278,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;529,00<br/>
+                                                    US$&nbsp;504,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 3.052,33<br/>
+                                                    R$ 2.913,12<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6199,7 +6289,7 @@
 
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
-                                            <a href="/placa-de-video-asus-dual-geforce-rtx5060-oc-advanced-8gb-gddr7-pci-express_71545/">
+                                            <a href="/placa-de-video-palit-geforce-rtx5060-infinity-2-oc-8gb-gddr7-pci-express_67505/">
                                                 <button type="button" class="btn btn-blue">
                                                     7 OFERTAS
                                                 </button>
@@ -6221,10 +6311,10 @@
                             <div class="promocao-produtos-item-text">
 
                                 <div class="promocao-item-img">
-                                    <a href="/placa-de-video-keepdata-geforce-gt730-2gb-ddr3-pci-express_48884/">
+                                    <a href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050ti-4gb-gddr5-pci-express_68219/">
                                         
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_keepdata_geforce_gt730_2gb_ddr3_pci_express_165061_200x200.jpg" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Keepdata GeForce GT730 2GB DDR3 PCI-Express">
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_biostar_extreme_gaming_geforce_gtx1050ti_4gb_gddr5_pci_express_199216_2135757f-8848-4c60-a81c-e755bc1c89fa.avif" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo Biostar Extreme Gaming GeForce GTX1050TI 4GB GDDR5 PCI-Express">
                                         
                                     </a>
 
@@ -6234,19 +6324,15 @@
 
                                 <div class="promocao-item-info">
                                     <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-keepdata-geforce-gt730-2gb-ddr3-pci-express_48884/">
+                                        <a class="truncate" href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050ti-4gb-gddr5-pci-express_68219/">
                                             
-                                                Placa de Vídeo Keepdata GeForce GT730 2GB DDR3 PCI-Express
+                                                Placa de Vídeo Biostar Extreme Gaming GeForce GTX1050TI 4GB GDDR5 PCI-Express
                                             
                                         </a>
                                     </div>
                                     <div class="hidden-xs">
                                         
                                     </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             A Placa de Vídeo Keepdata KDGT730-2GD3 é uma excelente opção para quem ...<br/>
-                                        </div>
                                     
 
                                     
@@ -6263,10 +6349,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;39,70<br/>
+                                                    US$&nbsp;156,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 229,07<br/>
+                                                    R$ 901,68<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6274,9 +6360,9 @@
 
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
-                                            <a href="/placa-de-video-keepdata-geforce-gt730-2gb-ddr3-pci-express_48884/">
+                                            <a href="/placa-de-video-biostar-extreme-gaming-geforce-gtx1050ti-4gb-gddr5-pci-express_68219/">
                                                 <button type="button" class="btn btn-blue">
-                                                    6 OFERTAS
+                                                    7 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6296,10 +6382,10 @@
                             <div class="promocao-produtos-item-text">
 
                                 <div class="promocao-item-img">
-                                    <a href="/placa-de-video-keepdata-geforce-gt730-4gb-ddr3-pci-express_48885/">
+                                    <a href="/placa-de-video-powercolor-reaper-radeon-rx-9070-gre-12gb-gddr6-pci-express_71551/">
                                         
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_keepdata_geforce_gt730_4gb_ddr3_pci_express_165063_200x200.jpg" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Keepdata GeForce GT730 4GB DDR3 PCI-Express">
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_powercolor_reaper_radeon_rx_9070_gre_12gb_gddr6_pci_express_205060_adb39d60-4227-4860-b8e2-0b3b1ebded8a.avif" alt=" Placa de Ví..." class="lozad"
+                                                 title="Placa de Vídeo PowerColor Reaper Radeon RX 9070 GRE 12GB GDDR6 PCI-Express">
                                         
                                     </a>
 
@@ -6309,9 +6395,9 @@
 
                                 <div class="promocao-item-info">
                                     <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-keepdata-geforce-gt730-4gb-ddr3-pci-express_48885/">
+                                        <a class="truncate" href="/placa-de-video-powercolor-reaper-radeon-rx-9070-gre-12gb-gddr6-pci-express_71551/">
                                             
-                                                Placa de Vídeo Keepdata GeForce GT730 4GB DDR3 PCI-Express
+                                                Placa de Vídeo PowerColor Reaper Radeon RX 9070 GRE 12GB GDDR6 PCI-Express
                                             
                                         </a>
                                     </div>
@@ -6334,10 +6420,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;45,70<br/>
+                                                    US$&nbsp;618,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 263,69<br/>
+                                                    R$ 3.572,04<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6345,84 +6431,9 @@
 
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
-                                            <a href="/placa-de-video-keepdata-geforce-gt730-4gb-ddr3-pci-express_48885/">
+                                            <a href="/placa-de-video-powercolor-reaper-radeon-rx-9070-gre-12gb-gddr6-pci-express_71551/">
                                                 <button type="button" class="btn btn-blue">
-                                                    6 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-de-video-star-geforce-gt610-2gb-ddr3-pci-express_54730/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/placa_de_video_star_geforce_gt610_2gb_ddr3_pci_express_176981_200x200.jpg" alt=" Placa de Ví..." class="lozad"
-                                                 title="Placa de Vídeo Star GeForce GT610 2GB DDR3 PCI-Express">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-de-video-star-geforce-gt610-2gb-ddr3-pci-express_54730/">
-                                            
-                                                Placa de Vídeo Star GeForce GT610 2GB DDR3 PCI-Express
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             Se você está procurando uma placa de vídeo de baixo perfil, alta qualid...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;33,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 190,41<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/placa-de-video-star-geforce-gt610-2gb-ddr3-pci-express_54730/">
-                                                <button type="button" class="btn btn-blue">
-                                                    6 OFERTAS
+                                                    7 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6496,6 +6507,12 @@
     
         
             
+                <a href="?page=16" class="page">16</a>
+            
+        
+    
+        
+            
                 <a href="?page=17" class="page">17</a>
             
         
@@ -6509,12 +6526,6 @@
         
             
                 <a href="?page=19" class="page">19</a>
-            
-        
-    
-        
-            
-                <a href="?page=20" class="page">20</a>
             
         
     
@@ -7555,6 +7566,6 @@
 			window.addEventListener('resize', applyDynamicPadding);
 		})();
 	</script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64c6b8c28923d09',t:'MTc5NjQwNDE3OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64c6b8c28923d09',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a674b5d0bb41fa9d',t:'MTc5NjgyNjY1Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a674b5d0bb41fa9d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>

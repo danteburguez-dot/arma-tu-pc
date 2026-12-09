@@ -3,3 +3,5 @@ node_modules/
 Thumbs.db
 tools/raw/_vspa-productos.mjs
 # snapshots crudos se commitean para re-ejecución offline; ajustar si no se desea
+tools/raw/cp-prod-*.html
+tools/raw/_backup-*

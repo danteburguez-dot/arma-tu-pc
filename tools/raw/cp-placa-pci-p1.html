@@ -182,17 +182,19 @@
 
 
 	
-		<!-- Google tag (gtag.js) -->
 		
-			<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
-			<script>
-				window.dataLayer = window.dataLayer || [];
-				function gtag(){dataLayer.push(arguments);}
-				gtag('js', new Date());
+<!-- Google tag (gtag.js) -->
 
-				gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false });
-			</script>
-		
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false, 'traffic_type': 'site' });
+	</script>
+
+
 
 		<!-- Clarity -->
 		<script type="text/javascript">
@@ -1132,7 +1134,7 @@
                                 US$ 1.040,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 6.000,80
+                                R$ 6.011,20
                             </div>
                         </div>
                     </div>
@@ -2417,7 +2419,7 @@
                                 US$ 209,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 1.205,93
+                                R$ 1.208,02
                             </div>
                         </div>
                     </div>
@@ -2946,7 +2948,7 @@
                                 US$ 810,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 4.673,70
+                                R$ 4.681,80
                             </div>
                         </div>
                     </div>
@@ -3424,13 +3426,13 @@
                 <div class="btn-toggle-calculator btn-toggle-calculator-js">
                     <span class="cotacao-pill hidden-xs">
                         <span class="cotacao-label">Dólar hoje:</span>
-                        <strong>R$ 5,77</strong>
-                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 1.41%</span>
+                        <strong>R$ 5,78</strong>
+                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 0.52%</span>
                         <i class="icon icon-arrow-down cotacao-chevron"></i>
                     </span>
                     <span class="cotacao-pill visible-xs-inline">
                         <strong>US$</strong>
-                        R$ 5,77
+                        R$ 5,78
                     </span>
                 </div>
                 <div class="dolar-calculadora">
@@ -3528,19 +3530,19 @@
                                 <div class="valor-cambio-flags flex">
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_brasil.png" alt="Real Brasil" width="20">
-                                        <span class="cotacao-real">R$ 5,77</span>
+                                        <span class="cotacao-real">R$ 5,78</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_paraguai.png" alt="Guarani Paraguay" width="20">
-                                        <span class="cotacao-guarani">G$ 6.250,00</span>
+                                        <span class="cotacao-guarani">G$ 6.240,00</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_argentina.png" alt="Peso Argentina" width="20">
-                                        <span class="cotacao-peso" data-cotacao="1760.0">ARS 1.760</span>
+                                        <span class="cotacao-peso" data-cotacao="1740.0">ARS 1.740</span>
                                     </div>
                                 </div>
                                 <p class="atualizacao-cotacao text-left">
-                                    <small>Atualizado em: 04 de Dezembro de 2026 às 12:45</small>
+                                    <small>Atualizado em: 09 de Dezembro de 2026 às 10:45</small>
                                 </p>
                             </div>
                         </div>
@@ -3917,16 +3919,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/placa-pci/?loja=roma-shopping')">
-                                <input type="checkbox" onclick="removeFiltro('/placa-pci/?loja=roma-shopping')"
-                                       id="filtro-Roma Shopping"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Roma Shopping"
-                                       class="label-after-checkbox label-span-value">
-                                    Roma Shopping
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/placa-pci/?loja=point-informatica')">
                                 <input type="checkbox" onclick="removeFiltro('/placa-pci/?loja=point-informatica')"
                                        id="filtro-Point Informática"
@@ -3975,16 +3967,6 @@
                 <div class="row">
                     <ul class="categ-ul-list">
                         
-                            <li onclick="removeFiltro('/placa-pci--tp-link/')">
-                                <input type="checkbox" onclick="removeFiltro('/placa-pci--tp-link/')"
-                                       id="filtro-TP-Link"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-TP-Link"
-                                       class="label-after-checkbox label-span-value">
-                                    TP-Link
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/placa-pci--hp/')">
                                 <input type="checkbox" onclick="removeFiltro('/placa-pci--hp/')"
                                        id="filtro-HP"
@@ -4002,6 +3984,16 @@
                                 <label for="filtro-Encore"
                                        class="label-after-checkbox label-span-value">
                                     Encore
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/placa-pci--tp-link/')">
+                                <input type="checkbox" onclick="removeFiltro('/placa-pci--tp-link/')"
+                                       id="filtro-TP-Link"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-TP-Link"
+                                       class="label-after-checkbox label-span-value">
+                                    TP-Link
                                 </label>
                             </li>
                         
@@ -4040,7 +4032,7 @@
                                         
                                         <li>
                                             <a href="/placa-pci/?precomax=19&precomin=10">
-                                                De $10 a $19</a>&nbsp;<span class="quantidade-filtros">(22)</span>
+                                                De $10 a $19</a>&nbsp;<span class="quantidade-filtros">(20)</span>
                                         </li>
                                         
                                     
@@ -4051,7 +4043,7 @@
                                         
                                         <li>
                                             <a href="/placa-pci/?precomax=29&precomin=20">
-                                                De $20 a $29</a>&nbsp;<span class="quantidade-filtros">(10)</span>
+                                                De $20 a $29</a>&nbsp;<span class="quantidade-filtros">(9)</span>
                                         </li>
                                         
                                     
@@ -4137,7 +4129,7 @@
             
                 
                     <h1 class="content-title">Placa PCI</h1>
-                    <span class="content-span">(59 Resultados)</span>
+                    <span class="content-span">(56 Resultados)</span>
                 
             
         </div>
@@ -4285,39 +4277,6 @@
 
     
     <div class="banner-item" 
-    data-banner-id="398" 
-    data-banner-space-bloco="dektop Todas as Páginas" 
-    data-banner-space="desktop_direita_quadrado" 
-    data-advertiser="Nissei" 
-    data-link-url="https://nissei.com/br/catalogsearch/result/?q=roteador+" 
-    style="display: none;">
-    
-    <a href="https://nissei.com/br/catalogsearch/result/?q=roteador+"
-       target="_blank"
-       rel="noopener"
-       onclick='if (typeof gtag !== "undefined") { gtag("event", "links_external_desktop", {
-           "banner_space_bloco": "dektop Todas as Páginas",
-           "banner_space": "desktop_direita_quadrado",
-           "advertiser": "Nissei",
-           "link_url": "https://nissei.com/br/catalogsearch/result/?q=roteador+",
-           "banner_full_space": "dektop Todas as Páginas - desktop_direita_quadrado",
-           "banner_id": "398",
-       }); }'>
-    
-
-    <img
-        src="https://us-ord-10.linodeobjects.com/bucket-prod/site/media/uploads/banneritem/buscas_desktop_50__53305ad8-b5c3-490e-8767-0239144deb38.avif"
-        alt=""
-        title=""
-        height="280px"
-        style="border-radius: 0px 10px 10px 0px">
-
-    
-    </a>
-    
-    </div>
-    
-    <div class="banner-item" 
     data-banner-id="399" 
     data-banner-space-bloco="dektop Todas as Páginas" 
     data-banner-space="desktop_direita_quadrado" 
@@ -4340,6 +4299,39 @@
 
     <img
         src="https://us-ord-10.linodeobjects.com/bucket-prod/site/media/uploads/banneritem/b_compras_336x280_jpg_5727e7c5-6260-437e-ac7a-491eedad7842.avif"
+        alt=""
+        title=""
+        height="280px"
+        style="border-radius: 0px 10px 10px 0px">
+
+    
+    </a>
+    
+    </div>
+    
+    <div class="banner-item" 
+    data-banner-id="398" 
+    data-banner-space-bloco="dektop Todas as Páginas" 
+    data-banner-space="desktop_direita_quadrado" 
+    data-advertiser="Nissei" 
+    data-link-url="https://nissei.com/br/catalogsearch/result/?q=roteador+" 
+    style="display: none;">
+    
+    <a href="https://nissei.com/br/catalogsearch/result/?q=roteador+"
+       target="_blank"
+       rel="noopener"
+       onclick='if (typeof gtag !== "undefined") { gtag("event", "links_external_desktop", {
+           "banner_space_bloco": "dektop Todas as Páginas",
+           "banner_space": "desktop_direita_quadrado",
+           "advertiser": "Nissei",
+           "link_url": "https://nissei.com/br/catalogsearch/result/?q=roteador+",
+           "banner_full_space": "dektop Todas as Páginas - desktop_direita_quadrado",
+           "banner_id": "398",
+       }); }'>
+    
+
+    <img
+        src="https://us-ord-10.linodeobjects.com/bucket-prod/site/media/uploads/banneritem/buscas_desktop_50__53305ad8-b5c3-490e-8767-0239144deb38.avif"
         alt=""
         title=""
         height="280px"
@@ -4517,7 +4509,7 @@
                                             <span class="preco-dolar">US$ 22,50</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 129,82</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 130,05</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -4660,150 +4652,7 @@
                                             <span class="preco-dolar">US$ 6,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 34,62</div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            
-                                            
-                                            <a href="/lojas/cellshop/">
-                                                <img src="/static/images/loading-images.svg" data-src="https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/lojas/cellshop_173.logo_120.webp" class="lozad" alt="Cellshop" title="Cellshop">
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12 tem-linha-de-acoes">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/placa-pci-e-com-4-portas-usb-30__5164408/">
-                                        
-                                            
-                                                <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/produtos/thumbs/med/c95e3bb00c3abc19a57a5953f5f373736796f2de.webp" alt=" Placa PCI-e..." class="lozad"
-                                                    title="Placa PCI-e com 4 Portas USB 3.0">
-                                            
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/placa-pci-e-com-4-portas-usb-30__5164408/">
-                                            
-                                                Placa PCI-e com 4 Portas USB 3.0
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                            código: <strong>5628018</strong><br/>
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                        <div class="flex">
-                                            <div class="container-btn-add-wishlist align-items-center">
-                                                
-
-
-<div class="buttons-container">
-    
-    
-    
-    
-    
-    <a data-id="5164408"
-    class="btn-add-lista-desejos btn btn-add-wishlist btn-listagem-produtos"
-    
-    onclick="if (lerUsuarioDoCookie().status == 'true') gtag(
-            'event', 'add_to_wishlist', {
-                'description': 'Adição a lista de desejos',
-                'product': 'Placa PCI\u002De com 4 Portas USB 3.0',
-                'advertiser': 'Cellshop'
-            }
-    )"
-    data-toggle="tooltip-listagem" data-placement="bottom" data-original-title="Adicionar na lista"
-    >
-        <i class="icon icon-heart-o"></i>
-        
-    </a>
-    
-
-    
-        
-
-
-
-
-
-
-
-
-
-
-
-
-    <a href="https://api.whatsapp.com/send?phone=595994193150&text=Ol%C3%A1%21+Venho+atrav%C3%A9s+do+Compras+Paraguai.%0AGostaria+de+saber+mais+sobre+o+produto%3A+PLACA+PCI-E+COM+4+PORTAS+USB+3.0%0ARef%3A+5628018+-+US%24+16%2C00"
-    target="_blank" 
-    class="marginl5 " 
-    rel="noopener"
-    data-toggle="tooltip-listagem"
-    data-placement="bottom"
-    data-original-title="Chamar no WhastApp"
-    onclick="gtag(
-        'event', 'whatsapp_by_product', {
-            'description': 'Acesso WhatsApp',
-            'advertiser': 'Cellshop',
-            'category': '',
-            'product': 'Placa PCI-e com 4 Portas USB 3.0'
-        }
-    )">
-        <img src="/static/images/detalhes/whatsapp.svg" alt="Whatsapp" width="25">
-    </a>    
-
-
-
-    
-</div>
-
-
-
-                                            </div>
-
-                                            
-
-                                        </div>
-
-                                        
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column nao-eh-modelo">
-                                    
-                                        
-                                            <span class="preco-dolar">US$ 16,00</span>
-                                        
-                                        <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 92,32</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 34,68</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -4946,7 +4795,7 @@
                                             <span class="preco-dolar">US$ 26,70</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 154,06</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 154,33</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -4999,6 +4848,10 @@
                                             código: <strong>6832</strong><br/>
                                         
                                     </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Expanda a conectividade do seu computador com esta placa de expansão PC...<br/>
+                                        </div>
                                     
 
                                     
@@ -5089,7 +4942,7 @@
                                             <span class="preco-dolar">US$ 13,50</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 77,89</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 78,03</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -5142,6 +4995,10 @@
                                             código: <strong>28347</strong><br/>
                                         
                                     </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Expanda as opções de conexão do seu computador com esta placa de expans...<br/>
+                                        </div>
                                     
 
                                     
@@ -5232,7 +5089,7 @@
                                             <span class="preco-dolar">US$ 13,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 75,01</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 75,14</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -5285,6 +5142,10 @@
                                             código: <strong>15153</strong><br/>
                                         
                                     </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Expanda as opções de conexão do seu computador com esta placa de expans...<br/>
+                                        </div>
                                     
 
                                     
@@ -5375,7 +5236,7 @@
                                             <span class="preco-dolar">US$ 15,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 86,55</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 86,70</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -5523,7 +5384,7 @@ R11e-5HacD é o nosso novo cartão de 802.11ac em formato mini...<br/>
                                             <span class="preco-dolar">US$ 46,80</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 270,04</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 270,50</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -5542,25 +5403,6 @@ R11e-5HacD é o nosso novo cartão de 802.11ac em formato mini...<br/>
                 
                 
                     <!-- Ad meio busca -->
-                    
-
-                        <!--Mobile-->
-                        
-                        <!--Mobile-->
-
-                        <!--Decktop-->
-                        
-                            
-                                
-
-
-                            
-                            <div id="ads-block-3"></div>
-                            
-                            <div class="banner-container banner-reserva" data-slot="ads-block-3" data-formato="728x90" hidden></div>
-                        
-                        <!--Decktop-->
-
                     
 
                     
@@ -5691,7 +5533,7 @@ Intel X54...<br/>
                                             <span class="preco-dolar">US$ 88,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 507,76</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 508,64</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -5710,6 +5552,25 @@ Intel X54...<br/>
                 
                 
                     <!-- Ad meio busca -->
+                    
+
+                        <!--Mobile-->
+                        
+                        <!--Mobile-->
+
+                        <!--Decktop-->
+                        
+                            
+                                
+
+
+                            
+                            <div id="ads-block-3"></div>
+                            
+                            <div class="banner-container banner-reserva" data-slot="ads-block-3" data-formato="728x90" hidden></div>
+                        
+                        <!--Decktop-->
+
                     
 
                     
@@ -5840,7 +5701,7 @@ Placa ...<br/>
                                             <span class="preco-dolar">US$ 1.920,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 11.078,40</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 11.097,60</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -5989,7 +5850,7 @@ Adaptador de ...<br/>
                                             <span class="preco-dolar">US$ 225,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 1.298,25</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 1.300,50</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -6138,7 +5999,7 @@ Tecnologia:...<br/>
                                             <span class="preco-dolar">US$ 630,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 3.635,10</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 3.641,40</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -6287,7 +6148,7 @@ Adaptador ...<br/>
                                             <span class="preco-dolar">US$ 1.080,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 6.231,60</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 6.242,40</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -6436,7 +6297,7 @@ Transmiss...<br/>
                                             <span class="preco-dolar">US$ 6,50</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 37,50</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 37,57</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -6585,7 +6446,7 @@ Placa de rede c...<br/>
                                             <span class="preco-dolar">US$ 37,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 213,49</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 213,86</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -6734,7 +6595,7 @@ Placa adaptador...<br/>
                                             <span class="preco-dolar">US$ 7,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 40,39</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 40,46</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -6883,7 +6744,7 @@ Placa de r...<br/>
                                             <span class="preco-dolar">US$ 11,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 63,47</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 63,58</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -7032,7 +6893,7 @@ Placa de Rede P...<br/>
                                             <span class="preco-dolar">US$ 38,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 219,26</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 219,64</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -7181,7 +7042,7 @@ Placa de Rede P...<br/>
                                             <span class="preco-dolar">US$ 38,00</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 219,26</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 219,64</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -7330,7 +7191,7 @@ A placa de rede PCIe TXA4...<br/>
                                             <span class="preco-dolar">US$ 6,80</span>
                                         
                                         <br />
-                                        <div class="promocao-item-preco-text preco-produto">R$ 39,24</div>
+                                        <div class="promocao-item-preco-text preco-produto">R$ 39,30</div>
                                     
 
                                     <div class="margin-top-10 ver-detalhes text-center">
@@ -7339,6 +7200,149 @@ A placa de rede PCIe TXA4...<br/>
                                             
                                             <a href="/lojas/flytec-computers/">
                                                 <img src="/static/images/loading-images.svg" data-src="https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/lojas/flytec_computers_173.logo_120.webp" class="lozad" alt="Flytec Computers" title="Flytec Computers">
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12 tem-linha-de-acoes">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/placa-pci-e-p-4xm2-raid-ctrl-up-gamer-ultraquad__3514110/">
+                                        
+                                            
+                                                <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/produtos/thumbs/med/f126aaf741b2cc989a37703bf02e2363799cf1cb.webp" alt=" Placa PCI-e..." class="lozad"
+                                                    title="Placa PCI-e p/ 4XM.2 Raid CTRL Up Gamer Ultraquad">
+                                            
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/placa-pci-e-p-4xm2-raid-ctrl-up-gamer-ultraquad__3514110/">
+                                            
+                                                Placa PCI-e p/ 4XM.2 Raid CTRL Up Gamer Ultraquad
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                            código: <strong>114310</strong><br/>
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                        <div class="flex">
+                                            <div class="container-btn-add-wishlist align-items-center">
+                                                
+
+
+<div class="buttons-container">
+    
+    
+    
+    
+    
+    <a data-id="3514110"
+    class="btn-add-lista-desejos btn btn-add-wishlist btn-listagem-produtos"
+    
+    onclick="if (lerUsuarioDoCookie().status == 'true') gtag(
+            'event', 'add_to_wishlist', {
+                'description': 'Adição a lista de desejos',
+                'product': 'Placa PCI\u002De p/ 4XM.2 Raid CTRL Up Gamer Ultraquad',
+                'advertiser': 'Topdek Informática'
+            }
+    )"
+    data-toggle="tooltip-listagem" data-placement="bottom" data-original-title="Adicionar na lista"
+    >
+        <i class="icon icon-heart-o"></i>
+        
+    </a>
+    
+
+    
+        
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="https://api.whatsapp.com/send?phone=554599788061&text=Ol%C3%A1%21+Venho+atrav%C3%A9s+do+Compras+Paraguai.%0AGostaria+de+saber+mais+sobre+o+produto%3A+PLACA+PCI-E+P%2F+4XM.2+RAID+CTRL+UP+GAMER+ULTRAQUAD%0ARef%3A+114310+-+US%24+63%2C00"
+    target="_blank" 
+    class="marginl5 " 
+    rel="noopener"
+    data-toggle="tooltip-listagem"
+    data-placement="bottom"
+    data-original-title="Chamar no WhastApp"
+    onclick="gtag(
+        'event', 'whatsapp_by_product', {
+            'description': 'Acesso WhatsApp',
+            'advertiser': 'Topdek Informática',
+            'category': '',
+            'product': 'Placa PCI-e p/ 4XM.2 Raid CTRL Up Gamer Ultraquad'
+        }
+    )">
+        <img src="/static/images/detalhes/whatsapp.svg" alt="Whatsapp" width="25">
+    </a>    
+
+
+
+    
+</div>
+
+
+
+                                            </div>
+
+                                            
+
+                                        </div>
+
+                                        
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column nao-eh-modelo">
+                                    
+                                        
+                                            <span class="preco-dolar">US$ 63,00</span>
+                                        
+                                        <br />
+                                        <div class="promocao-item-preco-text preco-produto">R$ 364,14</div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            
+                                            
+                                            <a href="/lojas/topdek-informatica/">
+                                                <img src="/static/images/loading-images.svg" data-src="https://us-ord-10.linodeobjects.com/bucket-prod/site/media/uploads/loja/topdek_informatica_53ae9973-7cc8-4ae5-a24b-4c85a86702d5.logo_120.avif" class="lozad" alt="Topdek Informática" title="Topdek Informática">
                                             </a>
                                         
                                     </div>
@@ -8436,6 +8440,6 @@ A placa de rede PCIe TXA4...<br/>
 			window.addEventListener('resize', applyDynamicPadding);
 		})();
 	</script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64c6becac7e3d09',t:'MTc5NjQwNDE5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64c6becac7e3d09',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a674b69f2e23fa9d',t:'MTc5NjgyNjY4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a674b69f2e23fa9d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>

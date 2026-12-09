@@ -5,8 +5,17 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { Jimp } from 'jimp';
 
 const DATA = JSON.parse(readFileSync(new URL('../datos.json', import.meta.url), 'utf8'));
-const items = (DATA.items || []).filter(function (it) { return it && it.image_url; });
-console.log('imágenes a procesar:', items.length);
+const allItems = (DATA.items || []).filter(function (it) { return it && it.image_url; });
+
+// Reutilizar huellas ya calculadas (mismo id) para no re-descargar todo.
+const results = {};
+try {
+  const prev = readFileSync(new URL('../imagehash.js', import.meta.url), 'utf8');
+  const m = prev.match(/window\.IMAGE_HASH=(\{.*\});/s);
+  if (m) Object.assign(results, JSON.parse(m[1]));
+} catch (e) { /* sin índice previo */ }
+const items = allItems.filter(function (it) { return !results[it.id]; });
+console.log('imágenes con huella previa:', Object.keys(results).length, '· a procesar ahora:', items.length, 'de', allItems.length);
 
 function hashPixels(data, w, h) {
   // dHash 256-bit (gradiente) + color promedio
@@ -72,7 +81,6 @@ async function processOne(it) {
   return { id: it.id, sig: hashPixels(data, width, height) };
 }
 
-const results = {};
 let done = 0, failed = 0, idx = 0;
 const CONCURRENCY = 8;
 

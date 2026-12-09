@@ -1,5 +1,5 @@
 {
-  "total_count": 88,
+  "total_count": 89,
   "items": [
     {
       "name": "Fuente de Alimentación XPG CORE REACTOR II VE 850 W 80 PLUS Gold Full Modular - Black",
@@ -12,7 +12,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 749000,
+            "value": 716000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -20,8 +20,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 136000,
-            "percent_off": 15.37
+            "amount_off": 169000,
+            "percent_off": 19.1
           }
         }
       }
@@ -137,11 +137,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 213000.24,
+            "value": 212000.09,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 213000.24,
+            "value": 212000.09,
             "currency": "PYG"
           },
           "discount": {
@@ -162,11 +162,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 17999.69,
+            "value": 17000.28,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 17999.69,
+            "value": 17000.28,
             "currency": "PYG"
           },
           "discount": {
@@ -287,7 +287,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 609000,
+            "value": 765000.01,
             "currency": "PYG"
           },
           "regular_price": {
@@ -295,8 +295,33 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 156000.01,
-            "percent_off": 20.39
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Fuente de Alimentación Corsair CX750 750 W 80 PLUS Bronze No modular (CP-9020279-NA)",
+      "sku": "152711",
+      "url_key": "fuente-de-alimentacion-corsair-cx750-80-plus-bronze-750-w-negro-cp-9020279-na",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Q/g/QgXiEZD5lcc0yOHVohwlgipAUcRU6B6eP4z.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 689000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 689000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -387,7 +412,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 475000,
+            "value": 560000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -395,8 +420,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 85000,
-            "percent_off": 15.18
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -627,31 +652,6 @@
       }
     },
     {
-      "name": "Fuente de Alimentación ASRock PRO-650B 650 W 80 PLUS Bronze",
-      "sku": "167740",
-      "url_key": "fuente-de-alimentacion-asrock-pro-650b-650-w-80-plus-bronze",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/u/fuente-de-alimentacion-asrock-pro-650b-650-w-80-plus-bronze_001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 275000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 367000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 92000,
-            "percent_off": 25.07
-          }
-        }
-      }
-    },
-    {
       "name": "Fuente de Alimentación ASRock CL-750B 750 W 80 PLUS Bronze",
       "sku": "167741",
       "url_key": "fuente-de-alimentacion-asrock-cl-750b-750-w-80-plus-bronze",
@@ -662,7 +662,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 429000,
+            "value": 617000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -670,8 +670,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 188000,
-            "percent_off": 30.47
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -752,6 +752,31 @@
       }
     },
     {
+      "name": "Fuente de Alimentación CORSAIR CX650 650 W 80 PLUS Bronze",
+      "sku": "152704",
+      "url_key": "fuente-de-alimentacion-corsair-cx650-650-w-80-plus-bronze",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/u/fuente-de-alimentacion-corsair-cx650-650-w-80-plus-bronze_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 528000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 528000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Fuente de Alimentacion XPG CORE REACTOR II VE 750 W 80 PLUS Gold Full modular",
       "sku": "163430",
       "url_key": "fuente-de-alimentacion-xpg-core-reactor-ii-ve-650-750-850-w-80-plus-gold-full-modular",
@@ -812,7 +837,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 569000,
+            "value": 671000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -820,8 +845,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 102000,
-            "percent_off": 15.2
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -837,7 +862,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 599000.01,
+            "value": 790000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -845,8 +870,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 191000,
-            "percent_off": 24.18
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -862,7 +887,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 379000,
+            "value": 475000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -870,8 +895,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 96000,
-            "percent_off": 20.21
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -887,7 +912,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 415000,
+            "value": 519000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -895,8 +920,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 104000,
-            "percent_off": 20.04
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -962,7 +987,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 900000,
+            "value": 1065000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -970,8 +995,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 165000,
-            "percent_off": 15.49
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1037,7 +1062,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 385000,
+            "value": 480000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1045,8 +1070,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 95000,
-            "percent_off": 19.79
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1237,7 +1262,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 530000,
+            "value": 625000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1245,8 +1270,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 95000,
-            "percent_off": 15.2
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1412,7 +1437,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 926000,
+            "value": 1091000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1420,8 +1445,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 165000,
-            "percent_off": 15.12
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1512,7 +1537,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 415000,
+            "value": 490000.01,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1520,8 +1545,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 75000,
-            "percent_off": 15.31
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1937,7 +1962,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 765000.01,
+            "value": 829000.01,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1945,8 +1970,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 135000,
-            "percent_off": 15
+            "amount_off": 71000,
+            "percent_off": 7.89
           }
         }
       }

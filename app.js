@@ -11,10 +11,25 @@
   var CAT_ES = {
     cpu: 'Procesador (CPU)', mother: 'Placa madre', gpu: 'Tarjeta de video (GPU)', ram: 'Memoria RAM',
     storage: 'Almacenamiento', case: 'Gabinete', cooler: 'Cooler / Refrigeración', psu: 'Fuente de alimentación (PSU)',
-    thermal_paste: 'Pasta térmica', other: 'Otro'
+    thermal_paste: 'Pasta térmica',
+    monitor: 'Monitor', peripheral: 'Teclado / Mouse / Periférico', notebook: 'Notebook',
+    desktop: 'PC de escritorio', audio: 'Audio / Auriculares', printer: 'Impresora',
+    network: 'Redes / Wi-Fi', tablet: 'Tablet / e-Reader', tv: 'Televisor',
+    console: 'Consola / Videojuegos', camera: 'Cámara / Webcam', projector: 'Proyector',
+    ups: 'UPS / Regulador', phone: 'Celular', other: 'Otro'
   };
-  var CAT_ICON = { cpu: '🧠', mother: '🔌', gpu: '🎮', ram: '📦', storage: '💾', case: '🗄️', cooler: '❄️', psu: '🔋', thermal_paste: '🧴', other: '🔩' };
-  var CAT_ORDER = ['cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste', 'other'];
+  var CAT_ICON = {
+    cpu: '🧠', mother: '🔌', gpu: '🎮', ram: '📦', storage: '💾', case: '🗄️', cooler: '❄️', psu: '🔋', thermal_paste: '🧴',
+    monitor: '🖥️', peripheral: '⌨️', notebook: '💻', desktop: '🖳', audio: '🎧', printer: '🖨️',
+    network: '📶', tablet: '📱', tv: '📺', console: '🕹️', camera: '📷', projector: '📽️',
+    ups: '🔌', phone: '📞', other: '🔩'
+  };
+  var CAT_ORDER = [
+    'cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste',
+    'monitor', 'peripheral', 'notebook', 'desktop', 'audio', 'printer', 'network',
+    'tablet', 'tv', 'console', 'camera', 'projector', 'ups', 'phone', 'other'
+  ];
+  var PC_CATS = { cpu: 1, mother: 1, gpu: 1, ram: 1, storage: 1, case: 1, cooler: 1, psu: 1, thermal_paste: 1 };
   var SLOTS = ['cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste'];
   var LEVEL_ES = { barato: 'Barato', intermedio: 'Intermedio', caro: 'Caro', sin_nivel: 'Sin nivel' };
   var LEVEL_ICON = { barato: '💚', intermedio: '💛', caro: '❤️', sin_nivel: '❔' };
@@ -447,12 +462,12 @@
     var raw = it.price_raw || '';
     return '<div class="price"><span class="raw">' + esc(main) + '</span>' + (raw && raw !== main ? '<br><span class="usd">' + esc(raw) + '</span>' : '') + '</div>';
   }
-  function tierLabel(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.label_global : l.label_category; return v || 'Sin nivel'; }
-  function tierKey(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.global : l.category; return v || 'sin_nivel'; }
+  function tierLabel(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.g : l.c; return v ? (LEVEL_ES[v] || v) : 'Sin nivel'; }
+  function tierKey(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.g : l.c; return v || 'sin_nivel'; }
 
   function passesFilters(it) {
     if (state.cat && it.category !== state.cat) return false;
-    if (state.vendor && (it.vendor || '') !== state.vendor && !(it.sellers || []).some(function (s) { return s.seller === state.vendor; })) return false;
+    if (state.vendor && (it.vendor || '') !== state.vendor && !(it.sellers || []).some(function (s) { return s === state.vendor; })) return false;
     if (state.source && it.source !== state.source) return false;
     if (state.offers) {
       var n = it.offers_count != null ? it.offers_count : (it.sellers || []).length;
@@ -484,7 +499,7 @@
     return u ? '<img class="thumb ' + (cls || '') + '" loading="lazy" src="' + esc(u) + '" alt="">' : '<span class="thumb ph ' + (cls || '') + '">🖥️</span>';
   }
 
-  function vendorOf(it) { return it.vendor || (it.sellers && it.sellers[0] && it.sellers[0].seller) || '—'; }
+  function vendorOf(it) { return it.vendor || (it.sellers && it.sellers[0]) || '—'; }
 
   function card(it, opts) {
     opts = opts || {};
@@ -493,7 +508,7 @@
     var verif = it.compat_status === 'no_verificada' ? 'noverif' : 'verif';
     var compatBadge = opts.compatStatus ? '<span class="badge ' + (opts.compatStatus === 'incompatible' ? 'noverif' : opts.compatStatus === 'ok' ? 'verif' : 'noverif') + '">' + esc(opts.compatStatus === 'incompatible' ? 'incompatible' : opts.compatStatus === 'ok' ? 'compatible' : 'compatibilidad no verificada') + '</span>' : '';
     var img = safeImg(it.image_url) ? '<img class="img" loading="lazy" src="' + esc(safeImg(it.image_url)) + '" alt="">' : '<div class="noimg">sin imagen</div>';
-    var sellers = (it.sellers || []).map(function (s) { return s.seller; }).filter(Boolean);
+    var sellers = (it.sellers || []).filter(Boolean);
     var uniqSellers = sellers.filter(function (v, i) { return sellers.indexOf(v) === i; });
     var url = safeHref(it.product_url);
     return '<div class="card tier-' + tk + (opts.highlight ? ' hl' : '') + '" data-id="' + esc(it.id) + '">' +
@@ -519,7 +534,7 @@
     ITEMS.forEach(function (it) {
       var names = [];
       if (it.vendor) names.push(it.vendor);
-      (it.sellers || []).forEach(function (s) { if (s.seller) names.push(s.seller); });
+      (it.sellers || []).forEach(function (s) { if (s) names.push(s); });
       names.filter(function (v, i) { return names.indexOf(v) === i; }).forEach(function (n) {
         map[n] = map[n] || { name: n, count: 0, sources: {}, ofertas: 0 };
         map[n].count++; map[n].sources[it.source_name] = (map[n].sources[it.source_name] || 0) + 1;
@@ -536,30 +551,40 @@
     var vendors = vendorsMap();
     var offers = ITEMS.filter(function (it) { return it.offer && it.offer.is_offer; }).sort(function (a, b) { return (b.offer.discount_pct || 0) - (a.offer.discount_pct || 0); }).slice(0, 8);
     var cats = CAT_ORDER.filter(function (c) { return (counts.per_category && counts.per_category[c]) > 0; });
+    var pcCats = cats.filter(function (c) { return PC_CATS[c]; });
+    var devCats = cats.filter(function (c) { return !PC_CATS[c] && c !== 'other'; });
 
     var html = '';
     html += '<section class="hero">';
     html += '<div class="hero-inner">';
     html += '<span class="hero-badge">Centrado en Vinader Computación · datos de 4 fuentes reales</span>';
     html += '<h1>Armá tu <span class="grad">PC</span> sin errores de compatibilidad</h1>';
-    html += '<p class="hero-sub">Buscá cualquier componente —GPU, CPU, RAM, placa madre y más— con búsqueda inteligente, compará precios por nivel, mirá las ofertas y armá tu PC con piezas compatibles.</p>';
+    html += '<p class="hero-sub">Buscá cualquier componente o dispositivo —GPU, CPU, RAM, placa madre, monitor, notebook y más— con búsqueda inteligente, compará precios por nivel, mirá las ofertas y armá tu PC con piezas compatibles.</p>';
     html += '<div class="hero-search"><span class="search-ico">🔍</span><input id="hero-q" type="search" autocomplete="off" placeholder="Probá: Ryzen 7 · RTX 5070 · DDR5 32GB · AM5 · fuente 750W…" aria-label="Búsqueda principal"><button id="hero-go" type="button">Buscar</button></div>';
     html += '<div class="hero-examples">' + [['Ryzen 7', 'cpu'], ['RTX 5070', 'gpu'], ['DDR5 32GB', 'ram'], ['AM5', 'mother'], ['NVMe 1TB', 'storage'], ['fuente 750W', 'psu']].map(function (e) { return '<button class="chip" data-eg="' + esc(e[0]) + '" data-egcat="' + e[1] + '">' + esc(e[0]) + '</button>'; }).join('') + '</div>';
     html += '</div></section>';
 
     html += '<section class="stats">';
-    html += '<div class="stat"><b>' + (counts.total || 0) + '</b><span>componentes reales</span></div>';
+    html += '<div class="stat"><b>' + (counts.total || 0) + '</b><span>productos reales</span></div>';
     html += '<div class="stat"><b>' + (counts.offers || 0) + '</b><span>ofertas</span></div>';
     html += '<div class="stat"><b>' + vendors.length + '</b><span>vendedores</span></div>';
     html += '<div class="stat"><b>' + (meta.sources ? meta.sources.length : 4) + '</b><span>fuentes</span></div>';
     html += '<div class="stat"><b>' + cats.length + '</b><span>categorías</span></div>';
     html += '</section>';
 
-    html += '<section class="block"><h2>Explorá por categoría</h2><p class="muted">Cada categoría agrupa componentes con su precio, nivel (Barato / Intermedio / Caro) y vendedor.</p><div class="catgrid">';
-    cats.forEach(function (c) {
+    html += '<section class="block"><h2>Explorá por categoría</h2><p class="muted">Componentes de PC con su precio, nivel (Barato / Intermedio / Caro) y vendedor. La grilla principal mantiene 9 categorías de componentes (3×3).</p><div class="catgrid">';
+    pcCats.forEach(function (c) {
       html += '<button class="catcard" data-cat="' + esc(c) + '"><span class="cat-ico">' + CAT_ICON[c] + '</span><span class="cat-name">' + esc(CAT_ES[c]) + '</span><span class="cat-count">' + (counts.per_category[c] || 0) + ' productos</span><span class="cat-go">Ver →</span></button>';
     });
-    html += '</div></section>';
+    html += '</div>';
+    if (devCats.length) {
+      html += '<h2 style="margin-top:26px">Dispositivos y periféricos</h2><p class="muted">Monitores, notebooks, periféricos, redes, impresoras y más — también con datos reales de las 4 fuentes.</p><div class="catgrid">';
+      devCats.forEach(function (c) {
+        html += '<button class="catcard" data-cat="' + esc(c) + '"><span class="cat-ico">' + CAT_ICON[c] + '</span><span class="cat-name">' + esc(CAT_ES[c]) + '</span><span class="cat-count">' + (counts.per_category[c] || 0) + ' productos</span><span class="cat-go">Ver →</span></button>';
+      });
+      html += '</div>';
+    }
+    html += '</section>';
 
     html += '<section class="block"><div class="block-head"><h2>🏷️ Ofertas destacadas</h2><a class="link" href="#/ofertas">Ver todas →</a></div>';
     html += offers.length ? '<div class="grid">' + offers.map(function (it) { return card(it); }).join('') + '</div>' : '<div class="empty">Sin ofertas detectadas en el snapshot actual.</div>';
@@ -591,27 +616,47 @@
     return parts.join(' · ') || '—';
   }
 
+  /* ---------- render progresivo (muchos productos) ---------- */
+  var PAGE_CARDS = 60;
+  var PAGE_ROWS = 120;
+  var LAST_GROUPS = {};
+
+  function groupBlock(c, arr) {
+    LAST_GROUPS[c] = arr;
+    var shown = arr.slice(0, PAGE_CARDS);
+    var rest = arr.length - shown.length;
+    return '<div class="group"><h3>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + ' <span class="muted">(' + arr.length + ')</span></h3>' +
+      '<div class="grid">' + shown.map(function (it) { return card(it); }).join('') + '</div>' +
+      (rest > 0 ? '<button class="more-btn" data-more="' + esc(c) + '" data-off="' + shown.length + '">Ver más (' + rest + ')</button>' : '') +
+      '</div>';
+  }
+
+  function tableRow(it) {
+    var vendor = vendorOf(it);
+    var tk = tierKey(it, 'category');
+    return '<tr class="tier-' + tk + '">' +
+      '<td class="t-img">' + thumb(it) + '</td>' +
+      '<td><span class="badge">' + CAT_ICON[it.category] + ' ' + esc(CAT_ES[it.category]) + '</span></td>' +
+      '<td class="t-name">' + esc(it.name_full) + '</td>' +
+      '<td class="t-specs muted">' + esc(specsStr(it)) + '</td>' +
+      '<td class="t-price">' + esc(fmtPrice(it)) + (it.offer && it.offer.is_offer ? ' <span class="badge oferta">-' + esc(it.offer.discount_pct != null ? it.offer.discount_pct : '') + '%</span>' : '') + '</td>' +
+      '<td class="t-vendor">' + esc(vendor) + '</td>' +
+      '<td class="t-links">' + offerBtn(it) + (it.source !== 'comprasparaguai' ? '<a class="src-mini" href="' + esc(safeHref(it.product_url)) + '" target="_blank" rel="noopener noreferrer">fuente: ' + esc(it.source_name) + ' ↗</a>' : '') + '</td>' +
+      '</tr>';
+  }
+
   function renderTabla(items) {
-    function rowHtml(it) {
-      var vendor = vendorOf(it);
-      var tk = tierKey(it, 'category');
-      return '<tr class="tier-' + tk + '">' +
-        '<td class="t-img">' + thumb(it) + '</td>' +
-        '<td><span class="badge">' + CAT_ICON[it.category] + ' ' + esc(CAT_ES[it.category]) + '</span></td>' +
-        '<td class="t-name">' + esc(it.name_full) + '</td>' +
-        '<td class="t-specs muted">' + esc(specsStr(it)) + '</td>' +
-        '<td class="t-price">' + esc(fmtPrice(it)) + (it.offer && it.offer.is_offer ? ' <span class="badge oferta">-' + esc(it.offer.discount_pct != null ? it.offer.discount_pct : '') + '%</span>' : '') + '</td>' +
-        '<td class="t-vendor">' + esc(vendor) + '</td>' +
-        '<td class="t-links">' + offerBtn(it) + (it.source !== 'comprasparaguai' ? '<a class="src-mini" href="' + esc(safeHref(it.product_url)) + '" target="_blank" rel="noopener noreferrer">fuente: ' + esc(it.source_name) + ' ↗</a>' : '') + '</td>' +
-        '</tr>';
-    }
     var byCat = {};
     items.forEach(function (it) { (byCat[it.category] = byCat[it.category] || []).push(it); });
     var cats = CAT_ORDER.filter(function (c) { return byCat[c] && byCat[c].length; });
     var html = '<div class="table-wrap"><table class="cat-table"><thead><tr><th></th><th>Categoría</th><th>Componente (nomenclatura)</th><th>Especificaciones</th><th>Precio</th><th>Proveedor</th><th></th></tr></thead><tbody>';
     cats.forEach(function (c) {
+      LAST_GROUPS[c] = byCat[c];
+      var shown = byCat[c].slice(0, PAGE_ROWS);
+      var rest = byCat[c].length - shown.length;
       html += '<tr class="t-group"><td colspan="7">' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + ' <span class="muted">(' + byCat[c].length + ')</span></td></tr>';
-      html += byCat[c].map(rowHtml).join('');
+      html += shown.map(tableRow).join('');
+      if (rest > 0) html += '<tr class="t-more"><td colspan="7"><button class="more-btn" data-more-rows="' + esc(c) + '" data-off="' + shown.length + '">Ver más (' + rest + ')</button></td></tr>';
     });
     return html + '</tbody></table></div>';
   }
@@ -648,7 +693,7 @@
         var body = '';
         CAT_ORDER.forEach(function (c) {
           var arr = byC[c]; if (!arr || !arr.length) return;
-          body += '<div class="group"><h3>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + ' <span class="muted">(' + arr.length + ')</span></h3><div class="grid">' + arr.map(function (it) { return card(it); }).join('') + '</div></div>';
+          body += groupBlock(c, arr);
         });
         root.innerHTML = htmlImg + body;
       }
@@ -672,7 +717,7 @@
       items.forEach(function (it) { (byCat[it.category] = byCat[it.category] || []).push(it); });
       CAT_ORDER.forEach(function (c) {
         var arr = byCat[c]; if (!arr || !arr.length) return;
-        html += '<div class="group"><h3>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + ' <span class="muted">(' + arr.length + ')</span></h3><div class="grid">' + arr.map(function (it) { return card(it); }).join('') + '</div></div>';
+        html += groupBlock(c, arr);
       });
     }
     root.innerHTML = html;
@@ -950,9 +995,15 @@
 
   function populateFilters() {
     var cats = document.getElementById('f-cat');
-    CAT_ORDER.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = CAT_ICON[c] + ' ' + CAT_ES[c]; cats.appendChild(o); });
+    var gPc = document.createElement('optgroup'); gPc.label = 'Componentes de PC';
+    var gDev = document.createElement('optgroup'); gDev.label = 'Dispositivos y periféricos';
+    CAT_ORDER.forEach(function (c) {
+      var o = document.createElement('option'); o.value = c; o.textContent = CAT_ICON[c] + ' ' + CAT_ES[c];
+      (PC_CATS[c] ? gPc : gDev).appendChild(o);
+    });
+    cats.appendChild(gPc); cats.appendChild(gDev);
     var vendors = {}, sources = {};
-    ITEMS.forEach(function (it) { if (it.vendor) vendors[it.vendor] = 1; (it.sellers || []).forEach(function (s) { if (s.seller) vendors[s.seller] = 1; }); sources[it.source_name] = it.source; });
+    ITEMS.forEach(function (it) { if (it.vendor) vendors[it.vendor] = 1; (it.sellers || []).forEach(function (s) { if (s) vendors[s] = 1; }); sources[it.source_name] = it.source; });
     var vSel = document.getElementById('f-vendor');
     Object.keys(vendors).sort().forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; vSel.appendChild(o); });
     var sSel = document.getElementById('f-source');
@@ -1047,6 +1098,26 @@
       if ((t = e.target.closest('[data-eg]'))) { state.q = t.getAttribute('data-eg'); state.cat = t.getAttribute('data-egcat') || ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false; go('catalogo'); return; }
       if ((t = e.target.closest('#hero-go'))) { state.q = (document.getElementById('hero-q') || {}).value || ''; state.cat = ''; go('catalogo'); return; }
       if ((t = e.target.closest('[data-clear-img]'))) { state.img = null; document.getElementById('imgsearch-box').hidden = true; document.getElementById('img-prev').hidden = true; document.getElementById('img-prev').removeAttribute('src'); render(); return; }
+      if ((t = e.target.closest('[data-more]'))) {
+        var mc = t.getAttribute('data-more'); var marr = LAST_GROUPS[mc]; if (!marr) return;
+        var moff = Number(t.getAttribute('data-off')) || 0;
+        var mgrid = t.parentNode.querySelector('.grid'); if (!mgrid) return;
+        var mnext = marr.slice(moff, moff + PAGE_CARDS);
+        mgrid.insertAdjacentHTML('beforeend', mnext.map(function (it) { return card(it); }).join(''));
+        moff += mnext.length;
+        if (moff >= marr.length) t.remove(); else { t.setAttribute('data-off', moff); t.textContent = 'Ver más (' + (marr.length - moff) + ')'; }
+        return;
+      }
+      if ((t = e.target.closest('[data-more-rows]'))) {
+        var rc = t.getAttribute('data-more-rows'); var rarr = LAST_GROUPS[rc]; if (!rarr) return;
+        var roff = Number(t.getAttribute('data-off')) || 0;
+        var rnext = rarr.slice(roff, roff + PAGE_ROWS);
+        var rtr = t.closest('tr'); if (!rtr) return;
+        rtr.insertAdjacentHTML('beforebegin', rnext.map(tableRow).join(''));
+        roff += rnext.length;
+        if (roff >= rarr.length) rtr.remove(); else { t.setAttribute('data-off', roff); t.textContent = 'Ver más (' + (rarr.length - roff) + ')'; }
+        return;
+      }
     });
     document.getElementById('view').addEventListener('input', function (e) {
       var inp = e.target.closest('[data-slotq]'); if (inp) { var slot = inp.getAttribute('data-slotq'); state.slotQ[slot] = inp.value; render(); var again = document.querySelector('[data-slotq="' + slot + '"]'); if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
@@ -1075,11 +1146,23 @@
     populateFilters(); bind(); render();
   }
 
+  function loadEmbedded(cb) {
+    if (window.DATOS) return cb(window.DATOS);
+    // datos.js solo se descarga cuando hace falta (file:// o si falla datos.json);
+    // en GitHub Pages se usa datos.json (una sola descarga).
+    var s = document.createElement('script');
+    s.src = 'datos.js';
+    s.onload = function () { cb(window.DATOS || null); };
+    s.onerror = function () { cb(null); };
+    document.head.appendChild(s);
+  }
+
   function boot() {
-    var embedded = window.DATOS || null;
     if (typeof fetch === 'function' && location.protocol !== 'file:') {
-      fetch('datos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { init(j || embedded); }).catch(function () { init(embedded); });
-    } else { init(embedded); }
+      fetch('datos.json').then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.items) init(j); else loadEmbedded(init); })
+        .catch(function () { loadEmbedded(init); });
+    } else { loadEmbedded(init); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

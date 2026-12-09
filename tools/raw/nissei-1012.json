@@ -1,5 +1,5 @@
 {
-  "total_count": 69,
+  "total_count": 67,
   "items": [
     {
       "name": "Kit de Ventiladores Cougar Apolar 120 ARGB para CPU - 3 unidades",
@@ -37,7 +37,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 678999.99,
+            "value": 850000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -45,8 +45,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 171000.01,
-            "percent_off": 20.12
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -87,7 +87,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 769000,
+            "value": 874000.01,
             "currency": "PYG"
           },
           "regular_price": {
@@ -95,8 +95,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 258999.99,
-            "percent_off": 25.19
+            "amount_off": 153999.99,
+            "percent_off": 14.98
           }
         }
       }
@@ -137,7 +137,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 550000,
+            "value": 733000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -145,8 +145,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 183000,
-            "percent_off": 24.97
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -287,7 +287,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 165000,
+            "value": 197000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -295,8 +295,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 32000,
-            "percent_off": 16.24
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -462,7 +462,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1299000,
+            "value": 1600000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -470,8 +470,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 570000,
-            "percent_off": 30.5
+            "amount_off": 269000.01,
+            "percent_off": 14.39
           }
         }
       }
@@ -512,7 +512,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 199000,
+            "value": 304000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -520,8 +520,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 105000.01,
-            "percent_off": 34.54
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -612,36 +612,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 255999.9,
+            "value": 254000.34,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 255999.9,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Ventilador Lian Li UNI FAN TL Wireless LCD 120 mm PWM - Negro",
-      "sku": "159790",
-      "url_key": "kit-ventilador-lian-li-uni-fan-tl-wireless-lcd-120-mm-pwm-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/M/TMEIzmmAn9PIyHvvuAxWMel1keqobV.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1297000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1297000,
+            "value": 254000.34,
             "currency": "PYG"
           },
           "discount": {
@@ -802,6 +777,31 @@
       }
     },
     {
+      "name": "Cooler Líquido Corsair Nautilus 360 RS LCD 360 mm para CPU - Blanco (CW-9061034-WW)",
+      "sku": "152781",
+      "url_key": "cooler-liquido-corsair-nautilus-360-rs-lcd-360-mm-para-cpu-blanco-cw-9061034-ww",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/9/T9xwRXhtjihg9c8jVn26TeZfuyJGUCIR1Gi.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1664000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1664000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Cooler Líquido TRYX Stage 360 ARGB AIO 360 mm para CPU",
       "sku": "PC-153956",
       "url_key": "cooler-liquido-tryx-stage-360-argb-aio-360-mm-para-cpu",
@@ -872,31 +872,6 @@
           "discount": {
             "amount_off": 0,
             "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Cooler Corsair RS120 MAX 120 mm PWM - Black 3 piezas (CO-9050171-WW)",
-      "sku": "152699",
-      "url_key": "cooler-corsair-rs120-max-120-mm-pwm-black-3-piezas-co-9050171-ww",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/W/P/WPud082MBYTuZWXn512MWyyAMPAoOhC80nH.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 295000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 626000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 331000,
-            "percent_off": 52.88
           }
         }
       }
@@ -1212,7 +1187,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1035000,
+            "value": 1386000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1220,8 +1195,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 351000,
-            "percent_off": 25.32
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -1292,31 +1267,6 @@
           },
           "regular_price": {
             "value": 62999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Cooler Líquido CORSAIR NAUTILUS RS ARGB 360 mm - Negro",
-      "sku": "152774",
-      "url_key": "cooler-liquido-corsair-nautilus-rs-argb-360-mm-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/cooler-liquido-corsair-nautilus-rs-argb-360-mm-negro_001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1144000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1144000,
             "currency": "PYG"
           },
           "discount": {

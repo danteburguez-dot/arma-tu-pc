@@ -4,29 +4,33 @@
 
 const CONFIG = {
   nombre: 'Vinader Computación',
-  lema: { es: '36 años de confianza y calidad', pt: '36 anos de confiança e qualidade' },
+  lema: { es: '36 años de confianza y calidad', pt: '36 anos de confiança e qualidade', en: '36 years of trust and quality' },
   direccion: 'Padre José Kreusser 385 (Frente a la Municipalidad), Encarnación, Paraguay',
-  telefonoVentas: '595985705555',
+  telefonoVentas: '595983032228',
   telefonoTecnico: '595985722440',
-  whatsapp: '595985705555',
+  whatsapp: '595983032228',
   monedaPrincipal: 'Gs',
   tasas: { USD: 1, Gs: 6270, BRL: 5.74 },
   monedaMostrada: 'Gs', // 'Gs' | 'USD'
 };
 
 const CATEGORIAS = {
-  notebooks:    { es: 'Notebooks',        pt: 'Notebooks',        icono: '💻' },
-  computadoras: { es: 'Computadoras',     pt: 'Computadores',     icono: '🖥️' },
-  monitores:    { es: 'Monitores',        pt: 'Monitores',        icono: '🖥️' },
-  impresoras:   { es: 'Impresoras',       pt: 'Impressoras',      icono: '🖨️' },
-  ups:          { es: 'UPS y Energía',    pt: 'UPS e Energia',    icono: '🔋' },
-  perifericos:  { es: 'Periféricos',      pt: 'Periféricos',      icono: '🖱️' },
-  componentes:  { es: 'Componentes',      pt: 'Componentes',      icono: '⚙️' },
-  redes:        { es: 'Redes',            pt: 'Redes',            icono: '📡' },
-  celulares:    { es: 'Celulares',        pt: 'Celulares',        icono: '📱' },
-  tablets:      { es: 'Tablets',          pt: 'Tablets',          icono: '📟' },
-  televisores:  { es: 'Televisores',      pt: 'Televisores',      icono: '📺' },
-  insumos:      { es: 'Insumos',          pt: 'Insumos',          icono: '🖋️' },
+  notebooks:    { es: 'Notebooks',      pt: 'Notebooks',      en: 'Notebooks',      icono: '💻' },
+  computadoras: { es: 'Computadoras',   pt: 'Computadores',   en: 'Computers',      icono: '🖥️' },
+  monitores:    { es: 'Monitores',      pt: 'Monitores',      en: 'Monitors',       icono: '🖥️' },
+  impresoras:   { es: 'Impresoras',     pt: 'Impressoras',    en: 'Printers',       icono: '🖨️' },
+  ups:          { es: 'UPS y Energía',  pt: 'UPS e Energia',  en: 'UPS & Power',    icono: '🔋' },
+  perifericos:  { es: 'Periféricos',    pt: 'Periféricos',    en: 'Peripherals',    icono: '🖱️' },
+  componentes:  { es: 'Componentes',    pt: 'Componentes',    en: 'Components',     icono: '⚙️' },
+  redes:        { es: 'Redes',          pt: 'Redes',          en: 'Networking',     icono: '📡' },
+  celulares:    { es: 'Celulares',      pt: 'Celulares',      en: 'Phones',         icono: '📱' },
+  tablets:      { es: 'Tablets',        pt: 'Tablets',        en: 'Tablets',        icono: '📟' },
+  televisores:  { es: 'Televisores',    pt: 'Televisores',    en: 'TVs',            icono: '📺' },
+  insumos:      { es: 'Insumos',        pt: 'Insumos',        en: 'Supplies',       icono: '🖋️' },
+  fotografia:   { es: 'Fotografía',     pt: 'Fotografia',     en: 'Photography',    icono: '📷' },
+  audio:        { es: 'Audio',          pt: 'Áudio',          en: 'Audio',          icono: '🎧' },
+  accesorios:   { es: 'Accesorios',     pt: 'Acessórios',     en: 'Accessories',    icono: '🔌' },
+  gaming:       { es: 'Gaming',         pt: 'Gaming',         en: 'Gaming',         icono: '🎮' },
 };
 
 const SUBCATS = {
@@ -40,8 +44,10 @@ const MARCAS = ['Lenovo','Acer','Asus','Dell','HP','Apple','Samsung','Xiaomi','L
   'Crucial','G.Skill','ADATA','Western Digital','Seagate','Intel','AMD','NVIDIA','Logitech','Razer','TP-Link',
   'Epson','Canon','Brother','Eaton','APC','ViewSonic','MSI','Gigabyte','Honor'];
 
-/* Producto: nombre (str ES o {es,pt}), categoria, marca, precio (Gs), specs, facetas, stock */
-const PRODUCTOS = [
+/* Catálogo cargado: PRODUCTOS se llena desde catalog.json (productos reales con fotos).
+   PRODUCTOS_FALLBACK es la lista de respaldo si catalog.json no está disponible. */
+let PRODUCTOS = [];
+const PRODUCTOS_FALLBACK = [
   /* ===== NOTEBOOKS ===== */
   { id:'nb1', categoria:'notebooks', marca:'Lenovo', stock: 5,
     nombre:{es:'Notebook Lenovo IdeaPad Slim 3 15,3" | Intel Core 7 250H | 16GB DDR5 | 512GB SSD', pt:'Notebook Lenovo IdeaPad Slim 3 15,3" | Intel Core 7 250H | 16GB DDR5 | 512GB SSD'},

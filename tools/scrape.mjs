@@ -42,13 +42,27 @@ const TIMEOUT_MS = 45000;
 mkdirSync(RAW, { recursive: true });
 
 /* ----------------------------- categorías -------------------------------- */
-const CATEGORIES = ['cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste', 'other'];
+const CATEGORIES = [
+  // componentes de PC (grilla 3x3)
+  'cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste',
+  // dispositivos y periféricos
+  'monitor', 'peripheral', 'notebook', 'desktop', 'audio', 'printer', 'network',
+  'tablet', 'tv', 'console', 'camera', 'projector', 'ups', 'phone', 'other',
+];
 const CATEGORY_ES = {
   cpu: 'Procesador (CPU)', mother: 'Placa madre', gpu: 'Tarjeta de video (GPU)',
   ram: 'Memoria RAM', storage: 'Almacenamiento', case: 'Gabinete',
   cooler: 'Cooler / Refrigeración', psu: 'Fuente de alimentación (PSU)',
-  thermal_paste: 'Pasta térmica', other: 'Otro',
+  thermal_paste: 'Pasta térmica',
+  monitor: 'Monitor', peripheral: 'Teclado / Mouse / Periférico', notebook: 'Notebook',
+  desktop: 'PC de escritorio', audio: 'Audio / Auriculares', printer: 'Impresora',
+  network: 'Redes / Wi-Fi', tablet: 'Tablet / e-Reader', tv: 'Televisor',
+  console: 'Consola / Videojuegos', camera: 'Cámara / Webcam', projector: 'Proyector',
+  ups: 'UPS / Regulador', phone: 'Celular', other: 'Otro',
 };
+// Categorías que participan del armado de PC (compatibilidad)
+const PC_CATS = new Set(['cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste']);
+const DEVICE_CATS = new Set(['monitor', 'peripheral', 'notebook', 'desktop', 'audio', 'printer', 'network', 'tablet', 'tv', 'console', 'camera', 'projector', 'ups', 'phone', 'other']);
 
 /* ------------------------------ helpers ---------------------------------- */
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -306,6 +320,30 @@ function mapCategory(text) {
   return 'other';
 }
 
+// Refina una categoría de dispositivo a partir del nombre real (nunca toca componentes de PC).
+function refineDeviceCat(name, base) {
+  if (PC_CATS.has(base)) return base;
+  // Si la fuente ya dio una categoría de dispositivo específica (notebook, tv, monitor…),
+  // se respeta: solo se especializa desde categorías genéricas.
+  if (base !== 'peripheral' && base !== 'other') return base;
+  const t = normalizeName(name);
+  if (/\bmonitor\b|pantalla gamer|display\b/.test(t)) return 'monitor';
+  if (/notebook|portatil|laptop/.test(t)) return 'notebook';
+  if (/tablet|e reader|ereader|kindle/.test(t)) return 'tablet';
+  if (/televisor|smart tv|\btv\b|pantalla led|pantalla oled/.test(t)) return 'tv';
+  if (/impresora|multifuncional|plotter|etiquetas|tickets/.test(t)) return 'printer';
+  if (/proyector/.test(t)) return 'projector';
+  if (/consola de juegos|playstation|xbox|nintendo|joystick|gamepad/.test(t)) return 'console';
+  if (/\bups\b|nobreak|regulador de tension|estabilizador/.test(t)) return 'ups';
+  if (/router|repetidor|access point|punto de acceso|\bswitch\b|mesh|wi fi|wifi|adaptador de red|tarjeta de red/.test(t)) return 'network';
+  if (/auricular|audifono|headset|parlante|speaker|barra de sonido|soundbar/.test(t)) return 'audio';
+  if (/webcam|camara/.test(t)) return 'camera';
+  if (/teclado|mouse|mousepad|\bcombo\b|kit gamer/.test(t)) return 'peripheral';
+  if (/celular|smartphone|telefono/.test(t)) return 'phone';
+  if (/computadora|computador|pc de escritorio|desktop|all in one/.test(t)) return 'desktop';
+  return base;
+}
+
 /* ------------------------------- sources --------------------------------- */
 const SOURCES = {
   comprasparaguai: { name: 'ComprasParaguai', url: 'https://www.comprasparaguai.com.br/', vendor_hint: null, note: 'Comparador de preços; US$ + R$; lista vendedores quando há ofertas.' },
@@ -317,18 +355,21 @@ const SOURCES = {
 /* ---- Source 1: ComprasParaguai (listing-level + offers if present) ---- */
 const CP_BASE = 'https://www.comprasparaguai.com.br';
 const CP_CATEGORIES = [
-  { path: '/memoria-ram/', cat: 'ram' },
-  { path: '/placa-mae/', cat: 'mother' },
-  { path: '/processador/', cat: 'cpu' },
-  { path: '/placa-de-video/', cat: 'gpu' },
-  { path: '/hd-ssd/', cat: 'storage' },
-  { path: '/gabinete-kit/', cat: 'case' },
-  { path: '/cooler/', cat: 'cooler' },
-  { path: '/fonte/', cat: 'psu' },
-  { path: '/pasta-termica/', cat: 'thermal_paste' },
-  { path: '/placa-pci/', cat: 'other' },
+  { path: '/memoria-ram/', cat: 'ram', pages: 8 },
+  { path: '/placa-mae/', cat: 'mother', pages: 5 },
+  { path: '/processador/', cat: 'cpu', pages: 5 },
+  { path: '/placa-de-video/', cat: 'gpu', pages: 4 },
+  { path: '/hd-ssd/', cat: 'storage', pages: 8 },
+  { path: '/gabinete-kit/', cat: 'case', pages: 4 },
+  { path: '/cooler/', cat: 'cooler', pages: 5 },
+  { path: '/fonte/', cat: 'psu', pages: 3 },
+  { path: '/pasta-termica/', cat: 'thermal_paste', pages: 2 },
+  { path: '/placa-pci/', cat: 'other', pages: 2 },
 ];
-const CP_MAX_PAGES = Number(process.env.CP_MAX_PAGES || 3);
+const CP_MAX_PAGES = Number(process.env.CP_MAX_PAGES || 200);
+// Por defecto NO se cachean las fichas de producto (son miles y pesan ~300 KB c/u);
+// solo se cachean las páginas de listado. Activar con CP_CACHE_PRODUCTS=1 si se necesita.
+const CP_CACHE_PRODUCTS = process.env.CP_CACHE_PRODUCTS === '1';
 
 function parseCpCards(html, cat, pageUrl) {
   const items = [];
@@ -371,10 +412,11 @@ async function scrapeComprasParaguai(report) {
   } catch (e) { status.error = `Home inaccesible: ${e.message}`; status.notes.push(status.error); }
   if (!status.reachable && !OFFLINE) { report.sources[src] = status; return out; }
 
-  for (const { path, cat } of CP_CATEGORIES) {
+  for (const { path, cat, pages: catPages } of CP_CATEGORIES) {
     const catStatus = { path, mapped_category: cat, pages_scraped: 0, total_pages: null, items: 0 };
     let page = 1, totalPages = 1;
-    while (page <= totalPages && page <= CP_MAX_PAGES) {
+    const maxPages = Math.max(1, Math.min(Number(process.env.CP_MAX_PAGES) || catPages || CP_MAX_PAGES, catPages || CP_MAX_PAGES));
+    while (page <= totalPages && page <= maxPages) {
       const url = CP_BASE + path + (page > 1 ? `?page=${page}` : '');
       const cacheName = `cp-${slug(path)}-p${page}.html`;
       let html = null;
@@ -401,23 +443,32 @@ async function scrapeComprasParaguai(report) {
       page++;
       if (!OFFLINE) await sleep(250); // polite
     }
-    if (catStatus.total_pages && catStatus.total_pages > CP_MAX_PAGES) status.notes.push(`${path}: ${catStatus.total_pages} páginas en el sitio; se scrapearon ${catStatus.pages_scraped} (CP_MAX_PAGES=${CP_MAX_PAGES}).`);
+    if (catStatus.total_pages && catStatus.total_pages > maxPages) status.notes.push(`${path}: ${catStatus.total_pages} páginas en el sitio; se scrapearon ${catStatus.pages_scraped} (límite ${maxPages}).`);
     status.categories.push(catStatus);
   }
   // seller/offer extraction on product pages (bounded concurrency + cache)
   status.rendered = true; // server-rendered HTML (no SPA)
   const CP_SELLER_FETCH = Number(process.env.CP_SELLER_FETCH || out.length);
   const toEnrich = out.slice(0, CP_SELLER_FETCH);
-  let sellersTotal = 0, offersTotal = 0, enriched = 0;
-  async function enrichOne(it) {
+  let sellersTotal = 0, offersTotal = 0, enriched = 0, failedFetch = 0;
+  async function fetchProduct(it) {
     const cacheName = `cp-prod-${slug(it.product_url).slice(-50)}.html`;
-    let html = null;
-    try {
-      if (OFFLINE) html = cacheRead(cacheName);
-      else { const r = await httpText(it.product_url, { timeout: 30000 }); if (r.status === 200) { html = r.text; cacheWrite(cacheName, html); } }
-    } catch (e) { status.notes.push(`product page error ${it.product_url}: ${e.message}`); }
-    if (!html) html = cacheRead(cacheName);
-    if (!html) return;
+    let html = cacheRead(cacheName); // fichas ya cacheadas (runs anteriores)
+    if (html) return html;
+    if (OFFLINE) return null;
+    for (let attempt = 0; attempt < 2 && !html; attempt++) {
+      try {
+        const r = await httpText(it.product_url, { timeout: 30000 });
+        if (r.status === 200) { html = r.text; if (CP_CACHE_PRODUCTS) cacheWrite(cacheName, html); }
+        else if (attempt === 1 && status.notes.length < 150) status.notes.push(`ficha HTTP ${r.status}: ${it.product_url}`);
+      } catch (e) { if (attempt === 1 && status.notes.length < 150) status.notes.push(`ficha error ${it.product_url}: ${e.message}`); }
+      if (!html && attempt === 0) await sleep(350);
+    }
+    return html;
+  }
+  async function enrichOne(it) {
+    const html = await fetchProduct(it);
+    if (!html) { failedFetch++; return; }
     const info = parseCpOffers(html, it.product_url);
     if (info.sellers.length) { it.sellers = info.sellers; it.vendor = null; sellersTotal += info.sellers.length; }
     if (info.price != null) { it.price = info.price; it.currency = 'USD'; it.price_raw = info.price_raw || it.price_raw; it.price_alt = info.price_alt || it.price_alt; }
@@ -426,11 +477,11 @@ async function scrapeComprasParaguai(report) {
     it._cp_meta = info.meta; enriched++;
   }
   // simple concurrency pool
-  const LIMIT = 6; let idx = 0;
-  async function worker() { while (idx < toEnrich.length) { const my = idx++; await enrichOne(toEnrich[my]); if (!OFFLINE) await sleep(80); } }
+  const LIMIT = Number(process.env.CP_CONCURRENCY || 10); let idx = 0;
+  async function worker() { while (idx < toEnrich.length) { const my = idx++; await enrichOne(toEnrich[my]); if (!OFFLINE) await sleep(30); } }
   await Promise.all(Array.from({ length: Math.min(LIMIT, toEnrich.length || 1) }, worker));
   status.offers_seen = offersTotal; status.sellers_seen = sellersTotal; status.items_pc_parts = out.length;
-  status.notes.push(`Product pages consultadas: ${enriched}/${out.length}; vendedores reales extraídos (advertiser): ${sellersTotal}; ofertas con descuento explícito: ${offersTotal}.`);
+  status.notes.push(`Fichas consultadas: ${enriched} OK / ${failedFetch} fallidas de ${toEnrich.length}; vendedores reales extraídos (advertiser): ${sellersTotal}; ofertas con descuento explícito: ${offersTotal}.`);
   status.notes.push('Seller/ofertas: el comparador lista vendedores cuando hay ofertas activas; se parsea #container-ofertas / #compare. Productos sin oferta => sellers=[] y se reporta honestamente.');
   report.sources[src] = status;
   return out;
@@ -493,6 +544,18 @@ const NISSEI_CATEGORIES = [
   { id: '1012', cat: 'cooler', name: 'Coolers y Ventilación' },
   { id: '173', cat: 'psu', name: 'Fuentes de Alimentación (PSU)' },
   { id: '2302', cat: 'thermal_paste', name: 'Pastas y Almohadillas Térmicas' },
+  // Dispositivos y periféricos reales (subcategorías de Nissei)
+  { id: '177', cat: 'peripheral', name: 'Monitores, Periféricos y Accesorios' },
+  { id: '187', cat: 'printer', name: 'Impresoras y Fabricación Digital' },
+  { id: '146', cat: 'audio', name: 'Auriculares' },
+  { id: '194', cat: 'notebook', name: 'Notebooks y PCs de Escritorio' },
+  { id: '195', cat: 'network', name: 'Redes e Internet' },
+  { id: '202', cat: 'tablet', name: 'Tablets y E-Readers' },
+  { id: '1560', cat: 'console', name: 'Videojuegos, Consolas y Accesorios' },
+  { id: '258', cat: 'tv', name: 'Televisores' },
+  { id: '242', cat: 'ups', name: 'Protección de Energía (UPS y Reguladores)' },
+  { id: '185', cat: 'camera', name: 'Cámaras, Webcams y Capturadoras' },
+  { id: '1503', cat: 'projector', name: 'Proyectores y Soluciones Visuales' },
 ];
 const NISSEI_PAGE_SIZE = 100;
 
@@ -610,15 +673,17 @@ async function scrapeVinaderWww(report) {
     const hist = {}; for (const p of arr) hist[p.categoria] = (hist[p.categoria] || 0) + 1;
     status.categories = Object.entries(hist).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
     status.offers_seen = arr.filter(p => p.oferta).length;
-    // PC-part filtering: SOLO si la categoría ORIGINAL de la fuente es de componentes PC.
-    // (La fuente 3 no tiene categorías de componentes PC; se reporta honestamente.)
+    // Categorías PC + dispositivos/periféricos reales del catálogo de Vinader.
     const PC_SOURCE_CATS = new Set(['componentes', 'procesador', 'placa madre', 'placa de video', 'memoria ram', 'ssd', 'gabinete', 'cooler', 'fuente', 'pasta termica', 'almacenamiento']);
+    const WW_DEVICE_CATS = { 'notebook': 'notebook', 'computadora': 'desktop', 'monitor': 'monitor', 'perifericos': 'peripheral', 'redes': 'network', 'impresora': 'printer', 'ups': 'ups', 'televisores': 'tv', 'tablets': 'tablet', 'celulares': 'phone' };
     for (const p of arr) {
       const srcCat = normalizeName(p.categoria || '');
-      if (!PC_SOURCE_CATS.has(srcCat)) continue; // excluir productos no-PC-part (celulares, toners, TVs, etc.)
       const name = typeof p.nombre === 'string' ? p.nombre : (p.nombre?.es || p.nombre?.pt || '');
-      const mapped = mapCategory(`${p.categoria || ''} ${name}`);
-      const mappedCat = mapped === 'other' ? 'other' : mapped;
+      let mappedCat;
+      if (PC_SOURCE_CATS.has(srcCat)) mappedCat = mapCategory(`${p.categoria || ''} ${name}`);
+      else if (WW_DEVICE_CATS[srcCat]) mappedCat = refineDeviceCat(name, WW_DEVICE_CATS[srcCat]);
+      else continue; // excluir consumibles (tóners, tintas) y categorías no tecnológicas
+      if (!CATEGORIES.includes(mappedCat)) mappedCat = 'other';
       const price = typeof p.precio === 'number' ? p.precio : null;
       out.push({
         _src: 'vinader_www', _cat: mappedCat, name_full: name,
@@ -715,9 +780,10 @@ function assembleItem(raw, idx, fx) {
   const source = SOURCES[raw._src];
   const extra = `${raw.extra_text || ''} ${raw.specs ? Object.values(raw.specs).join(' ') : ''}`;
   const compat = parseCompat(`${name_full} ${extra}`);
-  // refine category
+  // refine category (dispositivos se especializan por nombre)
   let category = raw._cat || mapCategory(name_full);
   if (!CATEGORIES.includes(category)) category = 'other';
+  category = refineDeviceCat(name_full, category);
   // ram slot hint
   const isNotebookRam = /notebook|so-?dimm|sodimm/i.test(`${name_full} ${extra}`);
   const brand = raw.vendor_brand || parseBrand(name_full);
@@ -736,21 +802,25 @@ function assembleItem(raw, idx, fx) {
   // compat status
   const known = [compat.socket, compat.ddr, compat.gb, compat.tb, compat.watts, compat.tdp, compat.length_mm, compat.form_factor, compat.storage_iface].filter(v => v != null && v !== false).length;
   const compat_status = known >= 2 ? 'inferida' : (known >= 1 ? 'parcial' : 'no_verificada');
+  // Vendedores: solo nombres únicos (lo que usa la web), sin precios/URLs por oferta.
+  const rawSellers = Array.isArray(raw.sellers) ? raw.sellers.map(s => s && (s.seller || s)).filter(Boolean) : [];
+  const sellers = rawSellers.filter((v, i) => rawSellers.indexOf(v) === i);
+  const slimCompat = {};
+  for (const k of ['socket', 'ram_type', 'ddr', 'gb', 'tb', 'watts', 'tdp', 'length_mm', 'form_factor', 'storage_iface', 'sata', 'nvme', 'sata_nvme_raw']) {
+    if (compat[k] != null) slimCompat[k] = compat[k];
+  }
   return {
-    id, name_full, name_normalized: normalizeName(name_full),
-    category, category_es: CATEGORY_ES[category], brand,
-    gama,
-    vendor, seller: (raw.sellers && raw.sellers[0]?.seller) || vendor, sellers: raw.sellers || [],
-    source: raw._src, source_name: source.name, source_url: source.url,
+    id, name_full,
+    category, brand,
+    gama: { line: gama.line, tier: gama.tier },
+    vendor, sellers,
+    source: raw._src, source_name: source.name,
     product_url: raw.product_url || source.url, image_url: raw.image_url || null,
     price_raw: raw.price_raw || (price != null ? `${price} ${currency || ''}`.trim() : null),
     price, currency,
-    price_usd_approx, price_usd_note: price_usd_approx != null ? 'aprox.; tasa real no inventada; ver meta.fx' : 'sin tasa real; no se inventa',
-    price_alt: raw.price_alt || null,
-    availability: raw.availability || 'desconocida', stock: raw.stock ?? null,
-    offer: { is_offer: !!offer.is_offer, old_price: offer.old_price ?? null, old_currency: offer.old_currency ?? (offer.is_offer ? currency : null), discount_pct: offer.discount_pct ?? null, savings: offer.savings ?? null, badge: offer.badge ?? null, until: offer.until ?? null },
-    compat, compat_status, is_notebook_ram: isNotebookRam,
-    sku: raw.sku || null, extra_text: raw.extra_text || null, specs: raw.specs || null, subcat: raw.subcat || null,
+    price_usd_approx,
+    offer: offer.is_offer ? { is_offer: true, old_price: offer.old_price ?? null, old_currency: offer.old_currency ?? currency, discount_pct: offer.discount_pct ?? null, savings: offer.savings ?? null, badge: offer.badge ?? null, until: offer.until ?? null } : null,
+    compat: slimCompat, compat_status, is_notebook_ram: isNotebookRam,
   };
 }
 
@@ -778,10 +848,8 @@ function assignPriceLevels(items) {
     const pc = perCategory[it.category];
     const lvlCat = (typeof it.price_usd_approx === 'number' && !pc.insufficient) ? levelFor(it.price_usd_approx, pc.cuts) : null;
     const lvlGlob = (typeof it.price_usd_approx === 'number' && !global.insufficient) ? levelFor(it.price_usd_approx, global.cuts) : null;
-    it.price_level = { category: lvlCat, global: lvlGlob, label_category: lvlCat ? LEVELS.find(l => l === lvlCat) : null, comparison_currency: CMP, insufficient: pc.insufficient };
-    // Spanish labels
-    const es = { barato: 'Barato', intermedio: 'Intermedio', caro: 'Caro' };
-    it.price_level.label_category = lvlCat ? es[lvlCat] : null; it.price_level.label_global = lvlGlob ? es[lvlGlob] : null;
+    // formato compacto: c = nivel por categoría, g = nivel global
+    it.price_level = { c: lvlCat, g: lvlGlob };
     if (countsPerCategory[it.category]) { if (lvlCat) countsPerCategory[it.category][lvlCat]++; else countsPerCategory[it.category].sin_nivel++; }
     if (lvlGlob) countsGlobal[lvlGlob]++; else countsGlobal.sin_nivel++;
   }
@@ -814,7 +882,10 @@ async function main() {
     const ACC = /\bcable\b|extensi[oó]n\b|\bsoporte\b|\bbracket\b|\badaptador\b|\btornillo|\bclip\b|\bfunda\b|\bcarcasa\b.*\b(solo|only)\b/i;
     if (ACC.test(raw.name_full) && mapCategory(raw.name_full) !== 'psu') { /* drop accessory */ return; }
     const it = assembleItem(raw, idx, fx);
-    const key = `${it.source}|${it.name_normalized}|${it.price}|${it.currency}|${it.product_url}`;
+    // Accesorios obvios de dispositivos (fundas, cables, soportes, figuras…) no son el dispositivo.
+    const DEV_ACC = /^(estuche|funda|protector|mochila|cable|adaptador|soporte|tr[ií]pod[eé]|accesorio|repuesto|coleccionable|caja coleccionable|figura|juguete|l[aá]mpara|base para)\b/i;
+    if (!PC_CATS.has(it.category) && DEV_ACC.test(it.name_full) && !/\bcontrol\b|\bteclado\b|\bmouse\b/i.test(it.name_full)) return;
+    const key = `${it.source}|${normalizeName(it.name_full)}|${it.price}|${it.currency}|${it.product_url}`;
     if (seen.has(key)) return; seen.add(key);
     items.push(it);
   });
@@ -825,7 +896,7 @@ async function main() {
   items = items.filter(it => !(it.source === 'comprasparaguai' && (it.sellers || []).length <= 2));
 
   // stable ids
-  items.sort((a, b) => a.category.localeCompare(b.category) || a.name_normalized.localeCompare(b.name_normalized));
+  items.sort((a, b) => a.category.localeCompare(b.category) || normalizeName(a.name_full).localeCompare(normalizeName(b.name_full)));
   const idSeen = new Set();
   for (const it of items) { let id = it.id, n = 1; while (idSeen.has(id)) id = `${it.id}-${n++}`; idSeen.add(id); it.id = id; }
 
@@ -864,7 +935,7 @@ async function main() {
     items,
   };
 
-  writeFileSync(join(ROOT, 'datos.json'), JSON.stringify(dataset, null, 2));
+  writeFileSync(join(ROOT, 'datos.json'), JSON.stringify(dataset));
   writeFileSync(join(ROOT, 'datos.js'), `/* Generado por tools/scrape.mjs — snapshot ${SNAPSHOT_DATE}. Fallback file://. NO editar a mano. */\nwindow.DATOS = ${JSON.stringify(dataset)};\n`);
   writeFileSync(join(__dirname, 'scrape-report.json'), JSON.stringify(report, null, 2));
 

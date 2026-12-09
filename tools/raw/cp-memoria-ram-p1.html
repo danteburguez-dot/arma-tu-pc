@@ -182,17 +182,19 @@
 
 
 	
-		<!-- Google tag (gtag.js) -->
 		
-			<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
-			<script>
-				window.dataLayer = window.dataLayer || [];
-				function gtag(){dataLayer.push(arguments);}
-				gtag('js', new Date());
+<!-- Google tag (gtag.js) -->
 
-				gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false });
-			</script>
-		
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false, 'traffic_type': 'site' });
+	</script>
+
+
 
 		<!-- Clarity -->
 		<script type="text/javascript">
@@ -1132,7 +1134,7 @@
                                 US$ 1.040,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 6.000,80
+                                R$ 6.011,20
                             </div>
                         </div>
                     </div>
@@ -2417,7 +2419,7 @@
                                 US$ 209,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 1.205,93
+                                R$ 1.208,02
                             </div>
                         </div>
                     </div>
@@ -2946,7 +2948,7 @@
                                 US$ 810,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 4.673,70
+                                R$ 4.681,80
                             </div>
                         </div>
                     </div>
@@ -3424,13 +3426,13 @@
                 <div class="btn-toggle-calculator btn-toggle-calculator-js">
                     <span class="cotacao-pill hidden-xs">
                         <span class="cotacao-label">Dólar hoje:</span>
-                        <strong>R$ 5,77</strong>
-                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 1.41%</span>
+                        <strong>R$ 5,78</strong>
+                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 0.52%</span>
                         <i class="icon icon-arrow-down cotacao-chevron"></i>
                     </span>
                     <span class="cotacao-pill visible-xs-inline">
                         <strong>US$</strong>
-                        R$ 5,77
+                        R$ 5,78
                     </span>
                 </div>
                 <div class="dolar-calculadora">
@@ -3528,19 +3530,19 @@
                                 <div class="valor-cambio-flags flex">
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_brasil.png" alt="Real Brasil" width="20">
-                                        <span class="cotacao-real">R$ 5,77</span>
+                                        <span class="cotacao-real">R$ 5,78</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_paraguai.png" alt="Guarani Paraguay" width="20">
-                                        <span class="cotacao-guarani">G$ 6.250,00</span>
+                                        <span class="cotacao-guarani">G$ 6.240,00</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_argentina.png" alt="Peso Argentina" width="20">
-                                        <span class="cotacao-peso" data-cotacao="1760.0">ARS 1.760</span>
+                                        <span class="cotacao-peso" data-cotacao="1740.0">ARS 1.740</span>
                                     </div>
                                 </div>
                                 <p class="atualizacao-cotacao text-left">
-                                    <small>Atualizado em: 04 de Dezembro de 2026 às 12:45</small>
+                                    <small>Atualizado em: 09 de Dezembro de 2026 às 10:45</small>
                                 </p>
                             </div>
                         </div>
@@ -4051,6 +4053,16 @@
                                 </label>
                             </li>
                         
+                            <li onclick="removeFiltro('/memoria-ram/?loja=best-shop-paraguai')">
+                                <input type="checkbox" onclick="removeFiltro('/memoria-ram/?loja=best-shop-paraguai')"
+                                       id="filtro-Best Shop Paraguai"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Best Shop Paraguai"
+                                       class="label-after-checkbox label-span-value">
+                                    Best Shop Paraguai
+                                </label>
+                            </li>
+                        
                             <li onclick="removeFiltro('/memoria-ram/?loja=mega-eletro')">
                                 <input type="checkbox" onclick="removeFiltro('/memoria-ram/?loja=mega-eletro')"
                                        id="filtro-Mega Eletro"
@@ -4229,16 +4241,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/memoria-ram--hynix/')">
-                                <input type="checkbox" onclick="removeFiltro('/memoria-ram--hynix/')"
-                                       id="filtro-Hynix"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Hynix"
-                                       class="label-after-checkbox label-span-value">
-                                    Hynix
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/memoria-ram--crucial/')">
                                 <input type="checkbox" onclick="removeFiltro('/memoria-ram--crucial/')"
                                        id="filtro-Crucial"
@@ -4246,6 +4248,16 @@
                                 <label for="filtro-Crucial"
                                        class="label-after-checkbox label-span-value">
                                     Crucial
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/memoria-ram--hynix/')">
+                                <input type="checkbox" onclick="removeFiltro('/memoria-ram--hynix/')"
+                                       id="filtro-Hynix"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Hynix"
+                                       class="label-after-checkbox label-span-value">
+                                    Hynix
                                 </label>
                             </li>
                         
@@ -4259,16 +4271,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/memoria-ram--klevv/')">
-                                <input type="checkbox" onclick="removeFiltro('/memoria-ram--klevv/')"
-                                       id="filtro-Klevv"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Klevv"
-                                       class="label-after-checkbox label-span-value">
-                                    Klevv
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/memoria-ram--up-gamer/')">
                                 <input type="checkbox" onclick="removeFiltro('/memoria-ram--up-gamer/')"
                                        id="filtro-UP Gamer"
@@ -4276,6 +4278,16 @@
                                 <label for="filtro-UP Gamer"
                                        class="label-after-checkbox label-span-value">
                                     UP Gamer
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/memoria-ram--klevv/')">
+                                <input type="checkbox" onclick="removeFiltro('/memoria-ram--klevv/')"
+                                       id="filtro-Klevv"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Klevv"
+                                       class="label-after-checkbox label-span-value">
+                                    Klevv
                                 </label>
                             </li>
                         
@@ -4309,16 +4321,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/memoria-ram--markvision/')">
-                                <input type="checkbox" onclick="removeFiltro('/memoria-ram--markvision/')"
-                                       id="filtro-Markvision"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Markvision"
-                                       class="label-after-checkbox label-span-value">
-                                    Markvision
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/memoria-ram--hp/')">
                                 <input type="checkbox" onclick="removeFiltro('/memoria-ram--hp/')"
                                        id="filtro-HP"
@@ -4346,6 +4348,16 @@
                                 <label for="filtro-S3+"
                                        class="label-after-checkbox label-span-value">
                                     S3+
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/memoria-ram--markvision/')">
+                                <input type="checkbox" onclick="removeFiltro('/memoria-ram--markvision/')"
+                                       id="filtro-Markvision"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Markvision"
+                                       class="label-after-checkbox label-span-value">
+                                    Markvision
                                 </label>
                             </li>
                         
@@ -4394,7 +4406,7 @@
                                     
                                         <li>
                                             <a href="/memoria-ram/?precomax=59">
-                                                Até $59</a>&nbsp;<span class="quantidade-filtros">(159)</span>
+                                                Até $59</a>&nbsp;<span class="quantidade-filtros">(153)</span>
                                         </li>
                                     
                                 
@@ -4404,7 +4416,7 @@
                                         
                                         <li>
                                             <a href="/memoria-ram/?precomax=119&precomin=60">
-                                                De $60 a $119</a>&nbsp;<span class="quantidade-filtros">(128)</span>
+                                                De $60 a $119</a>&nbsp;<span class="quantidade-filtros">(132)</span>
                                         </li>
                                         
                                     
@@ -4414,8 +4426,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/memoria-ram/?precomax=209&precomin=120">
-                                                De $120 a $209</a>&nbsp;<span class="quantidade-filtros">(146)</span>
+                                            <a href="/memoria-ram/?precomax=199&precomin=120">
+                                                De $120 a $199</a>&nbsp;<span class="quantidade-filtros">(135)</span>
                                         </li>
                                         
                                     
@@ -4425,8 +4437,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/memoria-ram/?precomax=319&precomin=210">
-                                                De $210 a $319</a>&nbsp;<span class="quantidade-filtros">(139)</span>
+                                            <a href="/memoria-ram/?precomax=309&precomin=200">
+                                                De $200 a $309</a>&nbsp;<span class="quantidade-filtros">(138)</span>
                                         </li>
                                         
                                     
@@ -4436,8 +4448,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/memoria-ram/?precomax=619&precomin=320">
-                                                De $320 a $619</a>&nbsp;<span class="quantidade-filtros">(137)</span>
+                                            <a href="/memoria-ram/?precomax=619&precomin=310">
+                                                De $310 a $619</a>&nbsp;<span class="quantidade-filtros">(144)</span>
                                         </li>
                                         
                                     
@@ -4448,7 +4460,7 @@
                                         
                                         <li>
                                             <a href="/memoria-ram/?precomin=620">
-                                                $620 ou mais</a>&nbsp;<span class="quantidade-filtros">(137)</span>
+                                                $620 ou mais</a>&nbsp;<span class="quantidade-filtros">(135)</span>
                                         </li>
                                         
                                     
@@ -4501,7 +4513,7 @@
 
                                 DDR2
                                 <span class="quantidade-filtros">
-                                    (15)
+                                    (11)
                                 </span>
                             </li>
                         
@@ -4512,7 +4524,7 @@
 
                                 DDR3
                                 <span class="quantidade-filtros">
-                                    (52)
+                                    (48)
                                 </span>
                             </li>
                         
@@ -4523,7 +4535,7 @@
 
                                 DDR5
                                 <span class="quantidade-filtros">
-                                    (390)
+                                    (377)
                                 </span>
                             </li>
                         
@@ -4545,7 +4557,7 @@
 
                                 DDR4
                                 <span class="quantidade-filtros">
-                                    (337)
+                                    (347)
                                 </span>
                             </li>
                         
@@ -4570,18 +4582,7 @@
 
                                 60 Hz
                                 <span class="quantidade-filtros">
-                                    (16)
-                                </span>
-                            </li>
-                        
-                            <li onclick="removeFiltro('/memoria-ram/?filtro14=172')">
-                                <input type="checkbox" onclick="removeFiltro('/memoria-ram/?filtro14=172')"
-                                   id="filtro-667 MHz"
-                                   class="checkbox-before-label" >
-
-                                667 MHz
-                                <span class="quantidade-filtros">
-                                    (4)
+                                    (13)
                                 </span>
                             </li>
                         
@@ -4592,7 +4593,7 @@
 
                                 800 MHz
                                 <span class="quantidade-filtros">
-                                    (5)
+                                    (4)
                                 </span>
                             </li>
                         
@@ -4603,7 +4604,7 @@
 
                                 1333 MHz
                                 <span class="quantidade-filtros">
-                                    (21)
+                                    (18)
                                 </span>
                             </li>
                         
@@ -4614,7 +4615,7 @@
 
                                 1600 MHz
                                 <span class="quantidade-filtros">
-                                    (31)
+                                    (30)
                                 </span>
                             </li>
                         
@@ -4647,7 +4648,7 @@
 
                                 2666 MHz
                                 <span class="quantidade-filtros">
-                                    (44)
+                                    (43)
                                 </span>
                             </li>
                         
@@ -4669,7 +4670,7 @@
 
                                 3200 MHz
                                 <span class="quantidade-filtros">
-                                    (164)
+                                    (175)
                                 </span>
                             </li>
                         
@@ -4724,7 +4725,7 @@
 
                                 5600 MHz
                                 <span class="quantidade-filtros">
-                                    (105)
+                                    (101)
                                 </span>
                             </li>
                         
@@ -4735,7 +4736,7 @@
 
                                 6000 MHz
                                 <span class="quantidade-filtros">
-                                    (73)
+                                    (64)
                                 </span>
                             </li>
                         
@@ -4746,7 +4747,7 @@
 
                                 6200 MHz
                                 <span class="quantidade-filtros">
-                                    (7)
+                                    (8)
                                 </span>
                             </li>
                         
@@ -4757,7 +4758,7 @@
 
                                 6400 MHz
                                 <span class="quantidade-filtros">
-                                    (30)
+                                    (31)
                                 </span>
                             </li>
                         
@@ -4782,7 +4783,7 @@
 
                                 Para Desktop
                                 <span class="quantidade-filtros">
-                                    (234)
+                                    (233)
                                 </span>
                             </li>
                         
@@ -4793,7 +4794,7 @@
 
                                 Para Notebook
                                 <span class="quantidade-filtros">
-                                    (225)
+                                    (229)
                                 </span>
                             </li>
                         
@@ -4818,7 +4819,7 @@
 
                                 1GB
                                 <span class="quantidade-filtros">
-                                    (8)
+                                    (5)
                                 </span>
                             </li>
                         
@@ -4829,7 +4830,7 @@
 
                                 2GB
                                 <span class="quantidade-filtros">
-                                    (17)
+                                    (15)
                                 </span>
                             </li>
                         
@@ -4840,7 +4841,7 @@
 
                                 4GB
                                 <span class="quantidade-filtros">
-                                    (45)
+                                    (43)
                                 </span>
                             </li>
                         
@@ -4851,7 +4852,7 @@
 
                                 8GB
                                 <span class="quantidade-filtros">
-                                    (192)
+                                    (197)
                                 </span>
                             </li>
                         
@@ -4873,7 +4874,7 @@
 
                                 32GB
                                 <span class="quantidade-filtros">
-                                    (207)
+                                    (201)
                                 </span>
                             </li>
                         
@@ -4884,7 +4885,7 @@
 
                                 64GB
                                 <span class="quantidade-filtros">
-                                    (23)
+                                    (18)
                                 </span>
                             </li>
                         
@@ -4942,7 +4943,7 @@
             
                 
                     <h1 class="content-title">Memória RAM</h1>
-                    <span class="content-span">(846 Resultados)</span>
+                    <span class="content-span">(834 Resultados)</span>
                 
             
         </div>
@@ -5152,7 +5153,7 @@
                       <strong>US$12.90</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 74,43
+                    R$ 74,56
                   </div>
                   
 
@@ -5195,7 +5196,7 @@
                       <strong>US$96.00</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 553,92
+                    R$ 554,88
                   </div>
                   
 
@@ -5303,7 +5304,7 @@
                                                     US$&nbsp;92,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 530,84<br/>
+                                                    R$ 531,76<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5374,7 +5375,7 @@
                                                     US$&nbsp;44,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 253,88<br/>
+                                                    R$ 254,32<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5449,7 +5450,7 @@
                                                     US$&nbsp;86,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 501,41<br/>
+                                                    R$ 502,28<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5524,7 +5525,7 @@
                                                     US$&nbsp;13,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 80,20<br/>
+                                                    R$ 80,34<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5595,7 +5596,7 @@
                                                     US$&nbsp;14,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 85,97<br/>
+                                                    R$ 86,12<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5666,7 +5667,7 @@
                                                     US$&nbsp;14,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 85,97<br/>
+                                                    R$ 86,12<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5675,6 +5676,81 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/memoria-keepdata-ddr3l-8gb-1600mhz-notebook-kd16ls118g_31815/">
+                                                <button type="button" class="btn btn-blue">
+                                                    12 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/memoria-keepdata-ddr4-8gb-2666mhz-notebook-kd26s198g_31827/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_8gb_2666mhz_notebook_127255_200x200.jpg" alt=" Memória Kee..." class="lozad"
+                                                 title="Memória Keepdata DDR4 8GB 2666MHz Notebook KD26S19/8G">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/memoria-keepdata-ddr4-8gb-2666mhz-notebook-kd26s198g_31827/">
+                                            
+                                                Memória Keepdata DDR4 8GB 2666MHz Notebook KD26S19/8G
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Adicione mais memória no seu Notebook e melhore a velocidade e desempen...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;48,90<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 282,64<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/memoria-keepdata-ddr4-8gb-2666mhz-notebook-kd26s198g_31827/">
                                                 <button type="button" class="btn btn-blue">
                                                     12 OFERTAS
                                                 </button>
@@ -5741,7 +5817,7 @@
                                                     US$&nbsp;86,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 501,41<br/>
+                                                    R$ 502,28<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5750,77 +5826,6 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/memoria-keepdata-ddr4-16gb-2666mhz-notebook-kd26s1916g_31828/">
-                                                <button type="button" class="btn btn-blue">
-                                                    12 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/memoria-keepdata-ddr4-16gb-3200mhz-notebook-kd32s2216g_35441/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_16gb_3200mhz_notebook_138190_200x200.jpg" alt=" Memória Kee..." class="lozad"
-                                                 title="Memória Keepdata DDR4 16GB 3200MHz Notebook KD32S22/16G">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/memoria-keepdata-ddr4-16gb-3200mhz-notebook-kd32s2216g_35441/">
-                                            
-                                                Memória Keepdata DDR4 16GB 3200MHz Notebook KD32S22/16G
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;86,90<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 501,41<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/memoria-keepdata-ddr4-16gb-3200mhz-notebook-kd32s2216g_35441/">
                                                 <button type="button" class="btn btn-blue">
                                                     12 OFERTAS
                                                 </button>
@@ -5853,6 +5858,152 @@
                         
                         <!--Decktop-->
 
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/memoria-keepdata-ddr4-16gb-3200mhz-kd32n2216g_34831/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_16gb_3200mhz_kd32n2216g_138192_200x200.jpg" alt=" Memória Kee..." class="lozad"
+                                                 title="Memória Keepdata DDR4 16GB 3200MHz KD32N22/16G">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/memoria-keepdata-ddr4-16gb-3200mhz-kd32n2216g_34831/">
+                                            
+                                                Memória Keepdata DDR4 16GB 3200MHz KD32N22/16G
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Adicione mais memória no seu PC e melhore a velocidade e desempenho em ...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;86,90<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 502,28<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/memoria-keepdata-ddr4-16gb-3200mhz-kd32n2216g_34831/">
+                                                <button type="button" class="btn btn-blue">
+                                                    12 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/memoria-keepdata-ddr4-32gb-3200mhz-notebook-kd32s2232g_42770/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_32gb_3200mhz_notebook_kd32s2232g_154761_200x200.png" alt=" Memória Kee..." class="lozad"
+                                                 title="Memória Keepdata DDR4 32GB 3200MHz Notebook KD32S22/32G">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/memoria-keepdata-ddr4-32gb-3200mhz-notebook-kd32s2232g_42770/">
+                                            
+                                                Memória Keepdata DDR4 32GB 3200MHz Notebook KD32S22/32G
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;199,90<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 1.155,42<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/memoria-keepdata-ddr4-32gb-3200mhz-notebook-kd32s2232g_42770/">
+                                                <button type="button" class="btn btn-blue">
+                                                    12 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
                     
 
                     
@@ -5906,7 +6057,7 @@
                                                     US$&nbsp;123,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 714,90<br/>
+                                                    R$ 716,14<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5917,77 +6068,6 @@
                                             <a href="/memoria-keepdata-ddr5-8gb-4800mhz-notebook-kd48s408g_53894/">
                                                 <button type="button" class="btn btn-blue">
                                                     12 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/memoria-kingston-fury-beast-ddr4-16gb-3200mhz_35454/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_kingston_hyperx_fury_beast_ddr4_16gb_3200mhz_135244_200x200.png" alt=" Memória Kin..." class="lozad"
-                                                 title="Memória Kingston Fury Beast DDR4 16GB 3200MHz">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/memoria-kingston-fury-beast-ddr4-16gb-3200mhz_35454/">
-                                            
-                                                Memória Kingston Fury Beast DDR4 16GB 3200MHz
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;160,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 923,20<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/memoria-kingston-fury-beast-ddr4-16gb-3200mhz_35454/">
-                                                <button type="button" class="btn btn-blue">
-                                                    16 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6052,7 +6132,7 @@
                                                     US$&nbsp;9,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 57,12<br/>
+                                                    R$ 57,22<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6082,85 +6162,10 @@
                             <div class="promocao-produtos-item-text">
 
                                 <div class="promocao-item-img">
-                                    <a href="/memoria-keepdata-ddr4-4gb-2400mhz-kd24n174g_31816/">
+                                    <a href="/memoria-keepdata-ddr4-4gb-2400mhz-notebook-kd24s174g_31817/">
                                         
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_4gb_2400mhz_127248_200x200.jpg" alt=" Memória Kee..." class="lozad"
-                                                 title="Memória Keepdata DDR4 4GB 2400MHz KD24N17/4G">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/memoria-keepdata-ddr4-4gb-2400mhz-kd24n174g_31816/">
-                                            
-                                                Memória Keepdata DDR4 4GB 2400MHz KD24N17/4G
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             Adicione mais memória no seu PC e melhore a velocidade e desempenho em ...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;26,90<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 155,21<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/memoria-keepdata-ddr4-4gb-2400mhz-kd24n174g_31816/">
-                                                <button type="button" class="btn btn-blue">
-                                                    11 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/memoria-keepdata-ddr4-8gb-2666mhz-notebook-kd26s198g_31827/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_8gb_2666mhz_notebook_127255_200x200.jpg" alt=" Memória Kee..." class="lozad"
-                                                 title="Memória Keepdata DDR4 8GB 2666MHz Notebook KD26S19/8G">
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_4gb_2400mhz_notebook_127251_200x200.jpg" alt=" Memória Kee..." class="lozad"
+                                                 title="Memória Keepdata DDR4 4GB 2400MHz Notebook KD24S17/4G">
                                         
                                     </a>
 
@@ -6170,9 +6175,9 @@
 
                                 <div class="promocao-item-info">
                                     <div class="promocao-item-nome">
-                                        <a class="truncate" href="/memoria-keepdata-ddr4-8gb-2666mhz-notebook-kd26s198g_31827/">
+                                        <a class="truncate" href="/memoria-keepdata-ddr4-4gb-2400mhz-notebook-kd24s174g_31817/">
                                             
-                                                Memória Keepdata DDR4 8GB 2666MHz Notebook KD26S19/8G
+                                                Memória Keepdata DDR4 4GB 2400MHz Notebook KD24S17/4G
                                             
                                         </a>
                                     </div>
@@ -6199,10 +6204,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;48,90<br/>
+                                                    US$&nbsp;26,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 282,15<br/>
+                                                    R$ 155,48<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6210,7 +6215,7 @@
 
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
-                                            <a href="/memoria-keepdata-ddr4-8gb-2666mhz-notebook-kd26s198g_31827/">
+                                            <a href="/memoria-keepdata-ddr4-4gb-2400mhz-notebook-kd24s174g_31817/">
                                                 <button type="button" class="btn btn-blue">
                                                     11 OFERTAS
                                                 </button>
@@ -6277,7 +6282,7 @@
                                                     US$&nbsp;26,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 155,21<br/>
+                                                    R$ 155,48<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6286,152 +6291,6 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/memoria-keepdata-ddr4-4gb-2666mhz-notebook-kd26s194g_31830/">
-                                                <button type="button" class="btn btn-blue">
-                                                    11 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/memoria-keepdata-ddr4-16gb-3200mhz-kd32n2216g_34831/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_16gb_3200mhz_kd32n2216g_138192_200x200.jpg" alt=" Memória Kee..." class="lozad"
-                                                 title="Memória Keepdata DDR4 16GB 3200MHz KD32N22/16G">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/memoria-keepdata-ddr4-16gb-3200mhz-kd32n2216g_34831/">
-                                            
-                                                Memória Keepdata DDR4 16GB 3200MHz KD32N22/16G
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             Adicione mais memória no seu PC e melhore a velocidade e desempenho em ...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;86,90<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 501,41<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/memoria-keepdata-ddr4-16gb-3200mhz-kd32n2216g_34831/">
-                                                <button type="button" class="btn btn-blue">
-                                                    11 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/memoria-keepdata-ddr4-32gb-3200mhz-notebook-kd32s2232g_42770/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_32gb_3200mhz_notebook_kd32s2232g_154761_200x200.png" alt=" Memória Kee..." class="lozad"
-                                                 title="Memória Keepdata DDR4 32GB 3200MHz Notebook KD32S22/32G">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/memoria-keepdata-ddr4-32gb-3200mhz-notebook-kd32s2232g_42770/">
-                                            
-                                                Memória Keepdata DDR4 32GB 3200MHz Notebook KD32S22/32G
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;199,90<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 1.153,42<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/memoria-keepdata-ddr4-32gb-3200mhz-notebook-kd32s2232g_42770/">
                                                 <button type="button" class="btn btn-blue">
                                                     11 OFERTAS
                                                 </button>
@@ -6494,7 +6353,7 @@
                                                     US$&nbsp;9,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 57,12<br/>
+                                                    R$ 57,22<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6505,6 +6364,77 @@
                                             <a href="/memoria-keepdata-ddr3-4gb-1600mhz-notebook-kd16s114g_44831/">
                                                 <button type="button" class="btn btn-blue">
                                                     11 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/memoria-kingston-fury-beast-ddr4-16gb-3200mhz_35454/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_kingston_hyperx_fury_beast_ddr4_16gb_3200mhz_135244_200x200.png" alt=" Memória Kin..." class="lozad"
+                                                 title="Memória Kingston Fury Beast DDR4 16GB 3200MHz">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/memoria-kingston-fury-beast-ddr4-16gb-3200mhz_35454/">
+                                            
+                                                Memória Kingston Fury Beast DDR4 16GB 3200MHz
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;160,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 924,80<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/memoria-kingston-fury-beast-ddr4-16gb-3200mhz_35454/">
+                                                <button type="button" class="btn btn-blue">
+                                                    15 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6569,7 +6499,7 @@
                                                     US$&nbsp;127,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 737,98<br/>
+                                                    R$ 739,26<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6640,7 +6570,7 @@
                                                     US$&nbsp;9,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 57,12<br/>
+                                                    R$ 57,22<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6711,7 +6641,7 @@
                                                     US$&nbsp;14,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 85,97<br/>
+                                                    R$ 86,12<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6720,6 +6650,81 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/memoria-keepdata-ddr3-8gb-1333mhz-kd13n98g_31810/">
+                                                <button type="button" class="btn btn-blue">
+                                                    10 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/memoria-keepdata-ddr4-4gb-2400mhz-kd24n174g_31816/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/memoria_keepdata_ddr4_4gb_2400mhz_127248_200x200.jpg" alt=" Memória Kee..." class="lozad"
+                                                 title="Memória Keepdata DDR4 4GB 2400MHz KD24N17/4G">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/memoria-keepdata-ddr4-4gb-2400mhz-kd24n174g_31816/">
+                                            
+                                                Memória Keepdata DDR4 4GB 2400MHz KD24N17/4G
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Adicione mais memória no seu PC e melhore a velocidade e desempenho em ...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;26,90<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 155,48<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/memoria-keepdata-ddr4-4gb-2400mhz-kd24n174g_31816/">
                                                 <button type="button" class="btn btn-blue">
                                                     10 OFERTAS
                                                 </button>
@@ -6795,6 +6800,12 @@
     
         
             
+                <a href="?page=39" class="page">39</a>
+            
+        
+    
+        
+            
                 <a href="?page=40" class="page">40</a>
             
         
@@ -6808,12 +6819,6 @@
         
             
                 <a href="?page=42" class="page">42</a>
-            
-        
-    
-        
-            
-                <a href="?page=43" class="page">43</a>
             
         
     
@@ -7854,6 +7859,6 @@
 			window.addEventListener('resize', applyDynamicPadding);
 		})();
 	</script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64c6b5e08393d09',t:'MTc5NjQwNDE3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64c6b5e08393d09',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a674b555494efa9d',t:'MTc5NjgyNjYzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a674b555494efa9d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>

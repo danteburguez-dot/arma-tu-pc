@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+const d = JSON.parse(readFileSync(new URL('../datos.json', import.meta.url), 'utf8'));
+const items = d.items || [];
+console.log('total', items.length);
+const ids = new Set(); let dup = 0;
+for (const it of items) { if (ids.has(it.id)) dup++; ids.add(it.id); }
+console.log('ids únicos', ids.size, 'duplicados', dup);
+console.log('con imagen', items.filter(i => i.image_url).length, 'sin imagen', items.filter(i => !i.image_url).length);
+console.log('con precio', items.filter(i => typeof i.price === 'number').length, 'sin precio', items.filter(i => typeof i.price !== 'number').length);
+console.log('con usd aprox', items.filter(i => typeof i.price_usd_approx === 'number').length);
+console.log('ofertas', items.filter(i => i.offer && i.offer.is_offer).length);
+console.log('con sellers', items.filter(i => (i.sellers || []).length).length);
+console.log('max sellers', Math.max(...items.map(i => (i.sellers || []).length)));
+console.log('sin price_level.c', items.filter(i => !i.price_level || !i.price_level.c).length);
+const cats = {};
+for (const it of items) cats[it.category] = (cats[it.category] || 0) + 1;
+console.log('categorias', JSON.stringify(cats));
+const bad = items.filter(i => !i.name_full || !i.category || !i.product_url);
+console.log('items incompletos', bad.length);
+const samples = {};
+for (const it of items) if (!samples[it.category]) samples[it.category] = it;
+for (const [c, it] of Object.entries(samples)) console.log('  ', c, '::', it.name_full.slice(0, 70), '::', it.vendor, '::', it.currency, it.price, '::', it.price_level ? it.price_level.c : '-', '::', it.image_url ? 'img' : 'NOIMG');
+console.log('meta.counts', JSON.stringify(d.meta.counts));

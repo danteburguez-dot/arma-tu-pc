@@ -1,0 +1,1055 @@
+{
+  "total_count": 42,
+  "items": [
+    {
+      "name": "Proyector Wanbo Cube 2 Pro 500 Lúmenes Full HD - White",
+      "sku": "150244",
+      "url_key": "proyector-wanbo-cube-2-pro-500-lumenes-full-hd-white",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/C/i/CiXUDzXzkJOdHKDhzpoRO1LQ5eDhMWssCfN.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Wanbo Cube 2 Pro 500 Lúmenes Full HD - Deep Night",
+      "sku": "150240",
+      "url_key": "proyector-wanbo-cube-2-pro-500-lumenes-full-hd-deep-night",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/e/beZaT2wRVBim1ht5Qgdfp8M90PAOhW0Id2Q.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Kolke KHP-849 portátil Smart",
+      "sku": "RGA-631110",
+      "url_key": "proyector-kolke-khp-849-portatil-smart",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/R/G/RGA-KHP-849_001_rga-khp-849.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 500999.65,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 500999.65,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Presentador Kolke KVV-783 inalámbrico con laser",
+      "sku": "RGA-630911",
+      "url_key": "presentador-kolke-kvv-783-inalambrico-con-laser",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/R/G/RGA-KVV-783_001_rga-kvv-783.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 78999.78,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 78999.78,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector LED Portátil Mega Star PC01",
+      "sku": "MA-PC01",
+      "url_key": "proyector-led-portatil-mega-star-pc01",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/M/A/MA-PC01_001_ma-pc01.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 380999.77,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 380999.77,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Presentador Inalámbrico Kolke KVV-783 Láser - Negro",
+      "sku": "152477",
+      "url_key": "presentador-inalambrico-kolke-kvv-783-laser-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/y/N/yNcJ7jS5BGwc6IKPV7uT4Z8RuvaRqRFyi7a.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 99000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 99000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Presentador Laser Satellite LR28R Inalámbrico - Negro",
+      "sku": "150063",
+      "url_key": "presentador-laser-satellite-lr28r-inalambrico-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/presentador_laser_satellite_lr28r_inalambrico_negro_150063_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 54000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 54000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Mini Proyector G-Tide PJ10 130 ANSI Lúmenes HD Wi-Fi",
+      "sku": "PC-147579",
+      "url_key": "mini-proyector-g-tide-pj10-130-ansi-lumenes-hd-wi-fi",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/i/mini_proyector_g_tide_pj10_130_ansi_lumenes_hd_wi_fi_PC-147579_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector G-Tide PJ50 240 ANSI Lúmenes Full HD Wi-Fi",
+      "sku": "PC-147581",
+      "url_key": "proyector-g-tide-pj50-240-ansi-lumenes-full-hd-wi-fi",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_g_tide_pj50_240_ansi_lumenes_full_hd_wi_fi_PC-147581_0000_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector de Estudio Godox BFP Montura Bowens para Flash - Negro",
+      "sku": "146153",
+      "url_key": "proyector-de-estudio-godox-bfp-montura-bowens-para-flash-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_de_estudio_godox_bfp_montura_bowens_para_flash_negro_146153_0004.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2051999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2051999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector DUB Premium DB38KIT 3800 Lúmenes - Negro + Estuche",
+      "sku": "144800",
+      "url_key": "proyector-dub-premium-db38kit-300-lumenes-negro-estuche",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_dub_premium_db38kit_3800_lumenes_negro_estuche_144800_0002_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1252000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1252000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Presentador Láser Inalámbrico Ugreen 50654 - Negro",
+      "sku": "124824",
+      "url_key": "presentador-laser-inalambrico-ugreen-50654-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/presentador_laser_inalambrico_ugreen_50654_negro_124824_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 134000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Viewsonic LS500WH 3000 Lúmenes WXGA - Blanco",
+      "sku": "118816",
+      "url_key": "proyector-viewsonic-ls500w-3500-lumenes-wxga-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_viewsonic_ls500wh_3000_lumenes_wxga_blanco_118816_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3567000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3567000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Epson EpiqVision Flex CO-FH02 Full HD 3000 Lúmenes Android TV - Blanco  ",
+      "sku": "117213",
+      "url_key": "proyector-epson-epiqvision-flex-co-fh02-full-hd-3000-lumenes-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_epson_epiqvision_flex_co_fh02_full_hd_3000_lumenes_android_tv_blanco_117213_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4782000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4782000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Epson CO-W01 3000 Lúmenes - Blanco ",
+      "sku": "109541",
+      "url_key": "projetor-epson-co-w01-3000-lumens-branco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_epson_co_w01_3000_lumenes_blanco_109541_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3636000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3636000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Presentador Láser Air Mouse Quanta QTPLM30 - Negro",
+      "sku": "124381",
+      "url_key": "presentador-laser-air-mouse-quanta-qtplm30-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/presentador_laser_air_mouse_quanta_qtplm30_negro_124381_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 59000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 59000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Presentador Laser Targus AMP16US",
+      "sku": "89865",
+      "url_key": "presentador-laser-targus-amp16us",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/8/9/89865-3.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 224000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 224000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Presentador Laser Satellite LR-26R - Negro ",
+      "sku": "50562",
+      "url_key": "presentador-laser-satellite-lr-26r-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/5/0/50562-4713249803375-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 67000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 67000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pantalla de Proyección Quanta QTTLM100I 100&quot; - Blanco",
+      "sku": "115796",
+      "url_key": "pantalla-de-proyeccion-quanta-qttlm100-100-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/a/pantalla_de_proyeccion_quanta_qttlm100i_100_blanco_115796_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 777000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Wanbo Mozart 1 Pro 900 Lúmenes Full HD - Dark Blue",
+      "sku": "120133",
+      "url_key": "proyector-wanbo-mozart-1-pro-900-lumenes-full-hd-dark-blue",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_wanbo_mozart_1_pro_900_lumenes_full_hd_dark_blue_120133_0002.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3029000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3029000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector XION XI-Proy6 4K 390 ANSI - Negro",
+      "sku": "130455",
+      "url_key": "proyector-xion-xi-proy6-4k-390-ansi-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_xion_xi_proy6_4k_390_ansi_negro_130455_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 804000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 804000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Xiaomi Wanbo T2 Ultra 500 - Glacier White",
+      "sku": "134880",
+      "url_key": "proyector-xiaomi-wanbo-t2-ultra-500-glacier-white",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_xiaomi_wanbo_t2_ultra_500_glacier_white_134880_0001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1654000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1654000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Xiaomi Wanbo X5 Pro 1100 - Dark Blue",
+      "sku": "134886",
+      "url_key": "proyector-xiaomi-wanbo-x5-pro-1100-dark-blue",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_xiaomi_wanbo_x5_pro_1100_dark_blue_134886_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3030000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3030000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pantalla de Proyección Havit HVG-PS100EU 100&quot; con Control 220v - Blanco",
+      "sku": "137859",
+      "url_key": "pantalla-de-proyeccion-havit-hvg-ps100eu-100-con-control-220v-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/a/pantalla_de_proyeccion_havit_hvg_ps100eu_100_con_control_220v_blanco_137859_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Mini Proyector G-Tide PJ10 130 ANSI Lúmenes HD Wi-Fi - Black",
+      "sku": "147579",
+      "url_key": "mini-proyector-g-tide-pj10-130-ansi-lumenes-hd-wi-fi-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/i/mini_proyector_g_tide_pj10_130_ansi_lumenes_hd_wi_fi_black_147579_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Mini Proyector G-Tide PJ10 130 ANSI Lúmenes HD Wi-Fi - White",
+      "sku": "147580",
+      "url_key": "mini-proyector-g-tide-pj10-130-ansi-lumenes-hd-wi-fi-white",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/i/mini_proyector_g_tide_pj10_130_ansi_lumenes_hd_wi_fi_white_147580_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector G-Tide PJ50 240 ANSI Lúmenes Full HD Wi-Fi - Black",
+      "sku": "147581",
+      "url_key": "proyector-g-tide-pj50-240-ansi-lumenes-full-hd-wi-fi-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_g_tide_pj50_240_ansi_lumenes_full_hd_wi_fi_black_147581_0000_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector G-Tide PJ50 240 ANSI Lúmenes Full HD Wi-Fi - Beige",
+      "sku": "147582",
+      "url_key": "proyector-g-tide-pj50-240-ansi-lumenes-full-hd-wi-fi-beige",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_g_tide_pj50_240_ansi_lumenes_full_hd_wi_fi_beige_147582_0000_1.png"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 760000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Xiaomi Smart Projector L1 XMTYY03FMG 200 Lúmenes - Negro",
+      "sku": "133752",
+      "url_key": "proyector-xiaomi-smart-projector-l1-bhr9417",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_xiaomi_smart_projector_l1_xmtyy03fmg_200_lumenes_negro_133752_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Portátil DUB Premium DBP4BAT 4000 Lúmenes - Gris",
+      "sku": "144381",
+      "url_key": "proyector-portatil-dub-premium-dbp4bat-4000-lumenes-gris",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_portatil_dub_premium_dbp4bat_4000_lumenes_gris_144381_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1654000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1654000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Samsung The Freestyle 2da Gen. SP-LFF3CLA 230 Lúmenes Wifi - Blanco",
+      "sku": "126070",
+      "url_key": "proyector-samsung-the-freestyle-2da-gen-sp-lff3cla-230-lumenes-wifi-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_samsung_the_freestyle_2da_gen_sp_lff3cla_230_lumenes_wifi_blanco_126070_0005.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2990000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4165000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1175000,
+            "percent_off": 28.21
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Portátil Epson PowerLite E24 - Blanco",
+      "sku": "148398",
+      "url_key": "proyector-portatil-epson-powerlite-e24-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_portatil_epson_powerlite_e24_blanco_148398_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4094000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4094000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Wanbo Cube 2 Pro 500 Lúmenes Full HD ",
+      "sku": "PC-150244",
+      "url_key": "proyector-wanbo-cube-2-pro-500-lumenes-full-hd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_wanbo_cube_2_pro.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1511000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pantalla de Proyección Quanta QTTLE150 150&quot; 220v - Blanco ",
+      "sku": "104640",
+      "url_key": "pantalla-de-proyeccion-quanta-qttle150-150-220v-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/a/pantalla_de_proyeccion_quanta_qttle150_150_220v_blanco_104640_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1431000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1431000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pantalla de Proyección Quanta QTTLM120 120&quot; - Blanco ",
+      "sku": "104569",
+      "url_key": "pantalla-de-proyeccion-quanta-qttlm120-120-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/a/pantalla_de_proyeccion_quanta_qttlm120_120_blanco_104569_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 972000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 972000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Epson PowerLite 119W 3LCD 4000 Lúmenes - Blanco",
+      "sku": "102404",
+      "url_key": "proyector-epson-powerlite-119w-3lcd-4000-lumenes-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_epson_powerlite_119w_3lcd_4000_lumenes_blanco_102404_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6615000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6615000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pantalla de Proyección Quanta QTTLT100 100&quot; con Trípode - Blanco ",
+      "sku": "100776",
+      "url_key": "pantalla-de-proyeccion-quanta-qttlt100-100-con-tripode-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/a/pantalla_de_proyeccion_quanta_qttlt100_100_con_tripode_blanco_100776_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 875000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 875000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Epson W49 WXGA 3800 Lúmenes - Blanco ",
+      "sku": "75149",
+      "url_key": "proyector-epson-w49-wxga-3800-lumenes-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_epson_w49_wxga_3800_lumenes_blanco_75149_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6615000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6615000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Epson X49 3600 Lúmenes - Blanco",
+      "sku": "65959",
+      "url_key": "proyector-epson-x49-3600-lumenes-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/proyector_epson_x49_3600_lumenes_blanco_65959_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5154999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5154999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pantalla de Proyección Quanta QTTLE100 100&quot; - Blanco",
+      "sku": "50437",
+      "url_key": "pantalla-de-proyeccion-quanta-qttle100-100-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/r/br-69200-1_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1169000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1169000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pantalla de Proyección Quanta QTTLT120 120&quot; con Tripode - Blanco ",
+      "sku": "47850",
+      "url_key": "pantalla-de-proyeccion-quanta-qttlt120-120-con-tripode-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/5/8/584352eb9dae1279cb5207a7494b078ac65aab_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1071000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1071000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Pantalla de Proyección Quanta QTTLT72 72&quot; con Tripode - Blanco ",
+      "sku": "47848",
+      "url_key": "pantalla-de-proyeccion-quanta-qttlt72-72-con-tripode-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/5/8/584352eb9dae1279cb5207a7494b078ac65aab.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 737000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 737000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

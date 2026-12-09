@@ -1,0 +1,655 @@
+{
+  "total_count": 26,
+  "items": [
+    {
+      "name": "Webcam Logitech C270 - Negro (960-000694)",
+      "sku": "27491",
+      "url_key": "webcam-logitech-c270",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/web_cam_270asddas.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 139000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 203999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 64999.99,
+            "percent_off": 31.86
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Logitech C922 Pro Stream HD USB - Negro",
+      "sku": "56536",
+      "url_key": "webcam-logitech-c922-pro-stream-hd-usb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam_logitech_c922_pro_stream_hd_usb_negro_56536_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 599000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 599000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Logitech Meetup 4K UHD para Videoconferencia (960-001101)",
+      "sku": "80729",
+      "url_key": "webcam-logitech-meetup-4k-uhd-para-videoconferencia-960-001101",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam_logitech_meetup_4k_uhd_para_videoconferencia_960_001101_80729_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6749000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6749000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Logitech Brio 300 Full HD",
+      "sku": "PC-108789",
+      "url_key": "webcam-logitech-brio-300-full-hd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam_logitech_brio_300_fhd_1080p_rose_960-001446_108789_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 468000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 468000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Logitech Brio 300 Full HD - Grafito (960-001413)",
+      "sku": "108692",
+      "url_key": "webcam-logitech-brio-300-full-hd-grafito-960-001413",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam_logitech_brio_300_full_hd_grafito_960_001413_108692_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 468000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 468000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Insta360 Link 2 4K Seguimiento por IA CINSABNB - Negro (LINK201)",
+      "sku": "129674",
+      "url_key": "webcam-insta360-link-2-4k-seguimiento-por-ia-cinsabnb-negro-link201",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam_insta360_link_2_4k_seguimiento_por_ia_cinsabnb_negro_link201_129674_0004.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1878000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1878000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Insta360 Link 2C 4K Seguimiento por IA CINSABNA - Negro (LINK2C01)",
+      "sku": "129687",
+      "url_key": "webcam-insta360-link-2c-4k-seguimiento-por-ia-cinsabna-negro-link2c01",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam_insta360_link_2c_4k_seguimiento_por_ia_cinsabna_negro_link2c01_129687_0005.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1431000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1431000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Hollyland Lyra UHD 4K - Negro",
+      "sku": "150917",
+      "url_key": "webcam-hollyland-lyra-uhd-4k-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Q/2/Q2NeK52JvVsDQA8Sv8XVaxwjRCJwuAavNth.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1565000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1565000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Hollyland Lyra UHD 4K - Negro + Micrófono Lark A1",
+      "sku": "150927",
+      "url_key": "webcam-hollyland-lyra-uhd-4k-negro-microfono-lark-a1",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/h/o/hollyndasns.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1681000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1681000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Insta360 Link 2C Pro 4K con AI - Grafito (CINSABPB)",
+      "sku": "154721",
+      "url_key": "webcam-insta360-link-2c-pro-4k-con-ai-negro-cinsabpb",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/X/x/XxkomjBZBokoVDo07Yep8jspb865UP7YQnO.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1922000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1922000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Insta360 Link 2 Pro 4K AI - Negro (CINSABPA)",
+      "sku": "156869",
+      "url_key": "webcam-insta360-link-2-pro-4k-ai-negro-cinsabpa",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/R/j/Rjeppgeib9FQRSxXEvFSziYt8MJntPxfB1B.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2369000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2369000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam C960 Full HD - Negro",
+      "sku": "158530",
+      "url_key": "webcam-emeet-smartcam-c960-full-hd-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-c960-full-hd-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 120000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 141000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 21000,
+            "percent_off": 14.89
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam C60E 4K Dual",
+      "sku": "158541",
+      "url_key": "webcam-emeet-smartcam-c60e-4k-dual",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-c60e-4k-dual_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 370000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 435000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 65000,
+            "percent_off": 14.94
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam C960 4K",
+      "sku": "158538",
+      "url_key": "webcam-emeet-smartcam-c960-4k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-c960-4k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 334000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 393000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 59000.01,
+            "percent_off": 15.01
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam C960 Ultra 4K USB-C - Gray",
+      "sku": "158537",
+      "url_key": "webcam-emeet-smartcam-c960-ultra",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-c960-ultra_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 588999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 588999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam Nova Nova 4K",
+      "sku": "158535",
+      "url_key": "webcam-emeet-smartcam-nova-nova-4k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-nova-nova-4k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 334000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 393000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 59000.01,
+            "percent_off": 15.01
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam Nova Full HD",
+      "sku": "158531",
+      "url_key": "webcam-emeet-smartcam-nova-full-hd",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-nova-full-hd_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 183000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 183000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam C950 4K",
+      "sku": "158533",
+      "url_key": "webcam-emeet-smartcam-c950-4k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-c950-4k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 203000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 239000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 36000.01,
+            "percent_off": 15.06
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam S600 4K",
+      "sku": "158534",
+      "url_key": "webcam-emeet-smartcam-s600-4k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-s600-4k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 370000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 435000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 65000,
+            "percent_off": 14.94
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam C960 4K-x",
+      "sku": "158532",
+      "url_key": "webcam-emeet-smartcam-c960-4k-x",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-c960-4k-x_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 323000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 323000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam S600L 4K",
+      "sku": "158542",
+      "url_key": "webcam-emeet-smartcam-s600l-4k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-s600l-4k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 500000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 588999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 89000,
+            "percent_off": 15.11
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam S600+Tripod",
+      "sku": "158539",
+      "url_key": "webcam-emeet-smartcam-s600-tripod",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-s600-tripod_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 505000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 505000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam C980 Pro 4K",
+      "sku": "158536",
+      "url_key": "webcam-emeet-smartcam-c980-pro-4k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-c980-pro-4k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 477000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 477000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET PIXY E3138",
+      "sku": "158540",
+      "url_key": "webcam-emeet-pixy-2k",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-pixy-2k_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 572000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 673000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 101000,
+            "percent_off": 15.01
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam EMEET SmartCam C950 1080P",
+      "sku": "158464",
+      "url_key": "webcam-emeet-smartcam-c950-1080p",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/e/webcam-emeet-smartcam-c950-1080p_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 108000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 126999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 18999.99,
+            "percent_off": 14.96
+          }
+        }
+      }
+    },
+    {
+      "name": "Webcam Insta360 Link 2 4K CINSABNB USB-C - Blanco (LINK210)",
+      "sku": "163789",
+      "url_key": "webcam-insta360-link-2-4k-cinsabnb-usb-c-blanco-link210",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/8/X/8XQnO5FvQB6p1iLNHkzaYzPzLv2KGfmASq4.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1878000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1878000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -182,17 +182,19 @@
 
 
 	
-		<!-- Google tag (gtag.js) -->
 		
-			<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
-			<script>
-				window.dataLayer = window.dataLayer || [];
-				function gtag(){dataLayer.push(arguments);}
-				gtag('js', new Date());
+<!-- Google tag (gtag.js) -->
 
-				gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false });
-			</script>
-		
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false, 'traffic_type': 'site' });
+	</script>
+
+
 
 		<!-- Clarity -->
 		<script type="text/javascript">
@@ -1132,7 +1134,7 @@
                                 US$ 1.040,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 6.000,80
+                                R$ 6.011,20
                             </div>
                         </div>
                     </div>
@@ -2417,7 +2419,7 @@
                                 US$ 209,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 1.205,93
+                                R$ 1.208,02
                             </div>
                         </div>
                     </div>
@@ -2946,7 +2948,7 @@
                                 US$ 810,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 4.673,70
+                                R$ 4.681,80
                             </div>
                         </div>
                     </div>
@@ -3424,13 +3426,13 @@
                 <div class="btn-toggle-calculator btn-toggle-calculator-js">
                     <span class="cotacao-pill hidden-xs">
                         <span class="cotacao-label">Dólar hoje:</span>
-                        <strong>R$ 5,77</strong>
-                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 1.41%</span>
+                        <strong>R$ 5,78</strong>
+                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 0.52%</span>
                         <i class="icon icon-arrow-down cotacao-chevron"></i>
                     </span>
                     <span class="cotacao-pill visible-xs-inline">
                         <strong>US$</strong>
-                        R$ 5,77
+                        R$ 5,78
                     </span>
                 </div>
                 <div class="dolar-calculadora">
@@ -3528,19 +3530,19 @@
                                 <div class="valor-cambio-flags flex">
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_brasil.png" alt="Real Brasil" width="20">
-                                        <span class="cotacao-real">R$ 5,77</span>
+                                        <span class="cotacao-real">R$ 5,78</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_paraguai.png" alt="Guarani Paraguay" width="20">
-                                        <span class="cotacao-guarani">G$ 6.250,00</span>
+                                        <span class="cotacao-guarani">G$ 6.240,00</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_argentina.png" alt="Peso Argentina" width="20">
-                                        <span class="cotacao-peso" data-cotacao="1760.0">ARS 1.760</span>
+                                        <span class="cotacao-peso" data-cotacao="1740.0">ARS 1.740</span>
                                     </div>
                                 </div>
                                 <p class="atualizacao-cotacao text-left">
-                                    <small>Atualizado em: 04 de Dezembro de 2026 às 12:45</small>
+                                    <small>Atualizado em: 09 de Dezembro de 2026 às 10:45</small>
                                 </p>
                             </div>
                         </div>
@@ -4222,16 +4224,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/cooler--be-quiet/')">
-                                <input type="checkbox" onclick="removeFiltro('/cooler--be-quiet/')"
-                                       id="filtro-Be Quiet!"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Be Quiet!"
-                                       class="label-after-checkbox label-span-value">
-                                    Be Quiet!
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/cooler--corsair/')">
                                 <input type="checkbox" onclick="removeFiltro('/cooler--corsair/')"
                                        id="filtro-Corsair"
@@ -4239,6 +4231,16 @@
                                 <label for="filtro-Corsair"
                                        class="label-after-checkbox label-span-value">
                                     Corsair
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/cooler--be-quiet/')">
+                                <input type="checkbox" onclick="removeFiltro('/cooler--be-quiet/')"
+                                       id="filtro-Be Quiet!"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Be Quiet!"
+                                       class="label-after-checkbox label-span-value">
+                                    Be Quiet!
                                 </label>
                             </li>
                         
@@ -4442,16 +4444,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/cooler--teucer/')">
-                                <input type="checkbox" onclick="removeFiltro('/cooler--teucer/')"
-                                       id="filtro-Teucer"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Teucer"
-                                       class="label-after-checkbox label-span-value">
-                                    Teucer
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/cooler--hyte/')">
                                 <input type="checkbox" onclick="removeFiltro('/cooler--hyte/')"
                                        id="filtro-Hyte"
@@ -4547,7 +4539,7 @@
                                     
                                         <li>
                                             <a href="/cooler/?precomax=9">
-                                                Até $9</a>&nbsp;<span class="quantidade-filtros">(151)</span>
+                                                Até $9</a>&nbsp;<span class="quantidade-filtros">(150)</span>
                                         </li>
                                     
                                 
@@ -4557,7 +4549,7 @@
                                         
                                         <li>
                                             <a href="/cooler/?precomax=19&precomin=10">
-                                                De $10 a $19</a>&nbsp;<span class="quantidade-filtros">(102)</span>
+                                                De $10 a $19</a>&nbsp;<span class="quantidade-filtros">(100)</span>
                                         </li>
                                         
                                     
@@ -4568,7 +4560,7 @@
                                         
                                         <li>
                                             <a href="/cooler/?precomax=39&precomin=20">
-                                                De $20 a $39</a>&nbsp;<span class="quantidade-filtros">(126)</span>
+                                                De $20 a $39</a>&nbsp;<span class="quantidade-filtros">(119)</span>
                                         </li>
                                         
                                     
@@ -4579,7 +4571,7 @@
                                         
                                         <li>
                                             <a href="/cooler/?precomax=69&precomin=40">
-                                                De $40 a $69</a>&nbsp;<span class="quantidade-filtros">(90)</span>
+                                                De $40 a $69</a>&nbsp;<span class="quantidade-filtros">(88)</span>
                                         </li>
                                         
                                     
@@ -4590,7 +4582,7 @@
                                         
                                         <li>
                                             <a href="/cooler/?precomax=109&precomin=70">
-                                                De $70 a $109</a>&nbsp;<span class="quantidade-filtros">(114)</span>
+                                                De $70 a $109</a>&nbsp;<span class="quantidade-filtros">(111)</span>
                                         </li>
                                         
                                     
@@ -4601,7 +4593,7 @@
                                         
                                         <li>
                                             <a href="/cooler/?precomin=110">
-                                                $110 ou mais</a>&nbsp;<span class="quantidade-filtros">(104)</span>
+                                                $110 ou mais</a>&nbsp;<span class="quantidade-filtros">(102)</span>
                                         </li>
                                         
                                     
@@ -4643,7 +4635,7 @@
 
                                 Para Notebook
                                 <span class="quantidade-filtros">
-                                    (41)
+                                    (40)
                                 </span>
                             </li>
                         
@@ -4654,7 +4646,7 @@
 
                                 Para PC
                                 <span class="quantidade-filtros">
-                                    (643)
+                                    (629)
                                 </span>
                             </li>
                         
@@ -4679,7 +4671,7 @@
 
                                 RGB
                                 <span class="quantidade-filtros">
-                                    (459)
+                                    (448)
                                 </span>
                             </li>
                         
@@ -4726,7 +4718,7 @@
             
                 
                     <h1 class="content-title">Cooler</h1>
-                    <span class="content-span">(687 Resultados)</span>
+                    <span class="content-span">(672 Resultados)</span>
                 
             
         </div>
@@ -5035,7 +5027,7 @@
                                                     US$&nbsp;9,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 51,93<br/>
+                                                    R$ 52,02<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5046,77 +5038,6 @@
                                             <a href="/cooler-satellite-a-cp19_29588/">
                                                 <button type="button" class="btn btn-blue">
                                                     13 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/cooler-satellite-a-cp03_29584/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_satellite_a_cp03_117411_200x200.jpg" alt=" Cooler Sate..." class="lozad"
-                                                 title="Cooler Satellite A-CP03">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/cooler-satellite-a-cp03_29584/">
-                                            
-                                                Cooler Satellite A-CP03
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;8,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 46,16<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/cooler-satellite-a-cp03_29584/">
-                                                <button type="button" class="btn btn-blue">
-                                                    11 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -5177,7 +5098,7 @@
                                                     US$&nbsp;7,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 45,58<br/>
+                                                    R$ 45,66<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5187,7 +5108,7 @@
                                         
                                             <a href="/cooler-satellite-a-cp20_29585/">
                                                 <button type="button" class="btn btn-blue">
-                                                    10 OFERTAS
+                                                    11 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -5252,7 +5173,7 @@
                                                     US$&nbsp;44,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 253,88<br/>
+                                                    R$ 254,32<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5327,7 +5248,7 @@
                                                     US$&nbsp;34,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 196,18<br/>
+                                                    R$ 196,52<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5338,6 +5259,77 @@
                                             <a href="/cooler-mtek-mwc-120-argb_30702/">
                                                 <button type="button" class="btn btn-blue">
                                                     10 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/cooler-satellite-a-cp03_29584/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_satellite_a_cp03_117411_200x200.jpg" alt=" Cooler Sate..." class="lozad"
+                                                 title="Cooler Satellite A-CP03">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/cooler-satellite-a-cp03_29584/">
+                                            
+                                                Cooler Satellite A-CP03
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;8,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 46,24<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/cooler-satellite-a-cp03_29584/">
+                                                <button type="button" class="btn btn-blue">
+                                                    9 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -5398,7 +5390,7 @@
                                                     US$&nbsp;99,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 571,23<br/>
+                                                    R$ 572,22<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5420,167 +5412,6 @@
                 
                 
                     <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/cooler-satellite-a-cp05_52076/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_satellite_a_cp05_171971_200x200.jpg" alt=" Cooler Sate..." class="lozad"
-                                                 title="Cooler Satellite A-CP05">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/cooler-satellite-a-cp05_52076/">
-                                            
-                                                Cooler Satellite A-CP05
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;9,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 51,93<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/cooler-satellite-a-cp05_52076/">
-                                                <button type="button" class="btn btn-blue">
-                                                    8 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/cooler-cooler-master-masterliquid-ml240-illusion-rgb_42719/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_cooler_master_masterliquid_ml240_illusion_rgb_150561_200x200.jpg" alt=" Cooler Cool..." class="lozad"
-                                                 title="Cooler Cooler Master MasterLiquid ML240 Illusion RGB">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/cooler-cooler-master-masterliquid-ml240-illusion-rgb_42719/">
-                                            
-                                                Cooler Cooler Master MasterLiquid ML240 Illusion RGB
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;59,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 340,43<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/cooler-cooler-master-masterliquid-ml240-illusion-rgb_42719/">
-                                                <button type="button" class="btn btn-blue">
-                                                    10 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                        <!--Mobile-->
-                        
-                        <!--Mobile-->
-
-                        <!--Decktop-->
-                        
-                            
-                                
-
-
-                            
-                            <div id="ads-block-3"></div>
-                            
-                            <div class="banner-container banner-reserva" data-slot="ads-block-3" data-formato="728x90" hidden></div>
-                        
-                        <!--Decktop-->
-
                     
 
                     
@@ -5630,7 +5461,7 @@
                                                     US$&nbsp;53,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 305,81<br/>
+                                                    R$ 306,34<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5701,7 +5532,7 @@
                                                     US$&nbsp;3,50<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 20,20<br/>
+                                                    R$ 20,23<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5725,16 +5556,35 @@
                     <!-- Ad meio busca -->
                     
 
+                        <!--Mobile-->
+                        
+                        <!--Mobile-->
+
+                        <!--Decktop-->
+                        
+                            
+                                
+
+
+                            
+                            <div id="ads-block-3"></div>
+                            
+                            <div class="banner-container banner-reserva" data-slot="ads-block-3" data-formato="728x90" hidden></div>
+                        
+                        <!--Decktop-->
+
+                    
+
                     
                     <div class="promocao-produtos-item col-sm-12">
                         <div class="promocao-produtos-item-box">
                             <div class="promocao-produtos-item-text">
 
                                 <div class="promocao-item-img">
-                                    <a href="/cooler-corsair-nautilus-360-rs-argb_66615/">
+                                    <a href="/cooler-cooler-master-masterliquid-ml240-illusion-rgb_42719/">
                                         
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_corsair_nautilus_360_rs_argb_196933_ce09529f-eaba-41cc-afbe-7a34700a9726.avif" alt=" Cooler Cors..." class="lozad"
-                                                 title="Cooler Corsair Nautilus 360 RS ARGB">
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_cooler_master_masterliquid_ml240_illusion_rgb_150561_200x200.jpg" alt=" Cooler Cool..." class="lozad"
+                                                 title="Cooler Cooler Master MasterLiquid ML240 Illusion RGB">
                                         
                                     </a>
 
@@ -5744,9 +5594,9 @@
 
                                 <div class="promocao-item-info">
                                     <div class="promocao-item-nome">
-                                        <a class="truncate" href="/cooler-corsair-nautilus-360-rs-argb_66615/">
+                                        <a class="truncate" href="/cooler-cooler-master-masterliquid-ml240-illusion-rgb_42719/">
                                             
-                                                Cooler Corsair Nautilus 360 RS ARGB
+                                                Cooler Cooler Master MasterLiquid ML240 Illusion RGB
                                             
                                         </a>
                                     </div>
@@ -5769,10 +5619,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;128,00<br/>
+                                                    US$&nbsp;59,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 738,56<br/>
+                                                    R$ 341,02<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5780,7 +5630,7 @@
 
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
-                                            <a href="/cooler-corsair-nautilus-360-rs-argb_66615/">
+                                            <a href="/cooler-cooler-master-masterliquid-ml240-illusion-rgb_42719/">
                                                 <button type="button" class="btn btn-blue">
                                                     9 OFERTAS
                                                 </button>
@@ -5843,7 +5693,7 @@
                                                     US$&nbsp;88,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 507,76<br/>
+                                                    R$ 508,64<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5873,10 +5723,10 @@
                             <div class="promocao-produtos-item-text">
 
                                 <div class="promocao-item-img">
-                                    <a href="/cooler-satellite-a-cp40_54629/">
+                                    <a href="/cooler-corsair-nautilus-360-rs-argb_66615/">
                                         
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_satellite_a_cp40_176760_200x200.jpg" alt=" Cooler Sate..." class="lozad"
-                                                 title="Cooler Satellite A-CP40">
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_corsair_nautilus_360_rs_argb_196933_ce09529f-eaba-41cc-afbe-7a34700a9726.avif" alt=" Cooler Cors..." class="lozad"
+                                                 title="Cooler Corsair Nautilus 360 RS ARGB">
                                         
                                     </a>
 
@@ -5886,19 +5736,15 @@
 
                                 <div class="promocao-item-info">
                                     <div class="promocao-item-nome">
-                                        <a class="truncate" href="/cooler-satellite-a-cp40_54629/">
+                                        <a class="truncate" href="/cooler-corsair-nautilus-360-rs-argb_66615/">
                                             
-                                                Cooler Satellite A-CP40
+                                                Cooler Corsair Nautilus 360 RS ARGB
                                             
                                         </a>
                                     </div>
                                     <div class="hidden-xs">
                                         
                                     </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             Mantenha seu Notebook Satellite A-CP40 refrigerado e funcionando de for...<br/>
-                                        </div>
                                     
 
                                     
@@ -5915,10 +5761,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;10,00<br/>
+                                                    US$&nbsp;128,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 57,70<br/>
+                                                    R$ 739,84<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5926,9 +5772,9 @@
 
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
-                                            <a href="/cooler-satellite-a-cp40_54629/">
+                                            <a href="/cooler-corsair-nautilus-360-rs-argb_66615/">
                                                 <button type="button" class="btn btn-blue">
-                                                    6 OFERTAS
+                                                    8 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -5989,7 +5835,7 @@
                                                     US$&nbsp;222,20<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 1.282,09<br/>
+                                                    R$ 1.284,32<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6060,7 +5906,7 @@
                                                     US$&nbsp;74,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 432,17<br/>
+                                                    R$ 432,92<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6131,7 +5977,7 @@
                                                     US$&nbsp;45,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 264,84<br/>
+                                                    R$ 265,30<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6142,81 +5988,6 @@
                                             <a href="/cooler-redragon-effect-x-ccw-3000-rgb_34049/">
                                                 <button type="button" class="btn btn-blue">
                                                     6 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/cooler-aigo-darkflash-twister-dx360-v26-argb_55896/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_aigo_darkflash_twister_dx360_v26_argb_179319_200x200.jpg" alt=" Cooler Aigo..." class="lozad"
-                                                 title="Cooler Aigo DarkFlash Twister DX360 V2.6 ARGB">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/cooler-aigo-darkflash-twister-dx360-v26-argb_55896/">
-                                            
-                                                Cooler Aigo DarkFlash Twister DX360 V2.6 ARGB
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             O refrigerador de água para processador DarkFlash Twister DX-360 V2.6 o...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;47,90<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 276,38<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/cooler-aigo-darkflash-twister-dx360-v26-argb_55896/">
-                                                <button type="button" class="btn btn-blue">
-                                                    8 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6277,7 +6048,7 @@
                                                     US$&nbsp;68,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 392,36<br/>
+                                                    R$ 393,04<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6348,7 +6119,7 @@
                                                     US$&nbsp;102,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 588,54<br/>
+                                                    R$ 589,56<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6359,6 +6130,77 @@
                                             <a href="/cooler-thermaltake-th360-s-v3-argb_73802/">
                                                 <button type="button" class="btn btn-blue">
                                                     8 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/cooler-satellite-a-cp05_52076/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_satellite_a_cp05_171971_200x200.jpg" alt=" Cooler Sate..." class="lozad"
+                                                 title="Cooler Satellite A-CP05">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/cooler-satellite-a-cp05_52076/">
+                                            
+                                                Cooler Satellite A-CP05
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;9,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 52,02<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/cooler-satellite-a-cp05_52076/">
+                                                <button type="button" class="btn btn-blue">
+                                                    5 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6419,7 +6261,7 @@
                                                     US$&nbsp;12,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 69,24<br/>
+                                                    R$ 69,36<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6428,6 +6270,156 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/cooler-satellite-a-cp41_54628/">
+                                                <button type="button" class="btn btn-blue">
+                                                    5 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/cooler-satellite-a-cp40_54629/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_satellite_a_cp40_176760_200x200.jpg" alt=" Cooler Sate..." class="lozad"
+                                                 title="Cooler Satellite A-CP40">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/cooler-satellite-a-cp40_54629/">
+                                            
+                                                Cooler Satellite A-CP40
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Mantenha seu Notebook Satellite A-CP40 refrigerado e funcionando de for...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;10,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 57,80<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/cooler-satellite-a-cp40_54629/">
+                                                <button type="button" class="btn btn-blue">
+                                                    5 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/cooler-satellite-a-cp24a-rgb_54632/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/cooler_satellite_a_cp24a_rgb_176765_200x200.jpg" alt=" Cooler Sate..." class="lozad"
+                                                 title="Cooler Satellite A-CP24A RGB">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/cooler-satellite-a-cp24a-rgb_54632/">
+                                            
+                                                Cooler Satellite A-CP24A RGB
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             O Cooler Satellite A-CP24A, projetado para notebooks, oferece fluxo de ...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;24,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 138,72<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/cooler-satellite-a-cp24a-rgb_54632/">
                                                 <button type="button" class="btn btn-blue">
                                                     5 OFERTAS
                                                 </button>
@@ -6503,6 +6495,12 @@
     
         
             
+                <a href="?page=31" class="page">31</a>
+            
+        
+    
+        
+            
                 <a href="?page=32" class="page">32</a>
             
         
@@ -6516,12 +6514,6 @@
         
             
                 <a href="?page=34" class="page">34</a>
-            
-        
-    
-        
-            
-                <a href="?page=35" class="page">35</a>
             
         
     
@@ -7562,6 +7554,6 @@
 			window.addEventListener('resize', applyDynamicPadding);
 		})();
 	</script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64c6bb8feb33d09',t:'MTc5NjQwNDE4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64c6bb8feb33d09',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a674b6578fb5fa9d',t:'MTc5NjgyNjY3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a674b6578fb5fa9d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>

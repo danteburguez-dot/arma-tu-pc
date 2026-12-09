@@ -182,17 +182,19 @@
 
 
 	
-		<!-- Google tag (gtag.js) -->
 		
-			<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
-			<script>
-				window.dataLayer = window.dataLayer || [];
-				function gtag(){dataLayer.push(arguments);}
-				gtag('js', new Date());
+<!-- Google tag (gtag.js) -->
 
-				gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false });
-			</script>
-		
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-3FQTSZDESK"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-3FQTSZDESK', { 'debug_mode': false, 'traffic_type': 'site' });
+	</script>
+
+
 
 		<!-- Clarity -->
 		<script type="text/javascript">
@@ -1132,7 +1134,7 @@
                                 US$ 1.040,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 6.000,80
+                                R$ 6.011,20
                             </div>
                         </div>
                     </div>
@@ -2417,7 +2419,7 @@
                                 US$ 209,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 1.205,93
+                                R$ 1.208,02
                             </div>
                         </div>
                     </div>
@@ -2946,7 +2948,7 @@
                                 US$ 810,00
                             </span>
                             <div class="promocao-item-preco-text">
-                                R$ 4.673,70
+                                R$ 4.681,80
                             </div>
                         </div>
                     </div>
@@ -3424,13 +3426,13 @@
                 <div class="btn-toggle-calculator btn-toggle-calculator-js">
                     <span class="cotacao-pill hidden-xs">
                         <span class="cotacao-label">Dólar hoje:</span>
-                        <strong>R$ 5,77</strong>
-                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 1.41%</span>
+                        <strong>R$ 5,78</strong>
+                        <span class="cotacao-variacao variacao-alta"><i class="fa-solid fa-caret-up"></i> 0.52%</span>
                         <i class="icon icon-arrow-down cotacao-chevron"></i>
                     </span>
                     <span class="cotacao-pill visible-xs-inline">
                         <strong>US$</strong>
-                        R$ 5,77
+                        R$ 5,78
                     </span>
                 </div>
                 <div class="dolar-calculadora">
@@ -3528,19 +3530,19 @@
                                 <div class="valor-cambio-flags flex">
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_brasil.png" alt="Real Brasil" width="20">
-                                        <span class="cotacao-real">R$ 5,77</span>
+                                        <span class="cotacao-real">R$ 5,78</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_paraguai.png" alt="Guarani Paraguay" width="20">
-                                        <span class="cotacao-guarani">G$ 6.250,00</span>
+                                        <span class="cotacao-guarani">G$ 6.240,00</span>
                                     </div>
                                     <div class="flex justify-content-center align-items-center flex-grow-1 text-center">
                                         <img src="/static/images/flag_argentina.png" alt="Peso Argentina" width="20">
-                                        <span class="cotacao-peso" data-cotacao="1760.0">ARS 1.760</span>
+                                        <span class="cotacao-peso" data-cotacao="1740.0">ARS 1.740</span>
                                     </div>
                                 </div>
                                 <p class="atualizacao-cotacao text-left">
-                                    <small>Atualizado em: 04 de Dezembro de 2026 às 12:45</small>
+                                    <small>Atualizado em: 09 de Dezembro de 2026 às 10:45</small>
                                 </p>
                             </div>
                         </div>
@@ -4094,6 +4096,16 @@
                                 </label>
                             </li>
                         
+                            <li onclick="removeFiltro('/hd-ssd/?loja=best-shop-paraguai')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd/?loja=best-shop-paraguai')"
+                                       id="filtro-Best Shop Paraguai"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Best Shop Paraguai"
+                                       class="label-after-checkbox label-span-value">
+                                    Best Shop Paraguai
+                                </label>
+                            </li>
+                        
                             <li onclick="removeFiltro('/hd-ssd/?loja=pro-book')">
                                 <input type="checkbox" onclick="removeFiltro('/hd-ssd/?loja=pro-book')"
                                        id="filtro-Pro Book"
@@ -4104,13 +4116,13 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/hd-ssd/?loja=best-shop-paraguai')">
-                                <input type="checkbox" onclick="removeFiltro('/hd-ssd/?loja=best-shop-paraguai')"
-                                       id="filtro-Best Shop Paraguai"
+                            <li onclick="removeFiltro('/hd-ssd/?loja=alfatec')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd/?loja=alfatec')"
+                                       id="filtro-Alfatec"
                                        class="checkbox-before-label" >
-                                <label for="filtro-Best Shop Paraguai"
+                                <label for="filtro-Alfatec"
                                        class="label-after-checkbox label-span-value">
-                                    Best Shop Paraguai
+                                    Alfatec
                                 </label>
                             </li>
                         
@@ -4302,16 +4314,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/hd-ssd--lexar/')">
-                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--lexar/')"
-                                       id="filtro-Lexar"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Lexar"
-                                       class="label-after-checkbox label-span-value">
-                                    Lexar
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/hd-ssd--patriot/')">
                                 <input type="checkbox" onclick="removeFiltro('/hd-ssd--patriot/')"
                                        id="filtro-Patriot"
@@ -4319,6 +4321,16 @@
                                 <label for="filtro-Patriot"
                                        class="label-after-checkbox label-span-value">
                                     Patriot
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/hd-ssd--lexar/')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--lexar/')"
+                                       id="filtro-Lexar"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Lexar"
+                                       class="label-after-checkbox label-span-value">
+                                    Lexar
                                 </label>
                             </li>
                         
@@ -4332,13 +4344,13 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/hd-ssd--macrovip/')">
-                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--macrovip/')"
-                                       id="filtro-Macrovip"
+                            <li onclick="removeFiltro('/hd-ssd--ftx/')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--ftx/')"
+                                       id="filtro-FTX"
                                        class="checkbox-before-label" >
-                                <label for="filtro-Macrovip"
+                                <label for="filtro-FTX"
                                        class="label-after-checkbox label-span-value">
-                                    Macrovip
+                                    FTX
                                 </label>
                             </li>
                         
@@ -4352,6 +4364,16 @@
                                 </label>
                             </li>
                         
+                            <li onclick="removeFiltro('/hd-ssd--macrovip/')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--macrovip/')"
+                                       id="filtro-Macrovip"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Macrovip"
+                                       class="label-after-checkbox label-span-value">
+                                    Macrovip
+                                </label>
+                            </li>
+                        
                             <li onclick="removeFiltro('/hd-ssd--up-gamer/')">
                                 <input type="checkbox" onclick="removeFiltro('/hd-ssd--up-gamer/')"
                                        id="filtro-UP Gamer"
@@ -4359,16 +4381,6 @@
                                 <label for="filtro-UP Gamer"
                                        class="label-after-checkbox label-span-value">
                                     UP Gamer
-                                </label>
-                            </li>
-                        
-                            <li onclick="removeFiltro('/hd-ssd--ftx/')">
-                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--ftx/')"
-                                       id="filtro-FTX"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-FTX"
-                                       class="label-after-checkbox label-span-value">
-                                    FTX
                                 </label>
                             </li>
                         
@@ -4382,16 +4394,6 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/hd-ssd--star/')">
-                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--star/')"
-                                       id="filtro-Star"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Star"
-                                       class="label-after-checkbox label-span-value">
-                                    Star
-                                </label>
-                            </li>
-                        
                             <li onclick="removeFiltro('/hd-ssd--hitachi/')">
                                 <input type="checkbox" onclick="removeFiltro('/hd-ssd--hitachi/')"
                                        id="filtro-Hitachi"
@@ -4399,6 +4401,16 @@
                                 <label for="filtro-Hitachi"
                                        class="label-after-checkbox label-span-value">
                                     Hitachi
+                                </label>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/hd-ssd--star/')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--star/')"
+                                       id="filtro-Star"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Star"
+                                       class="label-after-checkbox label-span-value">
+                                    Star
                                 </label>
                             </li>
                         
@@ -4452,6 +4464,16 @@
                                 </label>
                             </li>
                         
+                            <li onclick="removeFiltro('/hd-ssd--hikvision/')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--hikvision/')"
+                                       id="filtro-Hikvision"
+                                       class="checkbox-before-label" >
+                                <label for="filtro-Hikvision"
+                                       class="label-after-checkbox label-span-value">
+                                    Hikvision
+                                </label>
+                            </li>
+                        
                             <li onclick="removeFiltro('/hd-ssd--hp/')">
                                 <input type="checkbox" onclick="removeFiltro('/hd-ssd--hp/')"
                                        id="filtro-HP"
@@ -4492,13 +4514,13 @@
                                 </label>
                             </li>
                         
-                            <li onclick="removeFiltro('/hd-ssd--hikvision/')">
-                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--hikvision/')"
-                                       id="filtro-Hikvision"
+                            <li onclick="removeFiltro('/hd-ssd--kingspec/')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--kingspec/')"
+                                       id="filtro-KingSpec"
                                        class="checkbox-before-label" >
-                                <label for="filtro-Hikvision"
+                                <label for="filtro-KingSpec"
                                        class="label-after-checkbox label-span-value">
-                                    Hikvision
+                                    KingSpec
                                 </label>
                             </li>
                         
@@ -4519,16 +4541,6 @@
                                 <label for="filtro-Gigabyte"
                                        class="label-after-checkbox label-span-value">
                                     Gigabyte
-                                </label>
-                            </li>
-                        
-                            <li onclick="removeFiltro('/hd-ssd--asus/')">
-                                <input type="checkbox" onclick="removeFiltro('/hd-ssd--asus/')"
-                                       id="filtro-Asus"
-                                       class="checkbox-before-label" >
-                                <label for="filtro-Asus"
-                                       class="label-after-checkbox label-span-value">
-                                    Asus
                                 </label>
                             </li>
                         
@@ -4598,7 +4610,7 @@
                                         
                                         <li>
                                             <a href="/hd-ssd/?precomax=129&precomin=70">
-                                                De $70 a $129</a>&nbsp;<span class="quantidade-filtros">(122)</span>
+                                                De $70 a $129</a>&nbsp;<span class="quantidade-filtros">(123)</span>
                                         </li>
                                         
                                     
@@ -4609,7 +4621,7 @@
                                         
                                         <li>
                                             <a href="/hd-ssd/?precomax=249&precomin=130">
-                                                De $130 a $249</a>&nbsp;<span class="quantidade-filtros">(146)</span>
+                                                De $130 a $249</a>&nbsp;<span class="quantidade-filtros">(144)</span>
                                         </li>
                                         
                                     
@@ -4619,8 +4631,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/hd-ssd/?precomax=489&precomin=250">
-                                                De $250 a $489</a>&nbsp;<span class="quantidade-filtros">(134)</span>
+                                            <a href="/hd-ssd/?precomax=479&precomin=250">
+                                                De $250 a $479</a>&nbsp;<span class="quantidade-filtros">(135)</span>
                                         </li>
                                         
                                     
@@ -4630,8 +4642,8 @@
                                     
                                         
                                         <li>
-                                            <a href="/hd-ssd/?precomin=490">
-                                                $490 ou mais</a>&nbsp;<span class="quantidade-filtros">(140)</span>
+                                            <a href="/hd-ssd/?precomin=480">
+                                                $480 ou mais</a>&nbsp;<span class="quantidade-filtros">(143)</span>
                                         </li>
                                         
                                     
@@ -4673,7 +4685,7 @@
 
                                 Disco Rígido
                                 <span class="quantidade-filtros">
-                                    (330)
+                                    (323)
                                 </span>
                             </li>
                         
@@ -4684,7 +4696,7 @@
 
                                 SSD
                                 <span class="quantidade-filtros">
-                                    (508)
+                                    (519)
                                 </span>
                             </li>
                         
@@ -4713,17 +4725,6 @@
                                 </span>
                             </li>
                         
-                            <li onclick="removeFiltro('/hd-ssd/?filtro9=122')">
-                                <input type="checkbox" onclick="removeFiltro('/hd-ssd/?filtro9=122')"
-                                   id="filtro-5900 RPM"
-                                   class="checkbox-before-label" >
-
-                                5900 RPM
-                                <span class="quantidade-filtros">
-                                    (11)
-                                </span>
-                            </li>
-                        
                             <li onclick="removeFiltro('/hd-ssd/?filtro9=123')">
                                 <input type="checkbox" onclick="removeFiltro('/hd-ssd/?filtro9=123')"
                                    id="filtro-7200 RPM"
@@ -4731,7 +4732,7 @@
 
                                 7200 RPM
                                 <span class="quantidade-filtros">
-                                    (190)
+                                    (183)
                                 </span>
                             </li>
                         
@@ -4756,7 +4757,7 @@
 
                                 Externo
                                 <span class="quantidade-filtros">
-                                    (112)
+                                    (115)
                                 </span>
                             </li>
                         
@@ -4767,7 +4768,7 @@
 
                                 Interno
                                 <span class="quantidade-filtros">
-                                    (627)
+                                    (611)
                                 </span>
                             </li>
                         
@@ -4792,7 +4793,7 @@
 
                                 64 MB
                                 <span class="quantidade-filtros">
-                                    (22)
+                                    (20)
                                 </span>
                             </li>
                         
@@ -4814,7 +4815,7 @@
 
                                 512 MB
                                 <span class="quantidade-filtros">
-                                    (41)
+                                    (39)
                                 </span>
                             </li>
                         
@@ -4839,7 +4840,7 @@
 
                                 2.5&quot;
                                 <span class="quantidade-filtros">
-                                    (185)
+                                    (187)
                                 </span>
                             </li>
                         
@@ -4850,7 +4851,7 @@
 
                                 3.5&quot;
                                 <span class="quantidade-filtros">
-                                    (235)
+                                    (228)
                                 </span>
                             </li>
                         
@@ -4861,7 +4862,7 @@
 
                                 M.2 2280
                                 <span class="quantidade-filtros">
-                                    (260)
+                                    (267)
                                 </span>
                             </li>
                         
@@ -4886,7 +4887,7 @@
 
                                 120GB
                                 <span class="quantidade-filtros">
-                                    (19)
+                                    (21)
                                 </span>
                             </li>
                         
@@ -4897,7 +4898,7 @@
 
                                 128GB
                                 <span class="quantidade-filtros">
-                                    (23)
+                                    (24)
                                 </span>
                             </li>
                         
@@ -4930,7 +4931,7 @@
 
                                 256GB
                                 <span class="quantidade-filtros">
-                                    (37)
+                                    (38)
                                 </span>
                             </li>
                         
@@ -4941,7 +4942,7 @@
 
                                 480GB
                                 <span class="quantidade-filtros">
-                                    (21)
+                                    (22)
                                 </span>
                             </li>
                         
@@ -4952,7 +4953,7 @@
 
                                 500GB
                                 <span class="quantidade-filtros">
-                                    (45)
+                                    (40)
                                 </span>
                             </li>
                         
@@ -4963,7 +4964,18 @@
 
                                 512GB
                                 <span class="quantidade-filtros">
-                                    (49)
+                                    (48)
+                                </span>
+                            </li>
+                        
+                            <li onclick="removeFiltro('/hd-ssd/?filtro13=5745')">
+                                <input type="checkbox" onclick="removeFiltro('/hd-ssd/?filtro13=5745')"
+                                   id="filtro-960GB"
+                                   class="checkbox-before-label" >
+
+                                960GB
+                                <span class="quantidade-filtros">
+                                    (10)
                                 </span>
                             </li>
                         
@@ -4974,7 +4986,7 @@
 
                                 1TB
                                 <span class="quantidade-filtros">
-                                    (233)
+                                    (237)
                                 </span>
                             </li>
                         
@@ -4996,7 +5008,7 @@
 
                                 2TB
                                 <span class="quantidade-filtros">
-                                    (152)
+                                    (151)
                                 </span>
                             </li>
                         
@@ -5007,7 +5019,7 @@
 
                                 4TB
                                 <span class="quantidade-filtros">
-                                    (61)
+                                    (63)
                                 </span>
                             </li>
                         
@@ -5051,7 +5063,7 @@
 
                                 16TB
                                 <span class="quantidade-filtros">
-                                    (13)
+                                    (14)
                                 </span>
                             </li>
                         
@@ -5062,7 +5074,7 @@
 
                                 20TB
                                 <span class="quantidade-filtros">
-                                    (12)
+                                    (11)
                                 </span>
                             </li>
                         
@@ -5087,7 +5099,7 @@
 
                                 SATA
                                 <span class="quantidade-filtros">
-                                    (363)
+                                    (359)
                                 </span>
                             </li>
                         
@@ -5098,7 +5110,7 @@
 
                                 USB
                                 <span class="quantidade-filtros">
-                                    (35)
+                                    (36)
                                 </span>
                             </li>
                         
@@ -5109,7 +5121,7 @@
 
                                 PCI-Express
                                 <span class="quantidade-filtros">
-                                    (132)
+                                    (131)
                                 </span>
                             </li>
                         
@@ -5120,7 +5132,7 @@
 
                                 USB-C
                                 <span class="quantidade-filtros">
-                                    (53)
+                                    (54)
                                 </span>
                             </li>
                         
@@ -5167,7 +5179,7 @@
             
                 
                     <h1 class="content-title">HD / SSD</h1>
-                    <span class="content-span">(846 Resultados)</span>
+                    <span class="content-span">(849 Resultados)</span>
                 
             
         </div>
@@ -5374,10 +5386,10 @@
                   
                   
                   <span>
-                      <strong>US$49.50</strong>
+                      <strong>US$49.49</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 285,61
+                    R$ 286,05
                   </div>
                   
 
@@ -5420,7 +5432,7 @@
                       <strong>US$75.90</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 437,94
+                    R$ 438,70
                   </div>
                   
 
@@ -5463,7 +5475,7 @@
                       <strong>US$26.90</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 155,21
+                    R$ 155,48
                   </div>
                   
 
@@ -5506,7 +5518,7 @@
                       <strong>US$16.50</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 95,20
+                    R$ 95,37
                   </div>
                   
 
@@ -5549,7 +5561,7 @@
                       <strong>US$25.50</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 147,13
+                    R$ 147,39
                   </div>
                   
 
@@ -5592,7 +5604,7 @@
                       <strong>US$48.50</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 279,84
+                    R$ 280,33
                   </div>
                   
 
@@ -5635,7 +5647,7 @@
                       <strong>US$38.90</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 224,45
+                    R$ 224,84
                   </div>
                   
 
@@ -5678,7 +5690,7 @@
                       <strong>US$69.90</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 403,32
+                    R$ 404,02
                   </div>
                   
 
@@ -5718,10 +5730,10 @@
                   
                   
                   <span>
-                      <strong>US$121.49</strong>
+                      <strong>US$121.50</strong>
                   </span>
                   <div class="promocao-item-preco-text margin-top-10">
-                    R$ 701,00
+                    R$ 702,27
                   </div>
                   
 
@@ -5833,7 +5845,7 @@
                                                     US$&nbsp;26,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 155,21<br/>
+                                                    R$ 155,48<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5904,7 +5916,7 @@
                                                     US$&nbsp;38,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 224,45<br/>
+                                                    R$ 224,84<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -5975,7 +5987,7 @@
                                                     US$&nbsp;69,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 403,32<br/>
+                                                    R$ 404,02<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6046,7 +6058,7 @@
                                                     US$&nbsp;16,50<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 95,20<br/>
+                                                    R$ 95,37<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6117,7 +6129,7 @@
                                                     US$&nbsp;48,50<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 279,84<br/>
+                                                    R$ 280,33<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6188,7 +6200,7 @@
                                                     US$&nbsp;25,50<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 147,13<br/>
+                                                    R$ 147,39<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6260,10 +6272,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;49,50<br/>
+                                                    US$&nbsp;49,49<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 285,61<br/>
+                                                    R$ 286,05<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6273,7 +6285,7 @@
                                         
                                             <a href="/ssd-kingston-sa400s37-240gb-25_15996/">
                                                 <button type="button" class="btn btn-blue">
-                                                    22 OFERTAS
+                                                    23 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6338,7 +6350,7 @@
                                                     US$&nbsp;75,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 437,94<br/>
+                                                    R$ 438,70<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6348,7 +6360,7 @@
                                         
                                             <a href="/ssd-kingston-sa400s37-480gb-25_16004/">
                                                 <button type="button" class="btn btn-blue">
-                                                    20 OFERTAS
+                                                    19 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6379,81 +6391,6 @@
                         
                         <!--Decktop-->
 
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/hd-externo-seagate-stgx2000400-2tb-25-usb-30_53095/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/hd_externo_seagate_stgx2000400_2tb_25_usb_30_174006_200x200.jpg" alt=" HD Externo ..." class="lozad"
-                                                 title="HD Externo Seagate STGX2000400 2TB 2.5&quot; USB 3.0">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/hd-externo-seagate-stgx2000400-2tb-25-usb-30_53095/">
-                                            
-                                                HD Externo Seagate STGX2000400 2TB 2.5&quot; USB 3.0
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             O HD Externo Seagate é a solução ideal para quem busca expandir a capac...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;121,49<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 701,00<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/hd-externo-seagate-stgx2000400-2tb-25-usb-30_53095/">
-                                                <button type="button" class="btn btn-blue">
-                                                    16 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
                     
 
                     
@@ -6504,10 +6441,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;132,80<br/>
+                                                    US$&nbsp;132,75<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 766,26<br/>
+                                                    R$ 767,30<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6517,7 +6454,7 @@
                                         
                                             <a href="/ssd-kingston-sa400s37-960gb-25_22951/">
                                                 <button type="button" class="btn btn-blue">
-                                                    15 OFERTAS
+                                                    17 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6582,7 +6519,7 @@
                                                     US$&nbsp;105,35<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 607,87<br/>
+                                                    R$ 608,92<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6592,7 +6529,7 @@
                                         
                                             <a href="/hd-seagate-skyhawk-surveillance-st1000vx013-1tb-35-5400rpm-256mb_50985/">
                                                 <button type="button" class="btn btn-blue">
-                                                    15 OFERTAS
+                                                    16 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6657,7 +6594,7 @@
                                                     US$&nbsp;99,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 571,23<br/>
+                                                    R$ 572,22<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6667,7 +6604,82 @@
                                         
                                             <a href="/hd-externo-seagate-stgx1000400-1tb-25-usb-30_51627/">
                                                 <button type="button" class="btn btn-blue">
-                                                    14 OFERTAS
+                                                    15 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/hd-externo-seagate-stgx2000400-2tb-25-usb-30_53095/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/hd_externo_seagate_stgx2000400_2tb_25_usb_30_174006_200x200.jpg" alt=" HD Externo ..." class="lozad"
+                                                 title="HD Externo Seagate STGX2000400 2TB 2.5&quot; USB 3.0">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/hd-externo-seagate-stgx2000400-2tb-25-usb-30_53095/">
+                                            
+                                                HD Externo Seagate STGX2000400 2TB 2.5&quot; USB 3.0
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             O HD Externo Seagate é a solução ideal para quem busca expandir a capac...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;121,50<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 702,27<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/hd-externo-seagate-stgx2000400-2tb-25-usb-30_53095/">
+                                                <button type="button" class="btn btn-blue">
+                                                    15 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6729,10 +6741,10 @@
                                             </div>
                                             <div class="price-model">
                                                 <span>
-                                                    US$&nbsp;130,00<br/>
+                                                    US$&nbsp;135,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 750,10<br/>
+                                                    R$ 780,30<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6742,82 +6754,7 @@
                                         
                                             <a href="/ssd-m2-kingston-nv3-1tb_55280/">
                                                 <button type="button" class="btn btn-blue">
-                                                    14 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/ssd-m2-kingston-nv3-500gb_55282/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/ssd_m2_kingston_nv3_500gb_178087_200x200.jpg" alt=" SSD M.2 Kin..." class="lozad"
-                                                 title="SSD M.2 Kingston NV3 500GB">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/ssd-m2-kingston-nv3-500gb_55282/">
-                                            
-                                                SSD M.2 Kingston NV3 500GB
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             O SSD interno Kingston é a solução ideal para quem busca desempenho e e...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;84,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 484,68<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/ssd-m2-kingston-nv3-500gb_55282/">
-                                                <button type="button" class="btn btn-blue">
-                                                    14 OFERTAS
+                                                    15 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -6896,7 +6833,7 @@
                                                     US$&nbsp;18,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 109,05<br/>
+                                                    R$ 109,24<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -6905,6 +6842,77 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/ssd-keepdata-kds120g-l21-120gb-25_33609/">
+                                                <button type="button" class="btn btn-blue">
+                                                    14 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/hd-seagate-skyhawk-ai-surveillance-st8000ve001-8tb-35-7200rpm-256mb_37100/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/hd_seagate_skyhawk_ai_surveillance_st8000ve001_8tb_35_7200rpm_256mb_139068_200x200.png" alt=" HD Seagate ..." class="lozad"
+                                                 title="HD Seagate SkyHawk AI Surveillance ST8000VE001 8TB 3.5&quot; 7200RPM 256MB">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/hd-seagate-skyhawk-ai-surveillance-st8000ve001-8tb-35-7200rpm-256mb_37100/">
+                                            
+                                                HD Seagate SkyHawk AI Surveillance ST8000VE001 8TB 3.5&quot; 7200RPM 256MB
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;334,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 1.930,52<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/hd-seagate-skyhawk-ai-surveillance-st8000ve001-8tb-35-7200rpm-256mb_37100/">
                                                 <button type="button" class="btn btn-blue">
                                                     13 OFERTAS
                                                 </button>
@@ -6967,7 +6975,7 @@
                                                     US$&nbsp;51,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 299,46<br/>
+                                                    R$ 299,98<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -7038,7 +7046,7 @@
                                                     US$&nbsp;25,90<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 149,44<br/>
+                                                    R$ 149,70<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -7049,6 +7057,156 @@
                                             <a href="/ssd-m2-keepdata-kdnv128g-j12-128gb_39025/">
                                                 <button type="button" class="btn btn-blue">
                                                     13 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/hd-externo-seagate-stgx4000400-4tb-25-usb-30_51628/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/hd_externo_seagate_stgx4000400_4tb_25_usb_30_171055_200x200.jpg" alt=" HD Externo ..." class="lozad"
+                                                 title="HD Externo Seagate STGX4000400 4TB 2.5&quot; USB 3.0">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/hd-externo-seagate-stgx4000400-4tb-25-usb-30_51628/">
+                                            
+                                                HD Externo Seagate STGX4000400 4TB 2.5&quot; USB 3.0
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             O HD Externo Seagate é a solução ideal para quem busca expandir a capac...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;178,00<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 1.028,84<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/hd-externo-seagate-stgx4000400-4tb-25-usb-30_51628/">
+                                                <button type="button" class="btn btn-blue">
+                                                    13 OFERTAS
+                                                </button>
+                                            </a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                    <!-- Ad meio busca -->
+                    
+
+                    
+                    <div class="promocao-produtos-item col-sm-12">
+                        <div class="promocao-produtos-item-box">
+                            <div class="promocao-produtos-item-text">
+
+                                <div class="promocao-item-img">
+                                    <a href="/hd-externo-seagate-expansion-500gb-25-usb-30_27875/">
+                                        
+                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/hd_externo_seagate_expansion_500gb_25_usb_30_114026_200x200.jpg" alt=" HD Externo ..." class="lozad"
+                                                 title="HD Externo Seagate Expansion 500GB 2.5&quot; USB 3.0">
+                                        
+                                    </a>
+
+                                    
+                                    
+                                </div>
+
+                                <div class="promocao-item-info">
+                                    <div class="promocao-item-nome">
+                                        <a class="truncate" href="/hd-externo-seagate-expansion-500gb-25-usb-30_27875/">
+                                            
+                                                HD Externo Seagate Expansion 500GB 2.5&quot; USB 3.0
+                                            
+                                        </a>
+                                    </div>
+                                    <div class="hidden-xs">
+                                        
+                                    </div>
+                                    
+                                        <div class="promocao-item-caracteristicas hidden-xs">
+                                             Este HD da Seagate oferece uma solução fácil de usar quando você precis...<br/>
+                                        </div>
+                                    
+
+                                    
+                                    
+
+                                    
+                                </div>
+
+                                <div class="promocao-item-preco-oferta flex column ">
+                                    
+                                        <div class="container-price">
+                                            <div class="price-from">
+												A partir de:
+                                            </div>
+                                            <div class="price-model">
+                                                <span>
+                                                    US$&nbsp;47,74<br/>
+                                                </span>
+                                                <div class="promocao-item-preco-text">
+                                                    R$ 275,94<br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+
+                                    <div class="margin-top-10 ver-detalhes text-center">
+                                        
+                                            <a href="/hd-externo-seagate-expansion-500gb-25-usb-30_27875/">
+                                                <button type="button" class="btn btn-blue">
+                                                    12 OFERTAS
                                                 </button>
                                             </a>
                                         
@@ -7113,7 +7271,7 @@
                                                     US$&nbsp;88,00<br/>
                                                 </span>
                                                 <div class="promocao-item-preco-text">
-                                                    R$ 507,76<br/>
+                                                    R$ 508,64<br/>
                                                 </div>
                                             </div>
                                         </div>
@@ -7122,152 +7280,6 @@
                                     <div class="margin-top-10 ver-detalhes text-center">
                                         
                                             <a href="/hd-externo-toshiba-canvio-basics-1tb-25-usb-30_35079/">
-                                                <button type="button" class="btn btn-blue">
-                                                    12 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/hd-seagate-skyhawk-ai-surveillance-st8000ve001-8tb-35-7200rpm-256mb_37100/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/hd_seagate_skyhawk_ai_surveillance_st8000ve001_8tb_35_7200rpm_256mb_139068_200x200.png" alt=" HD Seagate ..." class="lozad"
-                                                 title="HD Seagate SkyHawk AI Surveillance ST8000VE001 8TB 3.5&quot; 7200RPM 256MB">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/hd-seagate-skyhawk-ai-surveillance-st8000ve001-8tb-35-7200rpm-256mb_37100/">
-                                            
-                                                HD Seagate SkyHawk AI Surveillance ST8000VE001 8TB 3.5&quot; 7200RPM 256MB
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;334,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 1.927,18<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/hd-seagate-skyhawk-ai-surveillance-st8000ve001-8tb-35-7200rpm-256mb_37100/">
-                                                <button type="button" class="btn btn-blue">
-                                                    12 OFERTAS
-                                                </button>
-                                            </a>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                
-                    <!-- Ad meio busca -->
-                    
-
-                    
-                    <div class="promocao-produtos-item col-sm-12">
-                        <div class="promocao-produtos-item-box">
-                            <div class="promocao-produtos-item-text">
-
-                                <div class="promocao-item-img">
-                                    <a href="/ssd-m2-kingston-nv3-2tb_55281/">
-                                        
-                                            <img src="/static/images/loading-images.svg" data-src="https://bucket-prod.us-ord-10.linodeobjects.com/site/media/fotos/modelos/ssd_m2_kingston_nv3_2tb_178086_200x200.jpg" alt=" SSD M.2 Kin..." class="lozad"
-                                                 title="SSD M.2 Kingston NV3 2TB">
-                                        
-                                    </a>
-
-                                    
-                                    
-                                </div>
-
-                                <div class="promocao-item-info">
-                                    <div class="promocao-item-nome">
-                                        <a class="truncate" href="/ssd-m2-kingston-nv3-2tb_55281/">
-                                            
-                                                SSD M.2 Kingston NV3 2TB
-                                            
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs">
-                                        
-                                    </div>
-                                    
-                                        <div class="promocao-item-caracteristicas hidden-xs">
-                                             O SSD interno Kingston é a solução ideal para quem busca desempenho e e...<br/>
-                                        </div>
-                                    
-
-                                    
-                                    
-
-                                    
-                                </div>
-
-                                <div class="promocao-item-preco-oferta flex column ">
-                                    
-                                        <div class="container-price">
-                                            <div class="price-from">
-												A partir de:
-                                            </div>
-                                            <div class="price-model">
-                                                <span>
-                                                    US$&nbsp;266,00<br/>
-                                                </span>
-                                                <div class="promocao-item-preco-text">
-                                                    R$ 1.534,82<br/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    
-
-                                    <div class="margin-top-10 ver-detalhes text-center">
-                                        
-                                            <a href="/ssd-m2-kingston-nv3-2tb_55281/">
                                                 <button type="button" class="btn btn-blue">
                                                     12 OFERTAS
                                                 </button>
@@ -8415,6 +8427,6 @@
 			window.addEventListener('resize', applyDynamicPadding);
 		})();
 	</script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64c6b9d997f3d09',t:'MTc5NjQwNDE4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64c6b9d997f3d09',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a674b5f05aaafa9d',t:'MTc5NjgyNjY1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a674b5f05aaafa9d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>

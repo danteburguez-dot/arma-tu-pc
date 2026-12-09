@@ -1,5 +1,5 @@
 {
-  "total_count": 50,
+  "total_count": 49,
   "items": [
     {
       "name": "Procesador Intel Core Ultra 5-250KF LGA 1851 18 Núcleos 3.3 GHz (Sin Cooler)",
@@ -62,7 +62,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 3791000,
+            "value": 4590000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -70,8 +70,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 798999.99,
-            "percent_off": 17.41
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -162,7 +162,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1230000,
+            "value": 1688999.99,
             "currency": "PYG"
           },
           "regular_price": {
@@ -170,8 +170,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 458999.99,
-            "percent_off": 27.18
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -312,7 +312,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1326000.01,
+            "value": 1695000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -320,8 +320,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 368999.99,
-            "percent_off": 21.77
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -387,7 +387,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 635000,
+            "value": 753000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -395,8 +395,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 155000,
-            "percent_off": 19.62
+            "amount_off": 37000.01,
+            "percent_off": 4.68
           }
         }
       }
@@ -412,7 +412,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1371000,
+            "value": 1850000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -420,8 +420,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 478999.99,
-            "percent_off": 25.89
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -437,7 +437,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 990000,
+            "value": 1041000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -445,8 +445,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 51000,
-            "percent_off": 4.9
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -587,7 +587,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1246000,
+            "value": 1750000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -595,8 +595,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 504000,
-            "percent_off": 28.8
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -687,7 +687,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 2156000,
+            "value": 2808000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -695,8 +695,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 1193999.99,
-            "percent_off": 35.64
+            "amount_off": 542000,
+            "percent_off": 16.18
           }
         }
       }
@@ -987,7 +987,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1541000,
+            "value": 1915000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -995,8 +995,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 509000,
-            "percent_off": 24.83
+            "amount_off": 135000,
+            "percent_off": 6.59
           }
         }
       }
@@ -1152,31 +1152,6 @@
       }
     },
     {
-      "name": "Procesador Intel 265 LGA 1851 20 Núcleos",
-      "sku": "136455",
-      "url_key": "cpu-intel-ultra-7-265-5-3ghz-lga1851-30mb",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/r/procesador_cpu_intel_ultra_7_265_5_3_ghz_lga_1851_30_mb_136455_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 3265000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 3265000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Procesador AMD Ryzen 9 9950X3D AM5 16 Núcleos hasta 5.7 GHz 128 MB 3D V-Cache (Sin Cooler)",
       "sku": "136699",
       "url_key": "procesador-cpu-amd-ryzen-9-9950x3d-4-3-ghz-am5-sin-cooler",
@@ -1237,7 +1212,7 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 3586000,
+            "value": 4344000,
             "currency": "PYG"
           },
           "regular_price": {
@@ -1245,8 +1220,8 @@
             "currency": "PYG"
           },
           "discount": {
-            "amount_off": 1153000,
-            "percent_off": 24.33
+            "amount_off": 395000,
+            "percent_off": 8.34
           }
         }
       }
