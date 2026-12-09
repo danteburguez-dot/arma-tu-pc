@@ -271,6 +271,83 @@
   function safeImg(u) { u = String(u || ''); return (/^https?:\/\//i.test(u) || /^data:image\//i.test(u)) ? u : ''; }
   function safeHref(u) { u = String(u || ''); return /^https?:\/\//i.test(u) ? u : '#'; }
 
+  /* ---------- enlaces de ofertas: ComprasParaguai (varias tiendas) ---------- */
+  var CPQ_SEARCH = 'https://www.comprasparaguai.com.br/busca/?q=';
+  var OFFER_STOP = {};
+  ('procesador processador cpu amd intel ryzen core placa mae madre video memoria ram gabinete case fuente fonte psu cooler refrigeracion refrigerador disipador ssd hdd disco solido sata nvme pci express gddr gamer gaming blanco negro white black rojo red azul blue rosa pink verde green rgb argb led fan fans kit con sin de para e com sem y and the a o hasta up base turbo frecuencia nucleos cores nuevo new version edicion micro atx itx eatx full mid tower mesh panoramico airflow snow pitch hielo v1 v2 v3 gen ddr wifi bluetooth ghz mhz rpm mm nm bits watts caja box').split(' ').forEach(function (w) { if (w) OFFER_STOP[w] = 1; });
+
+  function normTxt(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  function devParts(it) {
+    var s = normTxt(it.name_full).replace(/\b(lga|am)\s?\d+\b/g, ' ');
+    var anchors = [], words = [];
+    s.split(' ').forEach(function (t) {
+      if (!t) return;
+      if (/\d/.test(t)) {
+        if (/^\d{1,2}$/.test(t)) return;
+        if (/^\d+(\.\d+)?(ghz|mhz|rpm|mm|nm|bits?)$/.test(t)) return;
+        if (it.category === 'cpu' && /^\d+mb$/.test(t)) return;
+        anchors.push(t);
+      } else if (t.length > 2 && !OFFER_STOP[t]) {
+        words.push(t);
+      }
+    });
+    anchors = anchors.filter(function (v, i) { return anchors.indexOf(v) === i; }).sort();
+    words = words.filter(function (v, i) { return words.indexOf(v) === i; }).sort();
+    return { anchors: anchors, words: words };
+  }
+
+  function deviceKey(it) {
+    var p = devParts(it);
+    if (!p.anchors.length) return '';
+    return it.category + '#' + normTxt(it.brand) + '#' + p.anchors.join('|') + '#' + p.words.join('|');
+  }
+
+  function searchQuery(it) {
+    var p = devParts(it);
+    var q = [normTxt(it.brand)].concat(p.anchors.slice(0, 4), p.words.slice(0, 4)).join(' ').trim();
+    return q || normTxt(it.name_full);
+  }
+
+  // Asigna a cada componente el enlace de ComprasParaguai con más ofertas:
+  // - si es de ComprasParaguai: su propia ficha (ya compara varias tiendas)
+  // - si es de otra fuente: la ficha de ComprasParaguai del mismo modelo si existe;
+  //   si no existe, la búsqueda de ese modelo en ComprasParaguai.
+  function markOffers() {
+    var idx = {};
+    ITEMS.forEach(function (it) {
+      if (it.source !== 'comprasparaguai' || !it.product_url) return;
+      var k = deviceKey(it); if (!k) return;
+      var n = (it.sellers || []).length;
+      if (!idx[k] || n > idx[k].count) idx[k] = { url: it.product_url, count: n };
+    });
+    ITEMS.forEach(function (it) {
+      if (it.source === 'comprasparaguai' && it.product_url) {
+        it.offers_url = it.product_url;
+        it.offers_count = (it.sellers || []).length;
+      } else {
+        var hit = idx[deviceKey(it)];
+        if (hit) { it.offers_url = hit.url; it.offers_count = hit.count; }
+        else { it.offers_url = CPQ_SEARCH + encodeURIComponent(searchQuery(it)); it.offers_count = 0; }
+      }
+    });
+  }
+
+  function offersHref(it) { return safeHref(it.offers_url || it.product_url); }
+  function offersLabel(it) {
+    if (it.offers_count >= 2) return 'Ver ofertas (' + it.offers_count + ') ↗';
+    if (it.offers_count === 0 && it.source !== 'comprasparaguai') return 'Buscar ofertas ↗';
+    return 'Ver ficha ↗';
+  }
+  function offersTitle(it) {
+    if (it.offers_count >= 2) return 'ComprasParaguai · ' + it.offers_count + ' ofertas de este componente';
+    if (it.source !== 'comprasparaguai') return 'Buscar este componente en ComprasParaguai (compara varias tiendas)';
+    return 'Ver ficha en ' + (it.source_name || 'la fuente');
+  }
+  function offerBtn(it) {
+    return '<a class="btn-ficha" href="' + esc(offersHref(it)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(offersTitle(it)) + '">' + esc(offersLabel(it)) + '</a>';
+  }
+
   function fxRate(cur) { var m = (DATA && DATA.meta && DATA.meta.fx && DATA.meta.fx.rates) || {}; return m[cur] != null ? m[cur] : null; }
   function usdOf(it) { return typeof it.price_usd_approx === 'number' ? it.price_usd_approx : null; }
   function fmtNum(n) { return Math.round(n).toLocaleString('es-PY'); }
@@ -357,7 +434,7 @@
       (offer && it.offer.old_price != null ? '<div class="old">antes ' + esc(it.offer.old_price) + ' ' + esc(it.offer.old_currency || it.currency || '') + '</div><div class="disc">ahorrás ' + esc(it.offer.savings != null ? it.offer.savings : '') + ' ' + esc(it.offer.old_currency || it.currency || '') + '</div>' : '') +
       '<div class="meta"><span class="badge">' + esc(LEVEL_ICON[tk] || '') + ' ' + esc(tierLabel(it, 'category')) + '</span><span class="badge">Gama: ' + esc(it.gama ? it.gama.line : '') + ' · ' + esc(it.gama ? it.gama.tier : '') + '</span></div>' +
       (uniqSellers.length ? '<div class="src-link">Vendedores: ' + esc(uniqSellers.slice(0, 4).join(', ')) + (uniqSellers.length > 4 ? '…' : '') + '</div>' : '') +
-      '<div class="src-link">🔗 <a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">ver en la fuente ↗</a></div>' +
+      '<div class="src-link">🔗 <a href="' + esc(offersHref(it)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(offersTitle(it)) + '">' + esc(it.offers_count >= 2 ? 'ver ofertas (' + it.offers_count + ') en ComprasParaguai ↗' : (it.source !== 'comprasparaguai' ? 'buscar ofertas en ComprasParaguai ↗' : 'ver en la fuente ↗')) + '</a>' + (it.source !== 'comprasparaguai' ? '<br><span class="muted">fuente: ' + esc(it.source_name) + '</span>' : '') + '</div>' +
       (it.compat && (it.compat.socket || it.compat.ddr) ? '<div class="src-link">' + esc([it.compat.socket, it.compat.ddr, it.compat.form_factor, it.compat.watts ? it.compat.watts + 'W' : null].filter(Boolean).join(' · ')) + '</div>' : '') +
       '</div>';
   }
@@ -442,7 +519,6 @@
 
   function renderTabla(items) {
     function rowHtml(it) {
-      var url = safeHref(it.product_url);
       var vendor = vendorOf(it);
       var tk = tierKey(it, 'category');
       return '<tr class="tier-' + tk + '">' +
@@ -452,7 +528,7 @@
         '<td class="t-specs muted">' + esc(specsStr(it)) + '</td>' +
         '<td class="t-price">' + esc(fmtPrice(it)) + (it.offer && it.offer.is_offer ? ' <span class="badge oferta">-' + esc(it.offer.discount_pct != null ? it.offer.discount_pct : '') + '%</span>' : '') + '</td>' +
         '<td class="t-vendor">' + esc(vendor) + '</td>' +
-        '<td><a class="btn-ficha" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Ver ficha ↗</a></td>' +
+        '<td class="t-links">' + offerBtn(it) + (it.source !== 'comprasparaguai' ? '<a class="src-mini" href="' + esc(safeHref(it.product_url)) + '" target="_blank" rel="noopener noreferrer">fuente: ' + esc(it.source_name) + ' ↗</a>' : '') + '</td>' +
         '</tr>';
     }
     var byCat = {};
@@ -595,6 +671,7 @@
     html += '</div>';
     var fx = meta.fx || {};
     html += '<h2>Tipo de cambio</h2><div class="note">Tasa real (no inventada): ' + esc(fx.source || '—') + (fx.time_last_update_utc ? ' · actualizada ' + esc(fx.time_last_update_utc) : '') + '. La conversión a USD es <b>aproximada</b>; el dato oficial es el precio original + moneda.</div>';
+    html += '<div class="note">🔗 Los botones <b>“Ver ofertas”</b> abren <b>ComprasParaguai</b>, que compara varias tiendas: muestran el número de ofertas de ese componente. Si el componente no tiene ficha en ComprasParaguai, el botón abre la búsqueda de ese modelo ahí. El precio de la fila sigue siendo el de la tienda indicada en <b>Proveedor</b>; el enlace “fuente: …” va directo a esa tienda.</div>';
     root.innerHTML = html;
   }
 
@@ -823,6 +900,7 @@
   /* ---------- boot ---------- */
   function init(data) {
     DATA = data; ITEMS = data.items || []; BYID = {}; ITEMS.forEach(function (it) { BYID[it.id] = it; });
+    markOffers();
     var meta = data.meta || {};
     document.getElementById('snap2').textContent = meta.snapshot_date || '—';
     populateFilters(); bind(); render();

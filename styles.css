@@ -202,6 +202,9 @@ th{color:var(--muted);font-weight:600;background:var(--surface)}
 .cat-table .t-vendor{font-size:12px;color:var(--txt);white-space:nowrap}
 .btn-ficha{display:inline-block;font-size:12px;color:#04121a;background:var(--grad);border-radius:7px;padding:4px 10px;font-weight:700;white-space:nowrap}
 .btn-ficha:hover{filter:brightness(1.1);color:#04121a}
+.cat-table .t-links{white-space:nowrap;text-align:right}
+.src-mini{display:block;font-size:10.5px;color:var(--muted);margin-top:4px}
+.src-mini:hover{color:var(--acc)}
 .table-wrap{overflow-x:auto}
 
 /* ---------- sugerencias (Armar PC) ---------- */
