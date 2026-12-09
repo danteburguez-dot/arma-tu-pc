@@ -273,18 +273,25 @@
 
   function fxRate(cur) { var m = (DATA && DATA.meta && DATA.meta.fx && DATA.meta.fx.rates) || {}; return m[cur] != null ? m[cur] : null; }
   function usdOf(it) { return typeof it.price_usd_approx === 'number' ? it.price_usd_approx : null; }
+  function fmtNum(n) { return Math.round(n).toLocaleString('es-PY'); }
   function fmtPrice(it) {
     var c = state.currency;
-    if (c === 'original') return it.price_raw || (it.price != null && it.price > 0 ? it.price + ' ' + (it.currency || '') : 's/ precio');
+    if (c === 'original') {
+      if (it.price == null || !(it.price > 0)) return it.price_raw || 's/ precio';
+      var cur = it.currency || '';
+      if (cur === 'PYG') return fmtNum(it.price) + ' Gs';
+      if (cur === 'USD') return 'US$ ' + it.price.toFixed(2);
+      return fmtNum(it.price) + ' ' + cur;
+    }
     var usd = usdOf(it); if (usd == null || usd <= 0) return 's/ precio';
     if (c === 'usd') return 'US$ ' + usd.toFixed(2);
-    if (c === 'pyg') { var p = fxRate('PYG'); return p ? 'Gs ' + Math.round(usd * p).toLocaleString('es-PY') : 'US$ ' + usd.toFixed(2); }
+    if (c === 'pyg') { var p = fxRate('PYG'); return p ? 'Gs ' + fmtNum(usd * p) : 'US$ ' + usd.toFixed(2); }
     if (c === 'brl') { var b = fxRate('BRL'); return b ? 'R$ ' + (usd * b).toFixed(2) : 'US$ ' + usd.toFixed(2); }
     return 's/ precio';
   }
   function fmtAmount(usd) {
     if (typeof usd !== 'number' || !isFinite(usd)) return '—';
-    if (state.currency === 'pyg') { var p = fxRate('PYG'); return p ? 'Gs ' + Math.round(usd * p).toLocaleString('es-PY') : 'US$ ' + usd.toFixed(2); }
+    if (state.currency === 'pyg') { var p = fxRate('PYG'); return p ? 'Gs ' + fmtNum(usd * p) : 'US$ ' + usd.toFixed(2); }
     if (state.currency === 'brl') { var b = fxRate('BRL'); return b ? 'R$ ' + (usd * b).toFixed(2) : 'US$ ' + usd.toFixed(2); }
     return 'US$ ' + usd.toFixed(2);
   }
@@ -320,6 +327,13 @@
     if (s === 'nombre') return items.slice().sort(function (a, b) { return (a.name_full || '').localeCompare(b.name_full || '', 'es'); });
     return items.slice().sort(function (a, b) { return priceVal(a) - priceVal(b); }); // relevancia sin búsqueda = precio asc
   }
+
+  function thumb(it, cls) {
+    var u = safeImg(it && it.image_url);
+    return u ? '<img class="thumb ' + (cls || '') + '" loading="lazy" src="' + esc(u) + '" alt="">' : '<span class="thumb ph ' + (cls || '') + '">🖥️</span>';
+  }
+
+  function vendorOf(it) { return it.vendor || (it.sellers && it.sellers[0] && it.sellers[0].seller) || '—'; }
 
   function card(it, opts) {
     opts = opts || {};
@@ -427,12 +441,12 @@
   }
 
   function renderTabla(items) {
-    var html = '<div class="table-wrap"><table class="cat-table"><thead><tr><th>Categoría</th><th>Componente (nomenclatura)</th><th>Especificaciones</th><th>Precio</th><th>Proveedor</th><th></th></tr></thead><tbody>';
-    html += items.map(function (it) {
+    function rowHtml(it) {
       var url = safeHref(it.product_url);
-      var vendor = it.vendor || (it.sellers && it.sellers[0] ? it.sellers[0].seller : '—');
+      var vendor = vendorOf(it);
       var tk = tierKey(it, 'category');
       return '<tr class="tier-' + tk + '">' +
+        '<td class="t-img">' + thumb(it) + '</td>' +
         '<td><span class="badge">' + CAT_ICON[it.category] + ' ' + esc(CAT_ES[it.category]) + '</span></td>' +
         '<td class="t-name">' + esc(it.name_full) + '</td>' +
         '<td class="t-specs muted">' + esc(specsStr(it)) + '</td>' +
@@ -440,8 +454,16 @@
         '<td class="t-vendor">' + esc(vendor) + '</td>' +
         '<td><a class="btn-ficha" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Ver ficha ↗</a></td>' +
         '</tr>';
-    }).join('') + '</tbody></table></div>';
-    return html;
+    }
+    var byCat = {};
+    items.forEach(function (it) { (byCat[it.category] = byCat[it.category] || []).push(it); });
+    var cats = CAT_ORDER.filter(function (c) { return byCat[c] && byCat[c].length; });
+    var html = '<div class="table-wrap"><table class="cat-table"><thead><tr><th></th><th>Categoría</th><th>Componente (nomenclatura)</th><th>Especificaciones</th><th>Precio</th><th>Proveedor</th><th></th></tr></thead><tbody>';
+    cats.forEach(function (c) {
+      html += '<tr class="t-group"><td colspan="7">' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + ' <span class="muted">(' + byCat[c].length + ')</span></td></tr>';
+      html += byCat[c].map(rowHtml).join('');
+    });
+    return html + '</tbody></table></div>';
   }
 
   function renderCatalogo(root) {
@@ -618,6 +640,11 @@
     var html = '<h1>🔧 Armar tu PC</h1>';
     html += '<p class="muted">Elegí piezas por slot. Los slots restantes muestran solo piezas <b>compatibles</b>; lo no verificado se marca, no se oculta. <b>No atado a un modelo de CPU específico.</b></p>';
 
+    html += '<div class="panel cur-panel"><b>Moneda de los precios</b><div class="cur-switch">' +
+      [['usd', 'US$'], ['pyg', 'Gs (PYG)'], ['brl', 'R$ (BRL)'], ['original', 'Original']].map(function (o) {
+        return '<button class="cur-btn' + (state.currency === o[0] ? ' active' : '') + '" data-cur="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div><div class="muted" style="font-size:11.5px;margin-top:6px">Elegí US$ o Gs: todos los precios se convierten con la tasa real del snapshot (conversión aproximada; el precio original se conserva).</div></div>';
+
     html += '<div class="panel"><b>Perfil de uso</b> <span class="muted">(resalta y ordena lo más adecuado)</span><div class="profiles">' +
       PROFILES.map(function (p) { return '<button class="prof' + (profile === p.key ? ' active' : '') + '" data-profile="' + p.key + '" title="' + esc(p.desc) + '">' + p.label + '</button>'; }).join('') + '</div>' +
       '<div class="muted" style="font-size:12px;margin-top:6px">' + esc((PROFILES.filter(function (p) { return p.key === profile; })[0] || {}).desc || '') + '</div></div>';
@@ -635,7 +662,7 @@
 
     html += '<div class="panel budget"><b>Presupuesto</b><br><span class="total">≈ ' + esc(fmtAmount(totalUsd)) + '</span> <span class="muted">(aprox.)</span>' +
       (hasAll ? '' : ' <span class="badge noverif">algunos sin tasa real</span>') +
-      '<br><span class="muted">Precio original por moneda:</span> ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(rawByCur[c].toFixed(2)) + ' ' + esc(c); }).join(' + ') : '—') +
+      '<br><span class="muted">Precio original por moneda:</span> ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(fmtNum(rawByCur[c])) + ' ' + esc(c === 'PYG' ? 'Gs' : c); }).join(' + ') : '—') +
       '<br><span class="muted">' + chosen.length + ' piezas · PSU recomendado ~' + recW + 'W</span>' +
       '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul></div>';
 
@@ -643,13 +670,17 @@
       var picked = selected[slot];
       var results = slotItems(slot, state.slotQ[slot] || '').slice(0, 60);
       return '<div class="slot" data-slot="' + slot + '"><h4>' + CAT_ICON[slot] + ' ' + esc(CAT_ES[slot]) + (picked ? '<button class="x" data-clear-slot="' + slot + '">quitar</button>' : '') + '</h4>' +
-        (picked ? '<div class="picked"><span>' + esc(picked.name_full.slice(0, 80)) + '<br><span class="muted">' + esc(picked.price_raw || '') + '</span></span></div>' : '<span class="muted" style="font-size:11px">sin elegir</span>') +
+        (picked ? '<div class="picked">' + thumb(picked, 'sm') + '<span class="pk-txt"><b>' + esc(picked.name_full) + '</b><br><span class="muted">' + esc(fmtPrice(picked)) + ' · ' + esc(vendorOf(picked)) + '</span></span></div>' : '<span class="muted" style="font-size:11px">sin elegir</span>') +
         '<input type="search" placeholder="filtrar…" data-slotq="' + slot + '" value="' + esc(state.slotQ[slot] || '') + '" autocomplete="off">' +
         '<div class="results">' + (results.length ? results.map(function (e) {
           var cls = !e.compat.ok ? 'incompat' : (e.compat.unverified ? 'unverif' : '');
           var hl = profileScore(e.it, profile) >= 3 ? 'hl' : '';
           var st = e.compat.status === 'incompatible' ? '⛔' : (e.compat.unverified ? '❔' : '✅');
-          return '<button class="' + cls + ' ' + hl + '" data-pick="' + esc(e.it.id) + '" data-slot="' + slot + '" title="' + esc(e.compat.reasons.join('; ')) + '">' + st + ' ' + esc(e.it.name_full.slice(0, 70)) + '<br><span class="muted">' + esc(e.it.price_raw || '') + '</span></button>';
+          return '<button class="pk ' + cls + ' ' + hl + '" data-pick="' + esc(e.it.id) + '" data-slot="' + slot + '" title="' + esc(e.compat.reasons.join('; ')) + '">' +
+            '<span class="pk-st">' + st + '</span>' + thumb(e.it, 'sm') +
+            '<span class="pk-name">' + esc(e.it.name_full) + '</span>' +
+            '<span class="pk-right"><b>' + esc(fmtPrice(e.it)) + '</b><small>' + esc(vendorOf(e.it)) + '</small></span>' +
+            '</button>';
         }).join('') : '<span class="muted" style="font-size:11px">—</span>') + '</div></div>';
     }).join('') + '</div>' +
     '<div><div class="panel"><b>Estado de compatibilidad</b>' + (compatNotes.length ? '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Elegí piezas para ver el estado.</p>') + '<div class="note warn-note">Compatibilidad inferida del nombre/specs. “compatibilidad no verificada” = datos insuficientes; no se oculta. Verificá siempre con el vendedor. PSU recomendado ~' + recW + 'W.</div></div></div></div>';
@@ -667,10 +698,11 @@
         sugHtml += '<div class="sug-group"><h4>' + CAT_ICON[slot] + ' ' + esc(CAT_ES[slot]) + '</h4>';
         top.forEach(function (e) {
           var it = e.it;
-          var vendor = it.vendor || (it.sellers && it.sellers[0] ? it.sellers[0].seller : '');
+          var vendor = vendorOf(it);
           var priceTxt = fmtPrice(it);
           sugHtml += '<div class="sug-row">' +
             '<button class="sug-add" data-pick="' + esc(it.id) + '" data-slot="' + slot + '" title="Agregar a ' + esc(CAT_ES[slot]) + '">➕</button>' +
+            thumb(it, 'sm') +
             '<span class="sug-name" title="' + esc(it.name_full) + '">' + esc(it.name_full) + '</span>' +
             '<span class="sug-price">' + esc(priceTxt) + '</span>' +
             '<span class="sug-vendor">' + esc(vendor || '—') + '</span>' +
@@ -700,6 +732,10 @@
     var sb = document.getElementById('searchbar');
     var catViews = { catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1 };
     sb.style.display = catViews[state.view] ? '' : 'none';
+    // sincronizar selectores con el estado (p. ej. moneda elegida en Armar PC)
+    var elCur = document.getElementById('f-cur'); if (elCur && elCur.value !== state.currency) elCur.value = state.currency;
+    var elSort = document.getElementById('f-sort'); if (elSort && elSort.value !== state.sort) elSort.value = state.sort;
+    var elVista = document.getElementById('f-vista'); if (elVista && elVista.value !== state.vista) elVista.value = state.vista;
     window.scrollTo(0, 0);
 
     if (state.view === 'inicio') renderInicio(root);
@@ -759,6 +795,7 @@
     document.getElementById('view').addEventListener('click', function (e) {
       var t;
       if ((t = e.target.closest('[data-profile]'))) { state.profile = t.getAttribute('data-profile'); render(); return; }
+      if ((t = e.target.closest('[data-cur]'))) { state.currency = t.getAttribute('data-cur'); render(); return; }
       if ((t = e.target.closest('[data-pick]'))) { var slot = t.getAttribute('data-slot'); var id = t.getAttribute('data-pick'); state.selected[slot] = BYID[id]; render(); return; }
       if ((t = e.target.closest('[data-clear-slot]'))) { delete state.selected[t.getAttribute('data-clear-slot')]; render(); return; }
       if ((t = e.target.closest('[data-cat]'))) { state.q = ''; state.cat = t.getAttribute('data-cat'); clearOtherFiltersKeepCat(); return; }

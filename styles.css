@@ -208,11 +208,43 @@ th{color:var(--muted);font-weight:600;background:var(--surface)}
 .sug-panel{margin-top:14px}
 .sug-group{margin:10px 0}
 .sug-group h4{margin:0 0 6px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
-.sug-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line);font-size:12.5px}
+.sug-row{display:grid;grid-template-columns:auto 34px 1fr auto auto;gap:10px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line);font-size:12.5px}
 .sug-row:last-child{border-bottom:0}
 .sug-name{font-weight:600;line-height:1.35}
 .sug-price{font-weight:700;white-space:nowrap}
 .sug-vendor{color:var(--muted);white-space:nowrap}
 .sug-add{background:var(--grad);color:#04121a;border:0;border-radius:7px;padding:3px 10px;font-weight:800;font-size:13px}
 .sug-add:hover{filter:brightness(1.1)}
-@media(max-width:640px){.sug-row{grid-template-columns:auto 1fr auto;}.sug-vendor{grid-column:2/-1}}
+
+/* ---------- miniaturas de componentes ---------- */
+.thumb{width:42px;height:42px;object-fit:contain;background:#0b1220;border-radius:7px;flex:0 0 auto}
+.thumb.sm{width:34px;height:34px;border-radius:6px}
+.thumb.ph{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
+.cat-table .t-img{width:52px;padding-right:0}
+.cat-table .t-group td{background:var(--surface);font-weight:700;font-size:13px;color:var(--txt);border-top:2px solid var(--line);position:sticky;top:34px;z-index:1}
+
+/* ---------- selector de moneda (Armar PC) ---------- */
+.cur-switch{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cur-btn{background:#0b1220;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.cur-btn.active{background:var(--grad);color:#04121a;border-color:transparent}
+.cur-btn:hover{border-color:var(--acc)}
+
+/* ---------- filas de piezas con imagen · precio · vendedor ---------- */
+.slot .picked{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;justify-content:initial}
+.picked .pk-txt{min-width:0;line-height:1.3;font-size:12px}
+.slot .results button.pk{display:grid;grid-template-columns:14px 34px minmax(0,1fr) auto;gap:8px;align-items:center;line-height:1.25}
+.pk-name{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pk-right{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.pk-right b{font-size:12px;white-space:nowrap}
+.pk-right small{color:var(--muted);font-size:10.5px;white-space:nowrap}
+.pk-st{font-size:11px;text-align:center}
+
+@media(max-width:640px){
+  .sug-row{grid-template-columns:auto 34px 1fr;gap:8px}
+  .sug-price{grid-column:2/3;grid-row:2}
+  .sug-name{grid-column:3/4;grid-row:1/3}
+  .sug-vendor{grid-column:3/4;grid-row:3}
+  .cat-table .t-specs{display:none}
+  .slot .results button.pk{grid-template-columns:14px 30px minmax(0,1fr)}
+  .pk-right{grid-column:2/-1;flex-direction:row;gap:8px;align-items:baseline;justify-content:flex-start}
+}
