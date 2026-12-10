@@ -1,5 +1,5 @@
 {
-  "total_count": 243,
+  "total_count": 240,
   "items": [
     {
       "name": "Tablet eReader Boox Go 10.3 Gen II Lumi - White + Accesorios",
@@ -42,31 +42,6 @@
           },
           "regular_price": {
             "value": 1243000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Tablet E-Reader BOOX Note Air 6C 10.3&quot; 64 GB - Negro",
-      "sku": "164734",
-      "url_key": "tablet-e-reader-boox-note-air-6c-10-3-64-gb-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_13_-_2026-09-17t084751.891.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 4907000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 4907000,
             "currency": "PYG"
           },
           "discount": {
@@ -227,21 +202,46 @@
       }
     },
     {
-      "name": "Lápiz Óptico Activo Xiaomi Redmi Smart Pen BHR08EYCN para Redmi Pad Se - Amarillo",
-      "sku": "155023",
-      "url_key": "pencil-xiaomi-redmi-smart-pen-bhr08eycn-para-redmi-pad-se-blanco",
+      "name": "Protector de Pantalla CoBlue IGA-03 para iPad Pro 12.9&quot; - Transparente",
+      "sku": "152526",
+      "url_key": "protector-de-pantalla-coblue-iga-03-para-ipad-pro-12-9-transparente",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Q/D/QDmlSzIn0JwTHFFG99O93oO53CMPHtGv6vs.jpg"
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/U/fU3WMYA9T81CyXyftAJZxlFGdAn03m.jpg"
       },
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 105999.99,
+            "value": 135000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 105999.99,
+            "value": 135000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Estuche Protector Magnético Boox 2 en 1 para eReader Boox Palma 2 Pro - Sand",
+      "sku": "157052",
+      "url_key": "estuche-protector-magnetico-boox-2-en-1-para-ereader-boox-palma-2-pro-sand",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/2/I/2INThquteABv2aVA9w0XHMIxHREnf5v6eMa.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 224000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 224000,
             "currency": "PYG"
           },
           "discount": {
@@ -652,21 +652,21 @@
       }
     },
     {
-      "name": "Apple iPad A16 (2025) 11&quot; Wifi 128 GB MD4E4LL/A - Rosa",
-      "sku": "137044",
-      "url_key": "apple-ipad-a16-2025-11-wifi-128-gb-md4e4ll-a-rosa",
+      "name": "Apple iPad A16 (2025) 11&quot; Wifi 256 GB MD4G4LL/A - Plata",
+      "sku": "137081",
+      "url_key": "apple-ipad-a16-2025-11-wifi-256-gb-md4g4ll-a-plata",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/p/apple_ipad_a16_2025_11_wifi_128_gb_md4e4ll_a_rosa_137044_0000_1.jpg"
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/p/apple_ipad_a16_2025_11_wifi_256_gb_md4g4ll_a_plata_137081_0000_1.jpg"
       },
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 3391000,
+            "value": 4291000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 3391000,
+            "value": 4291000,
             "currency": "PYG"
           },
           "discount": {
@@ -677,12 +677,12 @@
       }
     },
     {
-      "name": "Apple iPad A16 (2025) 11&quot; Wifi 128 GB MD4A4LL/A - Azul",
-      "sku": "137043",
-      "url_key": "apple-ipad-a16-2025-11-wifi-128-gb-md4a4ll-a-azul",
+      "name": "Apple iPad A16 (2025) 11&quot; Wifi 128 GB MD4E4LL/A - Rosa",
+      "sku": "137044",
+      "url_key": "apple-ipad-a16-2025-11-wifi-128-gb-md4e4ll-a-rosa",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/p/apple_ipad_a16_2025_11_wifi_128_gb_md4a4ll_a_azul_137043_0000_1.jpg"
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/p/apple_ipad_a16_2025_11_wifi_128_gb_md4e4ll_a_rosa_137044_0000_1.jpg"
       },
       "price_range": {
         "minimum_price": {
@@ -1142,6 +1142,81 @@
           },
           "regular_price": {
             "value": 4425000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tablet Blackview Link Lite Kids Wi-Fi 7&quot; 2 GB/32 GB - Sweet Pink",
+      "sku": "168624",
+      "url_key": "tablet-blackview-link-lite-kids-wi-fi-7-2-gb-32-gb-sweet-pink",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/Z/mZBiLeNZSv2zAqfr9ktA5PKu4jtA6vNmKuD.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 716000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 716000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tablet Blackview Tab 20 10.1&quot; Wi-Fi 64 GB - Field Green",
+      "sku": "168637",
+      "url_key": "tablet-blackview-tab-20-10-1-wi-fi-64-gb-field-green",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/A/k/AkvL00vSh1kNTWPIVGqhQ4dEl2Tc7y5ToOy.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 787000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 787000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tablet Blackview Link Lite Kids Wi-Fi 7&quot; 2 GB/32 GB - Dreamland Blue",
+      "sku": "168489",
+      "url_key": "tablet-blackview-link-lite-kids-wi-fi-7-2-gb-32-gb-dreamland-blue",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/w/kwvCbiK8U81oyEzAN8ChLQUGOw1RAis67DM.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 716000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 716000,
             "currency": "PYG"
           },
           "discount": {
@@ -2362,11 +2437,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1422000.01,
+            "value": 1359000.01,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 1422000.01,
+            "value": 1359000.01,
             "currency": "PYG"
           },
           "discount": {
@@ -2417,31 +2492,6 @@
           },
           "regular_price": {
             "value": 1100000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Apple iPad Air 11 (2026) 11&quot; Wifi 128 GB MH344LL/A - Purple",
-      "sku": "157958",
-      "url_key": "apple-ipad-air-11-2026-11-wifi-128-gb-mh344ll-a-purple",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/7/1772458349_1956582_1__1_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 5801000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 5801000,
             "currency": "PYG"
           },
           "discount": {
@@ -2592,31 +2642,6 @@
           },
           "regular_price": {
             "value": 1332000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Apple iPad Air 11 (2026) 11&quot; Wifi",
-      "sku": "PC-155580",
-      "url_key": "apple-ipad-air-11-2026-11-wifi",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/7/1772458255_1956581_1_.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 5801000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 5801000,
             "currency": "PYG"
           },
           "discount": {
@@ -3202,31 +3227,6 @@
       }
     },
     {
-      "name": "Estuche Protector Boox para Onyx Boox Note Air5 C / Air6 C 10.3&quot; - Brown Orange",
-      "sku": "150791",
-      "url_key": "estuche-protector-boox-para-onyx-boox-note-air-5-c-10-3-brown-orange",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/k/OkwQJxgdBtYAykUa7FIsgxBDrhCrNrmvamF.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 313000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 313000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Estuche Teclado Boox para Onyx Boox Note Air5 C / Air6 C - Brown Orange",
       "sku": "150794",
       "url_key": "estuche-teclado-boox-para-onyx-boox-note-air-5-c-brown-orange",
@@ -3477,31 +3477,6 @@
       }
     },
     {
-      "name": "Samsung Galaxy Tab S10 Lite SM-X400 10.9&quot; Wifi 128 GB + Pen - Gray ",
-      "sku": "145584",
-      "url_key": "samsung-galaxy-tab-s10-lite-sm-x400-10-9-wifi-128-gb-pen-gray-1gta-py-ar-uy",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/a/samsung_galaxy_tab_s10_lite_sm_x400_10_9_wifi_128_gb_pen_gray_145584_0004.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 2251000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 2251000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Tablet Lenovo Legion Tab Gen 3 TB321FU 8.8&quot; 2.5K 165 HZ 256 GB Wifi - Black + Estuche",
       "sku": "144609",
       "url_key": "tablet-lenovo-legion-tab-gen-3-8-8-2-5k-165-hz-256-gb-wifi-black-estuche",
@@ -3517,6 +3492,31 @@
           },
           "regular_price": {
             "value": 4523000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Tablet Blackview Tab 20 10.1&quot; Wi-Fi",
+      "sku": "PC-144970",
+      "url_key": "tablet-blackview-tab-20-10-1-wi-fi",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/a/tablet_blackview_tab_20_10_1_wi_fi_PC-144970_0001_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1118000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1118000,
             "currency": "PYG"
           },
           "discount": {
@@ -3767,31 +3767,6 @@
           },
           "regular_price": {
             "value": 1350000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Tablet Samsung Galaxy Tab S10 FE SM-X520 10.9&quot; Wifi 128 GB + S Pen - Gray",
-      "sku": "139320",
-      "url_key": "tablet-samsung-tab-s10-fe-sm-x520-wifi-10-9-90hz-8gb-128gb-ip68-pen-gray",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/a/tablet_samsung_galaxy_tab_s10_fe_sm_x520_10_9_wifi_128_gb_s_pen_gray_139320_0002_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 3656000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 3656000,
             "currency": "PYG"
           },
           "discount": {
@@ -4267,31 +4242,6 @@
           },
           "regular_price": {
             "value": 6891000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Apple iPad Air 11&quot; 128GB Wi-Fi + Cellular MH7A4CI/A (2026) - Starlight (Plug BR)",
-      "sku": "163645",
-      "url_key": "apple-ipad-air-11-128gb-wi-fi-cellular-mh7a4ci-a-2026-starlight-plug-br",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/p/apple-ipad-air-11-128gb-wi-fi-cellular-mh7a4ci-a-2026-starlight-plug-br_001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 6890000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 6890000,
             "currency": "PYG"
           },
           "discount": {
@@ -4867,31 +4817,6 @@
           },
           "regular_price": {
             "value": 2494000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Tablet Xiaomi Redmi Pad 2 11&quot; Wi-Fi 256 GB - Purple",
-      "sku": "142156",
-      "url_key": "tablet-xiaomi-redmi-pad-2-11-wi-fi-256-gb-purple-142156",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/a/tablet_xiaomi_redmi_pad_2_11_wi_fi_256_gb_purple_142156_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1650000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1650000,
             "currency": "PYG"
           },
           "discount": {

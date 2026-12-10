@@ -1,31 +1,6 @@
 {
-  "total_count": 116,
+  "total_count": 110,
   "items": [
-    {
-      "name": "Tv Smart QD-Mini LED Xiaomi S Mini 75 (2026) L75MC-SPH 75&quot; 4K UHD HDR10+ Google TV - Dark Gray",
-      "sku": "168372",
-      "url_key": "tv-smart-qd-mini-led-xiaomi-s-mini-75-2026-l75mc-sph-75-4k-uhd-hdr10-google-tv-dark-gray",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/R/gRoV87lqCNkNVT4j471kNp4SOZoo2YFwafm.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 5979999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 5979999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
     {
       "name": "Tv Smart LED Aiwa AW32B4SM 32&quot; HD Google TV - Negro",
       "sku": "168129",
@@ -827,31 +802,6 @@
       }
     },
     {
-      "name": "Tv Smart LED Sony BRAVIA 3 II K-100XR30M2 100&quot; 4K UHD HDR 120 Hz Google TV Gemini",
-      "sku": "165942",
-      "url_key": "tv-smart-led-sony-bravia-3-ii-k-100xr30m2-100-4k-uhd-hdr-120-hz-google-tv-gemini",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/v/tv-smart-led-sony-bravia-3-ii-k-100xr30m2-100-4k-uhd-hdr-120-hz-google-tv-gemini_001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 23035000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 23035000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Tv Smart LG NANO 70NU850B 70&quot; 4K UHD 60 Hz webOS",
       "sku": "166259",
       "url_key": "tv-smart-lg-nano-70nu850bpsd-70-4k-uhd-60-hz-webos",
@@ -1392,31 +1342,6 @@
           },
           "regular_price": {
             "value": 3989999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Tv Smart Mini LED Samsung M70H UN5OM7OHBFXZA 50&quot; 4K UHD 60 Hz Tizen - Negro",
-      "sku": "162431",
-      "url_key": "tv-smart-mini-led-samsung-m70h-un5om7ohbfxza-50-4k-uhd-60-hz-tizen-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/v/tv-smart-mini-led-samsung-m70h-un5om7ohbfxza-50-4k-uhd-60-hz-tizen-negro_001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 4282000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 4282000,
             "currency": "PYG"
           },
           "discount": {
@@ -2077,31 +2002,6 @@
       }
     },
     {
-      "name": "Tv Smart QLED Xiaomi Gamer A Pro 2026 L75MB-APPH 75&quot; 4K UHD Google TV - Dark Gray",
-      "sku": "142225",
-      "url_key": "televisor-smart-qled-xiami-a-pro-2026-l75mba-pph-75-4k-google-tv-wi-fi-dark-gray",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/v/tv_smart_qled_gamer_xiaomi_75_4k_google_tv_a_pro_2026_wi_l75mb_apph_fi_dark_gray_142225_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 6500000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 6500000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Tv Smart QLED Samsung QN50Q7FAA 50&quot; 4K Tizen Wifi - Negro",
       "sku": "142800",
       "url_key": "televisor-smart-qled-samsung-qn50q7faafxzx-50-4k-tizen-wifi-negro",
@@ -2667,56 +2567,6 @@
           },
           "regular_price": {
             "value": 20996000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Tv Smart QLED Audisat AD-32Q 32&quot; HD Android Wi-Fi - Negro",
-      "sku": "157006",
-      "url_key": "tv-smart-qled-audisat-ad-32q-32-hd-android-wi-fi-conversor-digital-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/audisat_32.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 885000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 885000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Tv Smart LED Audisat AD-40Q 40&quot; QLED FHD Wifi - Negro",
-      "sku": "157737",
-      "url_key": "tv-smart-led-audisat-ad-40q-40-qled-fhd-wifi-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sin_t_tulo-1-recuperado-recuperadodcsdcdscdsc.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1243000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1243000,
             "currency": "PYG"
           },
           "discount": {

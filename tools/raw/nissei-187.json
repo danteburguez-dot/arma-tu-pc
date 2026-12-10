@@ -2402,31 +2402,6 @@
       }
     },
     {
-      "name": "Impresora Inalámbrica Multifunción Epson EcoTank L3206 - Blanco",
-      "sku": "160355",
-      "url_key": "impresora-inalambrica-multifuncion-epson-ecotank-l3206-blanco",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/h/H/hHmtdsFYR2qBY4q5hA72dnOiuSLIx9FBdFo.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 2015000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 2015000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Cartucho de Tóner HP 210X W2100X Pack 4 Colores - Black/Cyan/Yellow/Magenta (4201/4301)",
       "sku": "160496",
       "url_key": "cartucho-de-toner-hp-210x-w2100x-pack-4-colores-black-cyan-yellow-magenta-4201-4301",
@@ -2462,11 +2437,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1018000.17,
+            "value": 1014999.73,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 1018000.17,
+            "value": 1014999.73,
             "currency": "PYG"
           },
           "discount": {
@@ -2487,11 +2462,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 608999.99,
+            "value": 606999.69,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 608999.99,
+            "value": 606999.69,
             "currency": "PYG"
           },
           "discount": {
@@ -2512,11 +2487,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 612999.84,
+            "value": 611000.28,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 612999.84,
+            "value": 611000.28,
             "currency": "PYG"
           },
           "discount": {
@@ -2537,11 +2512,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 405999.75,
+            "value": 405000.34,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 405999.75,
+            "value": 405000.34,
             "currency": "PYG"
           },
           "discount": {
@@ -2562,11 +2537,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 465000.28,
+            "value": 464000.13,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 465000.28,
+            "value": 464000.13,
             "currency": "PYG"
           },
           "discount": {
@@ -2587,11 +2562,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 371999.93,
+            "value": 370999.78,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 371999.93,
+            "value": 370999.78,
             "currency": "PYG"
           },
           "discount": {
@@ -2612,11 +2587,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 371999.93,
+            "value": 370999.78,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 371999.93,
+            "value": 370999.78,
             "currency": "PYG"
           },
           "discount": {
@@ -2637,11 +2612,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 371999.93,
+            "value": 370999.78,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 371999.93,
+            "value": 370999.78,
             "currency": "PYG"
           },
           "discount": {
@@ -2712,11 +2687,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 646000.25,
+            "value": 643999.95,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 646000.25,
+            "value": 643999.95,
             "currency": "PYG"
           },
           "discount": {
@@ -2737,11 +2712,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 652999.8,
+            "value": 651000.24,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 652999.8,
+            "value": 651000.24,
             "currency": "PYG"
           },
           "discount": {
@@ -2762,11 +2737,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 630000.12,
+            "value": 627999.82,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 630000.12,
+            "value": 627999.82,
             "currency": "PYG"
           },
           "discount": {
@@ -2812,11 +2787,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 802999.65,
+            "value": 801000.09,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 802999.65,
+            "value": 801000.09,
             "currency": "PYG"
           },
           "discount": {
@@ -2837,11 +2812,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1598000.34,
+            "value": 1593000.34,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 1598000.34,
+            "value": 1593000.34,
             "currency": "PYG"
           },
           "discount": {
@@ -4077,31 +4052,6 @@
       }
     },
     {
-      "name": "Impresora Térmica FTX TDE010U 4&quot; USB - Negro",
-      "sku": "151199",
-      "url_key": "impresora-termica-ftx-tde010u-4-usb-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/T/iTAh8UUxN0D0mZw6yVDml8CHXDjkCcQaDoH.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 845000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 845000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Impresora 3D Bambu Lab H2S Full Combo Láser con AMS 2 Pro Multi Color 1000 mm/s 220v - Gray",
       "sku": "146476",
       "url_key": "impresora-3d-bambu-lab-h2s-full-combo-laser-con-ams-2-pro-multi-color-1000mm-s-220v-gray",
@@ -4837,11 +4787,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 506999.79,
+            "value": 505999.65,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 506999.79,
+            "value": 505999.65,
             "currency": "PYG"
           },
           "discount": {
@@ -5202,6 +5152,31 @@
       }
     },
     {
+      "name": "Lector de Código de Barras Quanta QTLCB200 Basic 1D - Negro",
+      "sku": "129060",
+      "url_key": "lector-codigo-de-barra-quanta-qtlcb200-basic-1d-c-cable-boleto-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_codigo_de_barras_quanta_qtlcb200_basic_1d_negro_129060_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 126000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 126000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Lector de Código de Barras Quanta QTLCE170 Express Scan Lite 1D/2D - Negro",
       "sku": "129073",
       "url_key": "lector-codigo-de-barra-quanta-qtlce170-express-scan-lite-1-2d-c-cable-black",
@@ -5242,6 +5217,31 @@
           },
           "regular_price": {
             "value": 3270000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector de Código de Barras Satellite A-SCAN03 USB - Negro",
+      "sku": "141729",
+      "url_key": "lector-de-codigo-de-barras-satellite-a-scan03-usb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_codigo_de_barras_satellite_a_scan03_usb_negro_141729_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 385000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 385000,
             "currency": "PYG"
           },
           "discount": {

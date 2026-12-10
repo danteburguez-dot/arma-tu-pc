@@ -1,5 +1,5 @@
 {
-  "total_count": 143,
+  "total_count": 153,
   "items": [
     {
       "name": "SSD 2.5&quot; SanDisk WD Green SATA 545/450 MB/s 500 GB - (WDS500G5G0A)",
@@ -1127,21 +1127,71 @@
       }
     },
     {
-      "name": "Lector de Memoria Lexar Workflow WF740 1800 MB/s CF Express Tipo-B 4.0 - Gris/Negro (LPWF740N-6ANGL)",
-      "sku": "144258",
-      "url_key": "workflow-lexar-lector-de-memoria-wf740-cf-express-4-0-type-b-1800mb-s-lpwf740n-6angl",
+      "name": "Lector/Estuche  PGYTECHP-GM-396 CreateMate para Tarjetas de Memoria 2 en 1",
+      "sku": "PC-153101",
+      "url_key": "lector-estuche-pgytechp-gm-396-createmate-para-tarjetas-de-memoria-2-en-1",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/e/lector_de_memoria_lexar_workflow_wf740_1800_mb_s_cf_express_tipo_b_4_0_gris_negro_lpwf740n_6angl_144258_0003.jpg"
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/v/vvadntxuyl0rbecpkzkz1debeggs2rvmqwk.jpg"
       },
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 589999.99,
+            "value": 260000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 589999.99,
+            "value": 260000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector/Estuche PGYTECH P-GM-393 CreateMate para Tarjetas de Memoria 2 en 1 - Negro Clásico",
+      "sku": "153101",
+      "url_key": "lector-estuche-pgytech-p-gm-393-createmate-para-tarjetas-de-memoria-2-en-1-negro-clasico",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/f/bfgd.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 260000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 260000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Lector/Estuche  PGYTECHP-GM-396 CreateMate para Tarjetas de Memoria 2 en 1 -  Blanco Marfil",
+      "sku": "153011",
+      "url_key": "lector-estuche-pgytechp-gm-396-createmate-para-tarjetas-de-memoria-2-en-1-blanco-marfil",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/V/v/VvadNTXUyl0RbecPKzKz1deBeggs2Rvmqwk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 260000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 260000,
             "currency": "PYG"
           },
           "discount": {
@@ -1452,6 +1502,56 @@
       }
     },
     {
+      "name": "SSD Portátil SmallRig Multifuncional USB-C 3.2 Gen 2 10 Gb/s 2 TB (6293)",
+      "sku": "164752",
+      "url_key": "ssd-portatil-smallrig-multifuncional-2000-mb-s-2-tb-gris-6293",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/F/i/FiJsDIJhPkkpIBenbTJc01IhmsiNdMdid1B.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4604000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4604000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD Externo Portátil SanDisk Extreme USB-C 2000 MB/s",
+      "sku": "PC-161400",
+      "url_key": "ssd-externo-portatil-sandisk-extreme-v3-usb-c-2000-mb-s",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/j/F/jFNBot4fYZbg2gR7086iQJyVDfiWVyeE1Ek.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2315000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2315000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Lector de Memoria Mtek CR-620 6 en 1 - Negro",
       "sku": "104874",
       "url_key": "lector-de-memoria-mtek-cr-620-6-en-1-negro",
@@ -1477,21 +1577,21 @@
       }
     },
     {
-      "name": "SSD 2.5&quot; Lexar NQ100 SATA III 550 MB/s 256 GB - Gris (LNQ100X256G)",
-      "sku": "151259",
-      "url_key": "ssd-2-5-lexar-nq100-sata-iii-550-mb-s-256-gb-gris-lnq100x256g",
+      "name": "SSD Externo Portátil SanDisk Extreme USB-C 2000 MB/s 1 TB - Negro (SDSSDE70-1T00-G25)",
+      "sku": "161399",
+      "url_key": "ssd-externo-portatil-sandisk-extreme-usb-c-2000-mb-s-1-tb-negro-sdssde70-1t00-g25",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/W/B/WBsZt2njpe8bouF0D29iCYCQuZO7PsC0nPc.jpg"
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Q/Q/QQAjXza1Wj6Phlb4STr6ZLIKAxjF7UVLuM9.jpg"
       },
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 357000,
+            "value": 2315000.01,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 357000,
+            "value": 2315000.01,
             "currency": "PYG"
           },
           "discount": {
@@ -1502,21 +1602,21 @@
       }
     },
     {
-      "name": "SSD 2.5&quot; Lexar NQ100 SATA III 550 MB/s 1.92 TB - Gris (LNQ100X1920-RNNNU)",
-      "sku": "151058",
-      "url_key": "ssd-2-5-lexar-nq100-sata-iii-550-mb-s-1-92-tb-gris-lnq100x1920-rnnnu",
+      "name": "SSD Externo Portátil SanDisk Extreme 500 GB USB-C 2000 MB/s (SDSSDE70-500G-G25)",
+      "sku": "159951",
+      "url_key": "ssd-externo-portatil-sandisk-extreme-500-gb-usb-c-2000-mb-s-sdssde70-500g-g25",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/B/r/Brd9DXgby9xbBZQYPT60VFS9C2Np64rolUF.jpg"
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/r/v/rvkIGZmSmdSjscRA5L4p6sVJoqMVnjb3lxi.jpg"
       },
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1332000,
+            "value": 1519000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 1332000,
+            "value": 1519000,
             "currency": "PYG"
           },
           "discount": {
@@ -1527,21 +1627,171 @@
       }
     },
     {
-      "name": "SSD 2.5&quot; Lexar NQ100 SATA III 550 MB/s 512 GB - Gris (LNQ100X512G)",
-      "sku": "151042",
-      "url_key": "ssd-2-5-lexar-nq100-sata-iii-550-mb-s-512-gb-gris-lnq100x512g",
+      "name": "SSD Externo Portátil SanDisk USB-C NVMe 1050 MB/s 500 GB - Negro (SDSSDE31-500G-G25)",
+      "sku": "159836",
+      "url_key": "ssd-externo-portatil-sandisk-usb-c-nvme-1050-mb-s-500-gb-negro-sdssde61-500g-g25",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/5/o/5oPqygwx5iJSkK8dXxgwbVOwD9H4NpLMTmd.jpg"
+        "url": "https://nissei.com/static/version1796375896/frontend/MageBig/martfury_layout05/es_AR/Magento_Catalog/images/product/placeholder/image.jpg"
       },
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 482000,
+            "value": 983000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 482000,
+            "value": 983000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk 520 SATA 560/520 MB/s 1 TB (SDSS51100TAB-000G0)",
+      "sku": "157983",
+      "url_key": "ssd-2-5-sandisk-520-sata-560-520-mb-s-sdss51100tab-000g0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/157983.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1466000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1466000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD 2.5&quot; SanDisk 520 SATA 560/510 MB/s 500 GB (SDSS51500GAB-000G0)",
+      "sku": "157966",
+      "url_key": "ssd-2-5-sandisk-520-sata-560-510-mb-s-500-gb-sdss51500gab-000g0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/157966.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 818000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 818000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX PRO 8100 14900/14000 MB/s 2 TB - Negro",
+      "sku": "157676",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-pro-8100-14900-14000-mb-s-2-tb-con-disipador-negro-sdsp82200tah-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/z/6zGtfkCkkphGcvaOHPVLNJFFLVD2lBDMzba.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4979000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4979000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX PRO 8100 14900/14000 MB/s 2 TB con Disipador - Negro (SDSP82200TAH-000E0) X",
+      "sku": "157674",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-pro-8100-14900-14000-mb-s-2-tb-con-disipador-negro-sdsp82200tah-000e0-x",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/M/0/M0EEwZOgOipO1YOvAnhwQa0GnDAkfqNFtGk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5140000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5140000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe SanDisk Optimus GX 7100M 7250/6900 MB/s 2 TB - Negro (SDSP71200TAT-000E0)",
+      "sku": "157668",
+      "url_key": "ssd-m-2-nvme-sandisk-optimus-gx-7100m-7250-6900-mb-s-2-tb-negro-sdsp71200tat-000e0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Z/U/ZUPQhMtaG2ZoY46j80FRU4DWfNIEz80lXff.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4004000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4004000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "SSD M.2 NVMe Sandisk WD Green SN3000 4000 MB/s 250 GB (WDS250G5G0E-00VNF0)",
+      "sku": "153351",
+      "url_key": "ssd-m-2-nvme-sandisk-wd-green-sn3000-4000-mb-s-250-gb-wds250g5g0e-00sls0",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/h/ghckoYnq0Gr89qW02UqHR4v0YTpJoH.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 528000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 528000,
             "currency": "PYG"
           },
           "discount": {

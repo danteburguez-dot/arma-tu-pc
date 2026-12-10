@@ -1,0 +1,80 @@
+{
+  "total_count": 3,
+  "items": [
+    {
+      "name": "Disco Duro Interno Toshiba N300 16 TB (HDWG81GXZSTA)",
+      "sku": "166468",
+      "url_key": "disco-duro-interno-toshiba-n300-16-tb-hdwg81gxzsta",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco-duro-interno-toshiba-n300-16-tb-hdwg81gxzsta_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 5185000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 5185000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Toshiba S300 PRO 10 TB (HDWTA1AUZSVAR)",
+      "sku": "166462",
+      "url_key": "disco-duro-interno-toshiba-s300-pro-10-tb-hdwta1auzsvar",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco-duro-interno-toshiba-s300-pro-10-tb-hdwta1auzsvar_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3710000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3710000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Disco Duro Interno Toshiba S300 PRO 8 TB (HDWTA80UZSVAR)",
+      "sku": "166460",
+      "url_key": "disco-duro-interno-toshiba-s300-pro-8-tb-hdwta80uzsvar",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/i/disco-duro-interno-toshiba-s300-pro-8-tb-hdwta80uzsvar_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2995000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2995000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    }
+  ]
+}

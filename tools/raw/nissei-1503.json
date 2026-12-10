@@ -1,22 +1,22 @@
 {
-  "total_count": 42,
+  "total_count": 48,
   "items": [
     {
-      "name": "Proyector Wanbo Cube 2 Pro 500 Lúmenes Full HD - White",
-      "sku": "150244",
-      "url_key": "proyector-wanbo-cube-2-pro-500-lumenes-full-hd-white",
+      "name": "Pantalla de Proyección Eléctrico Quanta QTTLE120 120&quot; 220v - Blanco",
+      "sku": "157824",
+      "url_key": "pantalla-de-proyeccion-electrico-quanta-qttlt120-120-220v-blanco",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/C/i/CiXUDzXzkJOdHKDhzpoRO1LQ5eDhMWssCfN.jpg"
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/H/k/HkdwJEayo6k9GWEYw5OFPU4iIeDAu9s4oje.jpg"
       },
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1511000.01,
+            "value": 1252000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 1511000.01,
+            "value": 1252000,
             "currency": "PYG"
           },
           "discount": {
@@ -27,21 +27,146 @@
       }
     },
     {
-      "name": "Proyector Wanbo Cube 2 Pro 500 Lúmenes Full HD - Deep Night",
-      "sku": "150240",
-      "url_key": "proyector-wanbo-cube-2-pro-500-lumenes-full-hd-deep-night",
+      "name": "Pantalla de Proyección Havit PS100 4K HD 100&quot; - Negro",
+      "sku": "159138",
+      "url_key": "pantalla-de-proyeccion-havit-ps100-4k-hd-100-negro",
       "stock_status": "IN_STOCK",
       "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/e/beZaT2wRVBim1ht5Qgdfp8M90PAOhW0Id2Q.jpg"
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/L/A/LAYbHPOt2JRlCIEWOHPFjLiCJKEEboGJ0po.jpg"
       },
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1511000.01,
+            "value": 671000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 1511000.01,
+            "value": 671000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Portátil Epson LifeStudio Pop Plus EF-61 Full HD 3LCD 700 Lúmenes Wifi",
+      "sku": "PC-158104",
+      "url_key": "proyector-portatil-epson-lifestudio-pop-plus-ef-61-full-hd-3lcd-700-lumenes-wifi",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/L/y/LyxOFIFlMO6yKOCEbitTpAjs13qb5a4aWNk.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4064999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4064999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Portátil Epson LifeStudio Pop Plus EF-61 Full HD 3LCD 700 Lúmenes Wifi - Blanco/Negro",
+      "sku": "158104",
+      "url_key": "proyector-portatil-epson-lifestudio-pop-plus-ef-61-full-hd-3lcd-700-lumenes-wifi-blanco-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/J/e/Je09wyUgUDAcHrZ35e7XAY1qmsuNyA.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4064999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4064999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector Blackview PV1000 Max 1.000 ANSI Lúmenes Full HD - Space Gray",
+      "sku": "163312",
+      "url_key": "proyector-blackview-pv1000-max-1-000-ansi-lumenes-full-hd-space-gray",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/x/fxbF1VZRSSUkp5IgTfpY1zlx8WNuZWnOFY0.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 2548000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 2548000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector BenQ LW600ST+ 3200 Lúmenes ANSI 4LED DLP WXGA - Negro",
+      "sku": "161623",
+      "url_key": "proyector-benq-lw600st-3200-lumenes-ansi-4led-dlp-wxga-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/D/gDn2lCbO3Scs8s8tJ5RB3Br2A3KFw0BnUBK.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 8483000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 9824000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 1341000,
+            "percent_off": 13.65
+          }
+        }
+      }
+    },
+    {
+      "name": "Proyector de Juegos Bak BK-GYJ300 4K Ultra HD - White",
+      "sku": "154515",
+      "url_key": "proyector-de-juegos-bak-bk-gyj300-4k-ultra-hd-white",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/154515-ma-ph-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 492000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 492000,
             "currency": "PYG"
           },
           "discount": {
@@ -392,6 +517,31 @@
           },
           "regular_price": {
             "value": 59000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Presentador Laser Logitech R400 - Negro (910-001354)",
+      "sku": "90914",
+      "url_key": "presentador-laser-logitech-r400-negro-910-001354",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/9/0/90914.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 512000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 512000.01,
             "currency": "PYG"
           },
           "discount": {

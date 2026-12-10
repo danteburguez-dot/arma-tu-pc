@@ -1,5 +1,5 @@
 {
-  "total_count": 107,
+  "total_count": 106,
   "items": [
     {
       "name": "Memoria RAM para Notebook DDR5 SO-DIMM Corsair Vengeance 16 GB 4800 MHz CMSX16GX5M1A4800C40 - Negro",
@@ -1367,31 +1367,6 @@
           },
           "regular_price": {
             "value": 1243000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Memoria RAM DDR5 KLEVV FIT V 32 GB (2 x 16 GB) 6000 MHz KD5AGU880-60A300F - White",
-      "sku": "158223",
-      "url_key": "kit-memoria-ram-ddr5-klevv-fit-v-6000-mhz-32-gb-2-x-16-gb-white-kd5agu880-60a300f",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/m/imyDhsaffTXLpH3N3j2VHJQjX2RkD807O0H.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 4461000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 4461000.01,
             "currency": "PYG"
           },
           "discount": {

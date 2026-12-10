@@ -1,5 +1,5 @@
 {
-  "total_count": 89,
+  "total_count": 90,
   "items": [
     {
       "name": "Fuente de Alimentación XPG CORE REACTOR II VE 850 W 80 PLUS Gold Full Modular - Black",
@@ -137,11 +137,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 212000.09,
+            "value": 210999.94,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 212000.09,
+            "value": 210999.94,
             "currency": "PYG"
           },
           "discount": {
@@ -642,6 +642,31 @@
           },
           "regular_price": {
             "value": 1188000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Fuente de Alimentación ASRock PRO-650B 650 W 80 PLUS Bronze",
+      "sku": "167740",
+      "url_key": "fuente-de-alimentacion-asrock-pro-650b-650-w-80-plus-bronze",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/u/fuente-de-alimentacion-asrock-pro-650b-650-w-80-plus-bronze_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 367000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 367000,
             "currency": "PYG"
           },
           "discount": {

@@ -1,31 +1,6 @@
 {
-  "total_count": 93,
+  "total_count": 89,
   "items": [
-    {
-      "name": "Placa Madre Gigabyte X870 Aorus Stealth ICE AM5 DDR5 ATX",
-      "sku": "148321",
-      "url_key": "placa-madre-gigabyte-am5-x870-aorus-stealth-ice-hdmi-usb3-2-4m-2-ddr5-atx",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_x870_aorus_stealth_ice_am5_ddr5_148321_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 3209000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 3209000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
     {
       "name": "Placa Madre ASRock B650M-HDV/M.2 - Blanco AM5 DDR5 Micro ATX",
       "sku": "146855",
@@ -97,31 +72,6 @@
           "discount": {
             "amount_off": 334000.01,
             "percent_off": 15
-          }
-        }
-      }
-    },
-    {
-      "name": "Placa Madre ASUS Prime B850M-K AM5 DDR5 Micro ATX",
-      "sku": "145736",
-      "url_key": "placa-madre-asus-am5-prime-b850m-k-hdmi-dp-usb3-2-2m-2-ddr5-matx",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_asus_prime_b850m_k_am5_ddr5_145736_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 796000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 796000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
           }
         }
       }
@@ -1127,31 +1077,6 @@
       }
     },
     {
-      "name": "Placa Madre Gigabyte H610M K 1700 DDR4 Micro ATX",
-      "sku": "119606",
-      "url_key": "placa-madre-gigabyte-h610m-k-1700-ddr4-micro-atx",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_h610m_k_1700_ddr4_micro_atx_119606_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 573000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 573000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Placa Madre Asus Prime A620M-K AM5 DDR5",
       "sku": "119546",
       "url_key": "placa-madre-asus-prime-a620m-k-am5-ddr5",
@@ -1242,31 +1167,6 @@
           },
           "regular_price": {
             "value": 907999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Placa Madre Gigabyte A520M K V2 AM4 DDR4 Micro ATX",
-      "sku": "112539",
-      "url_key": "placa-madre-gigabyte-a520m-k-v2-am4-ddr4-micro-atx",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_madre_gigabyte_a520m_k_v2_am4_ddr4_micro_atx_112539_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 430000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 430000,
             "currency": "PYG"
           },
           "discount": {

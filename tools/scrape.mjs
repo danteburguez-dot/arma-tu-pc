@@ -788,6 +788,8 @@ function assembleItem(raw, idx, fx) {
   const isNotebookRam = /notebook|so-?dimm|sodimm/i.test(`${name_full} ${extra}`);
   const brand = raw.vendor_brand || parseBrand(name_full);
   const vendor = raw.vendor || source.vendor || source.vendor_hint || (raw.sellers && raw.sellers[0]?.seller) || null;
+  const bestVendor = (Array.isArray(raw.sellers) ? raw.sellers : []).filter(s => s && s.currency === 'USD' && typeof s.price === 'number' && s.seller).reduce((a, b) => (!a || b.price < a.price ? b : a), null);
+  const vendorFinal = bestVendor ? bestVendor.seller : vendor;
   const price = typeof raw.price === 'number' && isFinite(raw.price) ? raw.price : null;
   const currency = raw.currency || null;
   const price_usd_approx = toUSD(price, currency, fx);
@@ -805,6 +807,8 @@ function assembleItem(raw, idx, fx) {
   // Vendedores: solo nombres únicos (lo que usa la web), sin precios/URLs por oferta.
   const rawSellers = Array.isArray(raw.sellers) ? raw.sellers.map(s => s && (s.seller || s)).filter(Boolean) : [];
   const sellers = rawSellers.filter((v, i) => rawSellers.indexOf(v) === i);
+  // Oferta más barata real (ComprasParaguai): vendedor + precio USD tal como lo muestra la fuente.
+  const best_offer = bestVendor ? { seller: bestVendor.seller, price: bestVendor.price, currency: 'USD' } : null;
   const slimCompat = {};
   for (const k of ['socket', 'ram_type', 'ddr', 'gb', 'tb', 'watts', 'tdp', 'length_mm', 'form_factor', 'storage_iface', 'sata', 'nvme', 'sata_nvme_raw']) {
     if (compat[k] != null) slimCompat[k] = compat[k];
@@ -813,7 +817,7 @@ function assembleItem(raw, idx, fx) {
     id, name_full,
     category, brand,
     gama: { line: gama.line, tier: gama.tier },
-    vendor, sellers,
+    vendor: vendorFinal, sellers, best_offer,
     source: raw._src, source_name: source.name,
     product_url: raw.product_url || source.url, image_url: raw.image_url || null,
     price_raw: raw.price_raw || (price != null ? `${price} ${currency || ''}`.trim() : null),
@@ -894,6 +898,47 @@ async function main() {
   const removedCP = items.filter(it => it.source === 'comprasparaguai' && (it.sellers || []).length <= 2).length;
   if (removedCP) report.notes.push(`ComprasParaguai: eliminados ${removedCP} componentes con 1-2 ofertas/vendedores (quedan ${items.length - removedCP} de esa fuente).`);
   items = items.filter(it => !(it.source === 'comprasparaguai' && (it.sellers || []).length <= 2));
+
+  // Precio único por modelo: si el mismo modelo exacto existe en ComprasParaguai,
+  // el precio mostrado es el de ComprasParaguai (oferta más barata). El precio original
+  // de la tienda se conserva en price_original. Coincidencia estricta: nombre completo
+  // (incluye color, capacidad y variante); sin match => precio de la tienda, sin cambios.
+  const XSTOP = new Set(['de', 'para', 'con', 'sin', 'el', 'la', 'y', 'e', 'a', 'o', 'en', 'the', 'and', 'of', 'com', 'sem', 'do', 'da', 'gamer', 'pc']);
+  const COLORS = new Set(['negro', 'black', 'blanco', 'white', 'branco', 'preto', 'rojo', 'red', 'azul', 'blue', 'rosa', 'pink', 'verde', 'green', 'gris', 'grey', 'gray', 'plata', 'silver', 'snow', 'pitch', 'amarillo', 'yellow', 'naranja', 'orange', 'morado', 'purple', 'beige']);
+  // Variantes de forma/estilo que no cambian el modelo (misma regla de equivalencia que la app).
+  const VARIANT = new Set('mid tower full mesh panoramico airflow snow pitch hielo rgb argb led fan fans kit con sin base atx micro itx eatx mini tower gen ddr wifi bluetooth edicion version nuevo new'.split(' '));
+  const parts = it => {
+    const t = normalizeName(it.name_full).split(' ').filter(x => x && !XSTOP.has(x));
+    return {
+      models: new Set(t.filter(x => /\d/.test(x))),
+      words: new Set(t.filter(x => !/\d/.test(x) && !COLORS.has(x) && !VARIANT.has(x) && x.length > 2)),
+      colors: new Set(t.filter(x => COLORS.has(x))),
+    };
+  };
+  const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+  const crossMatch = (a, b) => {
+    const pa = parts(a), pb = parts(b);
+    if (a.category !== b.category || !pa.models.size || !sameSet(pa.models, pb.models) || !sameSet(pa.words, pb.words)) return false;
+    if (pa.colors.size && pb.colors.size && !sameSet(pa.colors, pb.colors)) return false; // colores distintos => otro modelo
+    return true;
+  };
+  const cpqCands = new Map(); // categoría -> candidatos ComprasParaguai
+  for (const it of items) if (it.source === 'comprasparaguai' && it.best_offer) {
+    const k = it.category; if (!cpqCands.has(k)) cpqCands.set(k, []); cpqCands.get(k).push(it);
+  }
+  let crossed = 0;
+  for (const it of items) {
+    if (it.source === 'comprasparaguai') continue;
+    const ref = (cpqCands.get(it.category) || []).find(c => crossMatch(it, c));
+    if (!ref) continue;
+    it.price_original = { price: it.price, currency: it.currency, price_raw: it.price_raw, source: it.source_name, vendor: it.vendor };
+    it.price = ref.best_offer.price; it.currency = 'USD'; it.price_usd_approx = ref.best_offer.price;
+    it.price_raw = `US$ ${ref.best_offer.price} (menor oferta)`;
+    it.vendor = ref.best_offer.seller; it.sellers = ref.sellers;
+    it.price_ref = { source: 'comprasparaguai', product_url: ref.product_url };
+    crossed++;
+  }
+  if (crossed) report.notes.push(`Precio unificado con ComprasParaguai: ${crossed} productos de Nissei/Vinader con el mismo modelo exacto en ComprasParaguai usan la oferta más barata de esa fuente (precio original en price_original).`);
 
   // stable ids
   items.sort((a, b) => a.category.localeCompare(b.category) || normalizeName(a.name_full).localeCompare(normalizeName(b.name_full)));

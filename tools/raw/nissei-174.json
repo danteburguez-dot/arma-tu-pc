@@ -1,5 +1,5 @@
 {
-  "total_count": 73,
+  "total_count": 77,
   "items": [
     {
       "name": "Soporte para Monitor Individual Next Level Racing NLR-R010 34&quot;",
@@ -67,6 +67,31 @@
           },
           "regular_price": {
             "value": 1100000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Gabinete Gamer Satellite Case ATX Mid Tower (K896) - Negro",
+      "sku": "141709",
+      "url_key": "gabinete-gamer-satellite-k896-4-cooler-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/x/s/xsRt3P6JKOANZe1weY9CzKYPEynsnuNw69j.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 671000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 671000,
             "currency": "PYG"
           },
           "discount": {
@@ -902,6 +927,31 @@
       }
     },
     {
+      "name": "Gabinete Gamer be quiet! LIGHT BASE 500 ATX Mid Tower - Negro (BGW83)",
+      "sku": "161006",
+      "url_key": "gabinete-gamer-be-quiet-light-base-500-atx-mid-tower-negro-bgw83",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/9/i9s6hGu74xC0Aq1Fe27ywY25tQ6KBuqK82m.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 974999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 974999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Gabinete Gamer be quiet! Light Base 500 LX ATX Mid Tower - Negro (BGW85)",
       "sku": "161007",
       "url_key": "gabinete-gamer-be-quiet-light-base-500-lx-atx-mid-tower-negro-bgw85",
@@ -1037,11 +1087,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 346999.95,
+            "value": 345999.81,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 346999.95,
+            "value": 345999.81,
             "currency": "PYG"
           },
           "discount": {
@@ -1062,11 +1112,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 338000.11,
+            "value": 336999.96,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 338000.11,
+            "value": 336999.96,
             "currency": "PYG"
           },
           "discount": {
@@ -1087,11 +1137,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 338000.11,
+            "value": 336999.96,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 338000.11,
+            "value": 336999.96,
             "currency": "PYG"
           },
           "discount": {
@@ -1112,11 +1162,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 421999.88,
+            "value": 420999.73,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 421999.88,
+            "value": 420999.73,
             "currency": "PYG"
           },
           "discount": {
@@ -1137,11 +1187,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 421999.88,
+            "value": 420999.73,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 421999.88,
+            "value": 420999.73,
             "currency": "PYG"
           },
           "discount": {
@@ -1417,6 +1467,31 @@
           },
           "regular_price": {
             "value": 313000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Soporte para Monitor Kolke KVS-784 17&quot; a 32&quot; Articulado - Negro",
+      "sku": "155152",
+      "url_key": "soporte-para-monitor-kolke-kvs-784-17-a-32-articulado-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/z/kzHrn2kBPr2JSENhYDMIaqZEmTVcSdFYPXv.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 251000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 251000,
             "currency": "PYG"
           },
           "discount": {
@@ -1742,6 +1817,31 @@
           },
           "regular_price": {
             "value": 572000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Gabinete Gamer Corsair FRAME 4000D RS ARGB ATX Mid Tower Panorámico (CC-9011297-WW) - Blanco",
+      "sku": "163895",
+      "url_key": "gabinete-gamer-corsair-frame-4000d-rs-argb-atx-mid-tower-panoramico-cc-9011297-ww-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/a/gabinete-gamer-corsair-frame-4000d-rs-argb-atx-mid-tower-panoramico-cc-9011297-ww-blanco_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 850000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 850000,
             "currency": "PYG"
           },
           "discount": {

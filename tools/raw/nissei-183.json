@@ -1,5 +1,5 @@
 {
-  "total_count": 94,
+  "total_count": 92,
   "items": [
     {
       "name": "Placa de Video PNY Nvidia RTX A6000 48 GB GDDR6 ECC VCNRTXA6000 (900-5G133-1700-000)",
@@ -1602,31 +1602,6 @@
       }
     },
     {
-      "name": "Placa de Video PowerColor Radeon RX 9070 Reaper XT 16 GB GDDR6",
-      "sku": "140223",
-      "url_key": "vga-power-color-radeon-rx9070-xt-reaper-16gb-gddr6-2970mhz-3fan",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_powercolor_radeon_rx_9070_reaper_xt_16_gb_gddr6_140223_0001_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 7751000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 7751000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Placa de Video PNY Quadro Nvidia T400 4 GB GDDR6",
       "sku": "139995",
       "url_key": "vga-pny-quadro-rtx-t400-4gb-gddr6-64-bit-30w-1fan-vcnt4004gb-pb",
@@ -2292,31 +2267,6 @@
           },
           "regular_price": {
             "value": 3051000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Placa de Video Asus AMD Radeon RX 9060 XT Dual 16 GB GDDR6 - Black (DUAL-RX 9060XT-16G)",
-      "sku": "149324",
-      "url_key": "placa-de-video-asus-amd-radeon-rx-9060-xt-dual-16-gb-gddr6-black-dual-rx9060xt-16g",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/l/placa_de_video_asus_amd_radeon_rx_9060_xt_dual_16_gb_gddr6_black_dual_rx9060xt_16g_149324_0003.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 5783000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 5783000,
             "currency": "PYG"
           },
           "discount": {

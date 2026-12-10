@@ -1,5 +1,5 @@
 {
-  "total_count": 782,
+  "total_count": 773,
   "items": [
     {
       "name": "Auricular Beats Fit Pro Bluetooth - Sage Gray (MK2J3LL/A)",
@@ -452,31 +452,6 @@
       }
     },
     {
-      "name": "Auricular JBL Wave Buds 2 ANC Bluetooth",
-      "sku": "PC-130097",
-      "url_key": "auricular-jbl-wave-buds-2-anc-bluetooth",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_jbl_wave_buds_2_anc_bluetooth_PC-130097_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 314999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 314999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Auricular Moondrop Scape Travel 2 Ultra True Wireless Stereo - Negro",
       "sku": "147757",
       "url_key": "auricular-moondrop-scape-travel-2-ultra-planar-true-wireless-stereo-negro",
@@ -767,31 +742,6 @@
           },
           "regular_price": {
             "value": 2673000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular QCY H6 Ultra BH26H6A ANC Bluetooth - Naranja",
-      "sku": "167306",
-      "url_key": "auricular-qcy-h6-ultra-bh26h6a-anc-bluetooth-naranja",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/e/Q/eQT4vAQQ4go0lxcXStiFWDDkvXKUzY8dzfg.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 671000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 671000,
             "currency": "PYG"
           },
           "discount": {
@@ -1802,6 +1752,56 @@
       }
     },
     {
+      "name": "Auricular G-Tide Hibeat Bluetooth",
+      "sku": "PC-163854",
+      "url_key": "auricular-g-tide-hibeat-bluetooth",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/P/vPsqEg3GMn1s2EQsL1OZCpD6lGgci4WwkT9.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 161000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 161000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Auricular G-Tide Hibeat Bluetooth - Azul",
+      "sku": "163854",
+      "url_key": "auricular-g-tide-hibeat-bluetooth-azul",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/z/S/zS4FQGxj3PIc1cEhRjQbzUtttKlaVwDYbr3.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 161000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 161000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Auricular G-Tide Future Pod Bluetooth",
       "sku": "PC-163856",
       "url_key": "auricular-g-tide-future-pod-bluetooth",
@@ -1997,6 +1997,31 @@
           "discount": {
             "amount_off": 179000.01,
             "percent_off": 10.06
+          }
+        }
+      }
+    },
+    {
+      "name": "Auricular Gamer Krab KBA739 Bluetooth - Black",
+      "sku": "163606",
+      "url_key": "auricular-gamer-krab-kba739-bluetooth-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/5/X/5XHqh1aDU61RPbMYTyV04lkgTh5wlsu9FgB.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -3237,11 +3262,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 270999.88,
+            "value": 269999.73,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 270999.88,
+            "value": 269999.73,
             "currency": "PYG"
           },
           "discount": {
@@ -3312,11 +3337,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 198999.66,
+            "value": 198000.25,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 198999.66,
+            "value": 198000.25,
             "currency": "PYG"
           },
           "discount": {
@@ -3337,11 +3362,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 190999.96,
+            "value": 189999.81,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 190999.96,
+            "value": 189999.81,
             "currency": "PYG"
           },
           "discount": {
@@ -3412,11 +3437,36 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 153000.3,
+            "value": 152000.15,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 153000.3,
+            "value": 152000.15,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Auriculares Klip Xtreme Tunexbuds KTE-007WH TWS - Blanco",
+      "sku": "FX-109666",
+      "url_key": "auriculares-klip-xtreme-tunexbuds-kte-007wh-tws-blanco",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auriculares-klip-xtreme-tunexbuds-kte-007wh-tws-blanco_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 109999.89,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 109999.89,
             "currency": "PYG"
           },
           "discount": {
@@ -3462,11 +3512,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 414000.18,
+            "value": 413000.04,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 414000.18,
+            "value": 413000.04,
             "currency": "PYG"
           },
           "discount": {
@@ -3512,11 +3562,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 414000.18,
+            "value": 413000.04,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 414000.18,
+            "value": 413000.04,
             "currency": "PYG"
           },
           "discount": {
@@ -4452,31 +4502,6 @@
       }
     },
     {
-      "name": "Auricular Honor A Pro Bluetooth - Purple",
-      "sku": "158771",
-      "url_key": "auricular-honor-a-pro-bluetooth-purple",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/k/dkA88wWmCWHAWBO6ppgnwNwU1SSDWsC0OcW.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 328000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 328000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Auricular Honor A Pro Bluetooth - Green",
       "sku": "158770",
       "url_key": "auricular-honor-a-pro-bluetooth-green",
@@ -4727,31 +4752,6 @@
       }
     },
     {
-      "name": "Auricular JBL Tune 680NC - Blanco",
-      "sku": "158224",
-      "url_key": "auricular-jbl-tune-680nc-blanco",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sin_t_tulo-1dcsdcdcdsc_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 435000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 435000.01,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Auricular Shokz OpenRun S803-ST Bluetooth (Bone Conduction)",
       "sku": "PC-157829",
       "url_key": "auricular-shokz-openrun-s803-st-bluetooth-bone-conduction",
@@ -4833,6 +4833,31 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/n/OnwMlLmJw0KK6Csk9tSosi3YLIEqIPG2mDJ.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 135000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 135000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Auricular G-Tide Future Clip Bluetooth - Azul",
+      "sku": "156985",
+      "url_key": "auricular-g-tide-future-bluetooth-azul",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/I/gIa8eJEounNqSwxLXmrgszKzfOZEpTPwzli.jpg"
       },
       "price_range": {
         "minimum_price": {
@@ -4958,31 +4983,6 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_13_-_2026-05-16t080024.075.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 704000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 704000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Realme Buds Air 8 Pro Bluetooth RMA2507A - White",
-      "sku": "157918",
-      "url_key": "auricular-realme-buds-air-8-pro-bluetooth-rma2507a-white",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_13_-_2026-05-16t080024.075_1.jpg"
       },
       "price_range": {
         "minimum_price": {
@@ -7027,31 +7027,6 @@
       }
     },
     {
-      "name": "Auricular Inalámbrico G-Tide Bean 1 Bluetooth",
-      "sku": "PC-153616",
-      "url_key": "auricular-inalambrico-g-tide-bean-1-bluetooth",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/Y/c/YcMYsmZKJPmbe2QtVUiixFIWKIjnrUyiAwL.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 84999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 84999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Auricular Sennheiser MOMENTUM 4 Bluetooth",
       "sku": "PC-151134",
       "url_key": "auricular-sennheiser-momentum-4-bluetooth",
@@ -7072,56 +7047,6 @@
           "discount": {
             "amount_off": 749000,
             "percent_off": 28.02
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Inalámbrico G-Tide Bean 1 Bluetooth - Beige",
-      "sku": "153469",
-      "url_key": "auricular-inalambrico-g-tide-bean-1-bluetooth-beige",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/e/sePuxThlksqVTCNkMc7OevfpeKDDdPw62yo.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 84999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 84999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Inalámbrico G-Tide Bean 1 Bluetooth - Black",
-      "sku": "153613",
-      "url_key": "auricular-inalambrico-g-tide-bean-1-bluetooth-black",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/c/vcSmGadHRLIvc87AMURjDL2fjbReTF7Ju3n.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 84999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 84999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
           }
         }
       }
@@ -7183,6 +7108,31 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/z/nzJZKTWAjdyFYSYDKzLsRwLiOgQw1P3pN0U.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 79000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 79000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Auricular Inalámbrico G-Tide L42 Bluetooth - Rosa",
+      "sku": "153617",
+      "url_key": "auricular-inalambrico-g-tide-l42-bluetooth-rosa",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/X/z/Xzcac4Q8GrYzUzuetQ2IE9tOdN09BRZu5JT.jpg"
       },
       "price_range": {
         "minimum_price": {
@@ -7283,6 +7233,31 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/E/r/Erjwy5JO613H0pZUeIT9mMzsMZN1Fj.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 54000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 54000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Auricular Satellite AE-7304 Bluetooth - White",
+      "sku": "153528",
+      "url_key": "auricular-satellite-ae-7304-bluetooth-white",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/e/celer_image_3_-_2026-02-21t123655.233.jpg"
       },
       "price_range": {
         "minimum_price": {
@@ -8033,31 +8008,6 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/F/sFMTTEm18MWfxt75pOAySxUZjvhhxfKF4fe.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 103000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 103000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular G-Tide Clip On Bluetooth - White",
-      "sku": "151098",
-      "url_key": "auricular-g-tide-clip-on-bluetooth-white",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/J/aJnNKpIVYkznf8rtPV3XLoe1HzysCoegsRz.jpg"
       },
       "price_range": {
         "minimum_price": {
@@ -8902,31 +8852,6 @@
       }
     },
     {
-      "name": "Auricular Sony WH-1000XM6 Bluetooth - Sandstone",
-      "sku": "158234",
-      "url_key": "auricular-sony-wh-1000xm6-bluetooth-sandstone",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/z/3/z372JoemAWYN0KM7oIxffZtebp9mZc.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 3755000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 3755000.01,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Auricular Sony WH-1000XX/W Noise Cancelling Bluetooth - White/Platinum",
       "sku": "158222",
       "url_key": "auricular-sony-wh-1000xx-w-noise-cancelling-bluetooth-platinum",
@@ -9297,31 +9222,6 @@
           "discount": {
             "amount_off": 0,
             "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Sennheiser HD 620S 3.5 mm - Black",
-      "sku": "151109",
-      "url_key": "auricular-sennheiser-hd-620s-3-5-mm-6-3-mm-black",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/E/v/EvW7PGJfuE8kCPGo3BLe5Z2Y1mLITx5MIru.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 2247000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 3209000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 962000,
-            "percent_off": 29.98
           }
         }
       }
@@ -10322,31 +10222,6 @@
           "discount": {
             "amount_off": 274000,
             "percent_off": 39.77
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Argom Ultimate Sound Live ARG-HS-2553 Bluetooth",
-      "sku": "PC-148171",
-      "url_key": "auricular-argom-ultimate-arg-hs-2553-bluetooth",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_argom_ultimate_sound_live_arg_hs_2553_bluetooth_PC-148171_0001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 161000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 161000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
           }
         }
       }
@@ -15027,31 +14902,6 @@
       }
     },
     {
-      "name": "Auricular G-Tide C1 Lite Bluetooth - Purple",
-      "sku": "149656",
-      "url_key": "auricular-g-tide-c1-lite-bluetooth-purple",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_g_tide_c1_lite_bluetooth_purple_149656_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 90000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 90000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Auricular Monitor Moondrop CHU II DSP USB-C - Black",
       "sku": "147743",
       "url_key": "auricular-monitor-moondrop-chu-ii-dsp-usb-c-black",
@@ -15517,31 +15367,6 @@
           },
           "regular_price": {
             "value": 4907000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Argom Ultimate Sound Live ARG-HS-2553BK Bluetooth - Black",
-      "sku": "148171",
-      "url_key": "auricular-argom-ultimate-arg-hs-2553wt-bluetooth-white",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_argom_ultimate_sound_live_arg_hs_2553bk_bluetooth_black_148171_0001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 161000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 161000,
             "currency": "PYG"
           },
           "discount": {
@@ -16827,6 +16652,31 @@
       }
     },
     {
+      "name": "Auricular JBL Tune T520BT Bluetooth - Azul",
+      "sku": "111665",
+      "url_key": "auricular-jbl-tune-t520bt-bluetooth-azul",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_jbl_tune_t520bt_bluetooth_azul_111665_0005.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 239000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 239000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Auricular JBL Tune 720BT Bluetooth - Blanco",
       "sku": "111326",
       "url_key": "auricular-inalambrico-jbl-tune-720bt-bluetooth-blanco",
@@ -16842,31 +16692,6 @@
           },
           "regular_price": {
             "value": 299000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Sony WF-1000XM5 TWS NC Bluetooth - Plata",
-      "sku": "114072",
-      "url_key": "auricular-sony-wf-1000xm5-tws-nc-bluetooth-plata",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_sony_wf_1000xm5_tws_nc_bluetooth_plata_114072_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1585000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1585000,
             "currency": "PYG"
           },
           "discount": {
@@ -18227,6 +18052,31 @@
       }
     },
     {
+      "name": "Auricular Huawei FreeBuds SE 2 T0016L Bluetooth - Negro",
+      "sku": "142938",
+      "url_key": "auricular-huawei-freebuds-se-2-t0016l-bluetooth-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_huawei_freebuds_se_2_t0016l_bluetooth_negro_142938_0004_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 135000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 265000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 130000,
+            "percent_off": 49.06
+          }
+        }
+      }
+    },
+    {
       "name": "Auricular Samsung Galaxy Buds Core SM-R410NZW Bluetooth - White",
       "sku": "142931",
       "url_key": "auricular-samsung-galaxy-buds-core-sm-r410nzwalta-bluetooth-white",
@@ -18392,6 +18242,31 @@
           },
           "regular_price": {
             "value": 143000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Auricular G-Tide EG22 Bluetooth - Negro",
+      "sku": "141025",
+      "url_key": "auricular-g-tide-eg22-bluetooth-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_g_tide_eg22_bluetooth_negro_141025_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 90000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 90000,
             "currency": "PYG"
           },
           "discount": {
@@ -18627,6 +18502,31 @@
       }
     },
     {
+      "name": "Auricular G-Tide L32 Bluetooth - Rosa",
+      "sku": "138887",
+      "url_key": "auricular-g-tide-l32-bluetooth-rosa",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_g_tide_l32_bluetooth_rosa_138887_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 76000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 76000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Auricular Mibro Earbuds 5 XPEJ014 Bluetooth - Rose",
       "sku": "138771",
       "url_key": "auricular-mibro-earbuds-5-xpej014-bluetooth-rose",
@@ -18642,31 +18542,6 @@
           },
           "regular_price": {
             "value": 72000.01,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular QCY Melobuds Pro TWS BT Earbuds ANC BH24HT08A Bluetooth - Gold",
-      "sku": "137603",
-      "url_key": "auricular-qcy-melobuds-pro-tws-bt-earbuds-anc-bh24ht08a-bluetooth-gold",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_qcy_melobuds_pro_tws_bt_earbuds_anc_bh24ht08a_bluetooth_gold_137603_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 319000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 319000,
             "currency": "PYG"
           },
           "discount": {
@@ -19052,31 +18927,6 @@
       }
     },
     {
-      "name": "Auricular JBL Wave Buds 2 ANC Bluetooth - Blanco",
-      "sku": "130097",
-      "url_key": "auricular-jbl-wave-buds-2-anc-bluetooth-blanco",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_jbl_wave_buds_2_anc_bluetooth_blanco_130097_0007.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 314999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 314999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Auricular JBL Wave Beam 2 ANC Bluetooth - Negro",
       "sku": "129882",
       "url_key": "auricular-jbl-wave-beam-2-anc-bluetooth-negro",
@@ -19433,31 +19283,6 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/0/7/07105-1_2.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 49000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 49000.01,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Sony MDR-E9LP - Azul",
-      "sku": "07104",
-      "url_key": "auricular-sony-mdr-e9lp-azul",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/0/7/07104-1_2.jpg"
       },
       "price_range": {
         "minimum_price": {

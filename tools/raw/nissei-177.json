@@ -1,5 +1,5 @@
 {
-  "total_count": 1117,
+  "total_count": 1120,
   "items": [
     {
       "name": "Hub USB-C 3.0 Mtek DS-61TC USB-C 6 Puertos - Plata",
@@ -192,6 +192,31 @@
           },
           "regular_price": {
             "value": 3965999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Monitor Portátil Triple Satellite A-DM3141 14&quot; para Notebook 360° USB-C",
+      "sku": "145346",
+      "url_key": "monitor-portatil-satellite-a-dm3141-triple-14-para-notebook-360-usb-c",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/o/monitor_portatil_triple_satellite_a_dm3141_14_para_notebook_360deg_usb_c_145346_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 3308000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 3308000,
             "currency": "PYG"
           },
           "discount": {
@@ -1192,6 +1217,31 @@
           },
           "regular_price": {
             "value": 522000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Alfombra para Silla Gamer Cougar Command S - Negro",
+      "sku": "150621",
+      "url_key": "alfombra-para-silla-gamer-cougar-command-s-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/I/F/IFm18wALtqiLsA7LwuaqRdyeoyq8RhsGljs.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 535000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 535000,
             "currency": "PYG"
           },
           "discount": {
@@ -5277,6 +5327,31 @@
       }
     },
     {
+      "name": "Auricular Gamer Krab KBA739 Bluetooth - Black",
+      "sku": "163606",
+      "url_key": "auricular-gamer-krab-kba739-bluetooth-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/5/X/5XHqh1aDU61RPbMYTyV04lkgTh5wlsu9FgB.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Teclado Gamer Attack Shark R68 HE 60% Magnético (Hall Effect) RGB - Black (Inglés)",
       "sku": "161832",
       "url_key": "teclado-gamer-attack-shark-r68-he-60-magnetico-hall-effect-rgb-black-ingles",
@@ -7677,31 +7752,6 @@
       }
     },
     {
-      "name": "Teclado Gamer ATK RS6 Ultra 65% Magnético RGB (Rapid Trigger) - Sakura Warrior",
-      "sku": "154038",
-      "url_key": "teclado-gamer-atk-rs6-ultra-65-magnetico-rgb-rapid-trigger-sakura-warrior",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/d/s/dscDj01ab05DxmHu1tFtd79PJrUFe4JzjXB.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 974999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 974999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Mouse Pad Gigabyte AORUS GP-AMP900 - Negro 90 x 36 cm",
       "sku": "161009",
       "url_key": "mouse-pad-gigabyte-aorus-gp-amp900-negro-90-x-36-cm",
@@ -8512,11 +8562,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 153000.3,
+            "value": 152000.15,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 153000.3,
+            "value": 152000.15,
             "currency": "PYG"
           },
           "discount": {
@@ -8562,11 +8612,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 77000.22,
+            "value": 76000.08,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 77000.22,
+            "value": 76000.08,
             "currency": "PYG"
           },
           "discount": {
@@ -8687,11 +8737,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 59999.94,
+            "value": 58999.8,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 59999.94,
+            "value": 58999.8,
             "currency": "PYG"
           },
           "discount": {
@@ -8712,11 +8762,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 59999.94,
+            "value": 58999.8,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 59999.94,
+            "value": 58999.8,
             "currency": "PYG"
           },
           "discount": {
@@ -8737,11 +8787,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 59999.94,
+            "value": 58999.8,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 59999.94,
+            "value": 58999.8,
             "currency": "PYG"
           },
           "discount": {
@@ -8787,11 +8837,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 306999.99,
+            "value": 305999.85,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 306999.99,
+            "value": 305999.85,
             "currency": "PYG"
           },
           "discount": {
@@ -8837,11 +8887,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 215999.94,
+            "value": 214999.79,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 215999.94,
+            "value": 214999.79,
             "currency": "PYG"
           },
           "discount": {
@@ -8887,11 +8937,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 230999.92,
+            "value": 229999.77,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 230999.92,
+            "value": 229999.77,
             "currency": "PYG"
           },
           "discount": {
@@ -9012,11 +9062,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 844999.9,
+            "value": 843000.35,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 844999.9,
+            "value": 843000.35,
             "currency": "PYG"
           },
           "discount": {
@@ -9222,31 +9272,6 @@
           "discount": {
             "amount_off": 0,
             "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Mouse Inalámbrico Cudy MS9931 1.0 - Negro",
-      "sku": "153760",
-      "url_key": "mouse-inalambrico-cudy-ms9931-1-0-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/l/6/l6zP9SdMa1hztVmVpR1iuuXlQg499BdXgoS.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 27000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 45000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 17999.99,
-            "percent_off": 40
           }
         }
       }
@@ -16662,11 +16687,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 23999.83,
+            "value": 22999.68,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 23999.83,
+            "value": 22999.68,
             "currency": "PYG"
           },
           "discount": {
@@ -17487,11 +17512,36 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1010000,
+            "value": 939000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 1010000,
+            "value": 939000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Mouse Inalámbrico Logitech MX Máster 4 - Pale Gray (910-007566)",
+      "sku": "150976",
+      "url_key": "mouse-logitech-mx-master-4-inalambrico-pale-gray-910-007566",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/C/8/C8VTAcVFt6r5CO0ldMxs3uaPGRVS52ootWZ.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 939000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 939000,
             "currency": "PYG"
           },
           "discount": {
@@ -18077,81 +18127,6 @@
       }
     },
     {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Gris",
-      "sku": "HOG-K60240-4",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-gri",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60240_4_gris_HOG-K60240-4_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 183000.27,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 183000.27,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Crema",
-      "sku": "HOG-K60240-3",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-crek60240-3",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60240_3_crema_HOG-K60240-3_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 183000.27,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 183000.27,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Celeste",
-      "sku": "HOG-K60240-2",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-celk60240-2",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60240_2_celeste_HOG-K60240-2_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 183000.27,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 183000.27,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Lila",
       "sku": "HOG-K60240-1",
       "url_key": "rf-mofi-teclado-con-mouse-inalamb-lilk60240-1",
@@ -18167,156 +18142,6 @@
           },
           "regular_price": {
             "value": 183000.27,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Rosa",
-      "sku": "HOG-K60240",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-rosk60240",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60240_rosa_HOG-K60240_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 183000.27,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 183000.27,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Verde",
-      "sku": "HOG-K60239-4",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-ver",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60239_4_verde_HOG-K60239-4_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Celeste",
-      "sku": "HOG-K60239-3",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-cel",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60239_3_celeste_HOG-K60239-3_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Beige",
-      "sku": "HOG-K60239-2",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-nar",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60239_2_beige_HOG-K60239-2_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Lila",
-      "sku": "HOG-K60239-1",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-lil",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60239_1_lila_HOG-K60239-1_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Rosado",
-      "sku": "HOG-K60239",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-rosk60239",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60239_rosado_HOG-K60239_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 277000.02,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 277000.02,
             "currency": "PYG"
           },
           "discount": {
@@ -18352,56 +18177,6 @@
       }
     },
     {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Crema",
-      "sku": "HOG-K60238-2",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-cre",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60238_2_crema_HOG-K60238-2_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 165999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 165999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Rosa",
-      "sku": "HOG-K60238-1",
-      "url_key": "rf-mofi-teclado-con-mouse-inalamb-ros",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60238_1_rosa_HOG-K60238-1_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 165999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 165999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Negro",
       "sku": "HOG-K60238",
       "url_key": "rf-mofi-teclado-con-mouse-inalamb-neg",
@@ -18417,56 +18192,6 @@
           },
           "regular_price": {
             "value": 165999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Salmón",
-      "sku": "HOG-K60237-1",
-      "url_key": "rf-mofi-teclado-con-mouse-inalambr-sal",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60237_1_salmon_HOG-K60237-1_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 249999.75,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 249999.75,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Kit Teclado Gamer + Mouse Corsair Inalámbrico - Rosa",
-      "sku": "HOG-K60237",
-      "url_key": "rf-mofi-teclado-con-mouse-inalambr-ros",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mofii_k60237_rosa_HOG-K60237_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 249999.75,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 249999.75,
             "currency": "PYG"
           },
           "discount": {
@@ -18517,6 +18242,31 @@
           },
           "regular_price": {
             "value": 152000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Soporte para Monitor Satellite A-RM19T 17&quot;-32&quot; Articulado - Negro",
+      "sku": "141716",
+      "url_key": "soporte-para-monitor-satellite-a-rm19t-17-32-articulado-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/o/soporte_para_monitor_satellite_a_rm19t_17_32_articulado_negro_141716_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 387000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 387000,
             "currency": "PYG"
           },
           "discount": {
@@ -18767,31 +18517,6 @@
           },
           "regular_price": {
             "value": 143000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Auricular Gamer Redragon Cronus H211W 3.5mm - White",
-      "sku": "144733",
-      "url_key": "auricular-gamer-redragon-cronus-h211w-3-5mm-white",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/u/auricular_gamer_redragon_cronus_h211w_3_5mm_white_144733_0001_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 152000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 152000,
             "currency": "PYG"
           },
           "discount": {
@@ -22652,6 +22377,56 @@
       }
     },
     {
+      "name": "Silla de Escritorio Gamer Mtek MK03-G - Negro/Gris",
+      "sku": "147771",
+      "url_key": "silla-de-escritorio-gamer-mtek-mk03-g-negro-gris",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/silla_de_escritorio_gamer_mtek_mk03_g_negro_gris_147771_0002_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1740000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1740000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Silla de Escritorio Gamer Mtek MK01-BG - Negro",
+      "sku": "147892",
+      "url_key": "silla-de-escritorio-gamer-mtek-mk01-bg-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/silla_de_escritorio_gamer_mtek_mk01_bg_negro_147892_0000_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 1491000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 1491000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Silla de Escritorio Gamer Cougar Defensor S 4D",
       "sku": "PC-145867",
       "url_key": "silla-de-escritorio-gamer-cougar-defensor-s-4d",
@@ -23567,6 +23342,31 @@
           },
           "regular_price": {
             "value": 98000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Mouse Inalámbrico Logitech M196 Bluetooth - Grafito (910-007456)",
+      "sku": "135888",
+      "url_key": "mouse-logitech-m196-bluetooth-graphite-910-007456",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/o/mouse_logitech_m196_bluetooth_grafito_910_007456_135888_0004_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 119000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 119000,
             "currency": "PYG"
           },
           "discount": {
@@ -24552,31 +24352,6 @@
       }
     },
     {
-      "name": "Mouse Gamer Razer DeathAdder Essential RZ01-03850100-R3C1 USB - Negro",
-      "sku": "119052",
-      "url_key": "mouse-gamer-razer-deathadder-essential-rz01-03850100-r3c1-usb-black",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/o/mouse_gamer_razer_deathadder_essential_rz01_03850100_r3c1_usb_negro_119052_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 299000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 299000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Teclado Gamer Redragon Irelia K658 Pro RGB Backlit Bluetooth - Negro/Transparente",
       "sku": "117969",
       "url_key": "teclado-gamer-redragon-irelia-k658-pro-rgb-backlit-bluetooth-negro-transparente",
@@ -24633,6 +24408,31 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/e/teclado_gamer_satellite_ak_891_backlight_usb_negro_portugues_116919_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 93000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 93000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Teclado Gamer Satellite AK-892 Backlight USB - Negro (Español)",
+      "sku": "116918",
+      "url_key": "teclado-gamer-satellite-ak-892-backlight-usb-negro-espanol",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/e/teclado_gamer_satellite_ak_892_backlight_usb_negro_espanol_116918_0000.jpg"
       },
       "price_range": {
         "minimum_price": {
@@ -25042,6 +24842,31 @@
           },
           "regular_price": {
             "value": 708000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Gamer Teclado Satellite GK-42 RGB + Mouse + Mousepad + Speaker - Negro (Español)",
+      "sku": "113637",
+      "url_key": "kit-gamer-teclado-satellite-gk-42-rgb-mouse-mousepad-speaker-negro-espa-ol",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_gamer_teclado_satellite_gk_42_rgb_mouse_mousepad_speaker_negro_espanol_113637_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 188000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 188000,
             "currency": "PYG"
           },
           "discount": {
@@ -25477,6 +25302,31 @@
       }
     },
     {
+      "name": "Kit Teclado + Mouse Inalámbrico Mtek KM-5239 - Negro (Portugués)",
+      "sku": "104877",
+      "url_key": "kit-teclado-mouse-inalambrico-mtek-km-5239-negro-portugues",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_mtek_km_5239_negro_portugues_104877_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 112000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 112000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Teclado Mtek KB-8187-PT USB - Negro (Portugués)",
       "sku": "103663",
       "url_key": "teclado-mtek-kb-8187-pt-usb-negro-portugues",
@@ -25542,6 +25392,56 @@
           },
           "regular_price": {
             "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Teclado Satellite AK-741G + Mouse Wireless - (Portugués)",
+      "sku": "101785",
+      "url_key": "kit-teclado-satellite-ak-741g-mouse-wireless-portugues",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_satellite_ak_741g_mouse_wireless_portugues_101785_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Teclado Satellite AK-725G + Mouse Wireless - (Portugués)",
+      "sku": "101784",
+      "url_key": "kit-teclado-satellite-ak-725g-mouse-wireless-portugues",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_satellite_ak_725g_mouse_wireless_portugues_101784_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 76000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 76000,
             "currency": "PYG"
           },
           "discount": {
@@ -25767,6 +25667,31 @@
           },
           "regular_price": {
             "value": 45000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Teclado + Mouse Inalámbrico Satellite AK-731G - Negro (Portugués)",
+      "sku": "80306",
+      "url_key": "kit-teclado-mouse-inalambrico-satellite-ak-731g-negro-portugues",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_satellite_ak_731g_negro_portugues_80306_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 90000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 90000,
             "currency": "PYG"
           },
           "discount": {
@@ -26017,6 +25942,31 @@
           },
           "regular_price": {
             "value": 257000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Kit Teclado + Mouse Inalámbrico Satellite AK-726G - Negro (Español)",
+      "sku": "68468",
+      "url_key": "kit-teclado-mouse-inalambrico-satellite-ak-726g-negro-espa-ol",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_satellite_ak_726g_negro_espanol_68468_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
             "currency": "PYG"
           },
           "discount": {
@@ -26477,6 +26427,31 @@
       }
     },
     {
+      "name": "Mouse Gamer Logitech G502 Hero - Negro",
+      "sku": "53846",
+      "url_key": "mouse-gamer-logitech-g502-hero-negro-53846",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/o/mouse_gamer_logitech_g502_hero_negro_53846_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 423000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 423000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Mouse Gamer Redragon Cobra M711 RGB USB - Negro",
       "sku": "53844",
       "url_key": "mouse-gamer-redragon-cobra-m711-rgb-usb-negro",
@@ -26527,6 +26502,31 @@
       }
     },
     {
+      "name": "Kit Teclado + Mouse Inalámbrico Satellite AK-726G - Negro (Portugués)",
+      "sku": "52478",
+      "url_key": "kit-teclado-mouse-inalambrico-satellite-ak-726g-negro-portugues",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/k/i/kit_teclado_mouse_inalambrico_satellite_ak_726g_negro_portugues_52478_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 81000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Teclado Satellite AK-910 - Negro (Español)",
       "sku": "52457",
       "url_key": "teclado-satellite-ak-910-negro-espa-ol",
@@ -26542,6 +26542,31 @@
           },
           "regular_price": {
             "value": 41000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Teclado Satellite AK-910 - Negro (Portugués)",
+      "sku": "52350",
+      "url_key": "teclado-satellite-ak-910-negro-portugues",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/t/e/teclado_satellite_ak_910_negro_portugues_52350_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 72000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 72000.01,
             "currency": "PYG"
           },
           "discount": {
@@ -26692,6 +26717,31 @@
           },
           "regular_price": {
             "value": 79000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Mouse Logitech M280 Inalámbrico - Gris (910-004285)",
+      "sku": "34021",
+      "url_key": "mouse-logitech-m280-inalambrico-gris-910-004285",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/o/mouse_logitech_m280_inalambrico_gris_910_004285_34021_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 110000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 110000,
             "currency": "PYG"
           },
           "discount": {

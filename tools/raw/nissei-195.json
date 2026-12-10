@@ -1,5 +1,5 @@
 {
-  "total_count": 270,
+  "total_count": 269,
   "items": [
     {
       "name": "Switch Cudy GS105D 5P Gigabit Desktop",
@@ -112,11 +112,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 380999.77,
+            "value": 379000.22,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 380999.77,
+            "value": 379000.22,
             "currency": "PYG"
           },
           "discount": {
@@ -162,11 +162,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 506999.79,
+            "value": 505999.65,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 506999.79,
+            "value": 505999.65,
             "currency": "PYG"
           },
           "discount": {
@@ -877,6 +877,31 @@
       }
     },
     {
+      "name": "Router TP-Link EAP225 AC1200 MU-MIMO Dual Banda Wi-Fi - Blanco",
+      "sku": "134961",
+      "url_key": "router-tp-link-eap225-ac1200-mu-mimo-dual-wifi-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/r/o/router_tp_link_eap225_ac1200_mu_mimo_dual_banda_wifi_blanco_134961_0003_1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 605000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 605000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Sistema Wi-Fi Mesh TP-Link Deco X55 AX3000 2402 Mbps Wi-Fi 6 - 3 Unidades",
       "sku": "134953",
       "url_key": "sistema-wifi-tp-link-deco-x55-ax3000-2402mbps-wifi-6-3-unidades",
@@ -1092,31 +1117,6 @@
           },
           "regular_price": {
             "value": 713000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Sistema Wi-Fi Mesh Xiaomi Mesh System AX3000 NE DVB4459GL - 1 Unidad",
-      "sku": "131827",
-      "url_key": "router-xiaomi-mesh-system-ax3000-ne-dvb4459gl-1pack-wifi-6-white",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/i/sistema_wi_fi_xiaomi_mesh_system_ax3000_ne_dvb4459gl_1_unidad_131827_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 324000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 324000.01,
             "currency": "PYG"
           },
           "discount": {
@@ -2837,11 +2837,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 1000000,
+            "value": 885000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 1000000,
+            "value": 885000,
             "currency": "PYG"
           },
           "discount": {
@@ -5547,31 +5547,6 @@
           "discount": {
             "amount_off": 241000,
             "percent_off": 39.64
-          }
-        }
-      }
-    },
-    {
-      "name": "Punto de Acceso TP-Link Pharos CPE605 Outdoor CPE 150 Mbps - Blanco",
-      "sku": "140504",
-      "url_key": "punto-de-acceso-tp-link-pharos-cpe605-outdoor-cpe-150-mbps-blanco",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/p/u/punto_de_acceso_tp_link_pharos_cpe605_outdoor_cpe_150_mbps_blanco_140504_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 344000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 344000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
           }
         }
       }

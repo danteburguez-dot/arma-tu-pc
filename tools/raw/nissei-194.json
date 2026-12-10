@@ -1,5 +1,5 @@
 {
-  "total_count": 301,
+  "total_count": 299,
   "items": [
     {
       "name": "PC Gamer HP OMEN 35L GT17-0098m AMD Ryzen 9 9900X3D 64 GB DDR5 4 TB SSD RTX 5080 16 GB - Negro",
@@ -658,31 +658,6 @@
       "stock_status": "IN_STOCK",
       "image": {
         "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/e/s/estuche_case_logic_refpc_114_para_notebook_de_14_dark_blue_115294_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 260000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 260000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Estuche Case Logic REFPC-114 para Notebook de 14'' - Black",
-      "sku": "115293",
-      "url_key": "estuche-case-logic-refpc-114-para-notebook-de-14-black",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/e/s/estuche_case_logic_refpc_114_para_notebook_de_14_black_115293_0000.jpg"
       },
       "price_range": {
         "minimum_price": {
@@ -1377,6 +1352,31 @@
       }
     },
     {
+      "name": "Gabinete Gamer MTEK MCG-IB4500-B ARGB - Negro",
+      "sku": "164737",
+      "url_key": "gabinete-gamer-mtek-mcg-ib4500-b-argb-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/P/8/P8wed5hhovPb1qAXtDQjf6tPHKKlgvtBl3q.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 357999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 357999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Mini PC Minisforum MS-S1 MAX AMD Ryzen AI Max+ 395 64 GB LPDDR5X 2 TB SSD Radeon 8060S - Black",
       "sku": "165569",
       "url_key": "mini-pc-minisforum-ms-s1-max-amd-ryzen-ai-max-395-64-gb-lpddr5x-2-tb-ssd-radeon-8060s-black",
@@ -1692,31 +1692,6 @@
           },
           "regular_price": {
             "value": 64999.94,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Notebook Gamer Lenovo LOQ 83S0007FUS 15.6&quot; Ryzen 7 170 16 GB NVIDIA GeForce RTX 4050 6 GB - Anti-Glare",
-      "sku": "164113",
-      "url_key": "notebook-gamer-lenovo-loq-83s0007fus-15-6-ryzen-7-170-16-gb-nvidia-geforce-rtx-4050-6-gb-anti-glare",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/o/notebook-gamer-lenovo-loq-83s0007fus-15-6-ryzen-7-170-16-gb-nvidia-geforce-rtx-4050-6-gb-anti-glare_001.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 9250000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 9250000,
             "currency": "PYG"
           },
           "discount": {
@@ -2412,11 +2387,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 4991000,
+            "value": 5390000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 4991000,
+            "value": 5390000,
             "currency": "PYG"
           },
           "discount": {
@@ -3517,31 +3492,6 @@
           },
           "regular_price": {
             "value": 13321000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Apple MacBook Air (2026) MDHE4LL/A 13.6&quot; M5 512 GB - Midnight",
-      "sku": "155226",
-      "url_key": "apple-macbook-air-2026-13-6-m5-512-gb-mdhe4ll-a-midnight",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/155212_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 11883000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 11883000,
             "currency": "PYG"
           },
           "discount": {
@@ -4802,6 +4752,106 @@
       }
     },
     {
+      "name": "Funda Thule Gauntlet para Notebook 14&quot; TGSE2558 - Hazy green (3205411)",
+      "sku": "166991",
+      "url_key": "funda-thule-gauntlet-para-notebook-14-tgse2558-hazy-green-3205411",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/u/funda-thule-gauntlet-para-notebook-14-tgse2558-hazy-green-3205411_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 371000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 371000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Funda Thule Gauntlet para Notebook 16&quot; TGSE2557 - Hazy green (3205413)",
+      "sku": "167004",
+      "url_key": "funda-thule-gauntlet-para-notebook-16-tgse2557-hazy-green-3205413",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/f/u/funda-thule-gauntlet-para-notebook-16-tgse2557-hazy-green-3205413_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 371000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 371000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Maletín Thule Gauntlet para Notebook 14&quot; TGAE2558 - Negro (3205414)",
+      "sku": "167007",
+      "url_key": "maletin-thule-gauntlet-para-notebook-14-tgae2558-negro-3205414",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/a/maletin-thule-gauntlet-para-notebook-14-tgae2558-negro-3205414_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 581000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 581000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Maletín Thule Gauntlet para Notebook 16&quot; TGAE2557 - Negro (3205415)",
+      "sku": "167009",
+      "url_key": "maletin-thule-gauntlet-para-notebook-16-tgae2557-negro-3205415",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/m/a/maletin-thule-gauntlet-para-notebook-16-tgae2557-negro-3205415_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 581000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 581000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Notebook Acer Aspire 16 AI A16-52MT-78LQ 16&quot; Core Ultra 7 256V 16 GB 512 GB SSD M.2 NVMe - Iron",
       "sku": "166868",
       "url_key": "notebook-acer-aspire-16-ai-a16-52mt-78lq-16-core-ultra-7-256v-16-gb-512-gb-ssd-m-2-nvme-iron",
@@ -5102,7 +5152,7 @@
       }
     },
     {
-      "name": "PC Gamer MSI Codex Z2C B8NVM-674US AMD Ryzen 7 8700F RTX 5060 Ti 16 GB DDR5 1 TB SSD - Negro",
+      "name": "PC Gamer MSI Codex Z2C B8NVM-674US AMD Ryzen 7 8700F 16 GB DDR5 RTX 5060 Ti 1 TB SSD - Negro",
       "sku": "166064",
       "url_key": "pc-gamer-msi-codex-z2c-b8nvm-674us-amd-ryzen-7-8700f-rtx-5060-ti-16-gb-ddr5-1-tb-ssd-negro",
       "stock_status": "IN_STOCK",
@@ -5872,31 +5922,6 @@
           "discount": {
             "amount_off": 0,
             "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Notebook ASUS TUF Gaming A15 FA506NCG-HN329W 15.6&quot; AMD Ryzen 7-8845HS RTX 3050 16 GB DDR5 512 GB SSD M.2 - Negro",
-      "sku": "163568",
-      "url_key": "notebook-asus-tuf-gaming-a15-fa506ncg-hn329w-15-6-amd-ryzen-7-8845hs-rtx-3050-16-gb-ddr5-512-gb-ssd-m-2-negro",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/o/notebook-asus-tuf-gaming-a15-fa506ncg-hn329w-15-6-amd-ryzen-7-8845hs-rtx-3050-16-gb-ddr5-512-gb-ssd-m-2-negro_017.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 6929000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 10792000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 3863000,
-            "percent_off": 35.8
           }
         }
       }
@@ -6977,31 +7002,6 @@
       }
     },
     {
-      "name": "Notebook Gamer ROG Strix G16 G614FP-RV010W 16&quot; AMD Ryzen 9 9955HX RTX 5070 8 GB GDDR7 16 GB DDR5 1 TB SSD M.2 - Eclipse Gray",
-      "sku": "144781",
-      "url_key": "notebook-gamer-rog-strix-g16-g614fp-rv010w-16-amd-ryzen-9-9955hx-16-gb-rtx-5070-8-gb-eclipse-gray-144781",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/j/f/jf1yiwxfkuojfgcjnjbwn4c7iezklg0pnxk.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 16855000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 22181999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 5327000,
-            "percent_off": 24.01
-          }
-        }
-      }
-    },
-    {
       "name": "Apple iMac (Late 2024) 24&quot; M4 (Inglés)",
       "sku": "PC-151227",
       "url_key": "apple-imac-late-2024-24-m4-ingles",
@@ -7042,31 +7042,6 @@
           },
           "regular_price": {
             "value": 22389000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Mini PC Beelink SER3 AMD Ryzen 3 3200U 16 GB 500 GB SSD - Blue",
-      "sku": "149945",
-      "url_key": "mini-pc-beelink-ser3-amd-ryzen-3-3200u-16-gb-500-gb-ssd-black",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/h/m/hmNbVyNnxdAgMz5dhmNUEJYd5La68zTEoUt.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 2995000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 2995000,
             "currency": "PYG"
           },
           "discount": {
@@ -7492,31 +7467,6 @@
           },
           "regular_price": {
             "value": 11375000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Notebook Gamer Acer Nitro V AVN15-52-73JA 15.6&quot; Intel Core i7-13620H RTX 5050 8 GB - Black",
-      "sku": "150798",
-      "url_key": "notebook-gamer-asus-nitro-v-avn15-52-73ja-15-6-intel-core-i7-13620h-rtx-5050-8-gb-gddr7-1-tb-ssd-black",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/n/an-2_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 10300000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 10300000,
             "currency": "PYG"
           },
           "discount": {

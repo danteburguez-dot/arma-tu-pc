@@ -587,11 +587,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 23999.83,
+            "value": 22999.68,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 23999.83,
+            "value": 22999.68,
             "currency": "PYG"
           },
           "discount": {
@@ -612,11 +612,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 254000.34,
+            "value": 253000.2,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 254000.34,
+            "value": 253000.2,
             "currency": "PYG"
           },
           "discount": {

@@ -1,5 +1,5 @@
 {
-  "total_count": 290,
+  "total_count": 304,
   "items": [
     {
       "name": "Base de Carga Krab KBDCM54 para Control de PlayStation 5 - Negro",
@@ -202,6 +202,31 @@
       }
     },
     {
+      "name": "Volante Simagic FX Formula - Black",
+      "sku": "154285",
+      "url_key": "volante-simagic-fx-formula-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/v/o/volantt.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4460000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4460000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Base para Volante Fanatec ClubSport DD 12 Nm para PC/Xbox - (CS_DD_US)",
       "sku": "153911",
       "url_key": "base-para-volante-fanatec-clubsport-dd-12-nm-para-pc-xbox-cs-dd-us",
@@ -222,6 +247,406 @@
           "discount": {
             "amount_off": 1126000.01,
             "percent_off": 12.29
+          }
+        }
+      }
+    },
+    {
+      "name": "Control Sony DualSense Grand Theft Auto VI Limited Edition Inalámbrico para PS5 - White",
+      "sku": "167680",
+      "url_key": "control-sony-dualsense-grand-theft-auto-vi-limited-edition-inalambrico-para-ps5-white",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/6/167680-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 654999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 654999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Cargador de Auto Hori NSW-005U para Nintendo Switch - Negro",
+      "sku": "166454",
+      "url_key": "cargador-de-auto-hori-nsw-005u-para-nintendo-switch-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/6/166454-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 295000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 295000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Control Sony DualSense Grand Theft Auto VI Limited Edition Inalámbrico para PS5 - Black",
+      "sku": "167668",
+      "url_key": "control-sony-dualsense-grand-theft-auto-vi-limited-edition-inalambrico-para-ps5-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/6/167668-1.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 654999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 654999.99,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Estuche Protector Hori NSX-009U para Nintendo Switch 2 - Negro",
+      "sku": "152751",
+      "url_key": "estuche-protector-hori-nsx-009u-para-nintendo-swtich-2-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/f/6fJkAV5VtvJOQOALHFZjogk1NVGJQw7EHcm.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 135000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 135000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Juego Astro Bot para Playstation 5",
+      "sku": "153644",
+      "url_key": "juego-astro-bot-para-playstation-5",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/h/h/hh5XUMVAa59nqzMcAelCKQ2iXX3JvpAa6UF.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 369000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 500000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 130999.99,
+            "percent_off": 26.2
+          }
+        }
+      }
+    },
+    {
+      "name": "Control Inalámbrico Sony Playstation DualSense para PS5 + Cable USB-C - Midnight Black",
+      "sku": "156157",
+      "url_key": "control-inalambrico-sony-playstation-dualsense-para-ps5-cable-usb-c-midnight-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/9/6/96DM7b0fCNQmekGUnh0rxIsUUfUl4002k3M.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 424999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 555000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 130000.01,
+            "percent_off": 23.42
+          }
+        }
+      }
+    },
+    {
+      "name": "Control PowerA para Xbox Series X/S USB - Red",
+      "sku": "167245",
+      "url_key": "control-powera-wired-para-xbox-series-x-s-red",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/h/7/h7G6cuunKeH1nU0vK0AViWsvGhUILs0RrE5.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 385000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 385000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Juego Resident Evil: Requiem Lenticular Edition para Nintendo Switch 2",
+      "sku": "157932",
+      "url_key": "juego-resident-evil-requiem-lenticular-edition-para-nintendo-switch",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/9/z/9zlM5hpTrUtZ2aejFwOChdLiuuQnPf6gTjK.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 599000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 599000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Control PowerA para Xbox Series X/S USB - Pink",
+      "sku": "159004",
+      "url_key": "control-powera-wired-para-xbox-series-x-s-one-pink",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/J/U/JUmnSp19BQSMKVjHTLZt0CvlHnlEYauPlkR.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 385000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 385000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Juego Nintendo Switch 2 Resident Evil: Requiem",
+      "sku": "154734",
+      "url_key": "juego-nintendo-switch-2-resident-evil-requiem",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/5/154734.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 549000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 549000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Estuche Protector Hori Adventure Pack para Nintendo Switch 2 - Black",
+      "sku": "152739",
+      "url_key": "estuche-protector-hori-adventure-pack-para-nintendo-switch-2-black",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/B/0/B01y1ziFvQJZVwgm9fhcY4VV0Yq5gx03qxD.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 385000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 385000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Estuche de Viaje Protector RDS MC40 para Nintendo Switch Deluxe - Negro",
+      "sku": "162050",
+      "url_key": "estuche-de-viaje-protector-rds-mc40-para-nintendo-switch-deluxe-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/e/s/estuche-de-viaje-protector-rds-mc40-para-nintendo-switch-deluxe-negro_001.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 490000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 490000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Juego Animal Crossing: New Horizon para Nintendo Switch 2",
+      "sku": "154701",
+      "url_key": "juego-animal-crossing-new-horizon-para-nintendo-switch-2",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/n/cn7bpR9j6CpnxXSQp1F8Ypfga5lAjjkHyj3.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 535000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 535000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Juego Kirby And The Forgotten Land + Star Crossed World para Nintendo Switch 2",
+      "sku": "154669",
+      "url_key": "juego-kirby-and-the-forgotten-land-star-crossed-world-para-nintendo-switch-2",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/M/wMPZWU9H2UNoxZImmNvK4WZJgi5xEdP24Bc.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 599000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 599000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Control para Nintendo Switch Joy-Con - Verde/Rosa",
+      "sku": "153327",
+      "url_key": "control-para-nintendo-switch-joy-con-verde-rosa",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/n/i/nintendo-gaming-control-nintendo-switch-joy-con-lr-pink-green-neon-1-1-1734953141.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 624000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 624000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Consola Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition 256 GB (UK/HK) - Green/Gold (Sin Juego)",
+      "sku": "167640",
+      "url_key": "consola-nintendo-switch-2-the-legend-of-zelda-40th-anniversary-edition-256-gb-hk-green-gold-sin-juego",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/P/1/P1C6N06DOgMuulQYCO6BuN4Ik87EWDZmByu.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 6078000.01,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 6078000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
           }
         }
       }
@@ -252,6 +677,56 @@
       }
     },
     {
+      "name": "Estuche Protector RDS Industries Deluxe Traveler NNS15 para Nintendo Switch - Negro",
+      "sku": "152789",
+      "url_key": "estuche-protector-rds-industries-deluxe-traveler-nns15-para-nintendo-switch-negro",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/H/Q/HQoM3b9Xb7UorPj62NNapyHfKTZuRgDFACY.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 251000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 251000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Juego Grand Theft Auto VI Standard Edition Xbox Series X|S",
+      "sku": "168235",
+      "url_key": "juego-grand-theft-auto-vi-standard-edition-xbox-series-x-s",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/O/K/OKC3zGfnuRaQ0coBhPHF6YgbDOLM9XFh23Z.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 751000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 751000,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
       "name": "Control Surge para Nintendo Switch Inalámbrico - Red",
       "sku": "164888",
       "url_key": "control-surge-para-nintendo-switch-inalambrico-red",
@@ -267,6 +742,31 @@
           },
           "regular_price": {
             "value": 302000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 0,
+            "percent_off": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Consola Nintendo Switch 2 + Pokemon Pokopia",
+      "sku": "164397",
+      "url_key": "consola-nintendo-switch-2-pokemon-pokopia",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/w/z/wzjq8JFcXN9mMCsWY4jhy22USyVQvT0ZJJA.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 4991000,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 4991000,
             "currency": "PYG"
           },
           "discount": {
@@ -992,31 +1492,6 @@
           },
           "regular_price": {
             "value": 787000.01,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Control GameSir X5 Lite Zenless USB-C - Pink",
-      "sku": "161023",
-      "url_key": "control-gamesir-x5-lite-zenless-usb-c-pink",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/0/S/0SVZxv37UmKaNOOjsL8aBra5eeCQ6ukLfcx.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 170000.01,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 170000.01,
             "currency": "PYG"
           },
           "discount": {
@@ -2437,11 +2912,11 @@
       "price_range": {
         "minimum_price": {
           "final_price": {
-            "value": 170000.01,
+            "value": 224000,
             "currency": "PYG"
           },
           "regular_price": {
-            "value": 170000.01,
+            "value": 224000,
             "currency": "PYG"
           },
           "discount": {
@@ -2972,31 +3447,6 @@
           "discount": {
             "amount_off": 130999.99,
             "percent_off": 22.2
-          }
-        }
-      }
-    },
-    {
-      "name": "Control Inalámbrico GameSir Cyclone 2 + Cargador",
-      "sku": "PC-133614",
-      "url_key": "control-inalambrico-gamesir-cyclone-2-cargador",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/control_inalambrico_gamesir_cyclone_2_cargador_PC-133614_0000.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 357999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 357999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
           }
         }
       }
@@ -4727,31 +5177,6 @@
       }
     },
     {
-      "name": "Consola Nintendo Switch Lite - Turquesa (Edición Japones)",
-      "sku": "106805",
-      "url_key": "console-nintendo-switch-lite-turquesa-edic-o-japonesa",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/consola_nintendo_switch_lite_turquesa_edicion_japones_106805_0000_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 1621000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 1621000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Volante + Pedal Fanatec Ready2Race GT DD (5 NM) para PC Bundle - Black",
       "sku": "147659",
       "url_key": "volante-fanatec-gt-dd-ready2race-vision-gt-bundle-5-nm-pedal-pc-black",
@@ -4797,31 +5222,6 @@
           "discount": {
             "amount_off": 275000,
             "percent_off": 53.92
-          }
-        }
-      }
-    },
-    {
-      "name": "Reproductor Remoto Sony PlayStation Portal CFI-Y1001 para Consola PS5 - Negro",
-      "sku": "138910",
-      "url_key": "vj-control-sony-playstation-portal-cfi-y1001-black-gta-1ano",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/r/e/reproductor_remoto_sony_playstation_portal_cfi_y1001_para_consola_ps5_negro_138910_0002.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 2170000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 2170000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
           }
         }
       }
@@ -5052,31 +5452,6 @@
       }
     },
     {
-      "name": "Palanca de Cambio Logitech G29 Driving Force Shifter Racing Wheels",
-      "sku": "29828",
-      "url_key": "palanca-de-cambio-logitech-g29-driving-force-shifter-racing-wheels",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/a/cambio_logitech_1.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 418000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 418000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Kit Volante + Acelerador Logitech G29 Driving Force para PS3/PS4/PS5/PC (941-000111)",
       "sku": "105924",
       "url_key": "kit-volante-acelerador-logitech-g29-driving-force-para-ps3-ps4-ps5-pc-941-000111",
@@ -5147,6 +5522,31 @@
           "discount": {
             "amount_off": 196000,
             "percent_off": 11.36
+          }
+        }
+      }
+    },
+    {
+      "name": "Control Inalámbrico Sony Playstation DualSense para PS5 - Gray Camo",
+      "sku": "114246",
+      "url_key": "control-inalambrico-sony-playstation-dualsense-cfi-zct1w-para-ps5-carbon-gray",
+      "stock_status": "IN_STOCK",
+      "image": {
+        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/control_inalambrico_sony_playstation_dualsense_cfi_zct1w_para_ps5_gray_camo_114246_0000.jpg"
+      },
+      "price_range": {
+        "minimum_price": {
+          "final_price": {
+            "value": 424999.99,
+            "currency": "PYG"
+          },
+          "regular_price": {
+            "value": 555000.01,
+            "currency": "PYG"
+          },
+          "discount": {
+            "amount_off": 130000.01,
+            "percent_off": 23.42
           }
         }
       }
@@ -6502,31 +6902,6 @@
       }
     },
     {
-      "name": "Control Inalámbrico GameSir Cyclone 2 - Blanco + Cargador",
-      "sku": "133614",
-      "url_key": "vj-control-gamesir-cyclone-2-wireless-cargador-white",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/control_inalambrico_gamesir_cyclone_2_blanco_cargador_133614_0005.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 357999.99,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 357999.99,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
       "name": "Control GameSir G7 SE - Lila + Cable",
       "sku": "128173",
       "url_key": "control-gamesir-g7-se-lila-cable",
@@ -6567,31 +6942,6 @@
           },
           "regular_price": {
             "value": 377000,
-            "currency": "PYG"
-          },
-          "discount": {
-            "amount_off": 0,
-            "percent_off": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "Control GameSir K1 Kaleid Flux - Black/Gold",
-      "sku": "128137",
-      "url_key": "control-gamesir-k1-kaleid-flux-black-gold",
-      "stock_status": "IN_STOCK",
-      "image": {
-        "url": "https://nissei.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/o/control_gamesir_k1_kaleid_flux_black_gold_128137_0002.jpg"
-      },
-      "price_range": {
-        "minimum_price": {
-          "final_price": {
-            "value": 378000,
-            "currency": "PYG"
-          },
-          "regular_price": {
-            "value": 378000,
             "currency": "PYG"
           },
           "discount": {
