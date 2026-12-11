@@ -1170,7 +1170,7 @@
       telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
       observaciones: b.observaciones, rows: rows
     });
-    var name = ['Presupuesto', b.numero, b.cliente].filter(Boolean).join('-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Presupuesto';
+    var name = [b.cliente, 'Presupuesto', b.numero].filter(Boolean).join('-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Presupuesto';
     name += '.pdf';
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
