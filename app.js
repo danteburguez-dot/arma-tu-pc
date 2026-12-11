@@ -954,25 +954,9 @@
     // Autocompletar solo con nombre exacto o coincidencia muy fuerte; los demás se ofrecen para elegir.
     var exact = candidates.filter(function (c) { return c.exact; });
     var query = norm(desc);
-    var best = exact.length ? exact[0] : (query.length >= 18 && query.split(' ').length >= 2 && candidates[0].score >= 1.2 ? candidates[0] : null);
+    var strongUnique = candidates.length === 1 && query.length >= 18 && candidates[0].score >= 0.9;
+    var best = exact.length ? exact[0] : (strongUnique ? candidates[0] : (query.length >= 18 && query.split(' ').length >= 2 && candidates[0].score >= 1.2 ? candidates[0] : null));
     return best ? best.item : null;
-  }
-
-  function budgetMatchHtml(r, i) {
-    if (!r || !r.matchName) return '';
-    if (r.manualPrice && r.matchPrice) {
-      return '<span class="bs-warn">Precio editado</span> · catálogo: Gs ' + fmtNum(r.matchPrice) +
-        ' <button type="button" class="bs-use" data-use-price="' + i + '">usar precio del catálogo</button>';
-    }
-    return '<span class="bs-ok">✓ Precio del catálogo</span>' + (r.matchApprox ? ' · convertido aprox. a Gs' : '') +
-      (r.matchVendor ? ' · ' + esc(r.matchVendor) : '');
-  }
-
-  function refreshBudgetMatch(i) {
-    var r = state.budget.rows[i]; if (!r) return;
-    var el = document.querySelector('[data-match="' + i + '"]'); if (!el) return;
-    el.innerHTML = budgetMatchHtml(r, i);
-    el.title = r.matchName || '';
   }
 
   function refreshBudgetSuggestions(i) {
@@ -984,7 +968,7 @@
       if (input) input.setAttribute('aria-expanded', 'false');
     }
     var q = norm(r.desc || '');
-    if (!q || (r.matchName && q === norm(r.matchName))) { closeList(); return; }
+    if (!q || (r.matchName && r.matchPrice)) { closeList(); return; }
     var candidates = budgetCandidates(r.desc, 5);
     if (!candidates.length) { closeList(); return; }
     el.innerHTML = candidates.map(function (c) {
@@ -1014,14 +998,14 @@
     var unit = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
     if (desc) desc.value = r.desc;
     if (unit) unit.value = fmtNum(price);
-    saveBudget(); recalcBudget(); refreshBudgetMatch(i); refreshBudgetSuggestions(i);
+    saveBudget(); recalcBudget(); refreshBudgetSuggestions(i);
   }
 
   function applyBudgetMatch(i) {
     var r = state.budget.rows[i]; if (!r) return;
     var it = findBudgetMatch(r.desc);
     if (!it) {
-      if (r.matchName || r.matchPrice) { r.matchName = ''; r.matchVendor = ''; r.matchPrice = 0; r.matchApprox = false; refreshBudgetMatch(i); saveBudget(); }
+      if (r.matchName || r.matchPrice) { r.matchName = ''; r.matchVendor = ''; r.matchPrice = 0; r.matchApprox = false; saveBudget(); }
       refreshBudgetSuggestions(i);
       return;
     }
@@ -1037,16 +1021,7 @@
     }
     saveBudget();
     recalcBudget();
-    refreshBudgetMatch(i);
     refreshBudgetSuggestions(i);
-  }
-
-  function applyCatalogPrice(i) {
-    var r = state.budget.rows[i]; if (!r || !r.matchPrice) return;
-    r.unit = String(r.matchPrice); r.manualPrice = false;
-    var input = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
-    if (input) input.value = fmtNum(r.matchPrice);
-    saveBudget(); recalcBudget(); refreshBudgetMatch(i);
   }
 
   function scheduleBudgetMatches(rows) {
@@ -1087,7 +1062,6 @@
     return '<tr data-brow="' + i + '"><td class="bs-desc">' +
       '<input data-rf="desc" data-ri="' + i + '" value="' + esc(r.desc) + '" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' +
       (n > 1 ? '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' : '') +
-      '<div class="bs-match" data-match="' + i + '" title="' + esc(r.matchName || '') + '">' + budgetMatchHtml(r, i) + '</div>' +
       '<div class="bs-suggestions" id="budget-suggest-' + i + '" data-suggest="' + i + '" role="listbox" aria-label="Productos del catálogo" hidden></div>' +
       '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(unitValue) + '" placeholder="0" title="Precio en guaraníes; podés editarlo"></td>' +
       '<td class="bs-c"><input data-rf="qty" data-ri="' + i + '" inputmode="numeric" value="' + esc(r.qty) + '" placeholder="1"></td>' +
@@ -1491,7 +1465,6 @@
         if (budgetItem) setBudgetProduct(budgetRow, budgetItem);
         return;
       }
-      if ((t = e.target.closest('[data-use-price]'))) { applyCatalogPrice(Number(t.getAttribute('data-use-price'))); return; }
       if (!e.target.closest('.bs-desc')) {
         Array.prototype.forEach.call(document.querySelectorAll('.bs-suggestions'), function (el) { el.hidden = true; });
         Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
@@ -1556,7 +1529,6 @@
           } else {
             if (rk === 'unit') row.manualPrice = !!String(rf.value).trim() && (!row.matchPrice || parseBudgetNum(rf.value) !== Number(row.matchPrice));
             saveBudget(); recalcBudget();
-            if (rk === 'unit') refreshBudgetMatch(ri);
           }
         }
         return;
