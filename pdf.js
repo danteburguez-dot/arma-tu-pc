@@ -254,7 +254,6 @@
     var totalPages = pages.length;
     for (var p = 0; p < totalPages; p++) {
       var f = line(M, 48, PW - M, 48, LINE, 0.6);
-      f += text('Vinader Computación · Presupuesto generado desde el catálogo Arma tu PC.', M, 36, 7.2, false, MUTED);
       f += textRight('Página ' + (p + 1) + ' de ' + totalPages, PW - M, 36, 7.2, false, MUTED);
       pages[p] += f;
     }
