@@ -90,7 +90,7 @@ En la barra de búsqueda se puede **subir una foto** del producto. La huella vis
 
 ### Presupuesto (después de Contacto)
 
-Hoja editable con los datos de un presupuesto real: Nº, fecha, vendedor, ciudad, dirección, teléfonos, cliente, RUC, forma de pago, ítems (descripción, precio unitario, cantidad), observaciones, total general y promociones. Calcula cada línea y el total automáticamente, permite **agregar/quitar filas** y **cargar las piezas elegidas en Armar PC**. El botón **Generar PDF** (arriba de la sección) descarga un PDF A4 generado **en el navegador** con `pdf.js`, sin servidor ni librerías externas. También incluye **Imprimir** (hoja de estilos A4). Los datos se guardan solo en `localStorage` del dispositivo.
+Hoja editable con los datos de un presupuesto real: Nº, fecha, vendedor, ciudad, dirección, teléfonos, cliente, RUC, forma de pago, ítems (descripción, precio unitario, cantidad), observaciones y total general. Usa el logo y la paleta de Vinader Computación (azul #373C9D, celeste #00A9F0 y amarillo #FFEF00). Calcula cada línea y el total automáticamente, permite **agregar/quitar filas** y **cargar las piezas elegidas en Armar PC**. El botón **Generar PDF** (arriba de la sección) descarga un PDF A4 generado **en el navegador** con `pdf.js`, sin servidor ni librerías externas, con el logo de la marca embebido. También incluye **Imprimir** (hoja de estilos A4). Los datos se guardan solo en `localStorage` del dispositivo.
 
 ## Seguridad
 

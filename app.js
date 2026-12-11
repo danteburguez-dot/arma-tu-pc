@@ -867,7 +867,6 @@
       numero: '', vendedor: '', fecha: budgetToday(),
       ciudad: 'Asunción', direccion: '', telVentas: '', telServicio: '',
       cliente: '', ruc: '', pago: '', observaciones: '',
-      promo: 'Sudameris 20% + 12 cuotas · Itaú 10% + 10 cuotas',
       rows: [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()]
     };
   }
@@ -875,6 +874,7 @@
     var b = null;
     try { b = JSON.parse(localStorage.getItem(BUDGET_KEY) || 'null'); } catch (e) { b = null; }
     if (!b || typeof b !== 'object') b = defaultBudget();
+    if (b.promo != null) delete b.promo;
     if (!Array.isArray(b.rows) || !b.rows.length) b.rows = [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()];
     return b;
   }
@@ -938,7 +938,7 @@
 
     html += '<div class="budget-sheet" id="budget-sheet">' +
       '<div class="bs-head">' +
-      '<div class="bs-brand"><span class="bs-logo">🖥️</span><span><b>VINADER COMPUTACIÓN</b><small>Componentes · Tecnología · Servicio técnico</small></span></div>' +
+      '<div class="bs-brand"><img class="bs-logo" src="vinader-logo-brand.png" alt="Vinader Computación" width="1429" height="571"><span class="bs-tagline">Componentes · Tecnología · Servicio técnico</span></div>' +
       '<div class="bs-head-right"><b>PRESUPUESTO</b>' +
       '<label class="bs-inline"><span>Nº</span><input data-bf="numero" value="' + esc(b.numero) + '" placeholder="135"></label>' +
       '<label class="bs-inline"><span>Fecha</span><input type="date" data-bf="fecha" value="' + esc(b.fecha) + '"></label>' +
@@ -966,7 +966,6 @@
       '<label class="bs-obs"><span>Observaciones</span><textarea data-bf="observaciones" rows="4" placeholder="Condiciones, plazo de entrega, garantía…">' + esc(b.observaciones) + '</textarea></label>' +
       '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(budgetTotal()) + '</div><small>IVA incluido</small></div>' +
       '</div>' +
-      '<div class="bs-promo">' + bField('Promociones / nota al pie', 'promo', { ph: 'Promociones vigentes con tarjetas', cls: 'bs-field-wide' }) + '</div>' +
       '</div>';
 
     root.innerHTML = html;
@@ -1013,7 +1012,7 @@
     var blob = window.VinaderPDF.build({
       numero: b.numero, vendedor: b.vendedor, fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion,
       telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
-      observaciones: b.observaciones, promo: b.promo, rows: rows
+      observaciones: b.observaciones, rows: rows
     });
     var name = ['Presupuesto', b.numero, b.cliente].filter(Boolean).join('-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Presupuesto';
     name += '.pdf';

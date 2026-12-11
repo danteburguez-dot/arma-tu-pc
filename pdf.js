@@ -1,7 +1,7 @@
 /* ============================================================================
  * Generador de PDF mínimo para presupuestos — sin dependencias ni servidor.
- * Produce un PDF A4 real (descarga directa) con encabezado, datos del cliente,
- * tabla de ítems, observaciones, total general y promociones.
+ * Produce un PDF A4 real (descarga directa) con encabezado de marca, datos del
+ * cliente, tabla de ítems, observaciones y total general.
  * Seguridad: todo el texto se escapa; no se ejecuta nada del contenido.
  * ==========================================================================*/
 (function () {
@@ -10,8 +10,9 @@
   var PW = 595.28, PH = 841.89;
   var M = 36;
 
-  var NAVY = '0.055 0.09 0.18';
-  var CYAN = '0.13 0.83 0.93';
+  var NAVY = '0.216 0.235 0.616';   // #373C9D (azul Vinader)
+  var CYAN = '0 0.663 0.941';       // #00A9F0
+  var YELLOW = '1 0.937 0';         // #FFEF00
   var INK = '0.10 0.12 0.17';
   var MUTED = '0.42 0.47 0.56';
   var LINE = '0.79 0.83 0.89';
@@ -82,6 +83,10 @@
   function line(x1, y1, x2, y2, color, width) {
     return 'q ' + (color || LINE) + ' RG ' + num(width || 0.6) + ' w ' + num(x1) + ' ' + num(y1) + ' m ' + num(x2) + ' ' + num(y2) + ' l S Q\n';
   }
+  function placeImage(name, x, y, w, h) {
+    return 'q ' + num(w) + ' 0 0 ' + num(h) + ' ' + num(x) + ' ' + num(y) + ' cm /' + name + ' Do Q\n';
+  }
+  var LOGO_B64 = (typeof window !== 'undefined' && window.VINADER_LOGO_JPEG) || '';
   function wrap(s, maxW, size, bold) {
     var words = String(s == null ? '' : s).replace(/\s+/g, ' ').trim().split(' ');
     if (!words[0]) return [''];
@@ -130,13 +135,18 @@
     var y = 0;
 
     function header() {
-      c += rect(0, PH - 76, PW, 76, NAVY);
-      c += rect(0, PH - 79, PW, 3, CYAN);
-      c += text('VINADER COMPUTACIÓN', M, PH - 35, 19, true, WHITE);
-      c += text('Componentes · Tecnología · Servicio técnico', M, PH - 50, 8.5, false, LIGHT);
+      c += rect(0, PH - 82, PW, 82, NAVY);
+      c += rect(0, PH - 84.5, PW, 2.5, CYAN);
+      c += rect(0, PH - 86, PW, 1.5, YELLOW);
+      if (LOGO_B64) {
+        c += placeImage('Logo', M, PH - 62, 110.1, 44);
+      } else {
+        c += text('VINADER COMPUTACIÓN', M, PH - 35, 19, true, WHITE);
+      }
+      c += text('Componentes · Tecnología · Servicio técnico', M, PH - 73, 7.4, false, '0.78 0.83 0.97');
       c += textRight('PRESUPUESTO', PW - M, PH - 30, 15, true, WHITE);
-      c += textRight('Nº ' + (d.numero || '—'), PW - M, PH - 45, 10, false, WHITE);
-      c += textRight('Fecha: ' + dateEs(d.fecha), PW - M, PH - 59, 9, false, LIGHT);
+      c += textRight('Nº ' + (d.numero || '—'), PW - M, PH - 46, 10, false, WHITE);
+      c += textRight('Fecha: ' + dateEs(d.fecha), PW - M, PH - 62, 9, false, '0.78 0.83 0.97');
     }
 
     function infoBox(x, w, top, pairs) {
@@ -159,7 +169,7 @@
     function pageOne() {
       c = '';
       header();
-      var top = PH - 100;
+      var top = PH - 106;
       infoBox(M, 250, top, [
         ['Ciudad', d.ciudad], ['Dirección', d.direccion],
         ['Tel. ventas', d.telVentas], ['Tel. servicio técnico', d.telServicio]
@@ -168,15 +178,15 @@
         ['Cliente', d.cliente], ['RUC', d.ruc],
         ['Forma de pago', d.pago], ['Vendedor', d.vendedor]
       ]);
-      return PH - 228;
+      return PH - 234;
     }
 
     function contPage(withTableHead) {
       c = '';
       header();
-      c += text('PRESUPUESTO · continuación', M, PH - 105, 10.5, true, INK);
-      if (!withTableHead) return PH - 135;
-      return tableHead(PH - 125);
+      c += text('PRESUPUESTO · continuación', M, PH - 110, 10.5, true, INK);
+      if (!withTableHead) return PH - 140;
+      return tableHead(PH - 130);
     }
 
     var X0 = M, DESC_W = 268, UNIT_W = 95, QTY_W = 45, TOTAL_W = (PW - M) - M - DESC_W - UNIT_W - QTY_W;
@@ -213,7 +223,7 @@
       y = drawRow(rows[i], y);
     }
 
-    // ---- bloque final (observaciones + total + promociones) ----
+    // ---- bloque final (observaciones + total) ----
     if (y < 225) { pages.push(c); y = contPage(false); }
     var total = rows.reduce(function (a, r) { return a + (Number(r.unit) || 0) * (Number(r.qty) || 0); }, 0);
     var boxTop = y - 10, boxH = 66;
@@ -238,13 +248,6 @@
     c += line(totX, boxTop, totX, boxTop - boxH, LINE, 0.8);
     c += line(totX + totW, boxTop, totX + totW, boxTop - boxH, LINE, 0.8);
 
-    if (d.promo) {
-      var py = boxTop - boxH - 22;
-      c += text('PROMOCIONES', M, py, 7.2, true, MUTED);
-      var promo = fitLines(d.promo, PW - M * 2, 8.3, 2);
-      for (var pi = 0; pi < promo.lines.length; pi++) c += text(promo.lines[pi], M, py - 12 - pi * 10, promo.size, false, INK);
-    }
-
     pages.push(c);
 
     // ---- pie de página + numeración ----
@@ -267,16 +270,22 @@
     var id = 3;
     for (var i = 0; i < n; i++) { pageIds.push(id); contentIds.push(id + 1); id += 2; }
     var font1 = id++, font2 = id++;
+    var logoId = LOGO_B64 ? id++ : 0;
 
     objects[1] = '<< /Type /Catalog /Pages 2 0 R >>';
     objects[2] = '<< /Type /Pages /Kids [' + pageIds.map(function (p) { return p + ' 0 R'; }).join(' ') + '] /Count ' + n + ' >>';
+    var resources = '/Font << /F1 ' + font1 + ' 0 R /F2 ' + font2 + ' 0 R >>' + (logoId ? ' /XObject << /Logo ' + logoId + ' 0 R >>' : '');
     for (var j = 0; j < n; j++) {
       var content = pdfSafe(pages[j]);
-      objects[pageIds[j]] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /Font << /F1 ' + font1 + ' 0 R /F2 ' + font2 + ' 0 R >> >> /Contents ' + contentIds[j] + ' 0 R >>';
+      objects[pageIds[j]] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << ' + resources + ' >> /Contents ' + contentIds[j] + ' 0 R >>';
       objects[contentIds[j]] = '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream';
     }
     objects[font1] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
     objects[font2] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+    if (logoId) {
+      var bin = atob(LOGO_B64);
+      objects[logoId] = '<< /Type /XObject /Subtype /Image /Width 500 /Height 200 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n' + bin + '\nendstream';
+    }
 
     var out = '%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n';
     var offsets = [];
