@@ -8,6 +8,9 @@
 (function () {
   'use strict';
 
+  // Recargo de venta sobre el precio bruto de las fuentes; no modifica el dataset original.
+  var PRICE_MULTIPLIER = 1.4;
+
   var CAT_ES = {
     cpu: 'Procesador (CPU)', mother: 'Placa madre', gpu: 'Tarjeta de video (GPU)', ram: 'Memoria RAM',
     storage: 'Almacenamiento', case: 'Gabinete', cooler: 'Cooler / Refrigeración', psu: 'Fuente de alimentación (PSU)',
@@ -435,16 +438,19 @@
   function fxRate(cur) { var m = (DATA && DATA.meta && DATA.meta.fx && DATA.meta.fx.rates) || {}; return m[cur] != null ? m[cur] : null; }
   function usdOf(it) { return typeof it.price_usd_approx === 'number' ? it.price_usd_approx : null; }
   function fmtNum(n) { return Math.round(n).toLocaleString('es-PY'); }
+  function fmtMarkedCurrency(value, currency) {
+    if (typeof value !== 'number' || !isFinite(value) || value <= 0) return 's/ precio';
+    var marked = value * PRICE_MULTIPLIER;
+    if (currency === 'PYG') return 'Gs ' + fmtNum(marked);
+    if (currency === 'USD') return 'US$ ' + marked.toFixed(2);
+    if (currency === 'BRL') return 'R$ ' + marked.toFixed(2);
+    return fmtNum(marked) + (currency ? ' ' + currency : '');
+  }
   function fmtPrice(it) {
     var c = state.currency;
-    if (c === 'original') {
-      if (it.price == null || !(it.price > 0)) return it.price_raw || 's/ precio';
-      var cur = it.currency || '';
-      if (cur === 'PYG') return fmtNum(it.price) + ' Gs';
-      if (cur === 'USD') return 'US$ ' + it.price.toFixed(2);
-      return fmtNum(it.price) + ' ' + cur;
-    }
-    var usd = usdOf(it); if (usd == null || usd <= 0) return 's/ precio';
+    if (c === 'original') return fmtMarkedCurrency(it.price, it.currency || '');
+    var baseUsd = usdOf(it); if (baseUsd == null || baseUsd <= 0) return 's/ precio';
+    var usd = baseUsd * PRICE_MULTIPLIER;
     if (c === 'usd') return 'US$ ' + usd.toFixed(2);
     if (c === 'pyg') { var p = fxRate('PYG'); return p ? 'Gs ' + fmtNum(usd * p) : 'US$ ' + usd.toFixed(2); }
     if (c === 'brl') { var b = fxRate('BRL'); return b ? 'R$ ' + (usd * b).toFixed(2) : 'US$ ' + usd.toFixed(2); }
@@ -456,11 +462,16 @@
     if (state.currency === 'brl') { var b = fxRate('BRL'); return b ? 'R$ ' + (usd * b).toFixed(2) : 'US$ ' + usd.toFixed(2); }
     return 'US$ ' + usd.toFixed(2);
   }
-  function priceVal(it) { var u = usdOf(it); return (u != null && u > 0) ? u : 1e9; } // siempre normalizado a USD para ordenar sin mezclar monedas
+  function priceVal(it) { var u = usdOf(it); return (u != null && u > 0) ? u : 1e9; } // factor uniforme: orden asc/desc no cambia
   function money(it) {
     var main = fmtPrice(it);
-    var raw = it.price_raw || '';
-    return '<div class="price"><span class="raw">' + esc(main) + '</span>' + (raw && raw !== main ? '<br><span class="usd">' + esc(raw) + '</span>' : '') + '</div>';
+    var source = fmtMarkedCurrency(it.price, it.currency || '');
+    var sameCurrency = state.currency === 'original' ||
+      (state.currency === 'usd' && it.currency === 'USD') ||
+      (state.currency === 'pyg' && it.currency === 'PYG') ||
+      (state.currency === 'brl' && it.currency === 'BRL');
+    var sourceLine = source !== 's/ precio' && !sameCurrency ? '<br><span class="usd">Moneda fuente (+40%): ' + esc(source) + '</span>' : '';
+    return '<div class="price"><span class="raw">' + esc(main) + '</span>' + sourceLine + '</div>';
   }
   function tierLabel(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.g : l.c; return v ? (LEVEL_ES[v] || v) : 'Sin nivel'; }
   function tierKey(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.g : l.c; return v || 'sin_nivel'; }
@@ -520,7 +531,7 @@
       (it.vendor ? '<span class="badge">' + esc(it.vendor) + '</span>' : '') +
       '<span class="badge ' + verif + '">' + (it.compat_status === 'no_verificada' ? 'compatibilidad no verificada' : it.compat_status) + '</span>' + compatBadge + '</div>' +
       money(it) +
-      (offer && it.offer.old_price != null ? '<div class="old">antes ' + esc(it.offer.old_price) + ' ' + esc(it.offer.old_currency || it.currency || '') + '</div><div class="disc">ahorrás ' + esc(it.offer.savings != null ? it.offer.savings : '') + ' ' + esc(it.offer.old_currency || it.currency || '') + '</div>' : '') +
+      (offer && it.offer.old_price != null ? '<div class="old">antes ' + esc(fmtMarkedCurrency(it.offer.old_price, it.offer.old_currency || it.currency || '')) + '</div><div class="disc">ahorrás ' + esc(it.offer.savings != null ? fmtMarkedCurrency(it.offer.savings, it.offer.old_currency || it.currency || '') : '—') + '</div>' : '') +
       '<div class="meta"><span class="badge">' + esc(LEVEL_ICON[tk] || '') + ' ' + esc(tierLabel(it, 'category')) + '</span><span class="badge">Gama: ' + esc(it.gama ? it.gama.line : '') + ' · ' + esc(it.gama ? it.gama.tier : '') + '</span></div>' +
       (uniqSellers.length ? '<div class="src-link">Vendedores: ' + esc(uniqSellers.slice(0, 4).join(', ')) + (uniqSellers.length > 4 ? '…' : '') + '</div>' : '') +
       '<div class="src-link">🔗 <a href="' + esc(offersHref(it)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(offersTitle(it)) + '">' + esc(it.offers_count >= 2 ? 'ver ofertas (' + it.offers_count + ') en ComprasParaguai ↗' : (it.source !== 'comprasparaguai' ? 'buscar ofertas en ComprasParaguai ↗' : 'ver en la fuente ↗')) + '</a>' + (it.source !== 'comprasparaguai' ? '<br><span class="muted">fuente: ' + esc(it.source_name) + '</span>' : '') + '</div>' +
@@ -750,15 +761,16 @@
     var html = '<h1>🎚️ Gamas y niveles</h1>';
 
     html += '<h2>Niveles de precio</h2>';
-    html += '<div class="note">Nivel por <b>tercios (tertiles)</b> sobre precio normalizado a <b>' + esc(pl.comparison_currency || 'USD') + ' aprox.</b> Barato / Intermedio / Caro no es precio oficial. Categoría con &lt;3 items con precio → <b>sin nivel suficiente</b>.</div>';
+    html += '<div class="note">Nivel por <b>tercios (tertiles)</b> sobre precio base normalizado a <b>' + esc(pl.comparison_currency || 'USD') + ' aprox.</b> El recargo fijo de 40% conserva la misma clasificación; los cortes mostrados ya incluyen el recargo. Barato / Intermedio / Caro no es precio oficial. Categoría con &lt;3 items con precio → <b>sin nivel suficiente</b>.</div>';
     var cg = pl.counts_global || {}; var glob = pl.global || {};
     html += '<div class="stats"><div class="stat"><b>' + (cg.barato || 0) + '</b><span>Barato</span></div><div class="stat"><b>' + (cg.intermedio || 0) + '</b><span>Intermedio</span></div><div class="stat"><b>' + (cg.caro || 0) + '</b><span>Caro</span></div><div class="stat"><b>' + (glob.n || 0) + '</b><span>con precio</span></div></div>';
     var per = pl.per_category || {}; var counts = pl.counts_per_category || {};
-    html += '<table><thead><tr><th>Categoría</th><th>n</th><th>Barato</th><th>Intermedio</th><th>Caro</th><th>cortes USD</th></tr></thead><tbody>';
+    html += '<table><thead><tr><th>Categoría</th><th>n</th><th>Barato</th><th>Intermedio</th><th>Caro</th><th>cortes USD (+40%)</th></tr></thead><tbody>';
     CAT_ORDER.forEach(function (c) {
       var p = per[c] || {}; var cnt = counts[c] || {};
       if (!(p.n > 0)) return;
-      html += '<tr><td>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + '</td><td>' + (p.n || 0) + '</td><td>' + (cnt.barato || 0) + '</td><td>' + (cnt.intermedio || 0) + '</td><td>' + (cnt.caro || 0) + '</td><td class="muted">' + esc(JSON.stringify(p.cuts || null)) + '</td></tr>';
+      var markedCuts = p.cuts ? p.cuts.map(function (cut) { return Math.round(cut * PRICE_MULTIPLIER * 100) / 100; }) : null;
+      html += '<tr><td>' + CAT_ICON[c] + ' ' + esc(CAT_ES[c]) + '</td><td>' + (p.n || 0) + '</td><td>' + (cnt.barato || 0) + '</td><td>' + (cnt.intermedio || 0) + '</td><td>' + (cnt.caro || 0) + '</td><td class="muted">' + esc(JSON.stringify(markedCuts)) + '</td></tr>';
     });
     html += '</tbody></table>';
 
@@ -799,7 +811,7 @@
       '</ul></div>';
 
     html += '<div class="block"><h2>Preguntas frecuentes</h2><div class="faq">' +
-      '<div class="faq-item"><h3>¿Los precios están actualizados?</h3><p>Son un <b>snapshot</b> (fecha indicada). Los precios originales y la moneda se conservan; el USD es aproximado con tasa real.</p></div>' +
+      '<div class="faq-item"><h3>¿Cómo se calcula el precio mostrado?</h3><p>Se aplica un recargo del <b>40%</b> al precio base de la fuente. Las conversiones entre monedas usan la tasa real del snapshot y son aproximadas; la base original se conserva en los datos.</p></div>' +
       '<div class="faq-item"><h3>¿Esta web es oficial de Vinader Computación?</h3><p>No. Es una herramienta <b>no oficial</b> que reúne datos públicos de 4 tiendas; los enlaces llevan a la fuente original.</p></div>' +
       '<div class="faq-item"><h3>¿Cómo funciona la búsqueda?</h3><p>Es difusa: tolera errores de tipeo, ignora ™/® y acentos, y entiende alias (r7 = Ryzen 7, i5, RTX, DDR5, NVMe, M.2…).</p></div>' +
       '</div></div>';
@@ -827,7 +839,7 @@
     });
     html += '</div>';
     var fx = meta.fx || {};
-    html += '<h2>Tipo de cambio</h2><div class="note">Tasa real (no inventada): ' + esc(fx.source || '—') + (fx.time_last_update_utc ? ' · actualizada ' + esc(fx.time_last_update_utc) : '') + '. La conversión a USD es <b>aproximada</b>; el dato oficial es el precio original + moneda.</div>';
+    html += '<h2>Tipo de cambio y precios mostrados</h2><div class="note">Se muestra el precio base publicado por cada fuente con un recargo del <b>40%</b>. Tasa real (no inventada): ' + esc(fx.source || '—') + (fx.time_last_update_utc ? ' · actualizada ' + esc(fx.time_last_update_utc) : '') + '. Las conversiones entre monedas son <b>aproximadas</b>; los valores base originales y sus monedas se conservan en el dataset.</div>';
     html += '<div class="note">🔗 Los botones <b>“Ver ofertas”</b> abren <b>ComprasParaguai</b>, que compara varias tiendas: muestran el número de ofertas de ese componente. Si el componente no tiene ficha en ComprasParaguai, el botón abre la búsqueda de ese modelo ahí. El precio de la fila sigue siendo el de la tienda indicada en <b>Proveedor</b>; el enlace “fuente: …” va directo a esa tienda.</div>';
     root.innerHTML = html;
   }
@@ -844,7 +856,7 @@
     html += '</div></div>';
     html += '<div class="block"><h2>Sobre los datos</h2><ul class="guide">' +
       '<li>Snapshot: <b>' + esc(meta.snapshot_date || '') + '</b> · generado ' + esc(meta.generated_at || '') + '.</li>' +
-      '<li>Se conserva el precio original y la moneda; la conversión a USD es aproximada (tasa real, no inventada).</li>' +
+      '<li>Se conserva el precio base y la moneda; los precios mostrados incluyen +40%. La conversión a USD usa tasa real y es aproximada.</li>' +
       '<li>Compatibilidad y gamas se <b>infieren</b> del nombre/specs; no reemplazan la verificación del vendedor.</li>' +
       '<li>Dataset re-ejecutable: <code>node tools/scrape.mjs</code>.</li>' +
       '</ul></div>';
@@ -866,7 +878,7 @@
     return {
       numero: '', vendedor: '', fecha: budgetToday(),
       ciudad: 'Asunción', direccion: '', telVentas: '', telServicio: '',
-      cliente: '', ruc: '', pago: '', observaciones: '',
+      cliente: '', ruc: '', pago: '', observaciones: '', priceMarkupVersion: PRICE_MULTIPLIER,
       rows: [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()]
     };
   }
@@ -876,6 +888,20 @@
     if (!b || typeof b !== 'object') b = defaultBudget();
     if (b.promo != null) delete b.promo;
     if (!Array.isArray(b.rows) || !b.rows.length) b.rows = [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()];
+    var markupVersion = Number(b.priceMarkupVersion);
+    if (!isFinite(markupVersion) || markupVersion < PRICE_MULTIPLIER) {
+      b.rows.forEach(function (r) {
+        if (!r || !r.matchName || r.manualPrice) return;
+        var previous = Number(r.matchPrice) || 0;
+        if (previous <= 0) return;
+        var unit = parseBudgetNum(r.unit);
+        if (unit <= 0 || Math.abs(unit - previous) <= 1) {
+          var marked = Math.round(previous * PRICE_MULTIPLIER);
+          r.unit = String(marked); r.matchPrice = marked;
+        }
+      });
+    }
+    b.priceMarkupVersion = PRICE_MULTIPLIER;
     return b;
   }
   function saveBudget() { try { localStorage.setItem(BUDGET_KEY, JSON.stringify(state.budget)); } catch (e) {} }
@@ -909,11 +935,11 @@
   function budgetUnitFor(it) {
     if (!it) return 0;
     var pyg = fxRate('PYG');
-    if (it.currency === 'PYG' && typeof it.price === 'number' && it.price > 0) return Math.round(it.price);
-    if (typeof it.price_usd_approx === 'number' && it.price_usd_approx > 0 && pyg) return Math.round(it.price_usd_approx * pyg);
+    if (it.currency === 'PYG' && typeof it.price === 'number' && it.price > 0) return Math.round(it.price * PRICE_MULTIPLIER);
+    if (typeof it.price_usd_approx === 'number' && it.price_usd_approx > 0 && pyg) return Math.round(it.price_usd_approx * PRICE_MULTIPLIER * pyg);
     if (typeof it.price === 'number' && it.price > 0 && pyg) {
-      if (it.currency === 'USD') return Math.round(it.price * pyg);
-      if (it.currency === 'BRL') { var brl = fxRate('BRL'); if (brl) return Math.round((it.price / brl) * pyg); }
+      if (it.currency === 'USD') return Math.round(it.price * PRICE_MULTIPLIER * pyg);
+      if (it.currency === 'BRL') { var brl = fxRate('BRL'); if (brl) return Math.round((it.price / brl) * PRICE_MULTIPLIER * pyg); }
     }
     return 0;
   }
@@ -1072,7 +1098,7 @@
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
     var html = '<div class="budget-head"><div><h1>🧾 Presupuesto</h1>' +
-      '<p class="muted">Completá los datos y generá un PDF listo para imprimir o enviar por WhatsApp. En la descripción, buscá un producto del catálogo para cargar su precio; podés editarlo.</p></div>' +
+      '<p class="muted">Completá los datos y generá un PDF listo para imprimir o enviar por WhatsApp. En la descripción, buscá un producto del catálogo para cargar su precio publicado (+40%); podés editarlo.</p></div>' +
       '<div class="budget-actions">' +
       '<button type="button" class="bbtn primary" id="budget-pdf">⬇️ Generar PDF</button>' +
       '<button type="button" class="bbtn" id="budget-print">🖨️ Imprimir</button>' +
@@ -1135,12 +1161,9 @@
   function budgetFromPc() {
     var chosen = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
     if (!chosen.length) return;
-    var pyg = fxRate('PYG');
     var b = state.budget;
     var rows = chosen.map(function (it) {
-      var unit = 0;
-      if (it.currency === 'PYG' && typeof it.price === 'number') unit = it.price;
-      else if (typeof it.price_usd_approx === 'number' && pyg) unit = it.price_usd_approx * pyg;
+      var unit = budgetUnitFor(it);
       return {
         desc: it.name_full, unit: unit ? String(Math.round(unit)) : '', qty: '1',
         manualPrice: false, matchName: it.name_full,
@@ -1245,7 +1268,7 @@
     html += '<div class="panel cur-panel"><b>Moneda de los precios</b><div class="cur-switch">' +
       [['usd', 'US$'], ['pyg', 'Gs (PYG)'], ['brl', 'R$ (BRL)'], ['original', 'Original']].map(function (o) {
         return '<button class="cur-btn' + (state.currency === o[0] ? ' active' : '') + '" data-cur="' + o[0] + '">' + o[1] + '</button>';
-      }).join('') + '</div><div class="muted" style="font-size:11.5px;margin-top:6px">Elegí US$ o Gs: todos los precios se convierten con la tasa real del snapshot (conversión aproximada; el precio original se conserva).</div></div>';
+      }).join('') + '</div><div class="muted" style="font-size:11.5px;margin-top:6px">Todos los precios mostrados incluyen un recargo del 40% sobre el precio base de la fuente. Las conversiones entre monedas usan la tasa real del snapshot y son aproximadas.</div></div>';
 
     html += '<div class="panel"><b>Perfil de uso</b> <span class="muted">(resalta y ordena lo más adecuado)</span><div class="profiles">' +
       PROFILES.map(function (p) { return '<button class="prof' + (profile === p.key ? ' active' : '') + '" data-profile="' + p.key + '" title="' + esc(p.desc) + '">' + p.label + '</button>'; }).join('') + '</div>' +
@@ -1253,7 +1276,7 @@
 
     var chosen = SLOTS.map(function (s) { return selected[s]; }).filter(Boolean);
     var totalUsd = 0, rawByCur = {}; var hasAll = true;
-    chosen.forEach(function (it) { if (typeof it.price_usd_approx === 'number') totalUsd += it.price_usd_approx; else hasAll = false; var cur = it.currency || '?'; rawByCur[cur] = (rawByCur[cur] || 0) + (it.price || 0); });
+    chosen.forEach(function (it) { if (typeof it.price_usd_approx === 'number') totalUsd += it.price_usd_approx * PRICE_MULTIPLIER; else hasAll = false; var cur = it.currency || '?'; rawByCur[cur] = (rawByCur[cur] || 0) + (it.price || 0) * PRICE_MULTIPLIER; });
     var recW = recommendedWatts(selected);
     var compatNotes = [];
     if (selected.cpu && selected.mother) { var a = socketOf(selected.cpu), b = socketOf(selected.mother); if (a && b) compatNotes.push({ ok: a === b, txt: 'Socket CPU ' + a + ' = placa ' + b }); else compatNotes.push({ ok: null, txt: 'Socket CPU/placa no verificado' }); }
@@ -1264,7 +1287,7 @@
 
     html += '<div class="panel budget"><b>Presupuesto</b><br><span class="total">≈ ' + esc(fmtAmount(totalUsd)) + '</span> <span class="muted">(aprox.)</span>' +
       (hasAll ? '' : ' <span class="badge noverif">algunos sin tasa real</span>') +
-      '<br><span class="muted">Precio original por moneda:</span> ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(fmtNum(rawByCur[c])) + ' ' + esc(c === 'PYG' ? 'Gs' : c); }).join(' + ') : '—') +
+      '<br><span class="muted">Subtotal por moneda fuente (incluye +40%):</span> ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(fmtNum(rawByCur[c])) + ' ' + esc(c === 'PYG' ? 'Gs' : c); }).join(' + ') : '—') +
       '<br><span class="muted">' + chosen.length + ' piezas · PSU recomendado ~' + recW + 'W</span>' +
       '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul></div>';
 
