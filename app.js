@@ -903,6 +903,173 @@
   }
   function budgetTotal() { return (state.budget.rows || []).reduce(function (a, r) { return a + budgetRowTotal(r); }, 0); }
 
+  /* ---------- precio automático desde el catálogo ---------- */
+  var budgetMatchTimer = null, budgetMatchQueue = [];
+
+  function budgetUnitFor(it) {
+    if (!it) return 0;
+    var pyg = fxRate('PYG');
+    if (it.currency === 'PYG' && typeof it.price === 'number' && it.price > 0) return Math.round(it.price);
+    if (typeof it.price_usd_approx === 'number' && it.price_usd_approx > 0 && pyg) return Math.round(it.price_usd_approx * pyg);
+    if (typeof it.price === 'number' && it.price > 0 && pyg) {
+      if (it.currency === 'USD') return Math.round(it.price * pyg);
+      if (it.currency === 'BRL') { var brl = fxRate('BRL'); if (brl) return Math.round((it.price / brl) * pyg); }
+    }
+    return 0;
+  }
+
+  function budgetCandidates(desc, limit) {
+    var q = String(desc == null ? '' : desc).trim();
+    var nq = norm(q);
+    if (nq.length < 4 || (nq.split(' ').length < 2 && !/\d/.test(nq))) return [];
+    var found = [];
+    for (var i = 0; i < ITEMS.length; i++) {
+      var it = ITEMS[i];
+      if (!(it.price > 0) && !(it.price_usd_approx > 0)) continue;
+      var price = budgetUnitFor(it);
+      if (!price) continue;
+      var name = String(it.name_full || '');
+      var searchText = norm(name + ' ' + (it.brand || ''));
+      var numericOk = nq.split(' ').every(function (token) {
+        if (!/\d/.test(token) || token.length === 1) return true;
+        var splitToken = token.replace(/^(\d+)([a-z]+)$/i, '$1 $2');
+        return searchText.indexOf(token) !== -1 || (splitToken !== token && searchText.indexOf(splitToken) !== -1);
+      });
+      if (!numericOk) continue;
+      var score = fuzzyScore(q, name + ' ' + (it.brand || ''));
+      if (score < 0.42) continue;
+      found.push({ item: it, score: score, price: price, exact: norm(name) === nq });
+    }
+    found.sort(function (a, b) {
+      if (a.exact !== b.exact) return a.exact ? -1 : 1;
+      if (Math.abs(a.score - b.score) > 0.001) return b.score - a.score;
+      return a.price - b.price;
+    });
+    return found.slice(0, limit || 6);
+  }
+
+  function findBudgetMatch(desc) {
+    var candidates = budgetCandidates(desc, 8);
+    if (!candidates.length) return null;
+    // Autocompletar solo con nombre exacto o coincidencia muy fuerte; los demás se ofrecen para elegir.
+    var exact = candidates.filter(function (c) { return c.exact; });
+    var query = norm(desc);
+    var best = exact.length ? exact[0] : (query.length >= 18 && query.split(' ').length >= 2 && candidates[0].score >= 1.2 ? candidates[0] : null);
+    return best ? best.item : null;
+  }
+
+  function budgetMatchHtml(r, i) {
+    if (!r || !r.matchName) return '';
+    if (r.manualPrice && r.matchPrice) {
+      return '<span class="bs-warn">Precio editado</span> · catálogo: Gs ' + fmtNum(r.matchPrice) +
+        ' <button type="button" class="bs-use" data-use-price="' + i + '">usar precio del catálogo</button>';
+    }
+    return '<span class="bs-ok">✓ Precio del catálogo</span>' + (r.matchApprox ? ' · convertido aprox. a Gs' : '') +
+      (r.matchVendor ? ' · ' + esc(r.matchVendor) : '');
+  }
+
+  function refreshBudgetMatch(i) {
+    var r = state.budget.rows[i]; if (!r) return;
+    var el = document.querySelector('[data-match="' + i + '"]'); if (!el) return;
+    el.innerHTML = budgetMatchHtml(r, i);
+    el.title = r.matchName || '';
+  }
+
+  function refreshBudgetSuggestions(i) {
+    var r = state.budget.rows[i]; if (!r) return;
+    var el = document.querySelector('[data-suggest="' + i + '"]'); if (!el) return;
+    var input = document.querySelector('[data-rf="desc"][data-ri="' + i + '"]');
+    function closeList() {
+      el.hidden = true; el.innerHTML = '';
+      if (input) input.setAttribute('aria-expanded', 'false');
+    }
+    var q = norm(r.desc || '');
+    if (!q || (r.matchName && q === norm(r.matchName))) { closeList(); return; }
+    var candidates = budgetCandidates(r.desc, 5);
+    if (!candidates.length) { closeList(); return; }
+    el.innerHTML = candidates.map(function (c) {
+      var it = c.item;
+      var vendor = it.vendor || it.source_name || 'Vendedor del catálogo';
+      var converted = it.currency !== 'PYG' ? ' · aprox.' : '';
+      return '<button type="button" role="option" class="bs-suggest-item" data-budget-pick="' + esc(it.id) + '" data-budget-row="' + i + '">' +
+        '<span class="bs-suggest-name">' + esc(it.name_full) + '</span>' +
+        '<span class="bs-suggest-meta">Gs ' + fmtNum(c.price) + converted + ' · ' + esc(vendor) + '</span></button>';
+    }).join('');
+    el.hidden = false;
+    if (input) input.setAttribute('aria-expanded', 'true');
+  }
+
+  function setBudgetProduct(i, it) {
+    var r = state.budget.rows[i]; if (!r || !it) return;
+    var price = budgetUnitFor(it);
+    if (!price) return;
+    r.desc = it.name_full;
+    r.unit = String(price);
+    r.manualPrice = false;
+    r.matchName = it.name_full;
+    r.matchVendor = it.vendor || it.source_name || '';
+    r.matchPrice = price;
+    r.matchApprox = it.currency !== 'PYG';
+    var desc = document.querySelector('[data-rf="desc"][data-ri="' + i + '"]');
+    var unit = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
+    if (desc) desc.value = r.desc;
+    if (unit) unit.value = fmtNum(price);
+    saveBudget(); recalcBudget(); refreshBudgetMatch(i); refreshBudgetSuggestions(i);
+  }
+
+  function applyBudgetMatch(i) {
+    var r = state.budget.rows[i]; if (!r) return;
+    var it = findBudgetMatch(r.desc);
+    if (!it) {
+      if (r.matchName || r.matchPrice) { r.matchName = ''; r.matchVendor = ''; r.matchPrice = 0; r.matchApprox = false; refreshBudgetMatch(i); saveBudget(); }
+      refreshBudgetSuggestions(i);
+      return;
+    }
+    var unit = budgetUnitFor(it);
+    r.matchName = it.name_full;
+    r.matchVendor = it.vendor || it.source_name || '';
+    r.matchPrice = unit;
+    r.matchApprox = it.currency !== 'PYG';
+    if (!r.manualPrice) {
+      r.unit = String(unit);
+      var input = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
+      if (input) input.value = fmtNum(unit);
+    }
+    saveBudget();
+    recalcBudget();
+    refreshBudgetMatch(i);
+    refreshBudgetSuggestions(i);
+  }
+
+  function applyCatalogPrice(i) {
+    var r = state.budget.rows[i]; if (!r || !r.matchPrice) return;
+    r.unit = String(r.matchPrice); r.manualPrice = false;
+    var input = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
+    if (input) input.value = fmtNum(r.matchPrice);
+    saveBudget(); recalcBudget(); refreshBudgetMatch(i);
+  }
+
+  function scheduleBudgetMatches(rows) {
+    if (budgetMatchTimer) clearTimeout(budgetMatchTimer);
+    budgetMatchQueue = rows.slice();
+    if (!budgetMatchQueue.length) { budgetMatchTimer = null; return; }
+    budgetMatchTimer = setTimeout(function () {
+      budgetMatchTimer = null;
+      var queue = budgetMatchQueue.slice(); budgetMatchQueue = [];
+      queue.forEach(applyBudgetMatch);
+    }, 320);
+  }
+
+  function scheduleBudgetMatch(i) { scheduleBudgetMatches([i]); }
+
+  function flushBudgetMatch() {
+    if (!budgetMatchTimer) return;
+    clearTimeout(budgetMatchTimer);
+    budgetMatchTimer = null;
+    var queue = budgetMatchQueue.slice(); budgetMatchQueue = [];
+    queue.forEach(applyBudgetMatch);
+  }
+
   function bField(label, key, opts) {
     opts = opts || {};
     var val = state.budget[key] == null ? '' : state.budget[key];
@@ -915,10 +1082,14 @@
 
   function budgetRowHtml(r, i) {
     var n = state.budget.rows.length;
+    var unitValue = String(r.unit == null ? '' : r.unit).trim();
+    if (unitValue) unitValue = fmtNum(parseBudgetNum(unitValue));
     return '<tr data-brow="' + i + '"><td class="bs-desc">' +
-      '<input data-rf="desc" data-ri="' + i + '" value="' + esc(r.desc) + '" placeholder="Descripción del producto o servicio">' +
+      '<input data-rf="desc" data-ri="' + i + '" value="' + esc(r.desc) + '" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' +
       (n > 1 ? '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' : '') +
-      '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(r.unit) + '" placeholder="0"></td>' +
+      '<div class="bs-match" data-match="' + i + '" title="' + esc(r.matchName || '') + '">' + budgetMatchHtml(r, i) + '</div>' +
+      '<div class="bs-suggestions" id="budget-suggest-' + i + '" data-suggest="' + i + '" role="listbox" aria-label="Productos del catálogo" hidden></div>' +
+      '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(unitValue) + '" placeholder="0" title="Precio en guaraníes; podés editarlo"></td>' +
       '<td class="bs-c"><input data-rf="qty" data-ri="' + i + '" inputmode="numeric" value="' + esc(r.qty) + '" placeholder="1"></td>' +
       '<td class="bs-tot" data-rt="' + i + '">' + fmtNum(budgetRowTotal(r)) + '</td></tr>';
   }
@@ -927,7 +1098,7 @@
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
     var html = '<div class="budget-head"><div><h1>🧾 Presupuesto</h1>' +
-      '<p class="muted">Completá los datos y generá un PDF listo para imprimir o enviar por WhatsApp.</p></div>' +
+      '<p class="muted">Completá los datos y generá un PDF listo para imprimir o enviar por WhatsApp. En la descripción, buscá un producto del catálogo para cargar su precio; podés editarlo.</p></div>' +
       '<div class="budget-actions">' +
       '<button type="button" class="bbtn primary" id="budget-pdf">⬇️ Generar PDF</button>' +
       '<button type="button" class="bbtn" id="budget-print">🖨️ Imprimir</button>' +
@@ -969,6 +1140,11 @@
       '</div>';
 
     root.innerHTML = html;
+    var missingMatches = [];
+    b.rows.forEach(function (r, i) {
+      if (r && r.desc && !r.matchName && !r.manualPrice && parseBudgetNum(r.unit) <= 0) missingMatches.push(i);
+    });
+    if (missingMatches.length) scheduleBudgetMatches(missingMatches);
   }
 
   function recalcBudget() {
@@ -991,7 +1167,12 @@
       var unit = 0;
       if (it.currency === 'PYG' && typeof it.price === 'number') unit = it.price;
       else if (typeof it.price_usd_approx === 'number' && pyg) unit = it.price_usd_approx * pyg;
-      return { desc: it.name_full, unit: unit ? String(Math.round(unit)) : '', qty: '1' };
+      return {
+        desc: it.name_full, unit: unit ? String(Math.round(unit)) : '', qty: '1',
+        manualPrice: false, matchName: it.name_full,
+        matchVendor: it.vendor || it.source_name || '', matchPrice: unit ? Math.round(unit) : 0,
+        matchApprox: it.currency !== 'PYG'
+      };
     });
     b.rows = b.rows.filter(function (r) { return r.desc || r.unit; }).concat(rows);
     saveBudget();
@@ -999,6 +1180,7 @@
   }
 
   function generateBudgetPDF() {
+    flushBudgetMatch();
     var b = state.budget;
     var rows = b.rows.map(function (r) {
       var qty = String(r.qty == null ? '' : r.qty).trim() ? parseBudgetNum(r.qty) : 1;
@@ -1021,12 +1203,44 @@
     a.href = url; a.download = name; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    clearBudgetForNext('✅ PDF generado: ' + name + ' · Se conservaron los datos de contacto del vendedor.');
+  }
+
+  function clearBudgetForNext(message) {
+    var previous = state.budget || defaultBudget();
+    var kept = {
+      ciudad: previous.ciudad == null ? 'Asunción' : previous.ciudad,
+      direccion: previous.direccion || '',
+      telVentas: previous.telVentas || '',
+      telServicio: previous.telServicio || '',
+      vendedor: previous.vendedor || ''
+    };
+    state.budget = defaultBudget();
+    state.budget.numero = '';
+    state.budget.fecha = '';
+    state.budget.ciudad = kept.ciudad;
+    state.budget.direccion = kept.direccion;
+    state.budget.telVentas = kept.telVentas;
+    state.budget.telServicio = kept.telServicio;
+    state.budget.vendedor = kept.vendedor;
+    saveBudget();
+    renderPresupuesto(document.getElementById('view'));
     var st = document.getElementById('budget-status');
-    if (st) { st.hidden = false; st.textContent = '✅ PDF generado: ' + name; }
+    if (st) { st.hidden = false; st.textContent = message || 'Presupuesto vaciado. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.'; }
+  }
+
+  function printBudget() {
+    flushBudgetMatch();
+    var after = function () {
+      clearBudgetForNext('🖨️ Impresión finalizada. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.');
+    };
+    window.addEventListener('afterprint', after, { once: true });
+    window.print();
   }
 
   function resetBudget() {
     if (!window.confirm('¿Borrar todos los datos del presupuesto?')) return;
+    flushBudgetMatch();
     state.budget = defaultBudget(); saveBudget();
     renderPresupuesto(document.getElementById('view'));
   }
@@ -1271,12 +1485,24 @@
     // eventos delegados dentro de #view
     document.getElementById('view').addEventListener('click', function (e) {
       var t;
+      if ((t = e.target.closest('[data-budget-pick]'))) {
+        var budgetRow = Number(t.getAttribute('data-budget-row'));
+        var budgetItem = BYID[t.getAttribute('data-budget-pick')];
+        if (budgetItem) setBudgetProduct(budgetRow, budgetItem);
+        return;
+      }
+      if ((t = e.target.closest('[data-use-price]'))) { applyCatalogPrice(Number(t.getAttribute('data-use-price'))); return; }
+      if (!e.target.closest('.bs-desc')) {
+        Array.prototype.forEach.call(document.querySelectorAll('.bs-suggestions'), function (el) { el.hidden = true; });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
+      }
       if ((t = e.target.closest('#budget-pdf'))) { generateBudgetPDF(); return; }
-      if ((t = e.target.closest('#budget-print'))) { window.print(); return; }
+      if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
       if ((t = e.target.closest('#budget-reset'))) { resetBudget(); return; }
-      if ((t = e.target.closest('#budget-add'))) { state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
-      if ((t = e.target.closest('#budget-from-pc'))) { budgetFromPc(); return; }
+      if ((t = e.target.closest('#budget-add'))) { flushBudgetMatch(); state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#budget-from-pc'))) { flushBudgetMatch(); budgetFromPc(); return; }
       if ((t = e.target.closest('[data-del-row]'))) {
+        flushBudgetMatch();
         state.budget.rows.splice(Number(t.getAttribute('data-del-row')), 1);
         if (!state.budget.rows.length) state.budget.rows.push(emptyBudgetRow());
         saveBudget(); renderPresupuesto(document.getElementById('view')); return;
@@ -1316,13 +1542,59 @@
       var rf = e.target.closest('[data-rf]');
       if (rf) {
         var ri = Number(rf.getAttribute('data-ri')), rk = rf.getAttribute('data-rf');
-        if (state.budget.rows[ri]) { state.budget.rows[ri][rk] = rf.value; saveBudget(); recalcBudget(); }
+        var row = state.budget.rows[ri];
+        if (row) {
+          row[rk] = rf.value;
+          if (rk === 'desc') {
+            if (row.matchName && norm(row.desc) !== norm(row.matchName)) {
+              row.unit = ''; row.matchName = ''; row.matchVendor = ''; row.matchPrice = 0; row.matchApprox = false;
+              var unitInput = document.querySelector('[data-rf="unit"][data-ri="' + ri + '"]');
+              if (unitInput) unitInput.value = '';
+            }
+            row.manualPrice = false;
+            saveBudget(); recalcBudget(); scheduleBudgetMatch(ri);
+          } else {
+            if (rk === 'unit') row.manualPrice = !!String(rf.value).trim() && (!row.matchPrice || parseBudgetNum(rf.value) !== Number(row.matchPrice));
+            saveBudget(); recalcBudget();
+            if (rk === 'unit') refreshBudgetMatch(ri);
+          }
+        }
         return;
       }
       var inp = e.target.closest('[data-slotq]'); if (inp) { var slot = inp.getAttribute('data-slotq'); state.slotQ[slot] = inp.value; render(); var again = document.querySelector('[data-slotq="' + slot + '"]'); if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
     });
     document.getElementById('view').addEventListener('keydown', function (e) {
+      var desc = e.target.closest('[data-rf="desc"]');
+      if (desc && e.key === 'Enter') {
+        var rowIndex = Number(desc.getAttribute('data-ri'));
+        var options = document.querySelectorAll('[data-budget-pick][data-budget-row="' + rowIndex + '"]');
+        if (options.length) {
+          e.preventDefault();
+          setBudgetProduct(rowIndex, BYID[options[0].getAttribute('data-budget-pick')]);
+          desc.focus();
+          desc.setSelectionRange(desc.value.length, desc.value.length);
+        }
+        return;
+      }
+      if (desc && e.key === 'Escape') {
+        var list = document.querySelector('[data-suggest="' + desc.getAttribute('data-ri') + '"]');
+        if (list) list.hidden = true;
+        desc.setAttribute('aria-expanded', 'false');
+        return;
+      }
       if (e.key === 'Enter' && e.target.id === 'hero-q') { e.preventDefault(); state.q = e.target.value; state.cat = ''; go('catalogo'); }
+    });
+    document.getElementById('view').addEventListener('focusout', function (e) {
+      var desc = e.target.closest('[data-rf="desc"]');
+      if (!desc) return;
+      var rowIndex = desc.getAttribute('data-ri');
+      setTimeout(function () {
+        if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.bs-desc[data-brow="' + rowIndex + '"]')) return;
+        var list = document.querySelector('[data-suggest="' + rowIndex + '"]');
+        if (list) list.hidden = true;
+        var current = document.querySelector('[data-rf="desc"][data-ri="' + rowIndex + '"]');
+        if (current) current.setAttribute('aria-expanded', 'false');
+      }, 120);
     });
     // imágenes rotas -> ocultar sin JS inline
     document.addEventListener('error', function (e) { var el = e.target; if (el && el.tagName === 'IMG') el.style.display = 'none'; }, true);
