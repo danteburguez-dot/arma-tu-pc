@@ -32,7 +32,7 @@ El scraper regenera `datos.json`, `datos.js` y `tools/scrape-report.json`. **Ree
 
 ## Restricción estricta de datos
 
-Solo **productos reales** de **4 fuentes**; no se inventan partes, precios base, nombres, vendedores, ofertas ni URLs. Los precios que ve el usuario se calculan como **precio base de la fuente × 1,40** (recargo fijo del 40%); la base no se modifica en el dataset.
+Solo **productos reales** de **4 fuentes**; los datos de productos, precios base, vendedores, ofertas y URLs se recogen de esas fuentes.
 Si una fuente no se puede alcanzar/renderizar, se **reporta honestamente** y se usa solo lo reachable.
 Precio **original + moneda** siempre conservados (`price_raw`, `price`, `currency`).
 
@@ -50,7 +50,7 @@ Ver `datos.json → meta.sources[*].status` y `tools/scrape-report.json`. Notas 
 - **Fuente 3** es alcanzable y su JSON público se obtiene (**1.669 productos reales**). Aporta **1.193 dispositivos/componentes** (NOTEBOOK, MONITOR, PERIFERICOS, REDES, IMPRESORA, UPS, TELEVISORES, TABLETS, CELULARES, COMPUTADORA); se excluyen solo TONER/TINTAS (consumibles). No es WP/WooCommerce; `/wp-json/wc/v3` y `/wp-json/wc/store/v1` no exponen JSON (devuelven la SPA). Sin ofertas activas (`oferta=false`, `precioAnterior=null`).
 - **Fuente 1**: productos sin ofertas activas ⇒ `sellers=[]`, `vendor=null`. No se inventan vendedores. Cuando hay ofertas, se extraen vendedores reales (`advertiser`) del `#container-ofertas`/`#compare`. Presupuesto de páginas por categoría en `CP_CATEGORIES`; se reportan páginas totales del sitio. Se descartan fichas con 1–2 vendedores (regla de negocio).
 - **Accesorios obvios** (fundas, cables, soportes, trípodes, figuras coleccionables…) se excluyen del catálogo de dispositivos para no mezclarlos con el dispositivo en sí.
-- **Tipo de cambio**: **nunca inventado**. Tasa real de **open.er-api.com** (base USD; `https://open.er-api.com/v6/latest/USD`); cache local; si no hay red ni cache, `price_usd_approx=null`. Conversión **aproximada**; el dato base oficial es precio original + moneda. `price_usd_approx` NO es precio de la fuente. En pantalla, todas las monedas muestran el resultado con recargo +40%.
+- **Tipo de cambio**: **nunca inventado**. Tasa real de **open.er-api.com** (base USD; `https://open.er-api.com/v6/latest/USD`); cache local; si no hay red ni cache, `price_usd_approx=null`. Conversión **aproximada**; el precio original y su moneda se conservan. `price_usd_approx` NO es precio de la fuente.
 
 ## Campos por item (`datos.json → items[]`)
 
@@ -90,7 +90,7 @@ En la barra de búsqueda se puede **subir una foto** del producto. La huella vis
 
 ### Presupuesto (después de Contacto)
 
-Hoja editable con los datos de un presupuesto real: Nº, fecha, vendedor, ciudad, dirección, teléfonos, cliente, RUC, forma de pago, ítems (descripción, precio unitario, cantidad), observaciones y total general. En la descripción permite buscar productos del catálogo local y completar el precio de la ficha seleccionada con el recargo del 40%; las conversiones de otras monedas a Gs se indican como aproximadas. El precio unitario sigue siendo editable. Usa el logo y la paleta de Vinader Computación (azul #373C9D, celeste #00A9F0 y amarillo #FFEF00). Calcula cada línea y el total automáticamente, permite **agregar/quitar filas** y **cargar las piezas elegidas en Armar PC**. El botón **Generar PDF** (arriba de la sección) descarga un PDF A4 generado **en el navegador** con `pdf.js`, sin servidor ni librerías externas, con el logo de la marca embebido. También incluye **Imprimir** (hoja de estilos A4). Los datos se guardan solo en `localStorage` del dispositivo. Después de generar el PDF o terminar la impresión, se vacía el presupuesto para el siguiente cliente y se conservan Ciudad, Dirección, teléfonos y Vendedor.
+Hoja editable con los datos de un presupuesto real: Nº, fecha, vendedor, ciudad, dirección, teléfonos, cliente, RUC, forma de pago, ítems (descripción, precio unitario, cantidad), observaciones y total general. En la descripción permite buscar productos del catálogo local y completar el precio de la ficha seleccionada; las conversiones de otras monedas a Gs se indican como aproximadas. El precio unitario sigue siendo editable. Usa el logo y la paleta de Vinader Computación (azul #373C9D, celeste #00A9F0 y amarillo #FFEF00). Calcula cada línea y el total automáticamente, permite **agregar/quitar filas** y **cargar las piezas elegidas en Armar PC**. El botón **Generar PDF** (arriba de la sección) descarga un PDF A4 generado **en el navegador** con `pdf.js`, sin servidor ni librerías externas, con el logo de la marca embebido. También incluye **Imprimir** (hoja de estilos A4). Los datos se guardan solo en `localStorage` del dispositivo. Después de generar el PDF o terminar la impresión, se vacía el presupuesto para el siguiente cliente y se conservan Ciudad, Dirección, teléfonos y Vendedor.
 
 ## Seguridad
 

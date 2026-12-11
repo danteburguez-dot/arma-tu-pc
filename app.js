@@ -8,7 +8,6 @@
 (function () {
   'use strict';
 
-  // Recargo de venta sobre el precio bruto de las fuentes; no modifica el dataset original.
   var PRICE_MULTIPLIER = 1.4;
 
   var CAT_ES = {
@@ -470,7 +469,7 @@
       (state.currency === 'usd' && it.currency === 'USD') ||
       (state.currency === 'pyg' && it.currency === 'PYG') ||
       (state.currency === 'brl' && it.currency === 'BRL');
-    var sourceLine = source !== 's/ precio' && !sameCurrency ? '<br><span class="usd">Moneda fuente (+40%): ' + esc(source) + '</span>' : '';
+    var sourceLine = source !== 's/ precio' && !sameCurrency ? '<br><span class="usd">Moneda fuente: ' + esc(source) + '</span>' : '';
     return '<div class="price"><span class="raw">' + esc(main) + '</span>' + sourceLine + '</div>';
   }
   function tierLabel(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.g : l.c; return v ? (LEVEL_ES[v] || v) : 'Sin nivel'; }
@@ -761,11 +760,11 @@
     var html = '<h1>🎚️ Gamas y niveles</h1>';
 
     html += '<h2>Niveles de precio</h2>';
-    html += '<div class="note">Nivel por <b>tercios (tertiles)</b> sobre precio base normalizado a <b>' + esc(pl.comparison_currency || 'USD') + ' aprox.</b> El recargo fijo de 40% conserva la misma clasificación; los cortes mostrados ya incluyen el recargo. Barato / Intermedio / Caro no es precio oficial. Categoría con &lt;3 items con precio → <b>sin nivel suficiente</b>.</div>';
+    html += '<div class="note">Nivel por <b>tercios (tertiles)</b> sobre precio normalizado a <b>' + esc(pl.comparison_currency || 'USD') + ' aprox.</b> Barato / Intermedio / Caro es una referencia de rango, no una calificación de calidad. Categoría con &lt;3 items con precio → <b>sin nivel suficiente</b>.</div>';
     var cg = pl.counts_global || {}; var glob = pl.global || {};
     html += '<div class="stats"><div class="stat"><b>' + (cg.barato || 0) + '</b><span>Barato</span></div><div class="stat"><b>' + (cg.intermedio || 0) + '</b><span>Intermedio</span></div><div class="stat"><b>' + (cg.caro || 0) + '</b><span>Caro</span></div><div class="stat"><b>' + (glob.n || 0) + '</b><span>con precio</span></div></div>';
     var per = pl.per_category || {}; var counts = pl.counts_per_category || {};
-    html += '<table><thead><tr><th>Categoría</th><th>n</th><th>Barato</th><th>Intermedio</th><th>Caro</th><th>cortes USD (+40%)</th></tr></thead><tbody>';
+    html += '<table><thead><tr><th>Categoría</th><th>n</th><th>Barato</th><th>Intermedio</th><th>Caro</th><th>cortes USD aprox.</th></tr></thead><tbody>';
     CAT_ORDER.forEach(function (c) {
       var p = per[c] || {}; var cnt = counts[c] || {};
       if (!(p.n > 0)) return;
@@ -811,7 +810,7 @@
       '</ul></div>';
 
     html += '<div class="block"><h2>Preguntas frecuentes</h2><div class="faq">' +
-      '<div class="faq-item"><h3>¿Cómo se calcula el precio mostrado?</h3><p>Se aplica un recargo del <b>40%</b> al precio base de la fuente. Las conversiones entre monedas usan la tasa real del snapshot y son aproximadas; la base original se conserva en los datos.</p></div>' +
+      '<div class="faq-item"><h3>¿Los precios están actualizados?</h3><p>Son un <b>snapshot</b> (fecha indicada). Las conversiones entre monedas usan la tasa real del snapshot y son aproximadas.</p></div>' +
       '<div class="faq-item"><h3>¿Esta web es oficial de Vinader Computación?</h3><p>No. Es una herramienta <b>no oficial</b> que reúne datos públicos de 4 tiendas; los enlaces llevan a la fuente original.</p></div>' +
       '<div class="faq-item"><h3>¿Cómo funciona la búsqueda?</h3><p>Es difusa: tolera errores de tipeo, ignora ™/® y acentos, y entiende alias (r7 = Ryzen 7, i5, RTX, DDR5, NVMe, M.2…).</p></div>' +
       '</div></div>';
@@ -839,7 +838,7 @@
     });
     html += '</div>';
     var fx = meta.fx || {};
-    html += '<h2>Tipo de cambio y precios mostrados</h2><div class="note">Se muestra el precio base publicado por cada fuente con un recargo del <b>40%</b>. Tasa real (no inventada): ' + esc(fx.source || '—') + (fx.time_last_update_utc ? ' · actualizada ' + esc(fx.time_last_update_utc) : '') + '. Las conversiones entre monedas son <b>aproximadas</b>; los valores base originales y sus monedas se conservan en el dataset.</div>';
+    html += '<h2>Tipo de cambio</h2><div class="note">Tasa real (no inventada): ' + esc(fx.source || '—') + (fx.time_last_update_utc ? ' · actualizada ' + esc(fx.time_last_update_utc) : '') + '. Las conversiones entre monedas son <b>aproximadas</b>; se conserva la moneda de origen de cada producto.</div>';
     html += '<div class="note">🔗 Los botones <b>“Ver ofertas”</b> abren <b>ComprasParaguai</b>, que compara varias tiendas: muestran el número de ofertas de ese componente. Si el componente no tiene ficha en ComprasParaguai, el botón abre la búsqueda de ese modelo ahí. El precio de la fila sigue siendo el de la tienda indicada en <b>Proveedor</b>; el enlace “fuente: …” va directo a esa tienda.</div>';
     root.innerHTML = html;
   }
@@ -856,7 +855,7 @@
     html += '</div></div>';
     html += '<div class="block"><h2>Sobre los datos</h2><ul class="guide">' +
       '<li>Snapshot: <b>' + esc(meta.snapshot_date || '') + '</b> · generado ' + esc(meta.generated_at || '') + '.</li>' +
-      '<li>Se conserva el precio base y la moneda; los precios mostrados incluyen +40%. La conversión a USD usa tasa real y es aproximada.</li>' +
+      '<li>Se conserva la moneda de origen; las conversiones usan tasa real y son aproximadas.</li>' +
       '<li>Compatibilidad y gamas se <b>infieren</b> del nombre/specs; no reemplazan la verificación del vendedor.</li>' +
       '<li>Dataset re-ejecutable: <code>node tools/scrape.mjs</code>.</li>' +
       '</ul></div>';
@@ -1098,7 +1097,7 @@
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
     var html = '<div class="budget-head"><div><h1>🧾 Presupuesto</h1>' +
-      '<p class="muted">Completá los datos y generá un PDF listo para imprimir o enviar por WhatsApp. En la descripción, buscá un producto del catálogo para cargar su precio publicado (+40%); podés editarlo.</p></div>' +
+      '<p class="muted">Completá los datos y generá un PDF listo para imprimir o enviar por WhatsApp. En la descripción, buscá un producto del catálogo para completar su precio; podés editarlo.</p></div>' +
       '<div class="budget-actions">' +
       '<button type="button" class="bbtn primary" id="budget-pdf">⬇️ Generar PDF</button>' +
       '<button type="button" class="bbtn" id="budget-print">🖨️ Imprimir</button>' +
@@ -1268,7 +1267,7 @@
     html += '<div class="panel cur-panel"><b>Moneda de los precios</b><div class="cur-switch">' +
       [['usd', 'US$'], ['pyg', 'Gs (PYG)'], ['brl', 'R$ (BRL)'], ['original', 'Original']].map(function (o) {
         return '<button class="cur-btn' + (state.currency === o[0] ? ' active' : '') + '" data-cur="' + o[0] + '">' + o[1] + '</button>';
-      }).join('') + '</div><div class="muted" style="font-size:11.5px;margin-top:6px">Todos los precios mostrados incluyen un recargo del 40% sobre el precio base de la fuente. Las conversiones entre monedas usan la tasa real del snapshot y son aproximadas.</div></div>';
+      }).join('') + '</div><div class="muted" style="font-size:11.5px;margin-top:6px">Las conversiones entre monedas usan la tasa real del snapshot y son aproximadas.</div></div>';
 
     html += '<div class="panel"><b>Perfil de uso</b> <span class="muted">(resalta y ordena lo más adecuado)</span><div class="profiles">' +
       PROFILES.map(function (p) { return '<button class="prof' + (profile === p.key ? ' active' : '') + '" data-profile="' + p.key + '" title="' + esc(p.desc) + '">' + p.label + '</button>'; }).join('') + '</div>' +
@@ -1287,7 +1286,7 @@
 
     html += '<div class="panel budget"><b>Presupuesto</b><br><span class="total">≈ ' + esc(fmtAmount(totalUsd)) + '</span> <span class="muted">(aprox.)</span>' +
       (hasAll ? '' : ' <span class="badge noverif">algunos sin tasa real</span>') +
-      '<br><span class="muted">Subtotal por moneda fuente (incluye +40%):</span> ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(fmtNum(rawByCur[c])) + ' ' + esc(c === 'PYG' ? 'Gs' : c); }).join(' + ') : '—') +
+      '<br><span class="muted">Subtotal por moneda:</span> ' + (Object.keys(rawByCur).length ? Object.keys(rawByCur).map(function (c) { return esc(fmtNum(rawByCur[c])) + ' ' + esc(c === 'PYG' ? 'Gs' : c); }).join(' + ') : '—') +
       '<br><span class="muted">' + chosen.length + ' piezas · PSU recomendado ~' + recW + 'W</span>' +
       '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul></div>';
 
