@@ -81,7 +81,7 @@ function slug(s) { return normalizeName(s).replace(/\s+/g, '-').replace(/^-+|-+$
 function decodeEntities(s) {
   return String(s || '')
     .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"').replace(/&#0?39;/gi, "'").replace(/&aacute;/gi, 'á').replace(/&eacute;/gi, 'é')
+    .replace(/&quot;/gi, '"').replace(/&apos;/gi, "'").replace(/&#0?39;/gi, "'").replace(/&aacute;/gi, 'á').replace(/&eacute;/gi, 'é')
     .replace(/&iacute;/gi, 'í').replace(/&oacute;/gi, 'ó').replace(/&uacute;/gi, 'ú').replace(/&ntilde;/gi, 'ñ')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
@@ -776,7 +776,8 @@ async function scrapeVinaderSpa(report) {
 
 /* ----------------------------- assemble ---------------------------------- */
 function assembleItem(raw, idx, fx) {
-  const name_full = (raw.name_full || '').trim();
+  const rawName = String(raw.name_full || '').trim();
+  const name_full = decodeEntities(rawName).replace(/\s+/g, ' ').trim();
   const source = SOURCES[raw._src];
   const extra = `${raw.extra_text || ''} ${raw.specs ? Object.values(raw.specs).join(' ') : ''}`;
   const compat = parseCompat(`${name_full} ${extra}`);
@@ -800,7 +801,7 @@ function assembleItem(raw, idx, fx) {
     offer.savings = Math.round((offer.old_price - price) * 100) / 100;
   }
   const gama = parseGama(category, name_full, brand, compat);
-  const id = `${raw._src}-${slug(name_full).slice(0, 60)}-${slug(raw.sku || raw.product_url || String(idx)).slice(0, 24)}` || `${raw._src}-${idx}`;
+  const id = `${raw._src}-${slug(rawName).slice(0, 60)}-${slug(raw.sku || raw.product_url || String(idx)).slice(0, 24)}` || `${raw._src}-${idx}`;
   // compat status
   const known = [compat.socket, compat.ddr, compat.gb, compat.tb, compat.watts, compat.tdp, compat.length_mm, compat.form_factor, compat.storage_iface].filter(v => v != null && v !== false).length;
   const compat_status = known >= 2 ? 'inferida' : (known >= 1 ? 'parcial' : 'no_verificada');

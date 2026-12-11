@@ -22,6 +22,8 @@ if (cpq < 300) problems.push(`ComprasParaguai ${cpq} < 300`);
 if (nissei < 2000) problems.push(`Nissei ${nissei} < 2000`);
 if (vinader < 500) problems.push(`Vinader ${vinader} < 500`);
 if (items.filter(i => !i.name_full || !i.product_url).length) problems.push('hay productos sin nombre o URL');
+const badNames = items.filter(i => /&(?:quot|amp|lt|gt|apos|#\d+|#x[0-9a-f]+);| {2,}|\uFFFD/i.test(i.name_full || ''));
+if (badNames.length) problems.push(`${badNames.length} nomenclaturas contienen entidades HTML, espacios duplicados o caracteres inválidos`);
 
 if (problems.length) {
   console.error('NO PUBLICAR: ' + problems.join('; '));
