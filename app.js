@@ -285,7 +285,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null };
+  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -848,7 +848,188 @@
       '<li>Compatibilidad y gamas se <b>infieren</b> del nombre/specs; no reemplazan la verificación del vendedor.</li>' +
       '<li>Dataset re-ejecutable: <code>node tools/scrape.mjs</code>.</li>' +
       '</ul></div>';
+    html += '<div class="block"><h2>¿Necesitás un presupuesto?</h2>' +
+      '<p class="muted">Armá una hoja con tus datos, los ítems y el total, y descargala en PDF desde el navegador.</p>' +
+      '<a class="btn-ficha" href="#/presupuesto">🧾 Ir a Presupuesto</a></div>';
     root.innerHTML = html;
+  }
+
+  /* ---------- Presupuesto (después de Contacto) ---------- */
+  var BUDGET_KEY = 'vinader.presupuesto.v1';
+
+  function budgetToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function emptyBudgetRow() { return { desc: '', unit: '', qty: '' }; }
+  function defaultBudget() {
+    return {
+      numero: '', vendedor: '', fecha: budgetToday(),
+      ciudad: 'Asunción', direccion: '', telVentas: '', telServicio: '',
+      cliente: '', ruc: '', pago: '', observaciones: '',
+      promo: 'Sudameris 20% + 12 cuotas · Itaú 10% + 10 cuotas',
+      rows: [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()]
+    };
+  }
+  function loadBudget() {
+    var b = null;
+    try { b = JSON.parse(localStorage.getItem(BUDGET_KEY) || 'null'); } catch (e) { b = null; }
+    if (!b || typeof b !== 'object') b = defaultBudget();
+    if (!Array.isArray(b.rows) || !b.rows.length) b.rows = [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()];
+    return b;
+  }
+  function saveBudget() { try { localStorage.setItem(BUDGET_KEY, JSON.stringify(state.budget)); } catch (e) {} }
+
+  function parseBudgetNum(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).trim().replace(/[^\d.,-]/g, '');
+    if (!s) return 0;
+    var lastCom = s.lastIndexOf(','), lastDot = s.lastIndexOf('.');
+    if (lastCom >= 0 && lastDot >= 0) {
+      s = lastCom > lastDot ? s.replace(/\./g, '').replace(/,/g, '.') : s.replace(/,/g, '');
+    } else if (lastCom >= 0) {
+      var decCom = s.length - lastCom - 1;
+      s = (decCom > 0 && decCom <= 2) ? s.replace(/,/g, '.') : s.replace(/,/g, '');
+    } else if (lastDot >= 0) {
+      var decDot = s.length - lastDot - 1;
+      if (!(decDot > 0 && decDot <= 2)) s = s.replace(/\./g, '');
+    }
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function budgetRowTotal(r) {
+    var q = String(r.qty == null ? '' : r.qty).trim() ? parseBudgetNum(r.qty) : 1;
+    return parseBudgetNum(r.unit) * q;
+  }
+  function budgetTotal() { return (state.budget.rows || []).reduce(function (a, r) { return a + budgetRowTotal(r); }, 0); }
+
+  function bField(label, key, opts) {
+    opts = opts || {};
+    var val = state.budget[key] == null ? '' : state.budget[key];
+    var attrs = 'data-bf="' + esc(key) + '"' + (opts.type ? ' type="' + esc(opts.type) + '"' : '') + (opts.inputmode ? ' inputmode="' + esc(opts.inputmode) + '"' : '') + ' placeholder="' + esc(opts.ph || '') + '"';
+    var control = opts.textarea
+      ? '<textarea ' + attrs + ' rows="' + (opts.rows || 3) + '">' + esc(val) + '</textarea>'
+      : '<input ' + attrs + ' value="' + esc(val) + '">';
+    return '<label class="bs-field' + (opts.cls ? ' ' + opts.cls : '') + '"><span>' + esc(label) + '</span>' + control + '</label>';
+  }
+
+  function budgetRowHtml(r, i) {
+    var n = state.budget.rows.length;
+    return '<tr data-brow="' + i + '"><td class="bs-desc">' +
+      '<input data-rf="desc" data-ri="' + i + '" value="' + esc(r.desc) + '" placeholder="Descripción del producto o servicio">' +
+      (n > 1 ? '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' : '') +
+      '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(r.unit) + '" placeholder="0"></td>' +
+      '<td class="bs-c"><input data-rf="qty" data-ri="' + i + '" inputmode="numeric" value="' + esc(r.qty) + '" placeholder="1"></td>' +
+      '<td class="bs-tot" data-rt="' + i + '">' + fmtNum(budgetRowTotal(r)) + '</td></tr>';
+  }
+
+  function renderPresupuesto(root) {
+    var b = state.budget;
+    var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
+    var html = '<div class="budget-head"><div><h1>🧾 Presupuesto</h1>' +
+      '<p class="muted">Completá los datos y generá un PDF listo para imprimir o enviar por WhatsApp.</p></div>' +
+      '<div class="budget-actions">' +
+      '<button type="button" class="bbtn primary" id="budget-pdf">⬇️ Generar PDF</button>' +
+      '<button type="button" class="bbtn" id="budget-print">🖨️ Imprimir</button>' +
+      '<button type="button" class="bbtn ghost" id="budget-reset">Limpiar</button>' +
+      '</div></div>' +
+      '<div class="budget-note">🔒 El PDF se genera <b>en tu navegador</b>: los datos no se envían a ningún servidor y se guardan solo en este dispositivo.</div>' +
+      '<div id="budget-status" class="budget-status" hidden></div>';
+
+    html += '<div class="budget-sheet" id="budget-sheet">' +
+      '<div class="bs-head">' +
+      '<div class="bs-brand"><span class="bs-logo">🖥️</span><span><b>VINADER COMPUTACIÓN</b><small>Componentes · Tecnología · Servicio técnico</small></span></div>' +
+      '<div class="bs-head-right"><b>PRESUPUESTO</b>' +
+      '<label class="bs-inline"><span>Nº</span><input data-bf="numero" value="' + esc(b.numero) + '" placeholder="135"></label>' +
+      '<label class="bs-inline"><span>Fecha</span><input type="date" data-bf="fecha" value="' + esc(b.fecha) + '"></label>' +
+      '</div></div>' +
+      '<div class="bs-info">' +
+      '<div class="bs-box">' +
+      bField('Ciudad', 'ciudad', { ph: 'Asunción' }) +
+      bField('Dirección', 'direccion', { ph: 'Calle y número' }) +
+      bField('Tel. ventas', 'telVentas', { ph: 'Teléfono de ventas' }) +
+      bField('Tel. servicio técnico', 'telServicio', { ph: 'Teléfono de servicio técnico' }) +
+      '</div><div class="bs-box">' +
+      bField('Cliente', 'cliente', { ph: 'Nombre o razón social' }) +
+      bField('RUC', 'ruc', { ph: 'RUC / CI' }) +
+      bField('Forma de pago', 'pago', { ph: 'Efectivo, tarjeta, transferencia…' }) +
+      bField('Vendedor', 'vendedor', { ph: 'Nombre del vendedor' }) +
+      '</div></div>' +
+      '<table class="bs-table"><thead><tr>' +
+      '<th>Descripción</th><th class="num">Precio unitario (Gs)</th><th class="c">Cant.</th><th class="num">Total (Gs)</th>' +
+      '</tr></thead><tbody>' + b.rows.map(budgetRowHtml).join('') + '</tbody></table>' +
+      '<div class="bs-table-tools">' +
+      '<button type="button" id="budget-add">+ Agregar fila</button>' +
+      (selected.length ? '<button type="button" id="budget-from-pc">🔧 Cargar ' + selected.length + ' pieza' + (selected.length !== 1 ? 's' : '') + ' de Armar PC</button>' : '') +
+      '</div>' +
+      '<div class="bs-foot">' +
+      '<label class="bs-obs"><span>Observaciones</span><textarea data-bf="observaciones" rows="4" placeholder="Condiciones, plazo de entrega, garantía…">' + esc(b.observaciones) + '</textarea></label>' +
+      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(budgetTotal()) + '</div><small>IVA incluido</small></div>' +
+      '</div>' +
+      '<div class="bs-promo">' + bField('Promociones / nota al pie', 'promo', { ph: 'Promociones vigentes con tarjetas', cls: 'bs-field-wide' }) + '</div>' +
+      '</div>';
+
+    root.innerHTML = html;
+  }
+
+  function recalcBudget() {
+    var total = 0;
+    (state.budget.rows || []).forEach(function (r, i) {
+      var t = budgetRowTotal(r); total += t;
+      var cell = document.querySelector('[data-rt="' + i + '"]');
+      if (cell) cell.textContent = fmtNum(t);
+    });
+    var el = document.getElementById('budget-total');
+    if (el) el.textContent = 'Gs ' + fmtNum(total);
+  }
+
+  function budgetFromPc() {
+    var chosen = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
+    if (!chosen.length) return;
+    var pyg = fxRate('PYG');
+    var b = state.budget;
+    var rows = chosen.map(function (it) {
+      var unit = 0;
+      if (it.currency === 'PYG' && typeof it.price === 'number') unit = it.price;
+      else if (typeof it.price_usd_approx === 'number' && pyg) unit = it.price_usd_approx * pyg;
+      return { desc: it.name_full, unit: unit ? String(Math.round(unit)) : '', qty: '1' };
+    });
+    b.rows = b.rows.filter(function (r) { return r.desc || r.unit; }).concat(rows);
+    saveBudget();
+    renderPresupuesto(document.getElementById('view'));
+  }
+
+  function generateBudgetPDF() {
+    var b = state.budget;
+    var rows = b.rows.map(function (r) {
+      var qty = String(r.qty == null ? '' : r.qty).trim() ? parseBudgetNum(r.qty) : 1;
+      return { desc: String(r.desc || '').trim(), unit: parseBudgetNum(r.unit), qty: qty };
+    }).filter(function (r) { return r.desc || r.unit; });
+    if (!rows.length) {
+      alert('Agregá al menos un ítem (descripción y precio) antes de generar el PDF.');
+      return;
+    }
+    if (!window.VinaderPDF) { alert('No se pudo cargar el generador de PDF. Recargá la página.'); return; }
+    var blob = window.VinaderPDF.build({
+      numero: b.numero, vendedor: b.vendedor, fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion,
+      telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
+      observaciones: b.observaciones, promo: b.promo, rows: rows
+    });
+    var name = ['Presupuesto', b.numero, b.cliente].filter(Boolean).join('-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Presupuesto';
+    name += '.pdf';
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    var st = document.getElementById('budget-status');
+    if (st) { st.hidden = false; st.textContent = '✅ PDF generado: ' + name; }
+  }
+
+  function resetBudget() {
+    if (!window.confirm('¿Borrar todos los datos del presupuesto?')) return;
+    state.budget = defaultBudget(); saveBudget();
+    renderPresupuesto(document.getElementById('view'));
   }
 
   /* ---------- builder (Armar PC) ---------- */
@@ -955,7 +1136,7 @@
   }
 
   /* ============================ ROUTER ============================ */
-  var ROUTES = { inicio: 1, armar: 1, catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1, guia: 1, fuentes: 1, contacto: 1 };
+  var ROUTES = { inicio: 1, armar: 1, catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1, guia: 1, fuentes: 1, contacto: 1, presupuesto: 1 };
   function viewFromHash() { var h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES[h] ? h : 'inicio'; }
   function go(v) { if (!ROUTES[v]) v = 'inicio'; var target = '#/' + v; if (location.hash === target) { render(); } else { location.hash = target; } }
 
@@ -990,6 +1171,7 @@
     else if (state.view === 'guia') renderGuia(root);
     else if (state.view === 'fuentes') renderFuentes(root);
     else if (state.view === 'contacto') renderContacto(root);
+    else if (state.view === 'presupuesto') renderPresupuesto(root);
     else renderInicio(root);
   }
 
@@ -1090,6 +1272,16 @@
     // eventos delegados dentro de #view
     document.getElementById('view').addEventListener('click', function (e) {
       var t;
+      if ((t = e.target.closest('#budget-pdf'))) { generateBudgetPDF(); return; }
+      if ((t = e.target.closest('#budget-print'))) { window.print(); return; }
+      if ((t = e.target.closest('#budget-reset'))) { resetBudget(); return; }
+      if ((t = e.target.closest('#budget-add'))) { state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#budget-from-pc'))) { budgetFromPc(); return; }
+      if ((t = e.target.closest('[data-del-row]'))) {
+        state.budget.rows.splice(Number(t.getAttribute('data-del-row')), 1);
+        if (!state.budget.rows.length) state.budget.rows.push(emptyBudgetRow());
+        saveBudget(); renderPresupuesto(document.getElementById('view')); return;
+      }
       if ((t = e.target.closest('[data-profile]'))) { state.profile = t.getAttribute('data-profile'); render(); return; }
       if ((t = e.target.closest('[data-cur]'))) { state.currency = t.getAttribute('data-cur'); render(); return; }
       if ((t = e.target.closest('[data-pick]'))) { var slot = t.getAttribute('data-slot'); var id = t.getAttribute('data-pick'); state.selected[slot] = BYID[id]; render(); return; }
@@ -1120,6 +1312,14 @@
       }
     });
     document.getElementById('view').addEventListener('input', function (e) {
+      var bf = e.target.closest('[data-bf]');
+      if (bf) { state.budget[bf.getAttribute('data-bf')] = bf.value; saveBudget(); return; }
+      var rf = e.target.closest('[data-rf]');
+      if (rf) {
+        var ri = Number(rf.getAttribute('data-ri')), rk = rf.getAttribute('data-rf');
+        if (state.budget.rows[ri]) { state.budget.rows[ri][rk] = rf.value; saveBudget(); recalcBudget(); }
+        return;
+      }
       var inp = e.target.closest('[data-slotq]'); if (inp) { var slot = inp.getAttribute('data-slotq'); state.slotQ[slot] = inp.value; render(); var again = document.querySelector('[data-slotq="' + slot + '"]'); if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
     });
     document.getElementById('view').addEventListener('keydown', function (e) {
@@ -1141,6 +1341,7 @@
   function init(data) {
     DATA = data; ITEMS = data.items || []; BYID = {}; ITEMS.forEach(function (it) { BYID[it.id] = it; });
     markOffers();
+    state.budget = loadBudget();
     var meta = data.meta || {};
     document.getElementById('snap2').textContent = meta.snapshot_date || '—';
     populateFilters(); bind(); render();

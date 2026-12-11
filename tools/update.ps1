@@ -6,6 +6,9 @@ Set-Location (Join-Path $PSScriptRoot '..')
 node tools/scrape.mjs
 if ($LASTEXITCODE -ne 0) { throw 'scrape falló' }
 
+node tools/check.mjs
+if ($LASTEXITCODE -ne 0) { throw 'dataset incompleto: no se publica' }
+
 node tools/imagehash.mjs
 if ($LASTEXITCODE -ne 0) { throw 'imagehash falló' }
 

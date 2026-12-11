@@ -1,0 +1,30 @@
+// Guardia de publicación: evita subir un catálogo incompleto o degradado.
+// Falla (exit 1) si el total o una fuente importante cayeron demasiado.
+import { readFileSync } from 'node:fs';
+
+const path = new URL('../datos.json', import.meta.url);
+const d = JSON.parse(readFileSync(path, 'utf8'));
+const items = d.items || [];
+const perSource = {};
+for (const it of items) perSource[it.source] = (perSource[it.source] || 0) + 1;
+
+const total = items.length;
+const cpq = perSource.comprasparaguai || 0;
+const nissei = perSource.nissei || 0;
+const vinader = perSource.vinader_www || 0;
+const unified = items.filter(i => i.price_original).length;
+
+console.log(`total=${total} comprasparaguai=${cpq} nissei=${nissei} vinader=${vinader} unificados=${unified}`);
+
+const problems = [];
+if (total < 4000) problems.push(`total ${total} < 4000`);
+if (cpq < 300) problems.push(`ComprasParaguai ${cpq} < 300`);
+if (nissei < 2000) problems.push(`Nissei ${nissei} < 2000`);
+if (vinader < 500) problems.push(`Vinader ${vinader} < 500`);
+if (items.filter(i => !i.name_full || !i.product_url).length) problems.push('hay productos sin nombre o URL');
+
+if (problems.length) {
+  console.error('NO PUBLICAR: ' + problems.join('; '));
+  process.exit(1);
+}
+console.log('OK para publicar.');

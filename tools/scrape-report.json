@@ -1,24 +1,8 @@
 {
-  "generated_at": "2026-12-11T11:37:24.293Z",
+  "generated_at": "2026-12-11T12:23:18.237Z",
   "snapshot_date": "2026-12-11",
-  "offline": false,
+  "offline": true,
   "sources": {
-    "comprasparaguai": {
-      "source": "ComprasParaguai",
-      "url": "https://www.comprasparaguai.com.br/",
-      "reachable": false,
-      "rendered": false,
-      "method": "HTML listing scrape (server-rendered)",
-      "items_pc_parts": 0,
-      "total_seen": 0,
-      "offers_seen": 0,
-      "sellers_seen": 0,
-      "notes": [
-        "Home HTTP 403"
-      ],
-      "error": null,
-      "categories": []
-    },
     "vinader_spa": {
       "source": "Vinader Computación (SPA Render)",
       "url": "https://vinader-computacion.onrender.com/#/",
@@ -30,7 +14,6 @@
       "offers_seen": 0,
       "sellers_seen": 0,
       "notes": [
-        "GET / -> HTTP 200; hash router; carga datos.js + app.js.",
         "No se pudo extraer PRODUCTOS de datos.js."
       ],
       "error": null,
@@ -40,6 +23,293 @@
       ],
       "router": "hash (#/catalogo, #/producto/:id)",
       "rendered_with_browser_if_needed": true
+    },
+    "comprasparaguai": {
+      "source": "ComprasParaguai",
+      "url": "https://www.comprasparaguai.com.br/",
+      "reachable": false,
+      "rendered": true,
+      "method": "HTML listing scrape (server-rendered)",
+      "items_pc_parts": 838,
+      "total_seen": 838,
+      "offers_seen": 0,
+      "sellers_seen": 2891,
+      "notes": [
+        "Home HTTP 403",
+        "/memoria-ram/: 42 páginas en el sitio; se scrapearon 8 (límite 8).",
+        "/placa-mae/: 26 páginas en el sitio; se scrapearon 5 (límite 5).",
+        "/processador/: 24 páginas en el sitio; se scrapearon 5 (límite 5).",
+        "/placa-de-video/: 19 páginas en el sitio; se scrapearon 4 (límite 4).",
+        "/hd-ssd/: 43 páginas en el sitio; se scrapearon 8 (límite 8).",
+        "/gabinete-kit/: 20 páginas en el sitio; se scrapearon 4 (límite 4).",
+        "/cooler/: 34 páginas en el sitio; se scrapearon 5 (límite 5).",
+        "/fonte/: 18 páginas en el sitio; se scrapearon 3 (límite 3).",
+        "/pasta-termica/: 4 páginas en el sitio; se scrapearon 2 (límite 2).",
+        "/placa-pci/: 3 páginas en el sitio; se scrapearon 2 (límite 2).",
+        "Fichas consultadas: 472 OK / 366 fallidas de 838; vendedores reales extraídos (advertiser): 2891; ofertas con descuento explícito: 0.",
+        "Seller/ofertas: el comparador lista vendedores cuando hay ofertas activas; se parsea #container-ofertas / #compare. Productos sin oferta => sellers=[] y se reporta honestamente."
+      ],
+      "error": null,
+      "categories": [
+        {
+          "path": "/memoria-ram/",
+          "mapped_category": "ram",
+          "pages_scraped": 8,
+          "total_pages": 42,
+          "items": 160
+        },
+        {
+          "path": "/placa-mae/",
+          "mapped_category": "mother",
+          "pages_scraped": 5,
+          "total_pages": 26,
+          "items": 100
+        },
+        {
+          "path": "/processador/",
+          "mapped_category": "cpu",
+          "pages_scraped": 5,
+          "total_pages": 24,
+          "items": 100
+        },
+        {
+          "path": "/placa-de-video/",
+          "mapped_category": "gpu",
+          "pages_scraped": 4,
+          "total_pages": 19,
+          "items": 80
+        },
+        {
+          "path": "/hd-ssd/",
+          "mapped_category": "storage",
+          "pages_scraped": 8,
+          "total_pages": 43,
+          "items": 158
+        },
+        {
+          "path": "/gabinete-kit/",
+          "mapped_category": "case",
+          "pages_scraped": 4,
+          "total_pages": 20,
+          "items": 80
+        },
+        {
+          "path": "/cooler/",
+          "mapped_category": "cooler",
+          "pages_scraped": 5,
+          "total_pages": 34,
+          "items": 100
+        },
+        {
+          "path": "/fonte/",
+          "mapped_category": "psu",
+          "pages_scraped": 3,
+          "total_pages": 18,
+          "items": 60
+        },
+        {
+          "path": "/pasta-termica/",
+          "mapped_category": "thermal_paste",
+          "pages_scraped": 2,
+          "total_pages": 4,
+          "items": 0
+        },
+        {
+          "path": "/placa-pci/",
+          "mapped_category": "other",
+          "pages_scraped": 2,
+          "total_pages": 3,
+          "items": 0
+        }
+      ]
+    },
+    "nissei": {
+      "source": "Nissei",
+      "url": "https://nissei.com/py/",
+      "reachable": true,
+      "rendered": true,
+      "method": "Magento 2 GraphQL (/py/graphql); categoría Componentes de PC (id=316)",
+      "items_pc_parts": 4428,
+      "total_seen": 4428,
+      "offers_seen": 696,
+      "sellers_seen": 4428,
+      "notes": [],
+      "error": null,
+      "categories": [
+        {
+          "category_id": "180",
+          "name": "Procesadores (CPU)",
+          "mapped_category": "cpu",
+          "pages_scraped": 0,
+          "total_count": 51,
+          "items": 51
+        },
+        {
+          "category_id": "179",
+          "name": "Placas Madre",
+          "mapped_category": "mother",
+          "pages_scraped": 0,
+          "total_count": 91,
+          "items": 91
+        },
+        {
+          "category_id": "183",
+          "name": "Tarjetas Gráficas",
+          "mapped_category": "gpu",
+          "pages_scraped": 0,
+          "total_count": 91,
+          "items": 91
+        },
+        {
+          "category_id": "175",
+          "name": "Memorias RAM",
+          "mapped_category": "ram",
+          "pages_scraped": 0,
+          "total_count": 105,
+          "items": 105
+        },
+        {
+          "category_id": "192",
+          "name": "Almacenamiento",
+          "mapped_category": "storage",
+          "pages_scraped": 0,
+          "total_count": 165,
+          "items": 165
+        },
+        {
+          "category_id": "2269",
+          "name": "Almacenamiento Interno",
+          "mapped_category": "storage",
+          "pages_scraped": 0,
+          "total_count": 18,
+          "items": 18
+        },
+        {
+          "category_id": "174",
+          "name": "Gabinetes y Soportes",
+          "mapped_category": "case",
+          "pages_scraped": 0,
+          "total_count": 76,
+          "items": 76
+        },
+        {
+          "category_id": "1012",
+          "name": "Coolers y Ventilación",
+          "mapped_category": "cooler",
+          "pages_scraped": 0,
+          "total_count": 67,
+          "items": 67
+        },
+        {
+          "category_id": "173",
+          "name": "Fuentes de Alimentación (PSU)",
+          "mapped_category": "psu",
+          "pages_scraped": 0,
+          "total_count": 88,
+          "items": 88
+        },
+        {
+          "category_id": "2302",
+          "name": "Pastas y Almohadillas Térmicas",
+          "mapped_category": "thermal_paste",
+          "pages_scraped": 0,
+          "total_count": 1,
+          "items": 1
+        },
+        {
+          "category_id": "177",
+          "name": "Monitores, Periféricos y Accesorios",
+          "mapped_category": "peripheral",
+          "pages_scraped": 0,
+          "total_count": 1120,
+          "items": 1120
+        },
+        {
+          "category_id": "187",
+          "name": "Impresoras y Fabricación Digital",
+          "mapped_category": "printer",
+          "pages_scraped": 0,
+          "total_count": 369,
+          "items": 369
+        },
+        {
+          "category_id": "146",
+          "name": "Auriculares",
+          "mapped_category": "audio",
+          "pages_scraped": 0,
+          "total_count": 813,
+          "items": 813
+        },
+        {
+          "category_id": "194",
+          "name": "Notebooks y PCs de Escritorio",
+          "mapped_category": "notebook",
+          "pages_scraped": 0,
+          "total_count": 321,
+          "items": 321
+        },
+        {
+          "category_id": "195",
+          "name": "Redes e Internet",
+          "mapped_category": "network",
+          "pages_scraped": 0,
+          "total_count": 270,
+          "items": 270
+        },
+        {
+          "category_id": "202",
+          "name": "Tablets y E-Readers",
+          "mapped_category": "tablet",
+          "pages_scraped": 0,
+          "total_count": 248,
+          "items": 248
+        },
+        {
+          "category_id": "1560",
+          "name": "Videojuegos, Consolas y Accesorios",
+          "mapped_category": "console",
+          "pages_scraped": 0,
+          "total_count": 313,
+          "items": 313
+        },
+        {
+          "category_id": "258",
+          "name": "Televisores",
+          "mapped_category": "tv",
+          "pages_scraped": 0,
+          "total_count": 112,
+          "items": 112
+        },
+        {
+          "category_id": "242",
+          "name": "Protección de Energía (UPS y Reguladores)",
+          "mapped_category": "ups",
+          "pages_scraped": 0,
+          "total_count": 30,
+          "items": 30
+        },
+        {
+          "category_id": "185",
+          "name": "Cámaras, Webcams y Capturadoras",
+          "mapped_category": "camera",
+          "pages_scraped": 0,
+          "total_count": 26,
+          "items": 26
+        },
+        {
+          "category_id": "1503",
+          "name": "Proyectores y Soluciones Visuales",
+          "mapped_category": "projector",
+          "pages_scraped": 0,
+          "total_count": 53,
+          "items": 53
+        }
+      ],
+      "vendor": "Nissei",
+      "currency_seen": [
+        "PYG"
+      ],
+      "promotions_note": "Promociones = descuento real regular_price>final_price; ver offer.is_offer."
     },
     "vinader_www": {
       "source": "Vinader Computación (sitio)",
@@ -113,201 +383,17 @@
           "count": 27
         }
       ]
-    },
-    "nissei": {
-      "source": "Nissei",
-      "url": "https://nissei.com/py/",
-      "reachable": true,
-      "rendered": true,
-      "method": "Magento 2 GraphQL (/py/graphql); categoría Componentes de PC (id=316)",
-      "items_pc_parts": 4428,
-      "total_seen": 4428,
-      "offers_seen": 696,
-      "sellers_seen": 4428,
-      "notes": [],
-      "error": null,
-      "categories": [
-        {
-          "category_id": "180",
-          "name": "Procesadores (CPU)",
-          "mapped_category": "cpu",
-          "pages_scraped": 1,
-          "total_count": 51,
-          "items": 51
-        },
-        {
-          "category_id": "179",
-          "name": "Placas Madre",
-          "mapped_category": "mother",
-          "pages_scraped": 1,
-          "total_count": 91,
-          "items": 91
-        },
-        {
-          "category_id": "183",
-          "name": "Tarjetas Gráficas",
-          "mapped_category": "gpu",
-          "pages_scraped": 1,
-          "total_count": 91,
-          "items": 91
-        },
-        {
-          "category_id": "175",
-          "name": "Memorias RAM",
-          "mapped_category": "ram",
-          "pages_scraped": 2,
-          "total_count": 105,
-          "items": 105
-        },
-        {
-          "category_id": "192",
-          "name": "Almacenamiento",
-          "mapped_category": "storage",
-          "pages_scraped": 2,
-          "total_count": 165,
-          "items": 165
-        },
-        {
-          "category_id": "2269",
-          "name": "Almacenamiento Interno",
-          "mapped_category": "storage",
-          "pages_scraped": 1,
-          "total_count": 18,
-          "items": 18
-        },
-        {
-          "category_id": "174",
-          "name": "Gabinetes y Soportes",
-          "mapped_category": "case",
-          "pages_scraped": 1,
-          "total_count": 76,
-          "items": 76
-        },
-        {
-          "category_id": "1012",
-          "name": "Coolers y Ventilación",
-          "mapped_category": "cooler",
-          "pages_scraped": 1,
-          "total_count": 67,
-          "items": 67
-        },
-        {
-          "category_id": "173",
-          "name": "Fuentes de Alimentación (PSU)",
-          "mapped_category": "psu",
-          "pages_scraped": 1,
-          "total_count": 88,
-          "items": 88
-        },
-        {
-          "category_id": "2302",
-          "name": "Pastas y Almohadillas Térmicas",
-          "mapped_category": "thermal_paste",
-          "pages_scraped": 1,
-          "total_count": 1,
-          "items": 1
-        },
-        {
-          "category_id": "177",
-          "name": "Monitores, Periféricos y Accesorios",
-          "mapped_category": "peripheral",
-          "pages_scraped": 12,
-          "total_count": 1120,
-          "items": 1120
-        },
-        {
-          "category_id": "187",
-          "name": "Impresoras y Fabricación Digital",
-          "mapped_category": "printer",
-          "pages_scraped": 4,
-          "total_count": 369,
-          "items": 369
-        },
-        {
-          "category_id": "146",
-          "name": "Auriculares",
-          "mapped_category": "audio",
-          "pages_scraped": 9,
-          "total_count": 813,
-          "items": 813
-        },
-        {
-          "category_id": "194",
-          "name": "Notebooks y PCs de Escritorio",
-          "mapped_category": "notebook",
-          "pages_scraped": 4,
-          "total_count": 321,
-          "items": 321
-        },
-        {
-          "category_id": "195",
-          "name": "Redes e Internet",
-          "mapped_category": "network",
-          "pages_scraped": 3,
-          "total_count": 270,
-          "items": 270
-        },
-        {
-          "category_id": "202",
-          "name": "Tablets y E-Readers",
-          "mapped_category": "tablet",
-          "pages_scraped": 3,
-          "total_count": 248,
-          "items": 248
-        },
-        {
-          "category_id": "1560",
-          "name": "Videojuegos, Consolas y Accesorios",
-          "mapped_category": "console",
-          "pages_scraped": 4,
-          "total_count": 313,
-          "items": 313
-        },
-        {
-          "category_id": "258",
-          "name": "Televisores",
-          "mapped_category": "tv",
-          "pages_scraped": 2,
-          "total_count": 112,
-          "items": 112
-        },
-        {
-          "category_id": "242",
-          "name": "Protección de Energía (UPS y Reguladores)",
-          "mapped_category": "ups",
-          "pages_scraped": 1,
-          "total_count": 30,
-          "items": 30
-        },
-        {
-          "category_id": "185",
-          "name": "Cámaras, Webcams y Capturadoras",
-          "mapped_category": "camera",
-          "pages_scraped": 1,
-          "total_count": 26,
-          "items": 26
-        },
-        {
-          "category_id": "1503",
-          "name": "Proyectores y Soluciones Visuales",
-          "mapped_category": "projector",
-          "pages_scraped": 1,
-          "total_count": 53,
-          "items": 53
-        }
-      ],
-      "vendor": "Nissei",
-      "currency_seen": [
-        "PYG"
-      ],
-      "promotions_note": "Promociones = descuento real regular_price>final_price; ver offer.is_offer."
     }
   },
-  "notes": [],
+  "notes": [
+    "ComprasParaguai: eliminados 374 componentes con 1-2 ofertas/vendedores (quedan 5834 de esa fuente).",
+    "comprasparaguai: esta ejecución devolvió 464 productos (antes 575); se conservaron 111 de la ejecución anterior para no perder catálogo.",
+    "Precio unificado con ComprasParaguai: 9 productos de Nissei/Vinader con el mismo modelo exacto en ComprasParaguai usan la oferta más barata de esa fuente (precio original en price_original)."
+  ],
   "fx": {
     "available": true,
     "base": "USD",
-    "source": "https://open.er-api.com/v6/latest/USD",
+    "source": "https://www.exchangerate-api.com",
     "time_last_update_utc": "Fri, 11 Dec 2026 00:02:31 +0000",
     "fetched_at": "2026-12-11T11:37:25.300Z",
     "snapshot_used_date": "2026-12-11",
@@ -479,7 +565,7 @@
       "ZWG": 26.4833,
       "ZWL": 26.4833
     },
-    "note": "Tasa real de https://open.er-api.com/v6/latest/USD (actualizada Fri, 11 Dec 2026 00:02:31 +0000); snapshot 2026-12-11; cache recién descargada. CONVERSIÓN APROXIMADA — NO se inventan tasas; el precio original + moneda es el dato oficial.",
+    "note": "Tasa real de https://www.exchangerate-api.com (actualizada Fri, 11 Dec 2026 00:02:31 +0000); snapshot 2026-12-11; cache local. CONVERSIÓN APROXIMADA — NO se inventan tasas; el precio original + moneda es el dato oficial.",
     "approximate": true
   }
 }

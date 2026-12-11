@@ -864,6 +864,11 @@ function assignPriceLevels(items) {
 async function main() {
   const report = { generated_at: new Date().toISOString(), snapshot_date: SNAPSHOT_DATE, offline: OFFLINE, sources: {}, notes: [] };
   const fx = await loadFX(report);
+  // Dataset anterior: sirve de red de seguridad si una fuente falla o devuelve menos
+  // datos que antes (p. ej. ComprasParaguai responde 403/429). Nunca se publica un
+  // catálogo incompleto borrando productos reales de la ejecución anterior.
+  let prevItems = [];
+  try { prevItems = JSON.parse(readFileSync(join(ROOT, 'datos.json'), 'utf8')).items || []; } catch {}
 
   const results = await Promise.allSettled([
     scrapeComprasParaguai(report),
@@ -899,10 +904,33 @@ async function main() {
   if (removedCP) report.notes.push(`ComprasParaguai: eliminados ${removedCP} componentes con 1-2 ofertas/vendedores (quedan ${items.length - removedCP} de esa fuente).`);
   items = items.filter(it => !(it.source === 'comprasparaguai' && (it.sellers || []).length <= 2));
 
+  // Red de seguridad: unir con la ejecución anterior los productos que esta vez no
+  // aparecieron en una fuente (fallo, HTTP 403/429, paginación incompleta). Se
+  // conservan las filas nuevas y se agregan solo las que faltan, sin duplicar.
+  if (prevItems.length) {
+    const itemKey = it => `${it.source}|${normalizeName(it.name_full)}|${it.product_url}`;
+    const have = new Set(items.map(itemKey));
+    const countsNow = {}, countsPrev = {};
+    items.forEach(it => { countsNow[it.source] = (countsNow[it.source] || 0) + 1; });
+    prevItems.forEach(it => { countsPrev[it.source] = (countsPrev[it.source] || 0) + 1; });
+    for (const src of srcOrder) {
+      const prevCount = countsPrev[src] || 0, nowCount = countsNow[src] || 0;
+      if (!prevCount || nowCount >= prevCount) continue;
+      let added = 0;
+      for (const old of prevItems) {
+        if (old.source !== src) continue;
+        const k = itemKey(old);
+        if (have.has(k)) continue;
+        have.add(k); items.push(old); added++;
+      }
+      if (added) report.notes.push(`${src}: esta ejecución devolvió ${nowCount} productos (antes ${prevCount}); se conservaron ${added} de la ejecución anterior para no perder catálogo.`);
+    }
+  }
+
   // Precio único por modelo: si el mismo modelo exacto existe en ComprasParaguai,
   // el precio mostrado es el de ComprasParaguai (oferta más barata). El precio original
-  // de la tienda se conserva en price_original. Coincidencia estricta: nombre completo
-  // (incluye color, capacidad y variante); sin match => precio de la tienda, sin cambios.
+  // de la tienda se conserva en price_original. Se comparan modelo y palabras del
+  // nombre ignorando variantes de forma/estilo; colores distintos = modelos distintos.
   const XSTOP = new Set(['de', 'para', 'con', 'sin', 'el', 'la', 'y', 'e', 'a', 'o', 'en', 'the', 'and', 'of', 'com', 'sem', 'do', 'da', 'gamer', 'pc']);
   const COLORS = new Set(['negro', 'black', 'blanco', 'white', 'branco', 'preto', 'rojo', 'red', 'azul', 'blue', 'rosa', 'pink', 'verde', 'green', 'gris', 'grey', 'gray', 'plata', 'silver', 'snow', 'pitch', 'amarillo', 'yellow', 'naranja', 'orange', 'morado', 'purple', 'beige']);
   // Variantes de forma/estilo que no cambian el modelo (misma regla de equivalencia que la app).

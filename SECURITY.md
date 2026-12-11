@@ -1,6 +1,6 @@
 # Seguridad
 
-`Arma tu PC` es una **aplicación 100% estática** (sin backend, sin base de datos, sin autenticación, sin almacenar datos del usuario). No procesa ni guarda ningún dato personal: todo corre en el navegador del visitante.
+`Arma tu PC` es una **aplicación 100% estática** (sin backend, sin base de datos, sin autenticación). No envía datos personales a ningún servidor: todo corre en el navegador del visitante. La sección **Presupuesto** guarda los campos del formulario solo en `localStorage` del propio dispositivo y el PDF se genera localmente con `pdf.js`; nada se sube a internet.
 
 Aun así, se aplican controles de seguridad por capas:
 
@@ -15,6 +15,7 @@ En `index.html`:
 - Todo dato dinámico (nombres, precios, vendedores, URLs) se **escapa** (`& < > " '`) antes de insertarse en el DOM.
 - **Sin JavaScript inline**: no hay `onclick`/`onerror`/`<script>` embebidos; los eventos se delegan con `addEventListener`.
 - Las **URLs se sanitizan**: imágenes y enlaces solo aceptan `http(s)` (imágenes también `data:image/`), bloqueando esquemas como `javascript:`.
+- El generador de PDF (`pdf.js`) **escapa paréntesis, barras y saltos de línea** de todos los textos antes de escribirlos en el documento; el nombre del archivo descargado también se sanea. Los campos del presupuesto se guardan en `localStorage` y se vuelven a escapar al renderizarse.
 
 ## Enlaces externos
 - Todos los enlaces a fuentes externas usan `rel="noopener noreferrer"`.

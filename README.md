@@ -1,7 +1,7 @@
 # Arma tu PC · Catálogo de componentes y dispositivos · Vinader Computación
 
 App **estática**, **sin build**, **sin CDN**. UI en **español**. Centrada en **Vinader Computación** como vendedor principal. Catálogo de **más de 4.000 productos reales** (componentes de PC + dispositivos y periféricos) de 4 fuentes.
-Sitio de **página única con navegación por secciones** (hash routing): Inicio · Armar PC · Catálogo · Ofertas · Vendedores · Gamas · Guía · Contacto.
+Sitio de **página única con navegación por secciones** (hash routing): Inicio · Armar PC · Catálogo · Ofertas · Vendedores · Gamas · Guía · Fuentes · Contacto · Presupuesto.
 Funciona abriendo `index.html` directamente (`file://`) **o** servida por GitHub Pages / cualquier servidor estático.
 
 ## Archivos
@@ -86,7 +86,11 @@ En la barra de búsqueda se puede **subir una foto** del producto. La huella vis
 
 ## Secciones (páginas)
 
-**Inicio** (portada + búsqueda + estadísticas + ofertas destacadas + categorías) · **Armar PC** (builder compatible por perfiles) · **Catálogo** (búsqueda + filtros agrupados) · **Ofertas** · **Vendedores** · **Gamas** (gamas + niveles Barato/Intermedio/Caro) · **Guía** · **Contacto/fuentes**.
+**Inicio** (portada + búsqueda + estadísticas + ofertas destacadas + categorías) · **Armar PC** (builder compatible por perfiles) · **Catálogo** (búsqueda + filtros agrupados) · **Ofertas** · **Vendedores** · **Gamas** (gamas + niveles Barato/Intermedio/Caro) · **Guía** · **Fuentes** · **Contacto** · **Presupuesto**.
+
+### Presupuesto (después de Contacto)
+
+Hoja editable con los datos de un presupuesto real: Nº, fecha, vendedor, ciudad, dirección, teléfonos, cliente, RUC, forma de pago, ítems (descripción, precio unitario, cantidad), observaciones, total general y promociones. Calcula cada línea y el total automáticamente, permite **agregar/quitar filas** y **cargar las piezas elegidas en Armar PC**. El botón **Generar PDF** (arriba de la sección) descarga un PDF A4 generado **en el navegador** con `pdf.js`, sin servidor ni librerías externas. También incluye **Imprimir** (hoja de estilos A4). Los datos se guardan solo en `localStorage` del dispositivo.
 
 ## Seguridad
 
