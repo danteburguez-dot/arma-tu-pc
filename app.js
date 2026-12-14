@@ -506,7 +506,7 @@
 
   function thumb(it, cls) {
     var u = safeImg(it && it.image_url);
-    return u ? '<img class="thumb ' + (cls || '') + '" loading="lazy" src="' + esc(u) + '" alt="">' : '<span class="thumb ph ' + (cls || '') + '">🖥️</span>';
+    return u ? '<img class="thumb ' + (cls || '') + '" loading="eager" decoding="async" referrerpolicy="no-referrer" src="' + esc(u) + '" alt="' + esc(it.name_full || '') + '" title="' + esc(it.name_full || '') + '">' : '<span class="thumb ph ' + (cls || '') + '" role="img" aria-label="Sin imagen disponible">🖥️</span>';
   }
 
   function vendorOf(it) { return it.vendor || (it.sellers && it.sellers[0]) || '—'; }
@@ -1266,7 +1266,7 @@
     html += '<div class="chosen-list">' + chosen.map(function (entry) {
       var it = entry.item;
       return '<div class="chosen-part"><span class="chosen-icon">' + (CAT_ICON[entry.slot] || '•') + '</span>' +
-        thumb(it, 'sm') +
+        '<span class="chosen-thumb-wrap">' + thumb(it, 'sm chosen-thumb') + '</span>' +
         '<span class="chosen-info"><small>' + esc(CAT_ES[entry.slot]) + '</small><b>' + esc(it.name_full) + '</b></span>' +
         '<span class="chosen-price"><b>' + esc(fmtPrice(it)) + '</b><small>' + esc(vendorOf(it)) + '</small></span>' +
         '<button type="button" class="chosen-remove" data-clear-slot="' + esc(entry.slot) + '" title="Quitar ' + esc(CAT_ES[entry.slot]) + '" aria-label="Quitar ' + esc(CAT_ES[entry.slot]) + '">✕</button></div>';
