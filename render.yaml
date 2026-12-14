@@ -13,6 +13,10 @@ services:
         sync: false
       - key: DATA_DIR
         value: /app/data
+      - key: TURSO_DATABASE_URL
+        value: libsql://vinader-history-danteburguez-dot.aws-sa-east-1.turso.io
+      - key: TURSO_AUTH_TOKEN
+        sync: false
       - key: SECURE_COOKIES
         value: "1"
     disk:

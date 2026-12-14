@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-/* Servidor HTTP para ArmaTuPC (sin dependencias).
+/* Servidor HTTP para ArmaTuPC (sin dependencias propias).
  * Uso:  node server.mjs            (PORT=3000 por defecto)
  *       PORT=8080 node server.mjs
+ * Base de datos: SQLite local (data/history.db) o Turso en la nube con
+ * TURSO_DATABASE_URL y TURSO_AUTH_TOKEN.
  * Sirve solo los archivos públicos del sitio; bloquea dotfiles, tools/ y node_modules/.
  * Soporta ETag/304, gzip, HEAD y /healthz. */
 import { createServer } from 'node:http';
@@ -17,21 +19,33 @@ const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
-/* ---------- base de datos compartida (en esta PC) ---------- */
-// DATA_DIR permite guardar la base en un disco en la nube montado (Render, Railway, VPS…).
+/* ---------- base de datos: Turso (nube) o SQLite local ---------- */
 const DATA_DIR = process.env.DATA_DIR || resolve(ROOT, 'data');
 mkdirSync(DATA_DIR, { recursive: true });
-const db = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
-db.exec(`CREATE TABLE IF NOT EXISTS history (
+const localDb = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
+const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
+const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
+let cloud = null;
+if (TURSO_URL) {
+  const { createClient } = await import('@libsql/client');
+  cloud = createClient({ url: TURSO_URL, authToken: TURSO_TOKEN });
+  console.log(`Base de datos en la nube: ${TURSO_URL}`);
+}
+async function all(sql, ...args) { return cloud ? (await cloud.execute({ sql, args })).rows : localDb.prepare(sql).all(...args); }
+async function get(sql, ...args) { const rows = await all(sql, ...args); return rows[0] || null; }
+async function run(sql, ...args) { if (cloud) await cloud.execute({ sql, args }); else localDb.prepare(sql).run(...args); }
+async function exec(sql) { if (cloud) await cloud.execute(sql); else localDb.exec(sql); }
+
+await exec(`CREATE TABLE IF NOT EXISTS history (
   id TEXT PRIMARY KEY, client_key TEXT NOT NULL, client_name TEXT NOT NULL,
   date TEXT, numero TEXT, total REAL, budget TEXT, updated_at TEXT
 )`);
-db.exec('CREATE INDEX IF NOT EXISTS idx_history_client ON history(client_key)');
-db.exec(`CREATE TABLE IF NOT EXISTS users (
+await exec('CREATE INDEX IF NOT EXISTS idx_history_client ON history(client_key)');
+await exec(`CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, pass TEXT NOT NULL,
   role TEXT NOT NULL DEFAULT 'user', created_at TEXT
 )`);
-db.exec(`CREATE TABLE IF NOT EXISTS sessions (
+await exec(`CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at TEXT NOT NULL
 )`);
 
@@ -42,11 +56,11 @@ function checkPass(pw, stored) {
   const a = Buffer.from(hash, 'hex'), b = scryptSync(pw, salt, 64);
   return a.length === b.length && timingSafeEqual(a, b);
 }
-if (!db.prepare('SELECT COUNT(*) AS n FROM users').get().n) {
+if (!(await get('SELECT COUNT(*) AS n FROM users')).n) {
   const u = process.env.ADMIN_USER || 'admin';
   const p = process.env.ADMIN_PASSWORD || randomBytes(6).toString('hex');
-  db.prepare('INSERT INTO users (id, username, pass, role, created_at) VALUES (?, ?, ?, ?, ?)')
-    .run(randomBytes(8).toString('hex'), u, hashPass(p), 'admin', new Date().toISOString());
+  await run('INSERT INTO users (id, username, pass, role, created_at) VALUES (?, ?, ?, ?, ?)',
+    randomBytes(8).toString('hex'), u, hashPass(p), 'admin', new Date().toISOString());
   console.log(`\n>>> Usuario administrador creado: ${u} · contraseña: ${p}\n>>> Guardala y cambiala con ADMIN_USER / ADMIN_PASSWORD.\n`);
 }
 function parseCookies(req) {
@@ -57,57 +71,14 @@ function parseCookies(req) {
   }
   return out;
 }
-function currentUser(req) {
+async function currentUser(req) {
   const token = parseCookies(req).vinader_session;
   if (!token) return null;
-  const s = db.prepare('SELECT * FROM sessions WHERE token = ?').get(token);
+  const s = await get('SELECT * FROM sessions WHERE token = ?', token);
   if (!s || s.expires_at < new Date().toISOString()) return null;
-  return db.prepare('SELECT id, username, role FROM users WHERE id = ?').get(s.user_id) || null;
+  return (await get('SELECT id, username, role FROM users WHERE id = ?', s.user_id)) || null;
 }
 function secureCookie(req) { return /^https/.test(String(req.headers['x-forwarded-proto'] || '')) || process.env.SECURE_COOKIES === '1'; }
-
-async function handleAuth(req, res, pathname, send) {
-  const url = new URL(req.url || '/', 'http://localhost');
-  const user = currentUser(req);
-  if (pathname === '/api/me' && req.method === 'GET') return user ? json(send, 200, user) : json(send, 401, { error: 'no autenticado' });
-  if (pathname === '/api/login' && req.method === 'POST') {
-    const body = (await readJson(req)) || {};
-    const row = db.prepare('SELECT * FROM users WHERE lower(username) = lower(?)').get(String(body.username || '').trim());
-    if (!row || !checkPass(String(body.password || ''), row.pass)) return json(send, 401, { error: 'Usuario o contraseña incorrectos' });
-    const token = randomBytes(32).toString('hex');
-    db.prepare('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)').run(token, row.id, new Date(Date.now() + 30 * 864e5).toISOString());
-    return send(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store',
-      'Set-Cookie': `vinader_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000${secureCookie(req) ? '; Secure' : ''}` },
-      JSON.stringify({ id: row.id, username: row.username, role: row.role }));
-  }
-  if (pathname === '/api/logout' && req.method === 'POST') {
-    const token = parseCookies(req).vinader_session;
-    if (token) db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
-    return send(200, { 'Content-Type': 'application/json', 'Set-Cookie': 'vinader_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' }, '{"ok":true}');
-  }
-  if (pathname === '/api/users') {
-    if (!user || user.role !== 'admin') return json(send, 403, { error: 'solo el administrador' });
-    if (req.method === 'GET') return json(send, 200, db.prepare('SELECT id, username, role, created_at FROM users ORDER BY username').all());
-    if (req.method === 'POST') {
-      const body = (await readJson(req)) || {};
-      const name = String(body.username || '').trim(), pw = String(body.password || '');
-      if (name.length < 3 || pw.length < 6) return json(send, 400, { error: 'Usuario de 3+ y contraseña de 6+ caracteres' });
-      try {
-        db.prepare('INSERT INTO users (id, username, pass, role, created_at) VALUES (?, ?, ?, ?, ?)')
-          .run(randomBytes(8).toString('hex'), name, hashPass(pw), body.role === 'admin' ? 'admin' : 'user', new Date().toISOString());
-      } catch { return json(send, 409, { error: 'Ese usuario ya existe' }); }
-      return json(send, 200, { ok: true });
-    }
-    if (req.method === 'DELETE') {
-      const id = url.searchParams.get('id') || '';
-      if (id === user.id) return json(send, 400, { error: 'No podés borrar tu propio usuario' });
-      db.prepare('DELETE FROM users WHERE id = ?').run(id);
-      db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
-      return json(send, 200, { ok: true });
-    }
-  }
-  return json(send, 404, { error: 'ruta desconocida' });
-}
 
 function readJson(req) {
   return new Promise(resolve => {
@@ -119,13 +90,56 @@ function readJson(req) {
 }
 const json = (send, status, obj) => send(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, JSON.stringify(obj));
 
+async function handleAuth(req, res, pathname, send) {
+  const url = new URL(req.url || '/', 'http://localhost');
+  const user = await currentUser(req);
+  if (pathname === '/api/me' && req.method === 'GET') return user ? json(send, 200, user) : json(send, 401, { error: 'no autenticado' });
+  if (pathname === '/api/login' && req.method === 'POST') {
+    const body = (await readJson(req)) || {};
+    const row = await get('SELECT * FROM users WHERE lower(username) = lower(?)', String(body.username || '').trim());
+    if (!row || !checkPass(String(body.password || ''), row.pass)) return json(send, 401, { error: 'Usuario o contraseña incorrectos' });
+    const token = randomBytes(32).toString('hex');
+    await run('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, row.id, new Date(Date.now() + 30 * 864e5).toISOString());
+    return send(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store',
+      'Set-Cookie': `vinader_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000${secureCookie(req) ? '; Secure' : ''}` },
+      JSON.stringify({ id: row.id, username: row.username, role: row.role }));
+  }
+  if (pathname === '/api/logout' && req.method === 'POST') {
+    const token = parseCookies(req).vinader_session;
+    if (token) await run('DELETE FROM sessions WHERE token = ?', token);
+    return send(200, { 'Content-Type': 'application/json', 'Set-Cookie': 'vinader_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' }, '{"ok":true}');
+  }
+  if (pathname === '/api/users') {
+    if (!user || user.role !== 'admin') return json(send, 403, { error: 'solo el administrador' });
+    if (req.method === 'GET') return json(send, 200, await all('SELECT id, username, role, created_at FROM users ORDER BY username'));
+    if (req.method === 'POST') {
+      const body = (await readJson(req)) || {};
+      const name = String(body.username || '').trim(), pw = String(body.password || '');
+      if (name.length < 3 || pw.length < 6) return json(send, 400, { error: 'Usuario de 3+ y contraseña de 6+ caracteres' });
+      try {
+        await run('INSERT INTO users (id, username, pass, role, created_at) VALUES (?, ?, ?, ?, ?)',
+          randomBytes(8).toString('hex'), name, hashPass(pw), body.role === 'admin' ? 'admin' : 'user', new Date().toISOString());
+      } catch { return json(send, 409, { error: 'Ese usuario ya existe' }); }
+      return json(send, 200, { ok: true });
+    }
+    if (req.method === 'DELETE') {
+      const id = url.searchParams.get('id') || '';
+      if (id === user.id) return json(send, 400, { error: 'No podés borrar tu propio usuario' });
+      await run('DELETE FROM users WHERE id = ?', id);
+      await run('DELETE FROM sessions WHERE user_id = ?', id);
+      return json(send, 200, { ok: true });
+    }
+  }
+  return json(send, 404, { error: 'ruta desconocida' });
+}
+
 async function handleHistory(req, res, pathname, send) {
   const url = new URL(req.url || '/', 'http://localhost');
-  if (!currentUser(req)) return json(send, 401, { error: 'Iniciá sesión para ver el historial compartido' });
+  if (!(await currentUser(req))) return json(send, 401, { error: 'Iniciá sesión para ver el historial compartido' });
   try {
     if (pathname === '/api/history' && req.method === 'GET') {
       const folders = {};
-      for (const r of db.prepare('SELECT * FROM history ORDER BY date DESC').all()) {
+      for (const r of await all('SELECT * FROM history ORDER BY date DESC')) {
         const f = folders[r.client_key] = folders[r.client_key] || { name: r.client_name, entries: [] };
         f.name = r.client_name;
         f.entries.push({ id: r.id, date: r.date, numero: r.numero, total: r.total, budget: JSON.parse(r.budget || '{}') });
@@ -136,19 +150,19 @@ async function handleHistory(req, res, pathname, send) {
       const body = await readJson(req);
       const e = body && body.entry;
       if (!e || !e.id || !body.key) return json(send, 400, { error: 'entry y key son obligatorios' });
-      db.prepare(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at)
+      await run(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
-          date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget, updated_at = excluded.updated_at`)
-        .run(e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString());
+          date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget, updated_at = excluded.updated_at`,
+        e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString());
       return json(send, 200, { ok: true });
     }
     if (pathname === '/api/history/entry' && req.method === 'DELETE') {
-      db.prepare('DELETE FROM history WHERE id = ?').run(url.searchParams.get('id') || '');
+      await run('DELETE FROM history WHERE id = ?', url.searchParams.get('id') || '');
       return json(send, 200, { ok: true });
     }
     if (pathname === '/api/history/folder' && req.method === 'DELETE') {
-      db.prepare('DELETE FROM history WHERE client_key = ?').run(url.searchParams.get('key') || '');
+      await run('DELETE FROM history WHERE client_key = ?', url.searchParams.get('key') || '');
       return json(send, 200, { ok: true });
     }
     return json(send, 404, { error: 'ruta desconocida' });
@@ -157,6 +171,7 @@ async function handleHistory(req, res, pathname, send) {
   }
 }
 
+/* ---------- archivos estáticos ---------- */
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -164,9 +179,9 @@ const TYPES = {
   '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2'
 };
-const BLOCKED_FIRST = new Set(['tools', 'node_modules', 'git']);
+const BLOCKED_FIRST = new Set(['tools', 'node_modules', 'git', 'data']);
 const BLOCKED_FILES = new Set(['package.json', 'package-lock.json', 'server.mjs']);
-const gzCache = new Map(); // compresión en memoria: clave = ruta|mtime|tamaño
+const gzCache = new Map();
 
 function resolvePublic(urlPath) {
   let rel;

@@ -4,6 +4,7 @@
     "dev": "node tools/serve.mjs"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "jimp": "^2.3.0"
   }
 }
