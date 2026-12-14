@@ -322,11 +322,22 @@ function mapCategory(text) {
 
 // Refina una categoría de dispositivo a partir del nombre real (nunca toca componentes de PC).
 function refineDeviceCat(name, base) {
+  const t = normalizeName(name);
+  // Nissei agrupa notebooks y PCs de escritorio en una sola categoría: separar excepciones por tipo.
+  if (base === 'notebook') {
+    if (/\bmini\s*pc\b|mini computadora|mac mini|mac studio|\bimac\b|all in one|pc gamer|pc workstation|pc de escritorio|computadora de escritorio|thinkstation|kit de desarrollo nvidia jetson/.test(t)) return 'desktop';
+    if (/^(gabinete|gabinet|case|chassis)\b/.test(t)) return 'case';
+    if (/^(cooler|base refrigerante|cooling pad|ventilador para (notebook|laptop))\b/.test(t)) return 'cooler';
+    if (/^(maletin|mochila|bolso|funda|estuche|laptop bag|notebook bag|sleeve|teclado|mouse|cargador|adaptador de corriente|docking station|dock|soporte para notebook|base para notebook|ssd|disco duro|memoria ram|adaptador|hub usb)\b/.test(t)) return 'peripheral';
+    return 'notebook';
+  }
   if (PC_CATS.has(base)) return base;
-  // Si la fuente ya dio una categoría de dispositivo específica (notebook, tv, monitor…),
+  // Si la fuente ya dio otra categoría de dispositivo específica (TV, monitor, audio…),
   // se respeta: solo se especializa desde categorías genéricas.
   if (base !== 'peripheral' && base !== 'other') return base;
-  const t = normalizeName(name);
+  if (/^(gabinete|gabinet|case|chassis)\b/.test(t)) return 'case';
+  if (/^(cooler|base refrigerante|cooling pad|ventilador para (notebook|laptop))\b/.test(t)) return 'cooler';
+  if (/^(maletin|mochila|bolso|funda|estuche|laptop bag|notebook bag|sleeve|teclado|mouse|cargador|adaptador de corriente|docking station|dock|soporte para notebook|base para notebook|ssd|disco duro|memoria ram|adaptador|hub usb)\b/.test(t)) return 'peripheral';
   if (/\bmonitor\b|pantalla gamer|display\b/.test(t)) return 'monitor';
   if (/notebook|portatil|laptop/.test(t)) return 'notebook';
   if (/tablet|e reader|ereader|kindle/.test(t)) return 'tablet';

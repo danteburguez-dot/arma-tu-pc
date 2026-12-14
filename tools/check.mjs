@@ -24,6 +24,8 @@ if (vinader < 500) problems.push(`Vinader ${vinader} < 500`);
 if (items.filter(i => !i.name_full || !i.product_url).length) problems.push('hay productos sin nombre o URL');
 const badNames = items.filter(i => /&(?:quot|amp|lt|gt|apos|#\d+|#x[0-9a-f]+);| {2,}|\uFFFD/i.test(i.name_full || ''));
 if (badNames.length) problems.push(`${badNames.length} nomenclaturas contienen entidades HTML, espacios duplicados o caracteres inválidos`);
+const notebookMixups = items.filter(i => i.category === 'notebook' && /mini\s*pc|mini computadora|mac mini|mac studio|\bimac\b|all[- ]in[- ]one|pc gamer|pc workstation|pc de escritorio|computadora de escritorio|thinkstation|kit de desarrollo nvidia jetson|^(malet[ií]n|mochila|bolso|funda|estuche|cooler|gabinete|case)\b/i.test(i.name_full || ''));
+if (notebookMixups.length) problems.push(`${notebookMixups.length} mini-PC, PCs de escritorio o accesorios mal clasificados como notebook`);
 
 if (problems.length) {
   console.error('NO PUBLICAR: ' + problems.join('; '));

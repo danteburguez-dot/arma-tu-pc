@@ -32,6 +32,50 @@
     'tablet', 'tv', 'console', 'camera', 'projector', 'ups', 'phone', 'other'
   ];
   var PC_CATS = { cpu: 1, mother: 1, gpu: 1, ram: 1, storage: 1, case: 1, cooler: 1, psu: 1, thermal_paste: 1 };
+
+  /* Portada del catálogo: 16 categorías en grilla 4×4 (como la referencia de Vinader). */
+  var CAT_TILES = [
+    { key: 'notebook', label: 'Notebooks', icon: '💻' },
+    { key: 'desktop', label: 'Computadoras', icon: '🖥️' },
+    { key: 'monitor', label: 'Monitores', icon: '🖥️' },
+    { key: 'printer', label: 'Impresoras', icon: '🖨️' },
+    { key: 'ups', label: 'UPS y Energía', icon: '🔋' },
+    { key: 'peripheral', label: 'Periféricos', icon: '🖱️' },
+    { key: 'components', label: 'Componentes', icon: '⚙️' },
+    { key: 'network', label: 'Redes', icon: '📶' },
+    { key: 'phone', label: 'Celulares', icon: '📱' },
+    { key: 'tablet', label: 'Tablets', icon: '📲' },
+    { key: 'tv', label: 'Televisores', icon: '📺' },
+    { key: 'supplies', label: 'Insumos', icon: '🖊️' },
+    { key: 'camera', label: 'Fotografía', icon: '📷' },
+    { key: 'audio', label: 'Audio', icon: '🎧' },
+    { key: 'accessories', label: 'Accesorios', icon: '🔌' },
+    { key: 'gaming', label: 'Gaming', icon: '🎮' }
+  ];
+  var TILE_BY_KEY = {};
+  CAT_TILES.forEach(function (t) { TILE_BY_KEY[t.key] = t; });
+  var TILE_PC_CATS = { cpu: 1, mother: 1, gpu: 1, ram: 1, storage: 1, case: 1, cooler: 1, psu: 1 };
+  var TILE_SUPPLIES_RE = /^(toner|tonner|tinta|cartucho|papel|resma|etiqueta|ribbon|cinta|botella de tinta|botellas de tinta)\b/;
+  var TILE_ACCESSORY_RE = /^(silla|sillon|mesa|escritorio|alfombra|cabina|maletin|mochila|bolso|funda|estuche|hub|dongle|adaptador|cargador|soporte|base|organizador)\b/;
+
+  function itemInTile(it, key) {
+    if (!key || key === 'all') return true;
+    var c = it.category;
+    var t = norm(it.name_full);
+    if (key === 'components') return !!TILE_PC_CATS[c];
+    if (key === 'supplies') return c === 'thermal_paste' || (c === 'printer' && TILE_SUPPLIES_RE.test(t));
+    if (key === 'printer') return c === 'printer' && !TILE_SUPPLIES_RE.test(t);
+    if (key === 'tv') return c === 'tv' || c === 'projector';
+    if (key === 'accessories') return c === 'other' || (c === 'peripheral' && TILE_ACCESSORY_RE.test(t));
+    if (key === 'peripheral') return c === 'peripheral' && !TILE_ACCESSORY_RE.test(t);
+    if (key === 'gaming') return c === 'console';
+    return c === key;
+  }
+  function tileCount(key) {
+    var n = 0;
+    ITEMS.forEach(function (it) { if (itemInTile(it, key)) n++; });
+    return n;
+  }
   var SLOTS = ['cpu', 'mother', 'gpu', 'ram', 'storage', 'case', 'cooler', 'psu', 'thermal_paste'];
   var LEVEL_ES = { barato: 'Barato', intermedio: 'Intermedio', caro: 'Caro', sin_nivel: 'Sin nivel' };
   var LEVEL_ICON = { barato: '💚', intermedio: '💛', caro: '❤️', sin_nivel: '❔' };
@@ -287,7 +331,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -477,6 +521,7 @@
 
   function passesFilters(it) {
     if (state.cat && it.category !== state.cat) return false;
+    if (state.tile && !itemInTile(it, state.tile)) return false;
     if (state.vendor && (it.vendor || '') !== state.vendor && !(it.sellers || []).some(function (s) { return s === state.vendor; })) return false;
     if (state.source && it.source !== state.source) return false;
     if (state.offers) {
@@ -671,6 +716,22 @@
     return html + '</tbody></table></div>';
   }
 
+  function renderCatLanding() {
+    var html = '<section class="catalog-showcase">' +
+      '<h1 class="catalog-title">Catálogo</h1>' +
+      '<div class="cat-tiles">';
+    CAT_TILES.forEach(function (t) {
+      html += '<button type="button" class="cat-tile" data-tile="' + esc(t.key) + '" title="' + esc(tileCount(t.key) + ' productos') + '">' +
+        '<span class="cat-tile-ico" aria-hidden="true">' + t.icon + '</span>' +
+        '<span class="cat-tile-lbl">' + esc(t.label) + '</span>' +
+        '</button>';
+    });
+    html += '</div>' +
+      '<div class="cat-tiles-foot"><button type="button" class="link" data-all-products>Ver todos los productos (' + fmtNum(ITEMS.length) + ') →</button></div>' +
+      '</section>';
+    return html;
+  }
+
   function renderCatalogo(root) {
     // búsqueda por imagen: prioritaria sobre el texto
     if (state.img && state.img.sig) {
@@ -711,6 +772,10 @@
     }
 
     var q = state.q.trim();
+    var hasFilters = !!(q || state.cat || state.tile || state.tier || state.vendor || state.source || state.offers || state.offerOnly || state.verifiedOnly);
+    if (!hasFilters) { root.innerHTML = renderCatLanding(); return; }
+
+    var tile = state.tile && state.tile !== 'all' ? TILE_BY_KEY[state.tile] : null;
     var items = ITEMS.filter(passesFilters);
     if (q) {
       items = items.map(function (it) { return { it: it, score: fuzzyScore(q, it.name_full + ' ' + it.brand + ' ' + (it.vendor || '')) }; })
@@ -718,7 +783,10 @@
     } else {
       items = sortItems(items);
     }
-    var html = '<h1>📦 Catálogo</h1><p class="muted">' + items.length + ' de ' + ITEMS.length + ' productos' + (q ? ' · búsqueda difusa con tolerancia a errores, ignora ™/®, alias' : '') + '</p>';
+    var back = '<div class="cat-back-row"><button type="button" class="link cat-back" data-cats-back>← Volver a categorías</button></div>';
+    var head = tile ? '<h1>' + tile.icon + ' ' + esc(tile.label) + '</h1>' : (state.cat ? '<h1>' + CAT_ICON[state.cat] + ' ' + esc(CAT_ES[state.cat]) + '</h1>' : '<h1>📦 Catálogo</h1>');
+    var html = back + head + '<p class="muted">' + items.length + ' de ' + ITEMS.length + ' productos' +
+      (q ? ' · búsqueda difusa con tolerancia a errores, ignora ™/®, alias' : (tile ? ' · categoría del catálogo Vinader' : '')) + '</p>';
     if (!items.length) { root.innerHTML = html + '<div class="empty">Sin resultados. Probá con otros términos o limpiá filtros.</div>'; return; }
     if (state.vista === 'tabla') {
       html += renderTabla(items);
@@ -1372,6 +1440,12 @@
     var sb = document.getElementById('searchbar');
     var catViews = { catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1 };
     sb.style.display = catViews[state.view] ? '' : 'none';
+    var filtersEl = document.getElementById('filters');
+    if (filtersEl) {
+      var catalogLanding = state.view === 'catalogo' && !state.img && !state.q.trim() && !state.cat && !state.tile &&
+        !state.tier && !state.vendor && !state.source && !state.offers && !state.offerOnly && !state.verifiedOnly;
+      filtersEl.style.display = catalogLanding ? 'none' : '';
+    }
     // sincronizar selectores con el estado (p. ej. moneda elegida en Armar PC)
     var elCur = document.getElementById('f-cur'); if (elCur && elCur.value !== state.currency) elCur.value = state.currency;
     var elSort = document.getElementById('f-sort'); if (elSort && elSort.value !== state.sort) elSort.value = state.sort;
@@ -1418,7 +1492,7 @@
   }
 
   function clearFilters() {
-    state.q = ''; state.cat = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false; state.currency = 'usd'; state.sort = 'relevancia';
+    state.q = ''; state.cat = ''; state.tile = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false; state.currency = 'usd'; state.sort = 'relevancia';
     document.getElementById('q').value = '';
     document.getElementById('f-cat').value = ''; document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-offers').value = ''; document.getElementById('f-source').value = '';
     document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
@@ -1431,7 +1505,7 @@
 
     var q = document.getElementById('q');
     q.addEventListener('input', function () { state.q = q.value; render(); });
-    document.getElementById('f-cat').addEventListener('change', function (e) { state.cat = e.target.value; render(); });
+    document.getElementById('f-cat').addEventListener('change', function (e) { state.cat = e.target.value; state.tile = ''; render(); });
     document.getElementById('f-tier').addEventListener('change', function (e) { state.tier = e.target.value; render(); });
     document.getElementById('f-vendor').addEventListener('change', function (e) { state.vendor = e.target.value; render(); });
     document.getElementById('f-offers').addEventListener('change', function (e) { state.offers = e.target.value; render(); });
@@ -1523,8 +1597,11 @@
       if ((t = e.target.closest('[data-pick]'))) { var slot = t.getAttribute('data-slot'); var id = t.getAttribute('data-pick'); state.selected[slot] = BYID[id]; render(); return; }
       if ((t = e.target.closest('[data-clear-slot]'))) { delete state.selected[t.getAttribute('data-clear-slot')]; render(); return; }
       if ((t = e.target.closest('[data-cat]'))) { state.q = ''; state.cat = t.getAttribute('data-cat'); clearOtherFiltersKeepCat(); return; }
-      if ((t = e.target.closest('[data-eg]'))) { state.q = t.getAttribute('data-eg'); state.cat = t.getAttribute('data-egcat') || ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false; go('catalogo'); return; }
-      if ((t = e.target.closest('#hero-go'))) { state.q = (document.getElementById('hero-q') || {}).value || ''; state.cat = ''; go('catalogo'); return; }
+      if ((t = e.target.closest('[data-tile]'))) { openCatalogTile(t.getAttribute('data-tile')); return; }
+      if ((t = e.target.closest('[data-all-products]'))) { openCatalogTile('all'); return; }
+      if ((t = e.target.closest('[data-cats-back]'))) { openCatalogTile(''); return; }
+      if ((t = e.target.closest('[data-eg]'))) { state.q = t.getAttribute('data-eg'); state.cat = t.getAttribute('data-egcat') || ''; state.tile = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false; go('catalogo'); return; }
+      if ((t = e.target.closest('#hero-go'))) { state.q = (document.getElementById('hero-q') || {}).value || ''; state.cat = ''; state.tile = ''; go('catalogo'); return; }
       if ((t = e.target.closest('[data-clear-img]'))) { state.img = null; document.getElementById('imgsearch-box').hidden = true; document.getElementById('img-prev').hidden = true; document.getElementById('img-prev').removeAttribute('src'); render(); return; }
       if ((t = e.target.closest('[data-more]'))) {
         var mc = t.getAttribute('data-more'); var marr = LAST_GROUPS[mc]; if (!marr) return;
@@ -1611,10 +1688,20 @@
   }
 
   function clearOtherFiltersKeepCat() {
-    state.q = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false;
+    state.q = ''; state.tile = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false;
     document.getElementById('q').value = '';
     document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-offers').value = ''; document.getElementById('f-source').value = '';
     document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
+    go('catalogo');
+  }
+
+  function openCatalogTile(key) {
+    state.tile = key || ''; state.cat = ''; state.q = '';
+    state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false;
+    var qq = document.getElementById('q'); if (qq) qq.value = '';
+    ['f-cat', 'f-tier', 'f-vendor', 'f-offers', 'f-source'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
+    var fo = document.getElementById('f-offer'); if (fo) fo.checked = false;
+    var fv = document.getElementById('f-verified'); if (fv) fv.checked = false;
     go('catalogo');
   }
 
