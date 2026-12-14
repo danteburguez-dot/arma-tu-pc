@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node tools/serve.mjs"
+  },
   "dependencies": {
     "jimp": "^2.3.0"
   }
