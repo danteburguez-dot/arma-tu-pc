@@ -1113,10 +1113,28 @@
     saveHistory(h);
     remoteHistoryCall('PUT', '/entry', { key: key, name: name, entry: snap });
   }
+  // Copia del presupuesto como archivo: el navegador la guarda en Descargas.
+  function fileSafe(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
+  function downloadJson(filename, obj) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+  function downloadBudgetCopy() {
+    var b = state.budget; if (!b) return;
+    var d = new Date();
+    var stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '-' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+    downloadJson((fileSafe(b.cliente) || 'sin-cliente') + '-' + stamp + (b.numero ? '-N' + fileSafe(b.numero) : '') + '.json',
+      { cliente: b.cliente || '', numero: b.numero || '', fecha: b.fecha || '', total: budgetTotal(b), guardado: new Date().toISOString(), presupuesto: b });
+  }
   // Al generar PDF o imprimir se confirma la entrada y el próximo presupuesto arranca una nueva.
   function saveHistoryEntry() {
     if (historyTimer) { clearTimeout(historyTimer); historyTimer = null; }
     autosaveBudgetToHistory();
+    downloadBudgetCopy();
     state.historyDraftId = null; state.historyDraftKey = '';
   }
   function historyDate(iso) { try { return new Date(iso).toLocaleString('es-PY', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
@@ -1169,6 +1187,7 @@
     var html = '<div class="budget-head"><div><h1>🗂️ Historial</h1>' +
       '<p class="muted">Una carpeta por cliente. Cada presupuesto generado o impreso se guarda automáticamente con la fecha del día.</p></div>' +
       '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button>' +
+      '<button type="button" class="bbtn ghost" id="hist-export">💾 Copia en Descargas</button>' +
       (historyRemote ? '<button type="button" class="bbtn ghost" id="logout">Salir' + (state.authUser ? ' (' + esc(state.authUser) + ')' : '') + '</button>' : '') +
       '</div></div>' +
       '<div class="budget-note">🔒 El historial se guarda <b>solo en este navegador</b> (localStorage). No se envía a ningún servidor.</div>';
@@ -1846,6 +1865,10 @@
       }
       if ((t = e.target.closest('#logout'))) {
         fetch('/api/logout', { method: 'POST' }).then(function () { state.needLogin = true; state.authUser = ''; renderHistory(document.getElementById('view')); }).catch(function () {});
+        return;
+      }
+      if ((t = e.target.closest('#hist-export'))) {
+        downloadJson('historial-presupuestos-' + budgetToday() + '.json', loadHistory());
         return;
       }
       if ((t = e.target.closest('#budget-hist-back'))) { state.historyOpen = false; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
