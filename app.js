@@ -1033,6 +1033,40 @@
   var MAX_HISTORY_PER_CLIENT = 100;
   function loadHistory() { try { var h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); return h && typeof h === 'object' ? h : {}; } catch (e) { return {}; } }
   function saveHistory(h) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) { alert('No se pudo guardar el historial: almacenamiento lleno o bloqueado.'); } }
+
+  /* ---------- historial compartido (cuando el sitio se sirve desde server.mjs) ---------- */
+  var historyRemote = null;
+  function remoteHistoryCall(method, path, body) {
+    if (!historyRemote) return;
+    try {
+      fetch(historyRemote + path, { method: method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }).catch(function () {});
+    } catch (e) {}
+  }
+  function refreshHistoryFromServer() {
+    if (!historyRemote) return;
+    fetch(historyRemote).then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+      if (!h || typeof h !== 'object') return;
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) {}
+      if (state.historyOpen) renderHistory(document.getElementById('view'));
+    }).catch(function () {});
+  }
+  function initSharedHistory() {
+    fetch('/api/history').then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+      if (!h || typeof h !== 'object') return;
+      historyRemote = '/api/history';
+      var local = loadHistory();
+      if (!Object.keys(h).length && Object.keys(local).length) {
+        // Primera vez: subir lo que ya estaba guardado en esta PC.
+        Object.keys(local).forEach(function (k) {
+          (local[k].entries || []).forEach(function (e) { remoteHistoryCall('PUT', '/entry', { key: k, name: local[k].name, entry: e }); });
+        });
+        return;
+      }
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) {}
+      if (state.historyOpen) renderHistory(document.getElementById('view'));
+    }).catch(function () {});
+    setInterval(refreshHistoryFromServer, 15000);
+  }
   function budgetTotal(b) {
     return (b.rows || []).reduce(function (s, r) {
       var qty = String(r.qty == null ? '' : r.qty).trim() ? parseBudgetNum(r.qty) : 1;
@@ -1071,6 +1105,7 @@
     if (folder.entries.length > MAX_HISTORY_PER_CLIENT) folder.entries.length = MAX_HISTORY_PER_CLIENT;
     state.historyDraftId = snap.id; state.historyDraftKey = key;
     saveHistory(h);
+    remoteHistoryCall('PUT', '/entry', { key: key, name: name, entry: snap });
   }
   // Al generar PDF o imprimir se confirma la entrada y el próximo presupuesto arranca una nueva.
   function saveHistoryEntry() {
@@ -1102,12 +1137,16 @@
       if (!h[k].entries.length) delete h[k];
     }
     if (state.historyDraftId === id) { state.historyDraftId = null; state.historyDraftKey = ''; }
-    saveHistory(h); renderPresupuesto(document.getElementById('view'));
+    saveHistory(h);
+    remoteHistoryCall('DELETE', '/entry?id=' + encodeURIComponent(id));
+    renderPresupuesto(document.getElementById('view'));
   }
   function deleteHistoryFolder(key) {
     var h = loadHistory(); if (!h[key]) return;
     if (!window.confirm('¿Eliminar la carpeta de "' + h[key].name + '" con todos sus presupuestos?')) return;
-    delete h[key]; saveHistory(h); state.historyFolder = ''; renderPresupuesto(document.getElementById('view'));
+    delete h[key]; saveHistory(h);
+    remoteHistoryCall('DELETE', '/folder?key=' + encodeURIComponent(key));
+    state.historyFolder = ''; renderPresupuesto(document.getElementById('view'));
   }
   function renderHistory(root) {
     var h = loadHistory();
@@ -1775,7 +1814,7 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
       }
       if ((t = e.target.closest('#budget-pdf'))) { generateBudgetPDF(); return; }
-      if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#budget-hist-back'))) { state.historyOpen = false; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-hist-back]'))) { state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-hist-folder]'))) { state.historyFolder = t.getAttribute('data-hist-folder'); renderPresupuesto(document.getElementById('view')); return; }
@@ -1914,6 +1953,7 @@
     var meta = data.meta || {};
     document.getElementById('snap2').textContent = meta.snapshot_date || '—';
     populateFilters(); bind(); render();
+    initSharedHistory();
   }
 
   function loadEmbedded(cb) {

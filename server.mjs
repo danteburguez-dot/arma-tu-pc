@@ -6,13 +6,71 @@
  * Soporta ETag/304, gzip, HEAD y /healthz. */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
+import { mkdirSync } from 'node:fs';
 import { extname, resolve, sep, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { DatabaseSync } from 'node:sqlite';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
+
+/* ---------- base de datos compartida (en esta PC) ---------- */
+mkdirSync(resolve(ROOT, 'data'), { recursive: true });
+const db = new DatabaseSync(resolve(ROOT, 'data', 'history.db'));
+db.exec(`CREATE TABLE IF NOT EXISTS history (
+  id TEXT PRIMARY KEY, client_key TEXT NOT NULL, client_name TEXT NOT NULL,
+  date TEXT, numero TEXT, total REAL, budget TEXT, updated_at TEXT
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS idx_history_client ON history(client_key)');
+
+function readJson(req) {
+  return new Promise(resolve => {
+    let d = '';
+    req.on('data', c => { d += c; if (d.length > 4e6) req.destroy(); });
+    req.on('end', () => { try { resolve(JSON.parse(d || '{}')); } catch { resolve(null); } });
+    req.on('error', () => resolve(null));
+  });
+}
+const json = (send, status, obj) => send(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, JSON.stringify(obj));
+
+async function handleHistory(req, res, pathname, send) {
+  const url = new URL(req.url || '/', 'http://localhost');
+  try {
+    if (pathname === '/api/history' && req.method === 'GET') {
+      const folders = {};
+      for (const r of db.prepare('SELECT * FROM history ORDER BY date DESC').all()) {
+        const f = folders[r.client_key] = folders[r.client_key] || { name: r.client_name, entries: [] };
+        f.name = r.client_name;
+        f.entries.push({ id: r.id, date: r.date, numero: r.numero, total: r.total, budget: JSON.parse(r.budget || '{}') });
+      }
+      return json(send, 200, folders);
+    }
+    if (pathname === '/api/history/entry' && req.method === 'PUT') {
+      const body = await readJson(req);
+      const e = body && body.entry;
+      if (!e || !e.id || !body.key) return json(send, 400, { error: 'entry y key son obligatorios' });
+      db.prepare(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
+          date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget, updated_at = excluded.updated_at`)
+        .run(e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString());
+      return json(send, 200, { ok: true });
+    }
+    if (pathname === '/api/history/entry' && req.method === 'DELETE') {
+      db.prepare('DELETE FROM history WHERE id = ?').run(url.searchParams.get('id') || '');
+      return json(send, 200, { ok: true });
+    }
+    if (pathname === '/api/history/folder' && req.method === 'DELETE') {
+      db.prepare('DELETE FROM history WHERE client_key = ?').run(url.searchParams.get('key') || '');
+      return json(send, 200, { ok: true });
+    }
+    return json(send, 404, { error: 'ruta desconocida' });
+  } catch (e) {
+    return json(send, 500, { error: String((e && e.message) || e) });
+  }
+}
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -47,8 +105,12 @@ const server = createServer(async (req, res) => {
     const ms = Number(process.hrtime.bigint() - started) / 1e6;
     if (process.env.LOG !== '0') console.log(`${req.method} ${req.url} ${status} ${ms.toFixed(1)}ms`);
   };
-  if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain' }, 'method not allowed');
   const { pathname } = new URL(req.url || '/', 'http://localhost');
+  if (pathname.startsWith('/api/')) {
+    if (req.method !== 'GET' && req.method !== 'PUT' && req.method !== 'DELETE') return send(405, { Allow: 'GET, PUT, DELETE', 'Content-Type': 'text/plain' }, 'method not allowed');
+    if (pathname.startsWith('/api/history')) return handleHistory(req, res, pathname, send);
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain' }, 'method not allowed');
   if (pathname === '/healthz') return send(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, '{"ok":true}');
   const file = resolvePublic(pathname);
   if (!file) return send(404, { 'Content-Type': 'text/plain; charset=utf-8' }, 'not found');
