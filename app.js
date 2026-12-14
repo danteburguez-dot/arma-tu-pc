@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1020,6 +1020,97 @@
   }
   function saveBudget() { try { localStorage.setItem(BUDGET_KEY, JSON.stringify(state.budget)); } catch (e) {} }
 
+  /* ---------- historial: una carpeta por cliente ---------- */
+  var HISTORY_KEY = 'vinader.historial.v1';
+  function loadHistory() { try { var h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); return h && typeof h === 'object' ? h : {}; } catch (e) { return {}; } }
+  function saveHistory(h) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) { alert('No se pudo guardar el historial: almacenamiento lleno o bloqueado.'); } }
+  function budgetTotal(b) {
+    return (b.rows || []).reduce(function (s, r) {
+      var qty = String(r.qty == null ? '' : r.qty).trim() ? parseBudgetNum(r.qty) : 1;
+      return s + parseBudgetNum(r.unit) * qty;
+    }, 0);
+  }
+  function saveHistoryEntry() {
+    var b = state.budget; if (!b) return;
+    var hasItems = (b.rows || []).some(function (r) { return String(r.desc || '').trim() || parseBudgetNum(r.unit); });
+    if (!hasItems) return;
+    var name = String(b.cliente || '').trim() || '(sin cliente)';
+    var key = name.toLowerCase();
+    var h = loadHistory();
+    var folder = h[key] = h[key] || { name: name, entries: [] };
+    folder.name = name;
+    folder.entries.unshift({
+      id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+      date: new Date().toISOString(), numero: b.numero || '', total: budgetTotal(b),
+      budget: JSON.parse(JSON.stringify(b))
+    });
+    saveHistory(h);
+  }
+  function historyDate(iso) { try { return new Date(iso).toLocaleString('es-PY', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
+  function findHistoryEntry(id) {
+    var h = loadHistory();
+    for (var k in h) { var e = (h[k].entries || []).find(function (x) { return x.id === id; }); if (e) return { key: k, entry: e }; }
+    return null;
+  }
+  function openHistoryEntry(id) {
+    var found = findHistoryEntry(id); if (!found) return;
+    state.budget = found.entry.budget;
+    state.budget.priceMarkupVersion = PRICE_MULTIPLIER;
+    saveBudget(); state.historyOpen = false; state.historyFolder = '';
+    renderPresupuesto(document.getElementById('view'));
+    var st = document.getElementById('budget-status');
+    if (st) { st.hidden = false; st.textContent = 'Presupuesto cargado del historial: ' + historyDate(found.entry.date) + '.'; }
+  }
+  function deleteHistoryEntry(id) {
+    if (!window.confirm('¿Eliminar este presupuesto del historial?')) return;
+    var h = loadHistory();
+    for (var k in h) {
+      h[k].entries = (h[k].entries || []).filter(function (x) { return x.id !== id; });
+      if (!h[k].entries.length) delete h[k];
+    }
+    saveHistory(h); renderPresupuesto(document.getElementById('view'));
+  }
+  function deleteHistoryFolder(key) {
+    var h = loadHistory(); if (!h[key]) return;
+    if (!window.confirm('¿Eliminar la carpeta de "' + h[key].name + '" con todos sus presupuestos?')) return;
+    delete h[key]; saveHistory(h); state.historyFolder = ''; renderPresupuesto(document.getElementById('view'));
+  }
+  function renderHistory(root) {
+    var h = loadHistory();
+    var keys = Object.keys(h).sort(function (a, b) { return String(h[b].entries[0] && h[b].entries[0].date).localeCompare(String(h[a].entries[0] && h[a].entries[0].date)); });
+    var html = '<div class="budget-head"><div><h1>🗂️ Historial</h1>' +
+      '<p class="muted">Una carpeta por cliente. Cada presupuesto generado o impreso se guarda automáticamente con la fecha del día.</p></div>' +
+      '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button></div></div>' +
+      '<div class="budget-note">🔒 El historial se guarda <b>solo en este navegador</b> (localStorage). No se envía a ningún servidor.</div>';
+    if (!keys.length) {
+      root.innerHTML = html + '<div class="empty">Todavía no hay presupuestos guardados. Generá un PDF o imprimí uno y aparecerá en la carpeta del cliente.</div>';
+      return;
+    }
+    if (state.historyFolder && h[state.historyFolder]) {
+      var folder = h[state.historyFolder];
+      html += '<div class="hist-head"><button type="button" class="link" data-hist-back>← Todas las carpetas</button>' +
+        '<h2>📁 ' + esc(folder.name) + ' <span class="muted">(' + folder.entries.length + ')</span></h2>' +
+        '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button></div>';
+      html += '<div class="hist-entries">' + folder.entries.map(function (e) {
+        return '<div class="hist-entry"><div class="hist-entry-main"><b>' + esc(e.numero ? 'Presupuesto Nº ' + e.numero : 'Presupuesto sin número') + '</b>' +
+          '<small>📅 ' + esc(historyDate(e.date)) + '</small></div>' +
+          '<div class="hist-entry-total">' + esc(fmtNum(e.total)) + ' Gs</div>' +
+          '<div class="hist-actions"><button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
+          '<button type="button" class="bbtn ghost" data-hist-del="' + esc(e.id) + '">Eliminar</button></div></div>';
+      }).join('') + '</div>';
+    } else {
+      html += '<div class="hist-folders">' + keys.map(function (k) {
+        var f = h[k]; var last = f.entries[0];
+        return '<button type="button" class="hist-folder" data-hist-folder="' + esc(k) + '">' +
+          '<span class="hist-folder-ico">📁</span>' +
+          '<span class="hist-folder-name">' + esc(f.name) + '</span>' +
+          '<span class="hist-folder-meta">' + f.entries.length + ' presupuesto' + (f.entries.length !== 1 ? 's' : '') + ' · último ' + esc(last ? historyDate(last.date).slice(0, 10) : '') + '</span>' +
+          '</button>';
+      }).join('') + '</div>';
+    }
+    root.innerHTML = html;
+  }
+
   function parseBudgetNum(v) {
     if (typeof v === 'number') return isFinite(v) ? v : 0;
     var s = String(v == null ? '' : v).trim().replace(/[^\d.,-]/g, '');
@@ -1209,6 +1300,7 @@
   }
 
   function renderPresupuesto(root) {
+    if (state.historyOpen) { renderHistory(root); return; }
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
     var html = '<div class="budget-head"><div><h1>🧾 Presupuesto</h1>' +
@@ -1217,6 +1309,7 @@
       '<button type="button" class="bbtn primary" id="budget-pdf">⬇️ Generar PDF</button>' +
       '<button type="button" class="bbtn" id="budget-print">🖨️ Imprimir</button>' +
       '<button type="button" class="bbtn ghost" id="budget-reset">Limpiar</button>' +
+      '<button type="button" class="bbtn ghost" id="budget-history">🗂️ Historial</button>' +
       '</div></div>' +
       '<div class="budget-note">🔒 El PDF se genera <b>en tu navegador</b>: los datos no se envían a ningún servidor y se guardan solo en este dispositivo.</div>' +
       '<div id="budget-status" class="budget-status" hidden></div>';
@@ -1314,7 +1407,8 @@
     a.href = url; a.download = name; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-    clearBudgetForNext('✅ PDF generado: ' + name + ' · Se conservaron los datos de contacto del vendedor.');
+    saveHistoryEntry();
+    clearBudgetForNext('✅ PDF generado: ' + name + ' · Se guardó en el historial del cliente y se conservaron los datos de contacto del vendedor.');
   }
 
   function clearBudgetForNext(message) {
@@ -1342,6 +1436,7 @@
 
   function printBudget() {
     flushBudgetMatch();
+    saveHistoryEntry();
     var after = function () {
       clearBudgetForNext('🖨️ Impresión finalizada. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.');
     };
@@ -1629,6 +1724,13 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
       }
       if ((t = e.target.closest('#budget-pdf'))) { generateBudgetPDF(); return; }
+      if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#budget-hist-back'))) { state.historyOpen = false; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('[data-hist-back]'))) { state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('[data-hist-folder]'))) { state.historyFolder = t.getAttribute('data-hist-folder'); renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('[data-hist-open]'))) { openHistoryEntry(t.getAttribute('data-hist-open')); return; }
+      if ((t = e.target.closest('[data-hist-del]'))) { deleteHistoryEntry(t.getAttribute('data-hist-del')); return; }
+      if ((t = e.target.closest('[data-hist-delfolder]'))) { deleteHistoryFolder(t.getAttribute('data-hist-delfolder')); return; }
       if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
       if ((t = e.target.closest('#budget-reset'))) { resetBudget(); return; }
       if ((t = e.target.closest('#budget-add'))) { flushBudgetMatch(); state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
