@@ -18,8 +18,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
 /* ---------- base de datos compartida (en esta PC) ---------- */
-mkdirSync(resolve(ROOT, 'data'), { recursive: true });
-const db = new DatabaseSync(resolve(ROOT, 'data', 'history.db'));
+// DATA_DIR permite guardar la base en un disco en la nube montado (Render, Railway, VPS…).
+const DATA_DIR = process.env.DATA_DIR || resolve(ROOT, 'data');
+mkdirSync(DATA_DIR, { recursive: true });
+const db = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
 db.exec(`CREATE TABLE IF NOT EXISTS history (
   id TEXT PRIMARY KEY, client_key TEXT NOT NULL, client_name TEXT NOT NULL,
   date TEXT, numero TEXT, total REAL, budget TEXT, updated_at TEXT

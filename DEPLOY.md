@@ -10,6 +10,9 @@ La app es un servidor Node sin dependencias (`server.mjs`) con base de datos SQL
 | `HOST` | Interfaz de escucha (por defecto 0.0.0.0). |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | Administrador inicial. Si no se indican, se genera una contraseña aleatoria y se muestra en el log. |
 | `SECURE_COOKIES=1` | Cookie de sesión solo por HTTPS (se activa sola detrás de un proxy HTTPS). |
+| `DATA_DIR` | Carpeta donde vive `history.db` (por defecto `./data`). En la nube, apuntala al disco persistente montado. |
+
+> Con el servidor desplegado y `DATA_DIR` en un disco persistente del hosting, usuarios e historial quedan guardados **en la nube**, no en esta PC.
 
 ## Opciones de hosting
 
