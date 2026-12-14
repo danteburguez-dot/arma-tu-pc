@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '' };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1044,14 +1044,20 @@
   }
   function refreshHistoryFromServer() {
     if (!historyRemote) return;
-    fetch(historyRemote).then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+    fetch(historyRemote).then(function (r) {
+      if (r.status === 401) { state.needLogin = true; if (state.historyOpen) renderHistory(document.getElementById('view')); return null; }
+      return r.ok ? r.json() : null;
+    }).then(function (h) {
       if (!h || typeof h !== 'object') return;
       try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) {}
       if (state.historyOpen) renderHistory(document.getElementById('view'));
     }).catch(function () {});
   }
   function initSharedHistory() {
-    fetch('/api/history').then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+    fetch('/api/history').then(function (r) {
+      if (r.status === 401) { historyRemote = '/api/history'; state.needLogin = true; if (state.historyOpen) renderHistory(document.getElementById('view')); return null; }
+      return r.ok ? r.json() : null;
+    }).then(function (h) {
       if (!h || typeof h !== 'object') return;
       historyRemote = '/api/history';
       var local = loadHistory();
@@ -1149,11 +1155,22 @@
     state.historyFolder = ''; renderPresupuesto(document.getElementById('view'));
   }
   function renderHistory(root) {
+    if (state.needLogin) {
+      root.innerHTML = '<div class="budget-head"><div><h1>🔐 Historial compartido</h1>' +
+        '<p class="muted">Ingresá con tu usuario para ver y modificar el historial de todos.</p></div></div>' +
+        '<div class="login-box"><label>Usuario<input id="login-user" autocomplete="username"></label>' +
+        '<label>Contraseña<input id="login-pass" type="password" autocomplete="current-password"></label>' +
+        '<button type="button" class="bbtn primary" id="login-go">Ingresar</button>' +
+        (state.loginError ? '<div class="warn">' + esc(state.loginError) + '</div>' : '') + '</div>';
+      return;
+    }
     var h = loadHistory();
     var keys = Object.keys(h).sort(function (a, b) { return String(h[b].entries[0] && h[b].entries[0].date).localeCompare(String(h[a].entries[0] && h[a].entries[0].date)); });
     var html = '<div class="budget-head"><div><h1>🗂️ Historial</h1>' +
       '<p class="muted">Una carpeta por cliente. Cada presupuesto generado o impreso se guarda automáticamente con la fecha del día.</p></div>' +
-      '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button></div></div>' +
+      '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button>' +
+      (historyRemote ? '<button type="button" class="bbtn ghost" id="logout">Salir' + (state.authUser ? ' (' + esc(state.authUser) + ')' : '') + '</button>' : '') +
+      '</div></div>' +
       '<div class="budget-note">🔒 El historial se guarda <b>solo en este navegador</b> (localStorage). No se envía a ningún servidor.</div>';
     if (!keys.length) {
       root.innerHTML = html + '<div class="empty">Todavía no hay presupuestos guardados. Generá un PDF o imprimí uno y aparecerá en la carpeta del cliente.</div>';
@@ -1815,6 +1832,22 @@
       }
       if ((t = e.target.closest('#budget-pdf'))) { generateBudgetPDF(); return; }
       if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#login-go'))) {
+        var lu = document.getElementById('login-user').value, lp = document.getElementById('login-pass').value;
+        fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: lu, password: lp }) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) {
+            if (!x.ok) { state.loginError = x.j.error || 'No se pudo iniciar sesión'; renderHistory(document.getElementById('view')); return; }
+            state.needLogin = false; state.loginError = ''; state.authUser = x.j.username || '';
+            refreshHistoryFromServer();
+          })
+          .catch(function () { state.loginError = 'Sin conexión con el servidor'; renderHistory(document.getElementById('view')); });
+        return;
+      }
+      if ((t = e.target.closest('#logout'))) {
+        fetch('/api/logout', { method: 'POST' }).then(function () { state.needLogin = true; state.authUser = ''; renderHistory(document.getElementById('view')); }).catch(function () {});
+        return;
+      }
       if ((t = e.target.closest('#budget-hist-back'))) { state.historyOpen = false; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-hist-back]'))) { state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-hist-folder]'))) { state.historyFolder = t.getAttribute('data-hist-folder'); renderPresupuesto(document.getElementById('view')); return; }
