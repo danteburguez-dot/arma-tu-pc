@@ -26,7 +26,7 @@ README.md       Este archivo
 - **Fecha de snapshot:** ver `datos.json → meta.snapshot_date` y la cabecera de la app.
 - **Re-ejecutar scraper:** `node tools/scrape.mjs`  (live; cae a cache local en `tools/raw/`)
 - **Offline (solo cache):** `node tools/scrape.mjs --offline`
-- **Ajustes:** `CP_MAX_PAGES=5 CP_SELLER_FETCH=... node tools/scrape.mjs`
+- **Consultas simultáneas de fichas:** `CP_CONCURRENCY=5 node tools/scrape.mjs`
 
 El scraper regenera `datos.json`, `datos.js` y `tools/scrape-report.json`. **Reemplaza cualquier `datos.js` curado anterior.**
 
@@ -48,7 +48,7 @@ Precio **original + moneda** siempre conservados (`price_raw`, `price`, `currenc
 Ver `datos.json → meta.sources[*].status` y `tools/scrape-report.json`. Notas conocidas:
 
 - **Fuente 3** es alcanzable y su JSON público se obtiene (**1.669 productos reales**). Aporta **1.193 dispositivos/componentes** (NOTEBOOK, MONITOR, PERIFERICOS, REDES, IMPRESORA, UPS, TELEVISORES, TABLETS, CELULARES, COMPUTADORA); se excluyen solo TONER/TINTAS (consumibles). No es WP/WooCommerce; `/wp-json/wc/v3` y `/wp-json/wc/store/v1` no exponen JSON (devuelven la SPA). Sin ofertas activas (`oferta=false`, `precioAnterior=null`).
-- **Fuente 1**: productos sin ofertas activas ⇒ `sellers=[]`, `vendor=null`. No se inventan vendedores. Cuando hay ofertas, se extraen vendedores reales (`advertiser`) del `#container-ofertas`/`#compare`. Presupuesto de páginas por categoría en `CP_CATEGORIES`; se reportan páginas totales del sitio. Se descartan fichas con 1–2 vendedores (regla de negocio).
+- **Fuente 1**: se recorren todas las páginas de las categorías de `CP_CATEGORIES`. Solo se incluyen modelos con **3 o más ofertas**, sin máximo. `offers_count` cuenta ofertas publicadas; `sellers` reúne tiendas distintas. Las copias del mismo modelo se agrupan y el enlace abre la ficha con **más ofertas**. No se recuperan fichas antiguas que dejaron de cumplir el mínimo.
 - **Accesorios obvios** (fundas, cables, soportes, trípodes, figuras coleccionables…) se excluyen del catálogo de dispositivos para no mezclarlos con el dispositivo en sí.
 - **Tipo de cambio**: **nunca inventado**. Tasa real de **open.er-api.com** (base USD; `https://open.er-api.com/v6/latest/USD`); cache local; si no hay red ni cache, `price_usd_approx=null`. Conversión **aproximada**; el precio original y su moneda se conservan. `price_usd_approx` NO es precio de la fuente.
 

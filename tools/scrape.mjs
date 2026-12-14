@@ -35,6 +35,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const RAW = join(__dirname, 'raw');
 const OFFLINE = process.argv.includes('--offline');
+const RESUME_CP = process.argv.includes('--resume-cp');
 const SNAPSHOT_DATE = new Date().toISOString().slice(0, 10); // fecha de snapshot
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 ArmaTuPC-scraper/1.0';
 const TIMEOUT_MS = 45000;
@@ -76,6 +77,16 @@ function normalizeName(s) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+// Idioma del teclado, solo cuando la fuente lo dice en el nombre (nunca se adivina).
+function keyboardLayout(name) {
+  const t = normalizeName(name);
+  if (/\babnt2?\b|teclado\s+(?:br|pt)\b|portugues|portuguese/.test(t)) return 'Portugués (ABNT)';
+  if (/latinoamerica|latin american|teclado\s+latam/.test(t)) return 'Español (Latam)';
+  if (/teclado\s+es\b|espanol|espanhol|spanish/.test(t)) return 'Español';
+  if (/teclado\s+us\b|ingles|english|us internacional|us international/.test(t)) return 'Inglés (US)';
+  return null;
+}
+function isKeyboardLike(it) { return it.category === 'notebook' || /teclado|keyboard/.test(normalizeName(it.name_full)); }
 function slug(s) { return normalizeName(s).replace(/\s+/g, '-').replace(/^-+|-+$/g, ''); }
 
 function decodeEntities(s) {
@@ -366,18 +377,18 @@ const SOURCES = {
 /* ---- Source 1: ComprasParaguai (listing-level + offers if present) ---- */
 const CP_BASE = 'https://www.comprasparaguai.com.br';
 const CP_CATEGORIES = [
-  { path: '/memoria-ram/', cat: 'ram', pages: 8 },
-  { path: '/placa-mae/', cat: 'mother', pages: 5 },
-  { path: '/processador/', cat: 'cpu', pages: 5 },
-  { path: '/placa-de-video/', cat: 'gpu', pages: 4 },
-  { path: '/hd-ssd/', cat: 'storage', pages: 8 },
-  { path: '/gabinete-kit/', cat: 'case', pages: 4 },
-  { path: '/cooler/', cat: 'cooler', pages: 5 },
-  { path: '/fonte/', cat: 'psu', pages: 3 },
-  { path: '/pasta-termica/', cat: 'thermal_paste', pages: 2 },
-  { path: '/placa-pci/', cat: 'other', pages: 2 },
+  { path: '/memoria-ram/', cat: 'ram' },
+  { path: '/placa-mae/', cat: 'mother' },
+  { path: '/processador/', cat: 'cpu' },
+  { path: '/placa-de-video/', cat: 'gpu' },
+  { path: '/hd-ssd/', cat: 'storage' },
+  { path: '/gabinete-kit/', cat: 'case' },
+  { path: '/cooler/', cat: 'cooler' },
+  { path: '/fonte/', cat: 'psu' },
+  { path: '/pasta-termica/', cat: 'thermal_paste' },
+  { path: '/placa-pci/', cat: 'other' },
 ];
-const CP_MAX_PAGES = Number(process.env.CP_MAX_PAGES || 200);
+const CP_MIN_OFFERS = 3;
 // Por defecto NO se cachean las fichas de producto (son miles y pesan ~300 KB c/u);
 // solo se cachean las páginas de listado. Activar con CP_CACHE_PRODUCTS=1 si se necesita.
 const CP_CACHE_PRODUCTS = process.env.CP_CACHE_PRODUCTS === '1';
@@ -386,7 +397,8 @@ function parseCpCards(html, cat, pageUrl) {
   const items = [];
   const blocks = html.split('class="promocao-produtos-item col-sm-12"').slice(1);
   for (const b of blocks) {
-    const block = b.slice(0, 4000);
+    const block = b.split('</button>', 1)[0];
+    const count = Number(block.match(/\b(\d+)\s+OFERTAS?\b/i)?.[1] || 0);
     const hrefM = block.match(/class="promocao-item-nome"\s*>\s*<a[^>]*href="([^"]+)"/i) || block.match(/href="([^"]+_\d+\/)"/i);
     const nameM = block.match(/class="promocao-item-nome"\s*>\s*<a[^>]*>([\s\S]*?)<\/a>/i);
     const imgM = block.match(/data-src="([^"]+)"/i) || block.match(/<img[^>]+src="([^"]+)"/i);
@@ -400,7 +412,7 @@ function parseCpCards(html, cat, pageUrl) {
     const brl = brlM ? parsePtNumber(brlM[1]) : null;
     const price_raw = [usd != null ? `US$ ${usdM[1]}` : null, brl != null ? `R$ ${brlM[1]}` : null].filter(Boolean).join(' / ') || null;
     items.push({
-      _src: 'comprasparaguai', _cat: cat, name_full: name,
+      _src: 'comprasparaguai', _cat: cat, name_full: name, offers_count: count,
       product_url, image_url: imgM ? new URL(imgM[1], CP_BASE).href : null,
       price_raw, price: usd != null ? usd : (brl != null ? brl : null),
       currency: usd != null ? 'USD' : (brl != null ? 'BRL' : null),
@@ -423,24 +435,23 @@ async function scrapeComprasParaguai(report) {
   } catch (e) { status.error = `Home inaccesible: ${e.message}`; status.notes.push(status.error); }
   if (!status.reachable && !OFFLINE) { report.sources[src] = status; return out; }
 
-  for (const { path, cat, pages: catPages } of CP_CATEGORIES) {
+  const seenUrls = new Set();
+  async function scanCategory({ path, cat }) {
     const catStatus = { path, mapped_category: cat, pages_scraped: 0, total_pages: null, items: 0 };
     let page = 1, totalPages = 1;
-    const maxPages = Math.max(1, Math.min(Number(process.env.CP_MAX_PAGES) || catPages || CP_MAX_PAGES, catPages || CP_MAX_PAGES));
-    while (page <= totalPages && page <= maxPages) {
+    while (page <= totalPages) {
       const url = CP_BASE + path + (page > 1 ? `?page=${page}` : '');
       const cacheName = `cp-${slug(path)}-p${page}.html`;
       let html = null;
       try {
-        if (OFFLINE) { html = cacheRead(cacheName); }
+        if (OFFLINE || RESUME_CP) { html = cacheRead(cacheName); }
         else {
           const r = await httpText(url, { timeout: 30000 });
           if (r.status === 200) { html = r.text; cacheWrite(cacheName, html); }
           else status.notes.push(`${path} p${page} HTTP ${r.status}`);
         }
       } catch (e) { status.notes.push(`${path} p${page} error: ${e.message}`); }
-      if (!html) { html = cacheRead(cacheName); }
-      if (!html) break;
+      if (!html) { status.incomplete = true; page++; continue; }
       // pagination total
       if (page === 1) {
         const pages = [...html.matchAll(/<a href="\?page=(\d+)" class="page"/g)].map(m => Number(m[1]));
@@ -448,49 +459,71 @@ async function scrapeComprasParaguai(report) {
         catStatus.total_pages = totalPages;
       }
       const items = parseCpCards(html, cat, url);
-      for (const it of items) out.push(it);
+      for (const it of items) {
+        if (it.offers_count < CP_MIN_OFFERS || seenUrls.has(it.product_url)) continue;
+        seenUrls.add(it.product_url);
+        out.push(it);
+      }
       catStatus.items += items.length; catStatus.pages_scraped++;
       status.total_seen += items.length;
       page++;
-      if (!OFFLINE) await sleep(250); // polite
+      if (!OFFLINE && !RESUME_CP) await sleep(250);
     }
-    if (catStatus.total_pages && catStatus.total_pages > maxPages) status.notes.push(`${path}: ${catStatus.total_pages} páginas en el sitio; se scrapearon ${catStatus.pages_scraped} (límite ${maxPages}).`);
+    console.log(path, catStatus.pages_scraped, '/', totalPages, 'páginas, modelos:', catStatus.items);
     status.categories.push(catStatus);
+  }
+  for (let i = 0; i < CP_CATEGORIES.length; i += 3) {
+    await Promise.all(CP_CATEGORIES.slice(i, i + 3).map(scanCategory));
   }
   // seller/offer extraction on product pages (bounded concurrency + cache)
   status.rendered = true; // server-rendered HTML (no SPA)
-  const CP_SELLER_FETCH = Number(process.env.CP_SELLER_FETCH || out.length);
-  const toEnrich = out.slice(0, CP_SELLER_FETCH);
+  const toEnrich = out;
+  console.log('Modelos con 3 o más ofertas:', out.length);
   let sellersTotal = 0, offersTotal = 0, enriched = 0, failedFetch = 0;
+  let cooldown = 0;
+  const details = JSON.parse(cacheRead('cp-offers.json') || '{}');
   async function fetchProduct(it) {
     const cacheName = `cp-prod-${slug(it.product_url).slice(-50)}.html`;
-    let html = cacheRead(cacheName); // fichas ya cacheadas (runs anteriores)
-    if (html) return html;
-    if (OFFLINE) return null;
-    for (let attempt = 0; attempt < 2 && !html; attempt++) {
+    if (OFFLINE) return cacheRead(cacheName);
+    if (process.env.CP_NO_FETCH === '1') return null; // solo aplicar fichas ya cacheadas
+    let html = null;
+    for (let attempt = 0; attempt < 3 && !html; attempt++) {
+      while (cooldown > Date.now()) await sleep(cooldown - Date.now());
       try {
         const r = await httpText(it.product_url, { timeout: 30000 });
         if (r.status === 200) { html = r.text; if (CP_CACHE_PRODUCTS) cacheWrite(cacheName, html); }
-        else if (attempt === 1 && status.notes.length < 150) status.notes.push(`ficha HTTP ${r.status}: ${it.product_url}`);
+        else if (r.status === 429) {
+          const retry = Number(r.headers.get('retry-after')) || 60;
+          cooldown = Math.max(cooldown, Date.now() + retry * 1000);
+        } else if (attempt === 2 && status.notes.length < 150) status.notes.push(`ficha HTTP ${r.status}: ${it.product_url}`);
       } catch (e) { if (attempt === 1 && status.notes.length < 150) status.notes.push(`ficha error ${it.product_url}: ${e.message}`); }
       if (!html && attempt === 0) await sleep(350);
     }
     return html;
   }
   async function enrichOne(it) {
-    const html = await fetchProduct(it);
-    if (!html) { failedFetch++; return; }
-    const info = parseCpOffers(html, it.product_url);
+    const cached = details[it.product_url];
+    let info = cached?.date === SNAPSHOT_DATE && cached.price === it.price && cached.meta.ofertas === it.offers_count ? cached : null;
+    if (!info) {
+      const html = await fetchProduct(it);
+      if (!html) { failedFetch++; return; }
+      info = parseCpOffers(html, it.product_url);
+      if (info.sellers.length) details[it.product_url] = { ...info, date: SNAPSHOT_DATE };
+      if (!OFFLINE) await sleep(550);
+    }
+    it.offers_count = info.meta.ofertas ?? info.sellers.length;
     if (info.sellers.length) { it.sellers = info.sellers; it.vendor = null; sellersTotal += info.sellers.length; }
     if (info.price != null) { it.price = info.price; it.currency = 'USD'; it.price_raw = info.price_raw || it.price_raw; it.price_alt = info.price_alt || it.price_alt; }
     if (info.offer.is_offer) { it.offer = info.offer; offersTotal++; }
     // meta counts (ofertas/lojas) real
     it._cp_meta = info.meta; enriched++;
+    if (enriched % 50 === 0) cacheWrite('cp-offers.json', details);
   }
   // simple concurrency pool
-  const LIMIT = Number(process.env.CP_CONCURRENCY || 10); let idx = 0;
-  async function worker() { while (idx < toEnrich.length) { const my = idx++; await enrichOne(toEnrich[my]); if (!OFFLINE) await sleep(30); } }
+  const LIMIT = Number(process.env.CP_CONCURRENCY || 2); let idx = 0;
+  async function worker() { while (idx < toEnrich.length) { const my = idx++; await enrichOne(toEnrich[my]); } }
   await Promise.all(Array.from({ length: Math.min(LIMIT, toEnrich.length || 1) }, worker));
+  if (!OFFLINE) cacheWrite('cp-offers.json', details);
   status.offers_seen = offersTotal; status.sellers_seen = sellersTotal; status.items_pc_parts = out.length;
   status.notes.push(`Fichas consultadas: ${enriched} OK / ${failedFetch} fallidas de ${toEnrich.length}; vendedores reales extraídos (advertiser): ${sellersTotal}; ofertas con descuento explícito: ${offersTotal}.`);
   status.notes.push('Seller/ofertas: el comparador lista vendedores cuando hay ofertas activas; se parsea #container-ofertas / #compare. Productos sin oferta => sellers=[] y se reporta honestamente.');
@@ -508,12 +541,12 @@ function parseCpOffers(html, pageUrl) {
   if (noOffer && !metaM) return out;
   // offers container
   const start = html.indexOf('id="compare"');
-  const seg = start >= 0 ? html.slice(start, start + 60000) : html;
+  const seg = start >= 0 ? html.slice(start) : html;
   // split offer cards
   const blocks = seg.split(/class="promocao-produtos-item tem-linha-de-acoes"/i).slice(1);
   const seen = new Set();
   for (const raw of blocks) {
-    const b = raw.slice(0, 5000);
+    const b = raw;
     // seller name from gtag advertiser
     const adv = b.match(/advertiser'\s*:\s*'([^']+)'/i) || b.match(/"advertiser"\s*:\s*"([^"]+)"/i);
     const seller = adv ? decodeEntities(adv[1]).trim() : null;
@@ -529,7 +562,7 @@ function parseCpOffers(html, pageUrl) {
     const oldM = b.match(/old-price[^>]*>\s*(?:US\$|R\$)?\s*(?:&nbsp;|\s)*([\d.,]+)/i) || b.match(/(?:de|antes)\s+US\$\s*(?:&nbsp;|\s)*([\d.,]+)/i);
     const badgeM = b.match(/(Oferta|Desconto|Promo[çc][aã]o|Sale)[^<]*/i);
     const key = `${seller || ''}|${usd}|${brl}`;
-    if (!seller && usd == null && brl == null) continue;
+    if (!seller || (usd == null && brl == null)) continue;
     if (seen.has(key)) continue; seen.add(key);
     out.sellers.push({ seller: seller || '(vendedor no indicado)', seller_url: null, price: usd != null ? usd : brl, currency: usd != null ? 'USD' : (brl != null ? 'BRL' : null), price_alt: brl != null ? { amount: brl, currency: 'BRL' } : null, offer_url });
   }
@@ -830,6 +863,7 @@ function assembleItem(raw, idx, fx) {
     category, brand,
     gama: { line: gama.line, tier: gama.tier },
     vendor: vendorFinal, sellers, best_offer,
+    ...(raw._src === 'comprasparaguai' ? { offers_count: raw.offers_count } : {}),
     source: raw._src, source_name: source.name,
     product_url: raw.product_url || source.url, image_url: raw.image_url || null,
     price_raw: raw.price_raw || (price != null ? `${price} ${currency || ''}`.trim() : null),
@@ -882,8 +916,14 @@ async function main() {
   let prevItems = [];
   try { prevItems = JSON.parse(readFileSync(join(ROOT, 'datos.json'), 'utf8')).items || []; } catch {}
 
+  const savedCp = prevItems.filter(it => it.source === 'comprasparaguai' && it.offers_count >= CP_MIN_OFFERS);
+  const reuseCp = OFFLINE && savedCp.length > 0;
+  if (reuseCp) {
+    report.sources.comprasparaguai = { source: SOURCES.comprasparaguai.name, items_pc_parts: savedCp.length,
+      notes: ['Modo offline: se conserva la última selección verificada de ComprasParaguai.'] };
+  }
   const results = await Promise.allSettled([
-    scrapeComprasParaguai(report),
+    reuseCp ? [] : scrapeComprasParaguai(report),
     scrapeNissei(report),
     scrapeVinaderWww(report),
     scrapeVinaderSpa(report),
@@ -896,7 +936,7 @@ async function main() {
   });
 
   // assemble + dedupe
-  const seen = new Set(); let items = [];
+  const seen = new Set(); let items = reuseCp ? savedCp : [];
   rawItems.forEach((raw, idx) => {
     if (!raw.name_full || !raw.name_full.trim()) return;
     // excluir accesorios que no son la pieza en sí (cables, extensiones, soportes, brackets, adaptadores...)
@@ -911,10 +951,13 @@ async function main() {
     items.push(it);
   });
 
-  // Regla de negocio: eliminar componentes de ComprasParaguai que listan 1 o 2 ofertas/vendedores.
-  const removedCP = items.filter(it => it.source === 'comprasparaguai' && (it.sellers || []).length <= 2).length;
-  if (removedCP) report.notes.push(`ComprasParaguai: eliminados ${removedCP} componentes con 1-2 ofertas/vendedores (quedan ${items.length - removedCP} de esa fuente).`);
-  items = items.filter(it => !(it.source === 'comprasparaguai' && (it.sellers || []).length <= 2));
+  // Contar ofertas publicadas, no tiendas únicas. Una ficha puede cambiar desde el listado.
+  items = items.filter(it => it.source !== 'comprasparaguai' ||
+    (it.offers_count >= CP_MIN_OFFERS && it.price > 0));
+  const cpStatus = report.sources.comprasparaguai;
+  if (!OFFLINE && (!cpStatus?.reachable || cpStatus.incomplete || !items.some(it => it.source === 'comprasparaguai'))) {
+    throw new Error('Lectura incompleta de ComprasParaguai; se conserva el catálogo anterior.');
+  }
 
   // Red de seguridad: unir con la ejecución anterior los productos que esta vez no
   // aparecieron en una fuente (fallo, HTTP 403/429, paginación incompleta). Se
@@ -926,6 +969,7 @@ async function main() {
     items.forEach(it => { countsNow[it.source] = (countsNow[it.source] || 0) + 1; });
     prevItems.forEach(it => { countsPrev[it.source] = (countsPrev[it.source] || 0) + 1; });
     for (const src of srcOrder) {
+      if (src === 'comprasparaguai') continue; // no reintroducir ofertas caducadas
       const prevCount = countsPrev[src] || 0, nowCount = countsNow[src] || 0;
       if (!prevCount || nowCount >= prevCount) continue;
       let added = 0;
@@ -943,6 +987,9 @@ async function main() {
   // el precio mostrado es el de ComprasParaguai (oferta más barata). El precio original
   // de la tienda se conserva en price_original. Se comparan modelo y palabras del
   // nombre ignorando variantes de forma/estilo; colores distintos = modelos distintos.
+  // Idioma del teclado en notebooks y teclados: solo si la fuente lo indica.
+  for (const it of items) if (it.keyboard_layout === undefined && isKeyboardLike(it)) it.keyboard_layout = keyboardLayout(it.name_full);
+
   const XSTOP = new Set(['de', 'para', 'con', 'sin', 'el', 'la', 'y', 'e', 'a', 'o', 'en', 'the', 'and', 'of', 'com', 'sem', 'do', 'da', 'gamer', 'pc']);
   const COLORS = new Set(['negro', 'black', 'blanco', 'white', 'branco', 'preto', 'rojo', 'red', 'azul', 'blue', 'rosa', 'pink', 'verde', 'green', 'gris', 'grey', 'gray', 'plata', 'silver', 'snow', 'pitch', 'amarillo', 'yellow', 'naranja', 'orange', 'morado', 'purple', 'beige']);
   // Variantes de forma/estilo que no cambian el modelo (misma regla de equivalencia que la app).
@@ -962,6 +1009,27 @@ async function main() {
     if (pa.colors.size && pb.colors.size && !sameSet(pa.colors, pb.colors)) return false; // colores distintos => otro modelo
     return true;
   };
+
+  // Copias del mismo modelo en ComprasParaguai: se conserva la ficha con MÁS ofertas
+  // (desempate: menor precio) para que el enlace de cada producto abra la mejor ficha.
+  const cpGroups = [];
+  for (const it of items.filter(x => x.source === 'comprasparaguai')) {
+    let g = cpGroups.find(g => g[0].category === it.category &&
+      (normalizeName(g[0].name_full) === normalizeName(it.name_full) || crossMatch(g[0], it)));
+    if (!g) { g = []; cpGroups.push(g); }
+    g.push(it);
+  }
+  const cpKeep = new Set();
+  let cpCopies = 0;
+  for (const g of cpGroups) {
+    const best = g.slice().sort((a, b) => b.offers_count - a.offers_count || a.price - b.price)[0];
+    cpKeep.add(best.id); cpCopies += g.length - 1;
+  }
+  if (cpCopies) {
+    items = items.filter(it => it.source !== 'comprasparaguai' || cpKeep.has(it.id));
+    report.notes.push(`ComprasParaguai: ${cpCopies} copias del mismo modelo agrupadas; cada producto enlaza a la ficha con más ofertas.`);
+  }
+
   const cpqCands = new Map(); // categoría -> candidatos ComprasParaguai
   for (const it of items) if (it.source === 'comprasparaguai' && it.best_offer) {
     const k = it.category; if (!cpqCands.has(k)) cpqCands.set(k, []); cpqCands.get(k).push(it);

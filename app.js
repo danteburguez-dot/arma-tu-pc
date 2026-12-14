@@ -385,13 +385,12 @@
     ITEMS.forEach(function (it) {
       if (it.source !== 'comprasparaguai' || !it.product_url) return;
       var k = deviceKey(it); if (!k) return;
-      var n = (it.sellers || []).length;
+      var n = it.offers_count;
       if (!idx[k] || n > idx[k].count) idx[k] = { url: it.product_url, count: n };
     });
     ITEMS.forEach(function (it) {
       if (it.source === 'comprasparaguai' && it.product_url) {
         it.offers_url = it.product_url;
-        it.offers_count = (it.sellers || []).length;
       } else {
         var hit = idx[deviceKey(it)];
         if (hit) { it.offers_url = hit.url; it.offers_count = hit.count; }
@@ -524,11 +523,7 @@
     if (state.tile && !itemInTile(it, state.tile)) return false;
     if (state.vendor && (it.vendor || '') !== state.vendor && !(it.sellers || []).some(function (s) { return s === state.vendor; })) return false;
     if (state.source && it.source !== state.source) return false;
-    if (state.offers) {
-      var n = it.offers_count != null ? it.offers_count : (it.sellers || []).length;
-      if (state.offers === '3-10') { if (n < 3 || n > 10) return false; }
-      else if (state.offers === 'multi') { if (n < 2) return false; }
-    }
+    if (state.offers === '3plus' && !(it.offers_count >= 3)) return false;
     if (state.offerOnly && !(it.offer && it.offer.is_offer)) return false;
     if (state.verifiedOnly && it.compat_status === 'no_verificada') return false;
     if (state.tier) {
@@ -571,6 +566,7 @@
       img +
       '<div class="name">' + esc(it.name_full) + '</div>' +
       '<div class="meta"><span class="badge">' + CAT_ICON[it.category] + ' ' + esc(CAT_ES[it.category]) + '</span>' +
+      (isKbdLike(it) ? '<span class="badge">⌨ ' + esc(kbdLayoutLabel(it)) + '</span>' : '') +
       '<span class="badge src">' + esc(it.source_name) + '</span>' +
       (it.vendor ? '<span class="badge">' + esc(it.vendor) + '</span>' : '') +
       '<span class="badge ' + verif + '">' + (it.compat_status === 'no_verificada' ? 'compatibilidad no verificada' : it.compat_status) + '</span>' + compatBadge + '</div>' +
@@ -656,9 +652,13 @@
     root.innerHTML = html;
   }
 
+  function isKbdLike(it) { return it.category === 'notebook' || /teclado|keyboard/i.test(it.name_full || ''); }
+  function kbdLayoutLabel(it) { return it.keyboard_layout || 'idioma no especificado'; }
+
   function specsStr(it) {
     var c = it.compat || {};
     var parts = [];
+    if (isKbdLike(it)) parts.push('Teclado: ' + kbdLayoutLabel(it));
     if (c.socket) parts.push(c.socket);
     if (c.ddr || c.ram_type) parts.push((c.ddr || c.ram_type).toUpperCase());
     if (c.form_factor) parts.push(c.form_factor);
@@ -892,6 +892,14 @@
     html += '<div class="sources">';
     (meta.sources || []).forEach(function (s) {
       var st = s.status || {};
+      if (s.key === 'comprasparaguai') {
+        var models = ITEMS.filter(function (it) { return it.source === s.key; });
+        st = Object.assign({}, st, {
+          items_pc_parts: models.length,
+          offers_seen: models.reduce(function (sum, it) { return sum + it.offers_count; }, 0),
+          sellers_seen: new Set(models.flatMap(function (it) { return it.sellers; })).size
+        });
+      }
       html += '<div class="source-card"><div class="v-head"><b>' + esc(s.name) + '</b> <span class="badge ' + (st.reachable ? 'verif' : 'noverif') + '">' + (st.reachable ? 'accesible' : 'no accesible') + '</span></div>' +
         '<a class="muted" href="' + esc(safeHref(s.url)) + '" target="_blank" rel="noopener noreferrer" style="font-size:12px;word-break:break-all">' + esc(s.url) + ' ↗</a>' +
         '<div style="margin-top:8px">' +
@@ -1335,7 +1343,7 @@
       var it = entry.item;
       return '<div class="chosen-part"><span class="chosen-icon">' + (CAT_ICON[entry.slot] || '•') + '</span>' +
         '<span class="chosen-thumb-wrap">' + thumb(it, 'sm chosen-thumb') + '</span>' +
-        '<span class="chosen-info"><small>' + esc(CAT_ES[entry.slot]) + '</small><b>' + esc(it.name_full) + '</b></span>' +
+        '<span class="chosen-info"><small>' + esc(CAT_ES[entry.slot]) + (isKbdLike(it) ? ' · ⌨ ' + esc(kbdLayoutLabel(it)) : '') + '</small><b>' + esc(it.name_full) + '</b></span>' +
         '<span class="chosen-price"><b>' + esc(fmtPrice(it)) + '</b><small>' + esc(vendorOf(it)) + '</small></span>' +
         '<button type="button" class="chosen-remove" data-clear-slot="' + esc(entry.slot) + '" title="Quitar ' + esc(CAT_ES[entry.slot]) + '" aria-label="Quitar ' + esc(CAT_ES[entry.slot]) + '">✕</button></div>';
     }).join('') + '</div>';

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T11:11:18.451Z",
+  "generated_at": "2026-12-14T18:29:44.001Z",
   "snapshot_date": "2026-12-14",
   "offline": false,
   "sources": {
@@ -24,6 +24,94 @@
       ],
       "router": "hash (#/catalogo, #/producto/:id)",
       "rendered_with_browser_if_needed": true
+    },
+    "comprasparaguai": {
+      "source": "ComprasParaguai",
+      "url": "https://www.comprasparaguai.com.br/",
+      "reachable": true,
+      "rendered": true,
+      "method": "HTML listing scrape (server-rendered)",
+      "items_pc_parts": 1030,
+      "total_seen": 1838,
+      "offers_seen": 0,
+      "sellers_seen": 4745,
+      "notes": [
+        "Fichas consultadas: 888 OK / 142 fallidas de 1030; vendedores reales extraídos (advertiser): 4745; ofertas con descuento explícito: 0.",
+        "Seller/ofertas: el comparador lista vendedores cuando hay ofertas activas; se parsea #container-ofertas / #compare. Productos sin oferta => sellers=[] y se reporta honestamente."
+      ],
+      "error": null,
+      "categories": [
+        {
+          "path": "/memoria-ram/",
+          "mapped_category": "ram",
+          "pages_scraped": 42,
+          "total_pages": 42,
+          "items": 310
+        },
+        {
+          "path": "/placa-mae/",
+          "mapped_category": "mother",
+          "pages_scraped": 27,
+          "total_pages": 27,
+          "items": 354
+        },
+        {
+          "path": "/processador/",
+          "mapped_category": "cpu",
+          "pages_scraped": 23,
+          "total_pages": 23,
+          "items": 106
+        },
+        {
+          "path": "/placa-de-video/",
+          "mapped_category": "gpu",
+          "pages_scraped": 19,
+          "total_pages": 19,
+          "items": 201
+        },
+        {
+          "path": "/hd-ssd/",
+          "mapped_category": "storage",
+          "pages_scraped": 43,
+          "total_pages": 43,
+          "items": 410
+        },
+        {
+          "path": "/gabinete-kit/",
+          "mapped_category": "case",
+          "pages_scraped": 19,
+          "total_pages": 19,
+          "items": 149
+        },
+        {
+          "path": "/cooler/",
+          "mapped_category": "cooler",
+          "pages_scraped": 34,
+          "total_pages": 34,
+          "items": 173
+        },
+        {
+          "path": "/fonte/",
+          "mapped_category": "psu",
+          "pages_scraped": 18,
+          "total_pages": 18,
+          "items": 135
+        },
+        {
+          "path": "/pasta-termica/",
+          "mapped_category": "thermal_paste",
+          "pages_scraped": 4,
+          "total_pages": 4,
+          "items": 0
+        },
+        {
+          "path": "/placa-pci/",
+          "mapped_category": "other",
+          "pages_scraped": 3,
+          "total_pages": 3,
+          "items": 0
+        }
+      ]
     },
     "vinader_www": {
       "source": "Vinader Computación (sitio)",
@@ -104,10 +192,10 @@
       "reachable": true,
       "rendered": true,
       "method": "Magento 2 GraphQL (/py/graphql); categoría Componentes de PC (id=316)",
-      "items_pc_parts": 4485,
-      "total_seen": 4485,
-      "offers_seen": 818,
-      "sellers_seen": 4485,
+      "items_pc_parts": 4450,
+      "total_seen": 4450,
+      "offers_seen": 816,
+      "sellers_seen": 4450,
       "notes": [],
       "error": null,
       "categories": [
@@ -116,16 +204,16 @@
           "name": "Procesadores (CPU)",
           "mapped_category": "cpu",
           "pages_scraped": 1,
-          "total_count": 51,
-          "items": 51
+          "total_count": 50,
+          "items": 50
         },
         {
           "category_id": "179",
           "name": "Placas Madre",
           "mapped_category": "mother",
           "pages_scraped": 1,
-          "total_count": 89,
-          "items": 89
+          "total_count": 88,
+          "items": 88
         },
         {
           "category_id": "183",
@@ -140,16 +228,16 @@
           "name": "Memorias RAM",
           "mapped_category": "ram",
           "pages_scraped": 1,
-          "total_count": 97,
-          "items": 97
+          "total_count": 96,
+          "items": 95
         },
         {
           "category_id": "192",
           "name": "Almacenamiento",
           "mapped_category": "storage",
           "pages_scraped": 2,
-          "total_count": 165,
-          "items": 165
+          "total_count": 163,
+          "items": 163
         },
         {
           "category_id": "2269",
@@ -196,64 +284,64 @@
           "name": "Monitores, Periféricos y Accesorios",
           "mapped_category": "peripheral",
           "pages_scraped": 12,
-          "total_count": 1115,
-          "items": 1115
+          "total_count": 1116,
+          "items": 1116
         },
         {
           "category_id": "187",
           "name": "Impresoras y Fabricación Digital",
           "mapped_category": "printer",
           "pages_scraped": 5,
-          "total_count": 488,
-          "items": 488
+          "total_count": 487,
+          "items": 487
         },
         {
           "category_id": "146",
           "name": "Auriculares",
           "mapped_category": "audio",
           "pages_scraped": 9,
-          "total_count": 806,
-          "items": 805
+          "total_count": 807,
+          "items": 802
         },
         {
           "category_id": "194",
           "name": "Notebooks y PCs de Escritorio",
           "mapped_category": "notebook",
           "pages_scraped": 4,
-          "total_count": 318,
-          "items": 318
+          "total_count": 316,
+          "items": 316
         },
         {
           "category_id": "195",
           "name": "Redes e Internet",
           "mapped_category": "network",
           "pages_scraped": 3,
-          "total_count": 261,
-          "items": 261
+          "total_count": 252,
+          "items": 252
         },
         {
           "category_id": "202",
           "name": "Tablets y E-Readers",
           "mapped_category": "tablet",
           "pages_scraped": 3,
-          "total_count": 237,
-          "items": 237
+          "total_count": 232,
+          "items": 230
         },
         {
           "category_id": "1560",
           "name": "Videojuegos, Consolas y Accesorios",
           "mapped_category": "console",
-          "pages_scraped": 4,
-          "total_count": 304,
-          "items": 304
+          "pages_scraped": 3,
+          "total_count": 300,
+          "items": 299
         },
         {
           "category_id": "258",
           "name": "Televisores",
           "mapped_category": "tv",
           "pages_scraped": 2,
-          "total_count": 111,
-          "items": 111
+          "total_count": 110,
+          "items": 110
         },
         {
           "category_id": "242",
@@ -268,16 +356,16 @@
           "name": "Cámaras, Webcams y Capturadoras",
           "mapped_category": "camera",
           "pages_scraped": 1,
-          "total_count": 25,
-          "items": 25
+          "total_count": 24,
+          "items": 24
         },
         {
           "category_id": "1503",
           "name": "Proyectores y Soluciones Visuales",
           "mapped_category": "projector",
           "pages_scraped": 1,
-          "total_count": 52,
-          "items": 52
+          "total_count": 51,
+          "items": 51
         }
       ],
       "vendor": "Nissei",
@@ -285,256 +373,19 @@
         "PYG"
       ],
       "promotions_note": "Promociones = descuento real regular_price>final_price; ver offer.is_offer."
-    },
-    "comprasparaguai": {
-      "source": "ComprasParaguai",
-      "url": "https://www.comprasparaguai.com.br/",
-      "reachable": true,
-      "rendered": true,
-      "method": "HTML listing scrape (server-rendered)",
-      "items_pc_parts": 838,
-      "total_seen": 838,
-      "offers_seen": 0,
-      "sellers_seen": 3518,
-      "notes": [
-        "/memoria-ram/: 42 páginas en el sitio; se scrapearon 8 (límite 8).",
-        "/placa-mae/: 27 páginas en el sitio; se scrapearon 5 (límite 5).",
-        "/processador/: 23 páginas en el sitio; se scrapearon 5 (límite 5).",
-        "/placa-de-video/: 19 páginas en el sitio; se scrapearon 4 (límite 4).",
-        "/hd-ssd/: 43 páginas en el sitio; se scrapearon 8 (límite 8).",
-        "/gabinete-kit/: 19 páginas en el sitio; se scrapearon 4 (límite 4).",
-        "/cooler/: 34 páginas en el sitio; se scrapearon 5 (límite 5).",
-        "/fonte/: 18 páginas en el sitio; se scrapearon 3 (límite 3).",
-        "/pasta-termica/: 4 páginas en el sitio; se scrapearon 2 (límite 2).",
-        "/placa-pci/: 3 páginas en el sitio; se scrapearon 2 (límite 2).",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/processador-intel-core-i7-11700f-25ghz-lga-1200-16mb_33839/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/processador-intel-core-i9-11900k-35ghz-lga-1200-16mb_33843/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/processador-intel-core-i5-12600k-37ghz-lga-1700-20mb_37966/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/processador-intel-core-i9-11900f-25ghz-lga-1200-16mb_42802/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5060ti-windforce-8gb-gddr6-pci-express_60998/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5070-eagle-oc-sff-12gb-gddr7-pci-express_60676/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-asus-dual-geforce-rtx5060ti-oc-8gb-gddr7-pci-express_61762/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-asrock-radeon-rx9060-xt-challenger-oc-16gb-gddr6-pci-express_62554/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-palit-geforce-rtx5050-stormx-8gb-gddr6-pci-express_69451/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5060-aero-oc-8gb-gddr7-pci-express_70097/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-asrock-challenger-itx-oc-intel-arc-a380-6gb-gddr6_70098/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-zotac-geforce-rtx5080-solid-oc-white-16gb-gddr7-pci-express_73019/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5060ti-windforce-max-oc-8gb-gddr7-pci-express_72501/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-radeon-rx-9070-gaming-oc-16gb-gddr6-pci-express_68037/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5070ti-aero-oc-16gb-gddr7-pci-express_60077/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-star-geforce-gtx750-4gb-ddr5-pci-express_54733/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-zotac-geforce-rtx3060-twin-edge-12gb-gddr6-pci-express_46639/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5070ti-eagle-oc-ice-sff-16gb-gddr7-pci-express_60078/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-asus-prime-geforce-rtx5070-oc-12gb-gddr7-pci-express_60079/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-msi-geforce-rtx5070ti-shadow-3x-oc-16gb-gddr7-pci-express_60084/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5060-aorus-ari-8gb-gddr7-pci-express_73024/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5080-aero-oc-sff-16gb-gddr7-pci-express_60092/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-asus-prime-geforce-rtx5070ti-oc-16gb-gddr7-pci-express_60681/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-gigabyte-geforce-rtx5060ti-eagle-oc-8gb-gddr7-pci-express_61459/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-msi-geforce-rtx5060ti-ventus-2x-oc-plus-8gb-gddr7-pci-express_62989/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-zotac-geforce-rtx5070-solid-12gb-gddr7-pci-express_65755/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-sapphire-pulse-radeon-rx9060-xt-oc-16gb-gddr6-pci-express_61561/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/placa-de-video-xfx-gts-radeon-rx580-8gb-gddr5-pci-express_66444/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-sandisk-creator-pro-1tb-usb-c-32_69387/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-adata-su650-240gb-25_41605/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-keepdata-kds1t-l21-1tb-25_45378/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-msi-spatium-s270-480gb-25_46066/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-adata-su650-512gb-25_54648/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-wd-purple-wd85purz-8tb-35-5640rpm-256mb_50971/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-black-sn850x-4tb_54652/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-sandisk-sdssde30-2t00-g26-2tb-usb-c-32_54650/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-sandisk-plus-sdssda-2t00-g28-2tb-25_62162/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-western-digital-wd-green-1tb-25-wds100t5g0a_62166/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-western-digital-wd-green-500gb-25-wds500g5g0a_62167/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-externo-toshiba-canvio-advance-2tb-25-usb-32_69385/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-sandisk-extreme-v2-2tb-usb-c-32_43445/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-sandisk-optimus-gx-7100-500gb_70075/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-ftx-480gb-25_56737/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-sandisk-extreme-v2-500gb-usb-c-32_43237/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-pipeline-st1000vm002-1tb-35-5900rpm-64mb_16142/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-barracuda-st8000dm004-8tb-35-5400rpm-256mb_26707/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-externo-toshiba-canvio-advance-4tb-25-usb-32_54659/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-toshiba-n300-pro-nas-hdwg82cxzstb-22tb-35-7200rpm-1024mb_70078/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-barracuda-st4000dm004-4tb-35-5400rpm-256mb_18821/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-sandisk-sdssde10-1t00-g25-1tb-usb-c-32_71219/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-keepdata-kdm128g-j12-128gb_35643/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-adata-su650-480gb-25_38179/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-sandisk-plus-2tb_50450/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-toshiba-s300-surveillance-hdwt720uzsva-2tb-35-5400rpm-128mb_51639/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-externo-toshiba-canvio-ready-4tb-25-usb-32_44450/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-ftx-240gb-25_56736/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-kingston-nv3-4tb_58865/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-sandisk-fortnite-peely-2tb-usb-c-32_61077/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-toshiba-s300-pro-surveillance-hdwta1auzsvar-10tb-35-7200rpm-256mb_61487/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-black-sn7100-1tb_61286/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-sandisk-plus-sdssda-500g-g28-500gb-25_64389/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-red-plus-nas-wd120efgx-12tb-35-7200rpm-512mb_66093/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-toshiba-s300-pro-surveillance-hdwta80uzsvar-8tb-35-7200rpm-256mb_67738/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-skyhawk-ai-surveillance-st16000ve004-16tb-35-7200rpm-512mb_67269/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-imperium-x10-512gb-25_66761/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-lexar-nq100-256gb-25_68030/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-sandisk-optimus-5100-500gb_70076/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-sandisk-extreme-sdssde70-1t00-g25-1tb-usb-c-32_71217/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-toshiba-n300-nas-hdwg81gxzsta-16tb-35-7200rpm-1024mb_72271/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-kingston-kc600-1tb-25_37088/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-green-sn350-500gb_47868/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-black-sn7100-2tb_61287/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-black-sn8100-1tb_62598/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-ironwolf-nas-st12000vn0008-12tb-35-7200rpm-256mb_30820/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-lexar-nm790-512gb_68607/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-patriot-burst-elite-480gb-25_33906/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-kingston-xs2000-1tb-usb-c-32_40270/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-patriot-burst-elite-240gb-25_34606/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-keepdata-kdm1t-j12-1tb_42759/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-green-480gb-wds480g3g0b_42470/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-keepdata-kds960g-l21-960gb-25_43078/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-externo-toshiba-canvio-ready-1tb-25-usb-32_44827/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-black-sn850x-2tb-com-dissipador-de-calor_45800/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-black-sn850x-1tb-com-dissipador-de-calor_45374/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-red-plus-nas-wd60efpx-6tb-35-5400rpm-256mb_46072/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-kingston-dc600m-192tb-25_47871/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-adata-xpg-gammix-s70-blade-2tb_49377/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-kingston-dc600m-480gb-25_47302/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-ironwolf-pro-st4000nt001-4tb-35-7200rpm-256mb_52358/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-red-plus-nas-wd20efpx-2tb-35-5400rpm-64mb_54649/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-star-240gb-25_53844/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-toshiba-n300-nas-hdwg780xzsta-8tb-35-7200rpm-512mb_55767/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-toshiba-n300-nas-hdwg71axzsta-10tb-35-7200rpm-512mb_55765/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-red-plus-nas-wd80efpx-8tb-35-5640rpm-256mb_57782/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-red-pro-nas-wd181kfgx-18tb-35-7200rpm-512mb_58873/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-lexar-nm610-pro-500gb_61074/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-lexar-nm610-pro-1tb_59528/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-adata-legend-860-1tb_61081/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-green-sn3000-2tb_64387/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-patriot-p320-256gb_64250/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-black-sn7100-4tb_61602/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-blue-sn5100-1tb_67270/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-western-digital-wd-green-sn3000-1tb_64543/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-sandisk-optimus-gx-pro-8100-1tb_69386/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-sandisk-320-250gb-25_70466/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-biostar-s180-512gb-25_70079/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-sandisk-320-500gb-25_70467/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-sandisk-520-1tb-25_70468/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-exos-x24-enterprise-st16000nm002h-16tb-35-7200rpm-512mb_70469/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-externo-toshiba-canvio-gaming-2tb-25-usb-32_70471/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-sandisk-optimus-gx-pro-8100-1tb-com-dissipador-de-calor_71211/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-externo-toshiba-canvio-gaming-1tb-25-usb-32_70470/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-sandisk-optimus-gx-pro-8100-2tb-com-dissipador-de-calor_71212/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-externo-sandisk-extreme-sdssde70-500g-g25-500gb-usb-c-32_71216/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-ultrastar-dc-ha340-wus721210ble6l4-10tb-35-7200rpm-512mb_72275/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-ultrastar-dc-hc340-wus721212ble6l4-12tb-35-7200rpm-512mb_72273/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-star-480gb-25_53845/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-ftx-120gb-25_56735/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-purple-wd10purz-1tb-35-5400rpm-64mb_14280/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-barracuda-st2000dm008-2tb-35-7200rpm-256mb_26706/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-seagate-ironwolf-nas-st8000vn004-8tb-35-7200rpm-256mb_32344/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-patriot-p210-512gb-25_34596/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-adata-legend-710-512gb_45792/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-keepdata-kdnv2t40-16gts-2tb_46071/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-m2-keepdata-kdm2t-j12-2tb_43848/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/ssd-sandisk-plus-sdssda-2t00-g26-2tb-25_46076/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/hd-western-digital-wd-purple-wd43purz-4tb-35-5400rpm-256mb_47299/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-satellite-k896_62180/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-satellite-k880-rgb_33138/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-satellite-k32_62184/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-satellite-k8871-argb_58190/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-lian-li-a3-matx_59741/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-satellite-k8872-argb_62182/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-cougar-purity-rgb_64803/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-aigo-darkflash-ds900g_66253/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-thermaltake-view-170-tg-argb_69927/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-gamdias-aura-gc10m-v2-argb_69934/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-lian-li-vector-v150-inf_69938/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-satellite-k8502-rgb_69939/",
-        "ficha HTTP 429: https://www.comprasparaguai.com.br/gabinete-cooler-master-masterbox-td300-mesh-rgb_44564/",
-        "Fichas consultadas: 646 OK / 192 fallidas de 838; vendedores reales extraídos (advertiser): 3518; ofertas con descuento explícito: 0.",
-        "Seller/ofertas: el comparador lista vendedores cuando hay ofertas activas; se parsea #container-ofertas / #compare. Productos sin oferta => sellers=[] y se reporta honestamente."
-      ],
-      "error": null,
-      "categories": [
-        {
-          "path": "/memoria-ram/",
-          "mapped_category": "ram",
-          "pages_scraped": 8,
-          "total_pages": 42,
-          "items": 160
-        },
-        {
-          "path": "/placa-mae/",
-          "mapped_category": "mother",
-          "pages_scraped": 5,
-          "total_pages": 27,
-          "items": 100
-        },
-        {
-          "path": "/processador/",
-          "mapped_category": "cpu",
-          "pages_scraped": 5,
-          "total_pages": 23,
-          "items": 100
-        },
-        {
-          "path": "/placa-de-video/",
-          "mapped_category": "gpu",
-          "pages_scraped": 4,
-          "total_pages": 19,
-          "items": 80
-        },
-        {
-          "path": "/hd-ssd/",
-          "mapped_category": "storage",
-          "pages_scraped": 8,
-          "total_pages": 43,
-          "items": 158
-        },
-        {
-          "path": "/gabinete-kit/",
-          "mapped_category": "case",
-          "pages_scraped": 4,
-          "total_pages": 19,
-          "items": 80
-        },
-        {
-          "path": "/cooler/",
-          "mapped_category": "cooler",
-          "pages_scraped": 5,
-          "total_pages": 34,
-          "items": 100
-        },
-        {
-          "path": "/fonte/",
-          "mapped_category": "psu",
-          "pages_scraped": 3,
-          "total_pages": 18,
-          "items": 60
-        },
-        {
-          "path": "/pasta-termica/",
-          "mapped_category": "thermal_paste",
-          "pages_scraped": 2,
-          "total_pages": 4,
-          "items": 0
-        },
-        {
-          "path": "/placa-pci/",
-          "mapped_category": "other",
-          "pages_scraped": 2,
-          "total_pages": 3,
-          "items": 0
-        }
-      ]
     }
   },
   "notes": [
-    "ComprasParaguai: eliminados 228 componentes con 1-2 ofertas/vendedores (quedan 6041 de esa fuente).",
-    "Precio unificado con ComprasParaguai: 9 productos de Nissei/Vinader con el mismo modelo exacto en ComprasParaguai usan la oferta más barata de esa fuente (precio original en price_original)."
+    "nissei: esta ejecución devolvió 4201 productos (antes 4257); se conservaron 57 de la ejecución anterior para no perder catálogo.",
+    "ComprasParaguai: 46 copias del mismo modelo agrupadas; cada producto enlaza a la ficha con más ofertas.",
+    "Precio unificado con ComprasParaguai: 10 productos de Nissei/Vinader con el mismo modelo exacto en ComprasParaguai usan la oferta más barata de esa fuente (precio original en price_original)."
   ],
   "fx": {
     "available": true,
     "base": "USD",
     "source": "https://open.er-api.com/v6/latest/USD",
     "time_last_update_utc": "Mon, 14 Dec 2026 00:02:31 +0000",
-    "fetched_at": "2026-12-14T11:11:19.547Z",
+    "fetched_at": "2026-12-14T18:29:44.918Z",
     "snapshot_used_date": "2026-12-14",
     "rates": {
       "USD": 1,
