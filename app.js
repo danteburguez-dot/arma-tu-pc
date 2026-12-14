@@ -54,6 +54,33 @@
   ];
   var TILE_BY_KEY = {};
   CAT_TILES.forEach(function (t) { TILE_BY_KEY[t.key] = t; });
+
+  /* Subcategorías por sección (según el árbol del catálogo Vinader). Solo se
+   * muestran las que tienen productos; "Otros" recoge el resto. */
+  var SUBCATS = {
+    notebook: [['Gamer', /gamer|tuf|predator|helios|nitro|victus|katana|cyborg|rog|legion|loq|alienware|thin/i], ['Apple MacBook', /macbook|apple/i], ['Portátil y otros', /./]],
+    desktop: [['Mini PC', /mini\s*pc|mini computadora/i], ['All-in-One / iMac', /all in one|imac/i], ['Mac mini / Studio', /mac mini|mac studio/i], ['PC Gamer / Workstation', /pc gamer|pc workstation|thinkstation|jetson/i], ['Computadora', /./]],
+    monitor: [['Gamer', /gamer|curvo|curved|\d{3}hz|[≥>]?\s*1[4-9]\d\s*hz|2[4-9]\d\s*hz/i], ['Profesional', /ips|\dqhd|uhd|4k|pivot|profesional|monitor de estudio/i], ['Monitor', /./]],
+    printer: [['Impresora', /^(3nstar|argox|zebra|epson|canon|hp|brother|lexmark|kiosk|pos|t[eé]rmica|matricial|etiqueta)/i], ['Tóner', /toner|tonner/i], ['Cartucho', /cartucho/i], ['Tinta', /tinta/i], ['Papel / etiquetas', /papel|resma|etiqueta|ribbon|cinta/i], ['Repuestos', /cabezal|drum|fusor|rodillo|repuesto/i], ['Otros', /./]],
+    ups: [['UPS / No break', /ups|nobreak|no break/i], ['Estabilizador', /estabilizador/i], ['Batería', /bateria|batería/i], ['Cargador / Fuente', /cargador|fuente|transformador/i], ['Energía solar', /solar|panel/i], ['Pilas', /^pila|pilas|aaa|aa\b/i], ['Otros', /./]],
+    peripheral: [['Teclado', /^teclado|kit teclado|combo teclado|teclado/i], ['Mouse', /mouse(?!\s*pad)/i], ['Mouse pad', /mouse\s*pad|mousepad|alfombrilla/i], ['Headset / Auricular', /headset|auricular/i], ['Webcam', /webcam|c[áa]mara web/i], ['Hub USB', /hub usb|usb-c/i], ['Joystick / Control', /joystick|controlador|control\b/i], ['Mesa / Caneta digital', /mesa.*digital|caneta|digitalizador|lapiz|lápiz/i], ['Micrófono', /microfono|micrófono/i], ['Otros', /./]],
+    components: [['Procesador', /procesador|processador|cpu/i], ['Placa madre', /placa madre|placa mae|motherboard/i], ['Placa de video', /placa de video|tarjeta|gpu|geforce|radeon|\brtx\b|\bgtx\b|\brx\b/i], ['Memoria RAM', /memoria ram|\bram\b|ddr/i], ['Almacenamiento', /ssd|hdd|disco|almacenamiento|nvme|m\.2/i], ['Gabinete / Kit', /gabinete|gabinet|case|chassis|kit/i], ['Fuente (PSU)', /fuente|fonte|psu|powersupply/i], ['Cooler', /cooler|refriger|ventilador|fan/i], ['Pasta térmica', /pasta t[ée]rmica|thermal paste/i], ['Otros', /./]],
+    network: [['Router / Access Point', /router|access point|roteador/i], ['Adaptador Wi-Fi', /adaptador|dongle|wifi|wi-fi/i], ['Antena', /antena|antenna/i], ['Switch / Hub', /switch|hub/i], ['Repetidor', /repetidor|extensor|extende/i], ['Cable de red', /cable|utp|patch/i], ['Otros', /./]],
+    phone: [['Celular', /^celular|smartphone|iphone|galaxy|redmi|\bpoco\b|\bmoto\b/i], ['Accesorios', /capa|funda|pel[ií]cula|protector|soporte|cargador|flex|cable/i], ['Repuestos', /display|pantalla|bateria|batería|c[áa]mara|tapa|placa/i], ['Celular y otros', /./]],
+    tablet: [['Tablet', /tablet|galaxy tab|ipad/i], ['E-Reader', /kindle|e-reader|ereader|lector/i], ['Accesorios', /capa|funda|teclado|soporte|cargador|lápiz|lapiz|película/i], ['Otros', /./]],
+    tv: [['Televisor', /^tv|televisor|smart tv|led tv/i], ['Proyector', /proyector|projector/i], ['Antena', /antena|lnb/i], ['Soporte', /soporte|suporte/i], ['Control remoto', /control remoto|controle/i], ['Otros', /./]],
+    supplies: [['Tóner', /toner|tonner/i], ['Tinta / Cartucho', /tinta|cartucho|botella/i], ['Papel / Etiquetas', /papel|resma|etiqueta|ribbon|cinta/i], ['3D', /filamento|resina/i], ['Pasta térmica / Otros', /./]],
+    camera: [['Cámara', /c[aá]mara|gopro|filmadora/i], ['Lente', /lente|lens/i], ['Trípode', /tr[ií]pode|tripie|gimbal|estabilizador/i], ['Accesorios', /filtro|flash|bolsa|selfie|softbox/i], ['Otros', /./]],
+    audio: [['Auricular / Headset', /auricular|headset|fone/i], ['Parlante / Soundbar', /parlante|speaker|soundbar|caixa de som/i], ['Micrófono', /microfono|micrófono/i], ['Home theater / Receiver', /home theater|receiver|amplificador/i], ['DJ / Profesional', /\bdj\b|mesa de som|toca disco|mixer/i], ['Otros', /./]],
+    accessories: [['Maletín / Mochila', /maletin|maletín|mochila|bolso|funda|estuche/i], ['Hub / Adaptador', /hub|adaptador|dongle|conector|cable/i], ['Soporte / Base', /soporte|base/i], ['Cargador', /cargador/i], ['Otros', /./]],
+    gaming: [['Consola', /consola|console|playstation|xbox|nintendo|switch/i], ['Juegos', /juego|game\b/i], ['Control', /control|joystick|mando/i], ['Realidad virtual', /vr|oculus|quest/i], ['Accesorios', /./]]
+  };
+  function itemSubcat(it, tileKey) {
+    var rules = SUBCATS[tileKey]; if (!rules) return '';
+    var name = it.name_full || '';
+    for (var i = 0; i < rules.length; i++) if (rules[i][1].test(name)) return rules[i][0];
+    return '';
+  }
   var TILE_PC_CATS = { cpu: 1, mother: 1, gpu: 1, ram: 1, storage: 1, case: 1, cooler: 1, psu: 1 };
   var TILE_SUPPLIES_RE = /^(toner|tonner|tinta|cartucho|papel|resma|etiqueta|ribbon|cinta|botella de tinta|botellas de tinta)\b/;
   var TILE_ACCESSORY_RE = /^(silla|sillon|mesa|escritorio|alfombra|cabina|maletin|mochila|bolso|funda|estuche|hub|dongle|adaptador|cargador|soporte|base|organizador)\b/;
@@ -331,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -521,6 +548,7 @@
   function passesFilters(it) {
     if (state.cat && it.category !== state.cat) return false;
     if (state.tile && !itemInTile(it, state.tile)) return false;
+    if (state.sub && itemSubcat(it, state.tile) !== state.sub) return false;
     if (state.vendor && (it.vendor || '') !== state.vendor && !(it.sellers || []).some(function (s) { return s === state.vendor; })) return false;
     if (state.source && it.source !== state.source) return false;
     if (state.offers === '3plus' && !(it.offers_count >= 3)) return false;
@@ -785,7 +813,18 @@
     }
     var back = '<div class="cat-back-row"><button type="button" class="link cat-back" data-cats-back>← Volver a categorías</button></div>';
     var head = tile ? '<h1>' + tile.icon + ' ' + esc(tile.label) + '</h1>' : (state.cat ? '<h1>' + CAT_ICON[state.cat] + ' ' + esc(CAT_ES[state.cat]) + '</h1>' : '<h1>📦 Catálogo</h1>');
-    var html = back + head + '<p class="muted">' + items.length + ' de ' + ITEMS.length + ' productos' +
+    var subHtml = '';
+    if (tile && SUBCATS[tile.key]) {
+      var subCounts = {};
+      ITEMS.filter(function (it) { return itemInTile(it, tile.key); }).forEach(function (it) { var s = itemSubcat(it, tile.key); if (s) subCounts[s] = (subCounts[s] || 0) + 1; });
+      var subLabels = SUBCATS[tile.key].map(function (r) { return r[0]; }).filter(function (l) { return subCounts[l]; });
+      if (subLabels.length > 1) {
+        subHtml = '<div class="subcats">' + subLabels.map(function (l) {
+          return '<button type="button" class="subcat' + (state.sub === l ? ' active' : '') + '" data-sub="' + esc(l) + '">' + esc(l) + ' (' + subCounts[l] + ')</button>';
+        }).join('') + '</div>';
+      }
+    }
+    var html = back + head + subHtml + '<p class="muted">' + items.length + ' de ' + ITEMS.length + ' productos' +
       (q ? ' · búsqueda difusa con tolerancia a errores, ignora ™/®, alias' : (tile ? ' · categoría del catálogo Vinader' : '')) + '</p>';
     if (!items.length) { root.innerHTML = html + '<div class="empty">Sin resultados. Probá con otros términos o limpiá filtros.</div>'; return; }
     if (state.vista === 'tabla') {
@@ -1500,7 +1539,7 @@
   }
 
   function clearFilters() {
-    state.q = ''; state.cat = ''; state.tile = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false; state.currency = 'usd'; state.sort = 'relevancia';
+    state.q = ''; state.cat = ''; state.tile = ''; state.sub = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false; state.currency = 'usd'; state.sort = 'relevancia';
     document.getElementById('q').value = '';
     document.getElementById('f-cat').value = ''; document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-offers').value = ''; document.getElementById('f-source').value = '';
     document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
@@ -1513,7 +1552,7 @@
 
     var q = document.getElementById('q');
     q.addEventListener('input', function () { state.q = q.value; render(); });
-    document.getElementById('f-cat').addEventListener('change', function (e) { state.cat = e.target.value; state.tile = ''; render(); });
+    document.getElementById('f-cat').addEventListener('change', function (e) { state.cat = e.target.value; state.tile = ''; state.sub = ''; render(); });
     document.getElementById('f-tier').addEventListener('change', function (e) { state.tier = e.target.value; render(); });
     document.getElementById('f-vendor').addEventListener('change', function (e) { state.vendor = e.target.value; render(); });
     document.getElementById('f-offers').addEventListener('change', function (e) { state.offers = e.target.value; render(); });
@@ -1606,6 +1645,7 @@
       if ((t = e.target.closest('[data-clear-slot]'))) { delete state.selected[t.getAttribute('data-clear-slot')]; render(); return; }
       if ((t = e.target.closest('[data-cat]'))) { state.q = ''; state.cat = t.getAttribute('data-cat'); clearOtherFiltersKeepCat(); return; }
       if ((t = e.target.closest('[data-tile]'))) { openCatalogTile(t.getAttribute('data-tile')); return; }
+      if ((t = e.target.closest('[data-sub]'))) { var sub = t.getAttribute('data-sub'); state.sub = state.sub === sub ? '' : sub; render(); return; }
       if ((t = e.target.closest('[data-all-products]'))) { openCatalogTile('all'); return; }
       if ((t = e.target.closest('[data-cats-back]'))) { openCatalogTile(''); return; }
       if ((t = e.target.closest('[data-eg]'))) { state.q = t.getAttribute('data-eg'); state.cat = t.getAttribute('data-egcat') || ''; state.tile = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offerOnly = false; state.verifiedOnly = false; go('catalogo'); return; }
@@ -1696,7 +1736,7 @@
   }
 
   function clearOtherFiltersKeepCat() {
-    state.q = ''; state.tile = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false;
+    state.q = ''; state.tile = ''; state.sub = ''; state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false;
     document.getElementById('q').value = '';
     document.getElementById('f-tier').value = ''; document.getElementById('f-vendor').value = ''; document.getElementById('f-offers').value = ''; document.getElementById('f-source').value = '';
     document.getElementById('f-offer').checked = false; document.getElementById('f-verified').checked = false;
@@ -1704,7 +1744,7 @@
   }
 
   function openCatalogTile(key) {
-    state.tile = key || ''; state.cat = ''; state.q = '';
+    state.tile = key || ''; state.sub = ''; state.cat = ''; state.q = '';
     state.tier = ''; state.vendor = ''; state.source = ''; state.offers = ''; state.offerOnly = false; state.verifiedOnly = false;
     var qq = document.getElementById('q'); if (qq) qq.value = '';
     ['f-cat', 'f-tier', 'f-vendor', 'f-offers', 'f-source'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
