@@ -1199,7 +1199,8 @@
       var folder = h[state.historyFolder];
       html += '<div class="hist-head"><button type="button" class="link" data-hist-back>← Todas las carpetas</button>' +
         '<h2>📁 ' + esc(folder.name) + ' <span class="muted">(' + folder.entries.length + ')</span></h2>' +
-        '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button></div>' +
+        '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button>' +
+        '<button type="button" class="bbtn ghost" data-hist-export-folder="' + esc(state.historyFolder) + '">💾 Descargar carpeta</button></div>' +
         '<p class="muted" style="margin:0 0 4px;font-size:12.5px">Máximo ' + MAX_HISTORY_PER_CLIENT + ' presupuestos por cliente: se conservan los más recientes.</p>';
       // Separar por meses (los presupuestos ya vienen del más nuevo al más viejo).
       var months = [];
@@ -1869,6 +1870,12 @@
       }
       if ((t = e.target.closest('#hist-export'))) {
         downloadJson('historial-presupuestos-' + budgetToday() + '.json', loadHistory());
+        return;
+      }
+      if ((t = e.target.closest('[data-hist-export-folder]'))) {
+        var hAll = loadHistory();
+        var hFolder = hAll[t.getAttribute('data-hist-export-folder')];
+        if (hFolder) downloadJson('Historial-' + (fileSafe(hFolder.name) || 'cliente') + '-' + budgetToday() + '.json', hFolder);
         return;
       }
       if ((t = e.target.closest('#budget-hist-back'))) { state.historyOpen = false; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
