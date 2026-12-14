@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '' };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1001,6 +1001,8 @@
     try { b = JSON.parse(localStorage.getItem(BUDGET_KEY) || 'null'); } catch (e) { b = null; }
     if (!b || typeof b !== 'object') b = defaultBudget();
     if (b.promo != null) delete b.promo;
+    state.historyDraftId = b._histId || null; state.historyDraftKey = b._histKey || null;
+    delete b._histId; delete b._histKey;
     if (!Array.isArray(b.rows) || !b.rows.length) b.rows = [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()];
     var markupVersion = Number(b.priceMarkupVersion);
     if (!isFinite(markupVersion) || markupVersion < PRICE_MULTIPLIER) {
@@ -1018,7 +1020,13 @@
     b.priceMarkupVersion = PRICE_MULTIPLIER;
     return b;
   }
-  function saveBudget() { try { localStorage.setItem(BUDGET_KEY, JSON.stringify(state.budget)); } catch (e) {} }
+  function saveBudget() {
+    try {
+      var copy = Object.assign({}, state.budget, { _histId: state.historyDraftId || '', _histKey: state.historyDraftKey || '' });
+      localStorage.setItem(BUDGET_KEY, JSON.stringify(copy));
+    } catch (e) {}
+    scheduleHistoryAutosave();
+  }
 
   /* ---------- historial: una carpeta por cliente ---------- */
   var HISTORY_KEY = 'vinader.historial.v1';
@@ -1031,23 +1039,44 @@
       return s + parseBudgetNum(r.unit) * qty;
     }, 0);
   }
-  function saveHistoryEntry() {
+  var historyTimer = null;
+  function scheduleHistoryAutosave() {
+    if (historyTimer) clearTimeout(historyTimer);
+    historyTimer = setTimeout(function () { historyTimer = null; autosaveBudgetToHistory(); }, 400);
+  }
+  // Guarda o actualiza el presupuesto en edición dentro de Historial → Cliente → Presupuesto.
+  // Se reutiliza la misma entrada mientras se edita (no se duplica en cada tecla).
+  function autosaveBudgetToHistory() {
     var b = state.budget; if (!b) return;
     var hasItems = (b.rows || []).some(function (r) { return String(r.desc || '').trim() || parseBudgetNum(r.unit); });
     if (!hasItems) return;
     var name = String(b.cliente || '').trim() || '(sin cliente)';
     var key = name.toLowerCase();
     var h = loadHistory();
+    // Si cambió el nombre del cliente, la entrada se mueve a la carpeta nueva.
+    if (state.historyDraftId && state.historyDraftKey && state.historyDraftKey !== key && h[state.historyDraftKey]) {
+      var old = h[state.historyDraftKey];
+      old.entries = (old.entries || []).filter(function (x) { return x.id !== state.historyDraftId; });
+      if (!old.entries.length) delete h[state.historyDraftKey];
+    }
     var folder = h[key] = h[key] || { name: name, entries: [] };
     folder.name = name;
-    folder.entries.unshift({
-      id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+    var entry = state.historyDraftId ? (folder.entries || []).find(function (x) { return x.id === state.historyDraftId; }) : null;
+    var snap = {
+      id: entry ? entry.id : Date.now() + '-' + Math.random().toString(36).slice(2, 7),
       date: new Date().toISOString(), numero: b.numero || '', total: budgetTotal(b),
       budget: JSON.parse(JSON.stringify(b))
-    });
-    // Límite por cliente: se conservan los 100 más recientes.
+    };
+    if (entry) Object.assign(entry, snap); else folder.entries.unshift(snap);
     if (folder.entries.length > MAX_HISTORY_PER_CLIENT) folder.entries.length = MAX_HISTORY_PER_CLIENT;
+    state.historyDraftId = snap.id; state.historyDraftKey = key;
     saveHistory(h);
+  }
+  // Al generar PDF o imprimir se confirma la entrada y el próximo presupuesto arranca una nueva.
+  function saveHistoryEntry() {
+    if (historyTimer) { clearTimeout(historyTimer); historyTimer = null; }
+    autosaveBudgetToHistory();
+    state.historyDraftId = null; state.historyDraftKey = '';
   }
   function historyDate(iso) { try { return new Date(iso).toLocaleString('es-PY', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
   function findHistoryEntry(id) {
@@ -1059,6 +1088,7 @@
     var found = findHistoryEntry(id); if (!found) return;
     state.budget = found.entry.budget;
     state.budget.priceMarkupVersion = PRICE_MULTIPLIER;
+    state.historyDraftId = found.entry.id; state.historyDraftKey = found.key;
     saveBudget(); state.historyOpen = false; state.historyFolder = '';
     renderPresupuesto(document.getElementById('view'));
     var st = document.getElementById('budget-status');
@@ -1071,6 +1101,7 @@
       h[k].entries = (h[k].entries || []).filter(function (x) { return x.id !== id; });
       if (!h[k].entries.length) delete h[k];
     }
+    if (state.historyDraftId === id) { state.historyDraftId = null; state.historyDraftKey = ''; }
     saveHistory(h); renderPresupuesto(document.getElementById('view'));
   }
   function deleteHistoryFolder(key) {
@@ -1466,6 +1497,7 @@
   function resetBudget() {
     if (!window.confirm('¿Borrar todos los datos del presupuesto?')) return;
     flushBudgetMatch();
+    state.historyDraftId = null; state.historyDraftKey = '';
     state.budget = defaultBudget(); saveBudget();
     renderPresupuesto(document.getElementById('view'));
   }
