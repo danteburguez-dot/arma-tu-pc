@@ -1,0 +1,21 @@
+# Despliegue en Render con disco persistente para la base de datos.
+# 1) Render → New → Blueprint → conectá el repo arma-tu-pc.
+# 2) Definí ADMIN_PASSWORD cuando lo pida.
+services:
+  - type: web
+    name: arma-tu-pc
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATA_DIR
+        value: /app/data
+      - key: SECURE_COOKIES
+        value: "1"
+    disk:
+      name: history
+      mountPath: /app/data
+      sizeGB: 1
