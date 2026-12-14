@@ -1259,6 +1259,21 @@
     return enriched;
   }
 
+  function selectedPartsHtml(selected) {
+    var chosen = SLOTS.map(function (slot) { return { slot: slot, item: selected[slot] }; }).filter(function (entry) { return entry.item; });
+    var html = '<div class="chosen-head"><b>Piezas elegidas</b><span class="pill">' + chosen.length + ' / ' + SLOTS.length + '</span></div>';
+    if (!chosen.length) return html + '<p class="muted chosen-empty">Todavía no elegiste componentes.</p>';
+    html += '<div class="chosen-list">' + chosen.map(function (entry) {
+      var it = entry.item;
+      return '<div class="chosen-part"><span class="chosen-icon">' + (CAT_ICON[entry.slot] || '•') + '</span>' +
+        thumb(it, 'sm') +
+        '<span class="chosen-info"><small>' + esc(CAT_ES[entry.slot]) + '</small><b>' + esc(it.name_full) + '</b></span>' +
+        '<span class="chosen-price"><b>' + esc(fmtPrice(it)) + '</b><small>' + esc(vendorOf(it)) + '</small></span>' +
+        '<button type="button" class="chosen-remove" data-clear-slot="' + esc(entry.slot) + '" title="Quitar ' + esc(CAT_ES[entry.slot]) + '" aria-label="Quitar ' + esc(CAT_ES[entry.slot]) + '">✕</button></div>';
+    }).join('') + '</div>';
+    return html;
+  }
+
   function renderArma(root) {
     var selected = state.selected; var profile = state.profile;
     var html = '<h1>🔧 Armar tu PC</h1>';
@@ -1307,7 +1322,8 @@
             '</button>';
         }).join('') : '<span class="muted" style="font-size:11px">—</span>') + '</div></div>';
     }).join('') + '</div>' +
-    '<div><div class="panel"><b>Estado de compatibilidad</b>' + (compatNotes.length ? '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Elegí piezas para ver el estado.</p>') + '<div class="note warn-note">Compatibilidad inferida del nombre/specs. “compatibilidad no verificada” = datos insuficientes; no se oculta. Verificá siempre con el vendedor. PSU recomendado ~' + recW + 'W.</div></div></div></div>';
+    '<div><div class="panel chosen-panel">' + selectedPartsHtml(selected) + '</div>' +
+    '<div class="panel"><b>Estado de compatibilidad</b>' + (compatNotes.length ? '<ul class="compat-list">' + compatNotes.map(function (n) { return '<li class="' + (n.ok === true ? 'ok' : n.ok === false ? 'bad' : 'warn') + '">' + esc(n.txt) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Elegí piezas para ver el estado.</p>') + '<div class="note warn-note">Compatibilidad inferida del nombre/specs. “compatibilidad no verificada” = datos insuficientes; no se oculta. Verificá siempre con el vendedor. PSU recomendado ~' + recW + 'W.</div></div></div></div>';
     // Sugerencias automáticas: al elegir 3+ componentes, recomendar qué agregar
     var chosenCount = chosen.length;
     var sugHtml = '';
