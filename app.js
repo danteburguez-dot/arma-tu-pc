@@ -1091,13 +1091,28 @@
       html += '<div class="hist-head"><button type="button" class="link" data-hist-back>← Todas las carpetas</button>' +
         '<h2>📁 ' + esc(folder.name) + ' <span class="muted">(' + folder.entries.length + ')</span></h2>' +
         '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button></div>';
-      html += '<div class="hist-entries">' + folder.entries.map(function (e) {
-        return '<div class="hist-entry"><div class="hist-entry-main"><b>' + esc(e.numero ? 'Presupuesto Nº ' + e.numero : 'Presupuesto sin número') + '</b>' +
-          '<small>📅 ' + esc(historyDate(e.date)) + '</small></div>' +
-          '<div class="hist-entry-total">' + esc(fmtNum(e.total)) + ' Gs</div>' +
-          '<div class="hist-actions"><button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
-          '<button type="button" class="bbtn ghost" data-hist-del="' + esc(e.id) + '">Eliminar</button></div></div>';
-      }).join('') + '</div>';
+      // Separar por meses (los presupuestos ya vienen del más nuevo al más viejo).
+      var months = [];
+      folder.entries.forEach(function (e) {
+        var d = new Date(e.date); var key = d.getFullYear() + '-' + d.getMonth();
+        var g = months[months.length - 1];
+        if (!g || g.key !== key) {
+          g = { key: key, label: d.toLocaleDateString('es-PY', { month: 'long', year: 'numeric' }), entries: [], total: 0 };
+          months.push(g);
+        }
+        g.entries.push(e); g.total += Number(e.total) || 0;
+      });
+      html += months.map(function (g) {
+        var label = g.label.charAt(0).toUpperCase() + g.label.slice(1);
+        return '<section class="hist-month"><h3>📅 ' + esc(label) + ' <span class="muted">(' + g.entries.length + ' · ' + esc(fmtNum(g.total)) + ' Gs)</span></h3>' +
+          '<div class="hist-entries">' + g.entries.map(function (e) {
+            return '<div class="hist-entry"><div class="hist-entry-main"><b>' + esc(e.numero ? 'Presupuesto Nº ' + e.numero : 'Presupuesto sin número') + '</b>' +
+              '<small>📅 ' + esc(historyDate(e.date)) + '</small></div>' +
+              '<div class="hist-entry-total">' + esc(fmtNum(e.total)) + ' Gs</div>' +
+              '<div class="hist-actions"><button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
+              '<button type="button" class="bbtn ghost" data-hist-del="' + esc(e.id) + '">Eliminar</button></div></div>';
+          }).join('') + '</div></section>';
+      }).join('');
     } else {
       html += '<div class="hist-folders">' + keys.map(function (k) {
         var f = h[k]; var last = f.entries[0];
