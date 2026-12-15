@@ -1159,6 +1159,25 @@
     if (!navigator.onLine) { enqueue(op); return; }
     sendOp(op).catch(function (e) { if (String(e.message) !== 'auth') enqueue(op); });
   }
+  // Lo que falta enviar se aplica sobre la copia del servidor: nunca se pierde nada.
+  function applyPendingTo(h) {
+    loadPending().forEach(function (op) {
+      var id = pendingId(op);
+      if (op.method === 'PUT' && op.body && op.body.entry) {
+        var key = op.body.key, name = op.body.name || key;
+        var f = h[key] = h[key] || { name: name, entries: [] };
+        f.name = name;
+        var i = (f.entries || []).findIndex(function (e) { return e.id === id; });
+        if (i >= 0) f.entries[i] = op.body.entry; else f.entries.unshift(op.body.entry);
+      } else if (op.method === 'DELETE' && id) {
+        Object.keys(h).forEach(function (k) {
+          h[k].entries = (h[k].entries || []).filter(function (e) { return e.id !== id; });
+          if (!h[k].entries.length) delete h[k];
+        });
+      }
+    });
+    return h;
+  }
   function refreshHistoryFromServer() {
     if (!historyRemote) return;
     fetch(historyRemote).then(function (r) {
@@ -1166,7 +1185,7 @@
       return r.ok ? r.json() : null;
     }).then(function (h) {
       if (!h || typeof h !== 'object') return;
-      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) {}
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(applyPendingTo(h))); } catch (e) {}
       if (state.historyOpen) renderHistory(document.getElementById('view'));
     }).catch(function () {});
   }
@@ -1188,7 +1207,7 @@
         });
         return;
       }
-      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) {}
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(applyPendingTo(h))); } catch (e) {}
       if (state.historyOpen) renderHistory(document.getElementById('view'));
     }).catch(function () {});
     setInterval(function () { flushPending(); refreshHistoryFromServer(); }, 15000);
