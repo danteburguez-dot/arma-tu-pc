@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T06:05:24.697Z",
+  "generated_at": "2026-12-15T12:22:43.648Z",
   "snapshot_date": "2026-12-15",
   "offline": false,
   "sources": {
@@ -104,10 +104,10 @@
       "reachable": true,
       "rendered": true,
       "method": "Magento 2 GraphQL (/py/graphql); categoría Componentes de PC (id=316)",
-      "items_pc_parts": 4463,
-      "total_seen": 4463,
-      "offers_seen": 818,
-      "sellers_seen": 4463,
+      "items_pc_parts": 4474,
+      "total_seen": 4474,
+      "offers_seen": 820,
+      "sellers_seen": 4474,
       "notes": [],
       "error": null,
       "categories": [
@@ -116,40 +116,40 @@
           "name": "Procesadores (CPU)",
           "mapped_category": "cpu",
           "pages_scraped": 1,
-          "total_count": 50,
-          "items": 50
+          "total_count": 49,
+          "items": 49
         },
         {
           "category_id": "179",
           "name": "Placas Madre",
           "mapped_category": "mother",
           "pages_scraped": 1,
-          "total_count": 88,
-          "items": 88
+          "total_count": 89,
+          "items": 89
         },
         {
           "category_id": "183",
           "name": "Tarjetas Gráficas",
           "mapped_category": "gpu",
           "pages_scraped": 1,
-          "total_count": 90,
-          "items": 90
+          "total_count": 89,
+          "items": 89
         },
         {
           "category_id": "175",
           "name": "Memorias RAM",
           "mapped_category": "ram",
           "pages_scraped": 1,
-          "total_count": 95,
-          "items": 95
+          "total_count": 100,
+          "items": 100
         },
         {
           "category_id": "192",
           "name": "Almacenamiento",
           "mapped_category": "storage",
           "pages_scraped": 2,
-          "total_count": 170,
-          "items": 170
+          "total_count": 177,
+          "items": 176
         },
         {
           "category_id": "2269",
@@ -180,8 +180,8 @@
           "name": "Fuentes de Alimentación (PSU)",
           "mapped_category": "psu",
           "pages_scraped": 1,
-          "total_count": 88,
-          "items": 88
+          "total_count": 86,
+          "items": 86
         },
         {
           "category_id": "2302",
@@ -196,56 +196,56 @@
           "name": "Monitores, Periféricos y Accesorios",
           "mapped_category": "peripheral",
           "pages_scraped": 12,
-          "total_count": 1114,
-          "items": 1114
+          "total_count": 1112,
+          "items": 1111
         },
         {
           "category_id": "187",
           "name": "Impresoras y Fabricación Digital",
           "mapped_category": "printer",
           "pages_scraped": 5,
-          "total_count": 493,
-          "items": 493
+          "total_count": 490,
+          "items": 490
         },
         {
           "category_id": "146",
           "name": "Auriculares",
           "mapped_category": "audio",
           "pages_scraped": 9,
-          "total_count": 808,
-          "items": 808
+          "total_count": 809,
+          "items": 809
         },
         {
           "category_id": "194",
           "name": "Notebooks y PCs de Escritorio",
           "mapped_category": "notebook",
           "pages_scraped": 4,
-          "total_count": 315,
-          "items": 315
+          "total_count": 316,
+          "items": 316
         },
         {
           "category_id": "195",
           "name": "Redes e Internet",
           "mapped_category": "network",
           "pages_scraped": 3,
-          "total_count": 250,
-          "items": 250
+          "total_count": 251,
+          "items": 251
         },
         {
           "category_id": "202",
           "name": "Tablets y E-Readers",
           "mapped_category": "tablet",
           "pages_scraped": 3,
-          "total_count": 230,
-          "items": 230
+          "total_count": 239,
+          "items": 239
         },
         {
           "category_id": "1560",
           "name": "Videojuegos, Consolas y Accesorios",
           "mapped_category": "console",
           "pages_scraped": 3,
-          "total_count": 298,
-          "items": 298
+          "total_count": 296,
+          "items": 296
         },
         {
           "category_id": "258",
@@ -260,8 +260,8 @@
           "name": "Protección de Energía (UPS y Reguladores)",
           "mapped_category": "ups",
           "pages_scraped": 1,
-          "total_count": 30,
-          "items": 30
+          "total_count": 29,
+          "items": 29
         },
         {
           "category_id": "185",
@@ -292,36 +292,45 @@
       "reachable": true,
       "rendered": true,
       "method": "HTML listing scrape (server-rendered)",
-      "items_pc_parts": 1028,
-      "total_seen": 1837,
+      "items_pc_parts": 1382,
+      "total_seen": 4922,
       "offers_seen": 0,
-      "sellers_seen": 5414,
+      "sellers_seen": 7728,
       "notes": [
-        "Fichas consultadas: 1028 OK / 0 fallidas de 1028; vendedores reales extraídos (advertiser): 5414; ofertas con descuento explícito: 0.",
+        "/tv/ p10 HTTP 429; espera 30s",
+        "/videogame/ p5 HTTP 429; espera 30s",
+        "/teclado/ p2 HTTP 429; espera 30s",
+        "/teclado/ p16 HTTP 429; espera 30s",
+        "/teclado/ p41 HTTP 429; espera 30s",
+        "/teclado/ p66 HTTP 429; espera 30s",
+        "/mouse/ p11 HTTP 429; espera 30s",
+        "/mouse/ p34 HTTP 429; espera 30s",
+        "/cadeira-gamer/ p6 HTTP 429; espera 30s",
+        "Fichas consultadas: 1382 OK / 0 fallidas de 1382; vendedores reales extraídos (advertiser): 7728; ofertas con descuento explícito: 0.",
         "Seller/ofertas: el comparador lista vendedores cuando hay ofertas activas; se parsea #container-ofertas / #compare. Productos sin oferta => sellers=[] y se reporta honestamente."
       ],
       "error": null,
       "categories": [
         {
-          "path": "/processador/",
-          "mapped_category": "cpu",
-          "pages_scraped": 23,
-          "total_pages": 23,
-          "items": 106
+          "path": "/memoria-ram/",
+          "mapped_category": "ram",
+          "pages_scraped": 42,
+          "total_pages": 42,
+          "items": 311
         },
         {
           "path": "/placa-mae/",
           "mapped_category": "mother",
           "pages_scraped": 27,
           "total_pages": 27,
-          "items": 354
+          "items": 356
         },
         {
-          "path": "/memoria-ram/",
-          "mapped_category": "ram",
-          "pages_scraped": 42,
-          "total_pages": 42,
-          "items": 310
+          "path": "/processador/",
+          "mapped_category": "cpu",
+          "pages_scraped": 24,
+          "total_pages": 24,
+          "items": 106
         },
         {
           "path": "/placa-de-video/",
@@ -331,6 +340,13 @@
           "items": 201
         },
         {
+          "path": "/hd-ssd/",
+          "mapped_category": "storage",
+          "pages_scraped": 43,
+          "total_pages": 43,
+          "items": 407
+        },
+        {
           "path": "/gabinete-kit/",
           "mapped_category": "case",
           "pages_scraped": 19,
@@ -338,18 +354,11 @@
           "items": 149
         },
         {
-          "path": "/hd-ssd/",
-          "mapped_category": "storage",
-          "pages_scraped": 43,
-          "total_pages": 43,
-          "items": 409
-        },
-        {
-          "path": "/pasta-termica/",
-          "mapped_category": "thermal_paste",
-          "pages_scraped": 4,
-          "total_pages": 4,
-          "items": 0
+          "path": "/cooler/",
+          "mapped_category": "cooler",
+          "pages_scraped": 33,
+          "total_pages": 33,
+          "items": 173
         },
         {
           "path": "/fonte/",
@@ -359,11 +368,11 @@
           "items": 135
         },
         {
-          "path": "/cooler/",
-          "mapped_category": "cooler",
-          "pages_scraped": 34,
-          "total_pages": 34,
-          "items": 173
+          "path": "/pasta-termica/",
+          "mapped_category": "thermal_paste",
+          "pages_scraped": 4,
+          "total_pages": 4,
+          "items": 0
         },
         {
           "path": "/placa-pci/",
@@ -371,21 +380,99 @@
           "pages_scraped": 3,
           "total_pages": 3,
           "items": 0
+        },
+        {
+          "path": "/notebook/",
+          "mapped_category": "notebook",
+          "pages_scraped": 81,
+          "total_pages": 81,
+          "items": 394
+        },
+        {
+          "path": "/monitor/",
+          "mapped_category": "monitor",
+          "pages_scraped": 31,
+          "total_pages": 31,
+          "items": 295
+        },
+        {
+          "path": "/impressora/",
+          "mapped_category": "printer",
+          "pages_scraped": 33,
+          "total_pages": 33,
+          "items": 203
+        },
+        {
+          "path": "/tablet/",
+          "mapped_category": "tablet",
+          "pages_scraped": 31,
+          "total_pages": 31,
+          "items": 222
+        },
+        {
+          "path": "/celular/",
+          "mapped_category": "phone",
+          "pages_scraped": 76,
+          "total_pages": 76,
+          "items": 779
+        },
+        {
+          "path": "/tv/",
+          "mapped_category": "tv",
+          "pages_scraped": 29,
+          "total_pages": 29,
+          "items": 266
+        },
+        {
+          "path": "/videogame/",
+          "mapped_category": "console",
+          "pages_scraped": 13,
+          "total_pages": 13,
+          "items": 64
+        },
+        {
+          "path": "/nobreak/",
+          "mapped_category": "ups",
+          "pages_scraped": 14,
+          "total_pages": 14,
+          "items": 62
+        },
+        {
+          "path": "/teclado/",
+          "mapped_category": "peripheral",
+          "pages_scraped": 79,
+          "total_pages": 79,
+          "items": 411
+        },
+        {
+          "path": "/mouse/",
+          "mapped_category": "peripheral",
+          "pages_scraped": 54,
+          "total_pages": 54,
+          "items": 349
+        },
+        {
+          "path": "/cadeira-gamer/",
+          "mapped_category": "peripheral",
+          "pages_scraped": 12,
+          "total_pages": 12,
+          "items": 39
         }
       ]
     }
   },
   "notes": [
-    "nissei: esta ejecución devolvió 4216 productos (antes 4258); se conservaron 68 de la ejecución anterior para no perder catálogo.",
-    "ComprasParaguai: 46 copias del mismo modelo agrupadas; cada producto enlaza a la ficha con más ofertas.",
-    "Precio unificado con ComprasParaguai: 10 productos de Nissei/Vinader con el mismo modelo exacto en ComprasParaguai usan la oferta más barata de esa fuente (precio original en price_original)."
+    "nissei: esta ejecución devolvió 4227 productos (antes 4284); se conservaron 92 de la ejecución anterior para no perder catálogo.",
+    "ComprasParaguai: 178 copias del mismo modelo agrupadas; cada producto enlaza a la ficha con más ofertas.",
+    "Precio unificado con ComprasParaguai: 403 productos de Nissei/Vinader con el mismo modelo exacto en ComprasParaguai usan la oferta más barata de esa fuente (precio original en price_original).",
+    "Regla ComprasParaguai: 5109 productos sin coincidencia en ComprasParaguai fueron eliminados."
   ],
   "fx": {
     "available": true,
     "base": "USD",
     "source": "https://open.er-api.com/v6/latest/USD",
     "time_last_update_utc": "Tue, 15 Dec 2026 00:02:31 +0000",
-    "fetched_at": "2026-12-15T06:05:25.580Z",
+    "fetched_at": "2026-12-15T12:22:44.590Z",
     "snapshot_used_date": "2026-12-15",
     "rates": {
       "USD": 1,
