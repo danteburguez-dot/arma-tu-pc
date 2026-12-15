@@ -50,6 +50,13 @@ await exec(`CREATE TABLE IF NOT EXISTS sessions (
 )`);
 // Autor de cada presupuesto (columna agregada después; si ya existe, se ignora).
 try { await exec('ALTER TABLE history ADD COLUMN user_name TEXT'); } catch {}
+await exec(`CREATE TABLE IF NOT EXISTS activity (
+  id TEXT PRIMARY KEY, user_name TEXT NOT NULL, action TEXT NOT NULL, detail TEXT, at TEXT NOT NULL
+)`);
+const lastLog = new Map(); // evita registrar cada autoguardado del mismo presupuesto
+async function logActivity(user, action, detail) {
+  try { await run('INSERT INTO activity (id, user_name, action, detail, at) VALUES (?, ?, ?, ?, ?)', randomBytes(8).toString('hex'), user || '', action, detail || '', new Date().toISOString()); } catch {}
+}
 
 function hashPass(pw) { const salt = randomBytes(16).toString('hex'); return salt + ':' + scryptSync(pw, salt, 64).toString('hex'); }
 function checkPass(pw, stored) {
@@ -102,6 +109,7 @@ async function handleAuth(req, res, pathname, send) {
     if (!row || !checkPass(String(body.password || ''), row.pass)) return json(send, 401, { error: 'Usuario o contraseña incorrectos' });
     const token = randomBytes(32).toString('hex');
     await run('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, row.id, new Date(Date.now() + 30 * 864e5).toISOString());
+    await logActivity(row.username, 'Ingreso', 'Inició sesión');
     return send(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store',
       'Set-Cookie': `vinader_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000${secureCookie(req) ? '; Secure' : ''}` },
       JSON.stringify({ id: row.id, username: row.username, role: row.role }));
@@ -110,6 +118,14 @@ async function handleAuth(req, res, pathname, send) {
     const token = parseCookies(req).vinader_session;
     if (token) await run('DELETE FROM sessions WHERE token = ?', token);
     return send(200, { 'Content-Type': 'application/json', 'Set-Cookie': 'vinader_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' }, '{"ok":true}');
+  }
+  if (pathname === '/api/activity' && req.method === 'GET') {
+    if (!user || user.role !== 'admin') return json(send, 403, { error: 'solo el administrador' });
+    const who = url.searchParams.get('user') || '';
+    const rows = who
+      ? await all('SELECT * FROM activity WHERE user_name = ? ORDER BY at DESC LIMIT 500', who)
+      : await all('SELECT * FROM activity ORDER BY at DESC LIMIT 500');
+    return json(send, 200, rows);
   }
   if (pathname === '/api/users') {
     if (!user || user.role !== 'admin') return json(send, 403, { error: 'solo el administrador' });
@@ -122,6 +138,7 @@ async function handleAuth(req, res, pathname, send) {
         await run('INSERT INTO users (id, username, pass, role, created_at) VALUES (?, ?, ?, ?, ?)',
           randomBytes(8).toString('hex'), name, hashPass(pw), body.role === 'admin' ? 'admin' : 'user', new Date().toISOString());
       } catch { return json(send, 409, { error: 'Ese usuario ya existe' }); }
+      await logActivity(user.username, 'Cuenta', `Creó la cuenta ${name} (${body.role === 'admin' ? 'administrador' : 'vendedor'})`);
       return json(send, 200, { ok: true });
     }
     if (req.method === 'DELETE') {
@@ -129,6 +146,7 @@ async function handleAuth(req, res, pathname, send) {
       if (id === user.id) return json(send, 400, { error: 'No podés borrar tu propio usuario' });
       await run('DELETE FROM users WHERE id = ?', id);
       await run('DELETE FROM sessions WHERE user_id = ?', id);
+      await logActivity(user.username, 'Cuenta', 'Eliminó una cuenta de usuario');
       return json(send, 200, { ok: true });
     }
   }
@@ -153,20 +171,27 @@ async function handleHistory(req, res, pathname, send) {
       const body = await readJson(req);
       const e = body && body.entry;
       if (!e || !e.id || !body.key) return json(send, 400, { error: 'entry y key son obligatorios' });
+      const prevEntry = await get('SELECT id FROM history WHERE id = ?', e.id);
       await run(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at, user_name)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
           date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget,
           updated_at = excluded.updated_at`, // el autor se conserva: es quien creó el presupuesto
         e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), user.username);
+      if (!lastLog.has(e.id) || Date.now() - lastLog.get(e.id) > 10 * 60 * 1000) {
+        lastLog.set(e.id, Date.now());
+        await logActivity(user.username, 'Presupuesto', `${prevEntry ? 'Actualizó' : 'Creó'} el presupuesto de ${body.name || 'sin cliente'}${e.numero ? ' Nº ' + e.numero : ''} (${Math.round(Number(e.total) || 0).toLocaleString('es-PY')} Gs)`);
+      }
       return json(send, 200, { ok: true });
     }
     if (pathname === '/api/history/entry' && req.method === 'DELETE') {
       await run('DELETE FROM history WHERE id = ?', url.searchParams.get('id') || '');
+      await logActivity(user.username, 'Presupuesto', 'Eliminó un presupuesto del historial');
       return json(send, 200, { ok: true });
     }
     if (pathname === '/api/history/folder' && req.method === 'DELETE') {
       await run('DELETE FROM history WHERE client_key = ?', url.searchParams.get('key') || '');
+      await logActivity(user.username, 'Presupuesto', `Eliminó la carpeta de ${url.searchParams.get('key') || ''}`);
       return json(send, 200, { ok: true });
     }
     return json(send, 404, { error: 'ruta desconocida' });
@@ -213,7 +238,7 @@ const server = createServer(async (req, res) => {
   if (pathname.startsWith('/api/')) {
     if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return send(405, { Allow: 'GET, POST, PUT, DELETE', 'Content-Type': 'text/plain' }, 'method not allowed');
     if (pathname.startsWith('/api/history')) return handleHistory(req, res, pathname, send);
-    if (pathname === '/api/me' || pathname === '/api/login' || pathname === '/api/logout' || pathname.startsWith('/api/users')) return handleAuth(req, res, pathname, send);
+    if (pathname === '/api/me' || pathname === '/api/login' || pathname === '/api/logout' || pathname.startsWith('/api/users') || pathname.startsWith('/api/activity')) return handleAuth(req, res, pathname, send);
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain' }, 'method not allowed');
   if (pathname === '/healthz') return send(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, '{"ok":true}');

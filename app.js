@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '' };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1283,8 +1283,31 @@
         '<div class="user-form"><input id="new-user" placeholder="Usuario" autocomplete="off">' +
         '<input id="new-pass" type="password" placeholder="Contraseña (6+)" autocomplete="new-password">' +
         '<select id="new-role"><option value="user">Vendedor</option><option value="admin">Administrador</option></select>' +
-        '<button type="button" class="bbtn primary" id="add-user">Agregar cuenta</button></div>' +
+        '<button type="button" class="bbtn primary" id="add-user">Agregar cuenta</button>' +
+        '<select id="activity-user">' + (state.users || []).map(function (u) { return '<option value="' + esc(u.username) + '">' + esc(u.username) + '</option>'; }).join('') + '</select>' +
+        '<button type="button" class="bbtn ghost" id="view-activity">Ver actividad del usuario</button></div>' +
         (state.userError ? '<div class="warn">' + esc(state.userError) + '</div>' : '') + '</details>';
+    }
+    if (state.activity) {
+      var acts = state.activity.items || [];
+      html += '<section class="activity-panel"><div class="hist-head"><h2>👤 Actividad de ' + esc(state.activity.user) + '</h2>' +
+        '<button type="button" class="bbtn ghost" data-close-activity>Cerrar</button></div>';
+      if (!acts.length) html += '<div class="empty">Sin actividad registrada para este usuario.</div>';
+      var actMonths = [];
+      acts.forEach(function (a) {
+        var d = new Date(a.at), key = d.getFullYear() + '-' + d.getMonth();
+        var g = actMonths[actMonths.length - 1];
+        if (!g || g.key !== key) { g = { key: key, label: d.toLocaleDateString('es-PY', { month: 'long', year: 'numeric' }), items: [] }; actMonths.push(g); }
+        g.items.push(a);
+      });
+      html += actMonths.map(function (g) {
+        var label = g.label.charAt(0).toUpperCase() + g.label.slice(1);
+        return '<section class="hist-month"><h3>📅 ' + esc(label) + ' <span class="muted">(' + g.items.length + ')</span></h3>' +
+          '<div class="hist-entries">' + g.items.map(function (a) {
+            return '<div class="hist-entry"><div class="hist-entry-main"><b>' + esc(a.action) + '</b><small>🕒 ' + esc(historyDate(a.at)) + '</small></div>' +
+              '<div class="muted">' + esc(a.detail) + '</div></div>';
+          }).join('') + '</div></section>';
+      }).join('') + '</section>';
     }
     if (!keys.length) {
       root.innerHTML = html + '<div class="empty">Todavía no hay presupuestos guardados. Generá un PDF o imprimí uno y aparecerá en la carpeta del cliente.</div>';
@@ -2011,6 +2034,15 @@
           .catch(function () { state.userError = 'Sin conexión con el servidor'; renderHistory(document.getElementById('view')); });
         return;
       }
+      if ((t = e.target.closest('#view-activity'))) {
+        var who = (document.getElementById('activity-user') || {}).value || '';
+        fetch('/api/activity?user=' + encodeURIComponent(who)).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+          state.activity = { user: who, items: Array.isArray(list) ? list : [] };
+          renderHistory(document.getElementById('view'));
+        }).catch(function () {});
+        return;
+      }
+      if ((t = e.target.closest('[data-close-activity]'))) { state.activity = null; renderHistory(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-del-user]'))) {
         if (!window.confirm('¿Eliminar esta cuenta?')) return;
         fetch('/api/users?id=' + encodeURIComponent(t.getAttribute('data-del-user')), { method: 'DELETE' }).then(function () { loadUsers(true); }).catch(function () {});
