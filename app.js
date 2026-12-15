@@ -1675,8 +1675,8 @@
     var unitValue = groupThousands(r.unit);
     if (unitValue) unitValue = fmtNum(parseBudgetNum(unitValue));
     return '<tr data-brow="' + i + '"><td class="bs-desc">' +
-      '<input data-rf="desc" data-ri="' + i + '" value="' + esc(r.desc) + '" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' +
-      (n > 1 ? '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' : '') +
+      '<textarea data-rf="desc" data-ri="' + i + '" rows="1" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' + esc(r.desc) + '</textarea>' +
+      '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' +
       '<div class="bs-suggestions" id="budget-suggest-' + i + '" data-suggest="' + i + '" role="listbox" aria-label="Productos del catálogo" hidden></div>' +
       '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(unitValue) + '" placeholder="0" title="Precio en guaraníes; podés editarlo">' +
       '<div class="row-extra"><label>Cot. <input data-rf="rate" data-ri="' + i + '" inputmode="decimal" value="' + esc(r.rate || '') + '" placeholder="6500"></label>' +
