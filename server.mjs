@@ -190,7 +190,7 @@ async function handleHistory(req, res, pathname, send) {
         ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
           date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget,
           updated_at = excluded.updated_at`, // el autor se conserva: es quien creó el presupuesto
-        e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), who);
+        e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), (e.user && String(e.user).trim()) || who);
       if (!lastLog.has(e.id) || Date.now() - lastLog.get(e.id) > 10 * 60 * 1000) {
         lastLog.set(e.id, Date.now());
         await logActivity(who, 'Presupuesto', `${prevEntry ? 'Actualizó' : 'Creó'} el presupuesto de ${body.name || 'sin cliente'}${e.numero ? ' Nº ' + e.numero : ''} (${Math.round(Number(e.total) || 0).toLocaleString('es-PY')} Gs)`);

@@ -131,6 +131,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .user-row{display:flex;align-items:center;gap:10px}
 .user-form{display:flex;gap:8px;flex-wrap:wrap}
 .user-form input,.user-form select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 10px;font:inherit}
+.row-extra{display:flex;gap:6px;margin-top:4px;font-size:10.5px;color:#64748b}
+.row-extra label{display:inline-flex;align-items:center;gap:3px}
+.row-extra input{width:54px;padding:2px 4px;border:1px solid #cfd6e4;border-radius:4px;background:#fff;font-size:11px;color:#16223b}
 .specs{margin-top:8px;font-size:12.5px}
 .specs summary{cursor:pointer;color:var(--acc);font-weight:600}
 .specs dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0 0}

@@ -1069,14 +1069,11 @@
     var digits = String(v == null ? '' : v).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
     return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
-  // Código automático por fecha y secuencia: 20261215-001, -002…
+  // Número de presupuesto: secuencia simple que empieza en 1.
   function nextBudgetCode() {
-    var d = new Date();
-    var day = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    var key = 'vinader.seq.' + day;
-    var n = (Number(localStorage.getItem(key)) || 0) + 1;
-    try { localStorage.setItem(key, String(n)); } catch (e) {}
-    return day + '-' + String(n).padStart(3, '0');
+    var n = (Number(localStorage.getItem('vinader.seq')) || 0) + 1;
+    try { localStorage.setItem('vinader.seq', String(n)); } catch (e) {}
+    return String(n);
   }
   function defaultBudget() {
     return {
@@ -1109,6 +1106,7 @@
       });
     }
     b.priceMarkupVersion = PRICE_MULTIPLIER;
+    if (!b.numero) b.numero = nextBudgetCode(); // numeración desde 1
     if (b.cliente) b.cliente = String(b.cliente).toUpperCase();
     return b;
   }
@@ -1262,7 +1260,7 @@
     var entry = state.historyDraftId ? (folder.entries || []).find(function (x) { return x.id === state.historyDraftId; }) : null;
     var snap = {
       id: entry ? entry.id : Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-      date: new Date().toISOString(), numero: b.numero || '', total: budgetTotal(b), user: state.authUser || '',
+      date: new Date().toISOString(), numero: b.numero || '', total: budgetTotal(b), user: b.vendedor || state.authUser || '',
       budget: JSON.parse(JSON.stringify(b))
     };
     if (entry) Object.assign(entry, snap); else folder.entries.unshift(snap);
@@ -1462,6 +1460,11 @@
     var n = parseFloat(s);
     return isFinite(n) ? n : 0;
   }
+  // Factor de la fila: cotización propia (base 6.500) y % individual.
+  function rowFactor(r) {
+    var rate = parseBudgetNum(r.rate) || 6500;
+    return (rate / 6500) * (1 + pctOf(r.pct) / 100);
+  }
   function budgetRowTotal(r) {
     var q = String(r.qty == null ? '' : r.qty).trim() ? parseBudgetNum(r.qty) : 1;
     return parseBudgetNum(r.unit) * q;
@@ -1637,7 +1640,9 @@
       '<input data-rf="desc" data-ri="' + i + '" value="' + esc(r.desc) + '" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' +
       (n > 1 ? '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' : '') +
       '<div class="bs-suggestions" id="budget-suggest-' + i + '" data-suggest="' + i + '" role="listbox" aria-label="Productos del catálogo" hidden></div>' +
-      '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(unitValue) + '" placeholder="0" title="Precio en guaraníes; podés editarlo"></td>' +
+      '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(unitValue) + '" placeholder="0" title="Precio en guaraníes; podés editarlo">' +
+      '<div class="row-extra"><label>Cot. <input data-rf="rate" data-ri="' + i + '" inputmode="decimal" value="' + esc(r.rate || '') + '" placeholder="6500"></label>' +
+      '<label>% <input data-rf="pct" data-ri="' + i + '" inputmode="decimal" value="' + esc(r.pct || '') + '" placeholder="0"></label></div></td>' +
       '<td class="bs-c"><input data-rf="qty" data-ri="' + i + '" inputmode="numeric" value="' + esc(r.qty) + '" placeholder="1"></td>' +
       '<td class="bs-tot" data-rt="' + i + '">' + fmtNum(budgetRowTotal(r)) + '</td></tr>';
   }
@@ -1671,8 +1676,8 @@
       bField('Teléfono', 'telefono', { ph: 'Teléfono' }) +
       '</div><div class="np-col">' +
       bField('Tipo de documento', 'tipoDoc', { options: ['Cédula', 'RUC'] }) +
-      bField('Cliente', 'cliente', { ph: 'Nombre o razón social' }) +
-      bField('Cédula / RUC', 'ruc', { ph: 'Número de documento' }) +
+      bField('Cliente *', 'cliente', { ph: 'Nombre o razón social' }) +
+      bField('Cédula / RUC *', 'ruc', { ph: 'Número de documento' }) +
       '</div></div>' +
       '<div class="np-fields np-fields-4">' +
       bField('Nº', 'numero', { ph: '135' }) +
@@ -1680,8 +1685,8 @@
       bField('Dirección', 'direccion', { ph: 'Calle y número' }) +
       bField('Tel. ventas', 'telVentas', { ph: 'Teléfono de ventas' }) +
       bField('Tel. servicio técnico', 'telServicio', { ph: 'Teléfono de servicio técnico' }) +
-      bField('Vendedor', 'vendedor', { ph: 'Nombre del vendedor' }) +
-      bField('Forma de pago', 'pago', { options: ['Efectivo', 'Tarjeta', 'Transferencia', 'Cheque', 'Crédito'] }) +
+      bField('Vendedor', 'vendedor', { options: ['DIEGO', 'LUCAS', 'NICOLAS', 'AMADEO'] }) +
+      bField('Forma de pago', 'pago', { options: ['Transferencia', 'Contado', 'Crédito'] }) +
       '</div>' +
       '<table class="bs-table np-table"><thead><tr>' +
       '<th>Descripción</th><th class="num">Unitario (Gs)</th><th class="c">Cant.</th><th class="num">Total (Gs)</th>' +
@@ -2272,6 +2277,18 @@
         var row = state.budget.rows[ri];
         if (row) {
           if (rk === 'unit') rf.value = groupThousands(rf.value);
+          if (rk === 'rate' || rk === 'pct') {
+            // La cotización y el % individual reajustan el precio unitario de la fila.
+            var prevF = rowFactor(row);
+            row[rk] = rf.value;
+            var newF = rowFactor(row);
+            if (prevF > 0 && newF > 0 && newF !== prevF) {
+              row.unit = String(Math.round(parseBudgetNum(row.unit) / prevF * newF));
+              var uinp = document.querySelector('[data-rf="unit"][data-ri="' + ri + '"]');
+              if (uinp) uinp.value = groupThousands(row.unit);
+            }
+            saveBudget(); recalcBudget(); return;
+          }
           row[rk] = rf.value;
           if (rk === 'desc') {
             if (row.matchName && norm(row.desc) !== norm(row.matchName)) {
