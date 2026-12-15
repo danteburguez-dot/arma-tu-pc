@@ -1472,9 +1472,18 @@
     opts = opts || {};
     var val = state.budget[key] == null ? '' : state.budget[key];
     var attrs = 'data-bf="' + esc(key) + '"' + (opts.type ? ' type="' + esc(opts.type) + '"' : '') + (opts.inputmode ? ' inputmode="' + esc(opts.inputmode) + '"' : '') + ' placeholder="' + esc(opts.ph || '') + '"';
-    var control = opts.textarea
-      ? '<textarea ' + attrs + ' rows="' + (opts.rows || 3) + '">' + esc(val) + '</textarea>'
-      : '<input ' + attrs + ' value="' + esc(val) + '">';
+    var control;
+    if (opts.options) {
+      var list = opts.options.slice();
+      if (val && list.indexOf(val) < 0) list.push(val);
+      control = '<select data-bf="' + esc(key) + '"><option value="">Elegí…</option>' + list.map(function (o) {
+        return '<option value="' + esc(o) + '"' + (String(val) === o ? ' selected' : '') + '>' + esc(o) + '</option>';
+      }).join('') + '</select>';
+    } else {
+      control = opts.textarea
+        ? '<textarea ' + attrs + ' rows="' + (opts.rows || 3) + '">' + esc(val) + '</textarea>'
+        : '<input ' + attrs + ' value="' + esc(val) + '">';
+    }
     return '<label class="bs-field' + (opts.cls ? ' ' + opts.cls : '') + '"><span>' + esc(label) + '</span>' + control + '</label>';
   }
 
@@ -1525,7 +1534,7 @@
       '</div><div class="bs-box">' +
       bField('Cliente', 'cliente', { ph: 'Nombre o razón social' }) +
       bField('RUC', 'ruc', { ph: 'RUC / CI' }) +
-      bField('Forma de pago', 'pago', { ph: 'Efectivo, tarjeta, transferencia…' }) +
+      bField('Forma de pago', 'pago', { options: ['Efectivo', 'Tarjeta', 'Transferencia', 'Cheque', 'Crédito'] }) +
       bField('Vendedor', 'vendedor', { ph: 'Nombre del vendedor' }) +
       '</div></div>' +
       '<table class="bs-table"><thead><tr>' +
