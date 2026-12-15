@@ -242,13 +242,36 @@
     c += line(totX, boxTop, totX, boxTop - boxH, LINE, 0.8);
     c += line(totX + totW, boxTop, totX + totW, boxTop - boxH, LINE, 0.8);
 
-    // Beneficios con tarjetas.
-    var benTop = boxTop - boxH - 12, benH = 40;
-    c += rect(M, benTop - benH, PW - M * 2, benH, '0.96 0.97 1');
-    c += line(M, benTop, PW - M, benTop, LINE, 0.8);
-    c += text('BENEFICIOS CON TARJETAS', M + 8, benTop - 11, 7.2, true, MUTED);
-    c += text('SUDAMERIS: 20% de reintegro + 12 cuotas sin intereses (lunes a sábado)', M + 8, benTop - 24, 8.2, false, INK);
-    c += text('ITAÚ: 10% de descuento + 10 cuotas sin intereses (todos los días)', M + 8, benTop - 35, 8.2, false, INK);
+    // Beneficios con tarjetas: dos bloques de color como la referencia.
+    var benTitleY = boxTop - boxH - 14;
+    c += text('BENEFICIOS CON TARJETAS', M, benTitleY, 7.2, true, MUTED);
+    var benTop = benTitleY - 6, benH = 50, benGap = 12, benW = (PW - M * 2 - benGap) / 2;
+    var cardBenefit = function (x, color, bank, n1, n2, itau) {
+      var out = '';
+      var h = benH;
+      out += rect(x, benTop - h, benW, h, color);
+      var cx = x + 8;
+      if (itau) {
+        out += rect(x + 8, benTop - 29, 21, 21, '1 1 1');
+        out += textCenter('itaú', x + 18.5, benTop - 21.5, 8.5, true, color);
+        cx = x + 37;
+      } else {
+        out += text(bank, x + 8, benTop - 16, 8.5, true, WHITE);
+        out += line(x + 62, benTop - 6, x + 62, benTop - h + 6, '1 1 1', 0.8);
+        cx = x + 70;
+      }
+      out += text(n1, cx, benTop - 21, 19, true, WHITE);
+      out += text('DE DESCUENTO', cx, benTop - 31, 5.6, true, WHITE);
+      var mid = cx + 38;
+      out += text('+', mid, benTop - 21, 12, true, WHITE);
+      out += line(mid + 14, benTop - 6, mid + 14, benTop - h + 6, '1 1 1', 0.8);
+      out += text(n2, mid + 20, benTop - 21, 19, true, WHITE);
+      out += text('CUOTAS', mid + 20, benTop - 31, 5.6, true, WHITE);
+      out += text('SIN INTERESES', mid + 20, benTop - 38, 5.6, true, WHITE);
+      return out;
+    };
+    c += cardBenefit(M, '0.89 0.02 0.07', 'SUDAMERIS', '20', '12', false);
+    c += cardBenefit(M + benW + benGap, '0.93 0.44 0', 'ITAÚ', '10%', '10', true);
 
     pages.push(c);
 
