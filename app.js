@@ -1318,7 +1318,7 @@
       html += '<div class="hist-head"><button type="button" class="link" data-hist-back>← Todas las carpetas</button>' +
         '<h2>📁 ' + esc(folder.name) + ' <span class="muted">(' + folder.entries.length + ')</span></h2>' +
         '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button>' +
-        '<button type="button" class="bbtn ghost" data-hist-export-folder="' + esc(state.historyFolder) + '">💾 Descargar carpeta</button></div>' +
+        '<button type="button" class="bbtn ghost" data-hist-export-folder="' + esc(state.historyFolder) + '">💾 Descargar carpeta</button></div>';
 
       // Separar por meses (los presupuestos ya vienen del más nuevo al más viejo).
       var months = [];
