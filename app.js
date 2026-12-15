@@ -1702,7 +1702,9 @@
     var fechaTxt = b.fecha ? String(b.fecha).split('-').reverse().join('/') : budgetToday().split('-').reverse().join('/');
     var html = '<div class="np-app">' +
       '<header class="np-head">' +
-      '<div class="np-brand"><img class="np-logo" src="vinader-logo-brand.png" alt="Vinader Computación" width="1429" height="571"><span class="np-tag">TECNOLOGÍA Y SERVICIOS</span></div>' +
+      '<div class="np-brand"><img class="np-logo" src="logo-icono.png" alt="Vinader Computación" width="371" height="357">' +
+      '<div class="np-brand-text"><div class="np-brand-name"><b>VINADER</b><span>COMPUTACIÓN</span></div>' +
+      '<div class="np-tag">TECNOLOGÍA Y SERVICIOS</div></div></div>' +
       '<div class="np-head-right"><b>PRESUPUESTO</b><span>Fecha: ' + esc(fechaTxt) + '</span></div>' +
       '</header>' +
       '<div class="np-toolbar">' +
