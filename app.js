@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1194,7 +1194,7 @@
     var entry = state.historyDraftId ? (folder.entries || []).find(function (x) { return x.id === state.historyDraftId; }) : null;
     var snap = {
       id: entry ? entry.id : Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-      date: new Date().toISOString(), numero: b.numero || '', total: budgetTotal(b),
+      date: new Date().toISOString(), numero: b.numero || '', total: budgetTotal(b), user: state.authUser || '',
       budget: JSON.parse(JSON.stringify(b))
     };
     if (entry) Object.assign(entry, snap); else folder.entries.unshift(snap);
@@ -1244,6 +1244,13 @@
     remoteHistoryCall('DELETE', '/folder?key=' + encodeURIComponent(key));
     state.historyFolder = ''; renderPresupuesto(document.getElementById('view'));
   }
+  function loadUsers(rerender) {
+    if (!historyRemote || state.authRole !== 'admin') return;
+    fetch('/api/users').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      state.users = Array.isArray(list) ? list : [];
+      if (rerender && state.historyOpen) renderHistory(document.getElementById('view'));
+    }).catch(function () {});
+  }
   function renderHistory(root) {
     if (state.needLogin) {
       root.innerHTML = '<div class="budget-head"><div><h1>🔐 Historial compartido</h1>' +
@@ -1262,7 +1269,23 @@
       '<button type="button" class="bbtn ghost" id="hist-export">💾 Copia en Descargas</button>' +
       (historyRemote ? '<button type="button" class="bbtn ghost" id="logout">Salir' + (state.authUser ? ' (' + esc(state.authUser) + ')' : '') + '</button>' : '') +
       '</div></div>' +
-      '<div class="budget-note">🔒 El historial se guarda <b>solo en este navegador</b> (localStorage). No se envía a ningún servidor.</div>';
+      (historyRemote
+        ? '<div class="budget-note">🔒 Historial compartido en el servidor de Vinader: todos los usuarios con cuenta ven y pueden modificar estos presupuestos.</div>'
+        : '<div class="budget-note">🔒 El historial se guarda <b>solo en este navegador</b> (localStorage). No se envía a ningún servidor.</div>');
+    if (historyRemote && state.authRole === 'admin') {
+      html += '<details class="users-panel" open><summary>👥 Cuentas de usuarios' + (state.users ? ' (' + state.users.length + ')' : '') + '</summary>' +
+        '<div class="users-list">' + (state.users
+          ? state.users.map(function (u) {
+              return '<div class="user-row"><b>' + esc(u.username) + '</b> <span class="pill">' + esc(u.role) + '</span>' +
+                (u.username !== state.authUser ? '<button type="button" class="bbtn ghost" data-del-user="' + esc(u.id) + '">Eliminar</button>' : '') + '</div>';
+            }).join('') || '<div class="muted">Sin cuentas.</div>'
+          : '<div class="muted">Cargando cuentas…</div>') + '</div>' +
+        '<div class="user-form"><input id="new-user" placeholder="Usuario" autocomplete="off">' +
+        '<input id="new-pass" type="password" placeholder="Contraseña (6+)" autocomplete="new-password">' +
+        '<select id="new-role"><option value="user">Vendedor</option><option value="admin">Administrador</option></select>' +
+        '<button type="button" class="bbtn primary" id="add-user">Agregar cuenta</button></div>' +
+        (state.userError ? '<div class="warn">' + esc(state.userError) + '</div>' : '') + '</details>';
+    }
     if (!keys.length) {
       root.innerHTML = html + '<div class="empty">Todavía no hay presupuestos guardados. Generá un PDF o imprimí uno y aparecerá en la carpeta del cliente.</div>';
       return;
@@ -1290,7 +1313,7 @@
         return '<section class="hist-month"><h3>📅 ' + esc(label) + ' <span class="muted">(' + g.entries.length + ' · ' + esc(fmtNum(g.total)) + ' Gs)</span></h3>' +
           '<div class="hist-entries">' + g.entries.map(function (e) {
             return '<div class="hist-entry"><div class="hist-entry-main"><b>' + esc(e.numero ? 'Presupuesto Nº ' + e.numero : 'Presupuesto sin número') + '</b>' +
-              '<small>📅 ' + esc(historyDate(e.date)) + '</small></div>' +
+              '<small>📅 ' + esc(historyDate(e.date)) + (e.user ? ' · 👤 ' + esc(e.user) : '') + '</small></div>' +
               '<div class="hist-entry-total">' + esc(fmtNum(e.total)) + ' Gs</div>' +
               '<div class="hist-actions"><button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
               '<button type="button" class="bbtn ghost" data-hist-del="' + esc(e.id) + '">Eliminar</button></div></div>';
@@ -1965,7 +1988,7 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
       }
       if ((t = e.target.closest('#budget-pdf'))) { generateBudgetPDF(); return; }
-      if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#login-go'))) {
         var lu = document.getElementById('login-user').value, lp = document.getElementById('login-pass').value;
         fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: lu, password: lp }) })
@@ -1973,9 +1996,24 @@
           .then(function (x) {
             if (!x.ok) { state.loginError = x.j.error || 'No se pudo iniciar sesión'; renderHistory(document.getElementById('view')); return; }
             state.needLogin = false; state.loginError = ''; state.authUser = x.j.username || ''; state.authRole = x.j.role || '';
-            refreshHistoryFromServer();
+            refreshHistoryFromServer(); loadUsers(true);
           })
           .catch(function () { state.loginError = 'Sin conexión con el servidor'; renderHistory(document.getElementById('view')); });
+        return;
+      }
+      if ((t = e.target.closest('#add-user'))) {
+        var un = (document.getElementById('new-user') || {}).value || '';
+        var up = (document.getElementById('new-pass') || {}).value || '';
+        var ur = (document.getElementById('new-role') || {}).value || 'user';
+        fetch('/api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: un.trim(), password: up, role: ur }) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) { state.userError = x.ok ? '' : (x.j.error || 'No se pudo crear la cuenta'); loadUsers(true); })
+          .catch(function () { state.userError = 'Sin conexión con el servidor'; renderHistory(document.getElementById('view')); });
+        return;
+      }
+      if ((t = e.target.closest('[data-del-user]'))) {
+        if (!window.confirm('¿Eliminar esta cuenta?')) return;
+        fetch('/api/users?id=' + encodeURIComponent(t.getAttribute('data-del-user')), { method: 'DELETE' }).then(function () { loadUsers(true); }).catch(function () {});
         return;
       }
       if ((t = e.target.closest('#logout'))) {

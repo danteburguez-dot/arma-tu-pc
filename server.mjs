@@ -48,6 +48,8 @@ await exec(`CREATE TABLE IF NOT EXISTS users (
 await exec(`CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at TEXT NOT NULL
 )`);
+// Autor de cada presupuesto (columna agregada después; si ya existe, se ignora).
+try { await exec('ALTER TABLE history ADD COLUMN user_name TEXT'); } catch {}
 
 function hashPass(pw) { const salt = randomBytes(16).toString('hex'); return salt + ':' + scryptSync(pw, salt, 64).toString('hex'); }
 function checkPass(pw, stored) {
@@ -135,14 +137,15 @@ async function handleAuth(req, res, pathname, send) {
 
 async function handleHistory(req, res, pathname, send) {
   const url = new URL(req.url || '/', 'http://localhost');
-  if (!(await currentUser(req))) return json(send, 401, { error: 'Iniciá sesión para ver el historial compartido' });
+  const user = await currentUser(req);
+  if (!user) return json(send, 401, { error: 'Iniciá sesión para ver el historial compartido' });
   try {
     if (pathname === '/api/history' && req.method === 'GET') {
       const folders = {};
       for (const r of await all('SELECT * FROM history ORDER BY date DESC')) {
         const f = folders[r.client_key] = folders[r.client_key] || { name: r.client_name, entries: [] };
         f.name = r.client_name;
-        f.entries.push({ id: r.id, date: r.date, numero: r.numero, total: r.total, budget: JSON.parse(r.budget || '{}') });
+        f.entries.push({ id: r.id, date: r.date, numero: r.numero, total: r.total, user: r.user_name || '', budget: JSON.parse(r.budget || '{}') });
       }
       return json(send, 200, folders);
     }
@@ -150,11 +153,12 @@ async function handleHistory(req, res, pathname, send) {
       const body = await readJson(req);
       const e = body && body.entry;
       if (!e || !e.id || !body.key) return json(send, 400, { error: 'entry y key son obligatorios' });
-      await run(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      await run(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at, user_name)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
-          date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget, updated_at = excluded.updated_at`,
-        e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString());
+          date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget,
+          updated_at = excluded.updated_at`, // el autor se conserva: es quien creó el presupuesto
+        e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), user.username);
       return json(send, 200, { ok: true });
     }
     if (pathname === '/api/history/entry' && req.method === 'DELETE') {
