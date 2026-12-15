@@ -27,9 +27,15 @@ const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
 let cloud = null;
 if (TURSO_URL) {
-  const { createClient } = await import('@libsql/client');
-  cloud = createClient({ url: TURSO_URL, authToken: TURSO_TOKEN });
-  console.log(`Base de datos en la nube: ${TURSO_URL}`);
+  try {
+    const { createClient } = await import('@libsql/client');
+    const client = createClient({ url: TURSO_URL, authToken: TURSO_TOKEN });
+    await client.execute('SELECT 1'); // comprobar conexión
+    cloud = client;
+    console.log(`Base de datos en la nube: ${TURSO_URL}`);
+  } catch (e) {
+    console.log('Sin conexión a la nube: el sitio abre igual. Los cambios se enviarán cuando vuelva internet.');
+  }
 }
 async function all(sql, ...args) { return cloud ? (await cloud.execute({ sql, args })).rows : localDb.prepare(sql).all(...args); }
 async function get(sql, ...args) { const rows = await all(sql, ...args); return rows[0] || null; }
@@ -159,6 +165,8 @@ async function handleAuth(req, res, pathname, send) {
 
 async function handleHistory(req, res, pathname, send) {
   const url = new URL(req.url || '/', 'http://localhost');
+  // Sin nube no se toca el historial: la web conserva su copia y encola los cambios.
+  if (TURSO_URL && !cloud) return json(send, 503, { error: 'Sin conexión a la nube' });
   // Acceso libre: el historial compartido ya no requiere cuenta.
   const user = await currentUser(req);
   const who = (user && user.username) || 'Sin sesión';
