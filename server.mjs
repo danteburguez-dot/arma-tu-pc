@@ -159,8 +159,9 @@ async function handleAuth(req, res, pathname, send) {
 
 async function handleHistory(req, res, pathname, send) {
   const url = new URL(req.url || '/', 'http://localhost');
+  // Acceso libre: el historial compartido ya no requiere cuenta.
   const user = await currentUser(req);
-  if (!user) return json(send, 401, { error: 'Iniciá sesión para ver el historial compartido' });
+  const who = (user && user.username) || 'Sin sesión';
   try {
     if (pathname === '/api/history' && req.method === 'GET') {
       const folders = {};
@@ -181,21 +182,21 @@ async function handleHistory(req, res, pathname, send) {
         ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
           date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget,
           updated_at = excluded.updated_at`, // el autor se conserva: es quien creó el presupuesto
-        e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), user.username);
+        e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), who);
       if (!lastLog.has(e.id) || Date.now() - lastLog.get(e.id) > 10 * 60 * 1000) {
         lastLog.set(e.id, Date.now());
-        await logActivity(user.username, 'Presupuesto', `${prevEntry ? 'Actualizó' : 'Creó'} el presupuesto de ${body.name || 'sin cliente'}${e.numero ? ' Nº ' + e.numero : ''} (${Math.round(Number(e.total) || 0).toLocaleString('es-PY')} Gs)`);
+        await logActivity(who, 'Presupuesto', `${prevEntry ? 'Actualizó' : 'Creó'} el presupuesto de ${body.name || 'sin cliente'}${e.numero ? ' Nº ' + e.numero : ''} (${Math.round(Number(e.total) || 0).toLocaleString('es-PY')} Gs)`);
       }
       return json(send, 200, { ok: true });
     }
     if (pathname === '/api/history/entry' && req.method === 'DELETE') {
       await run('DELETE FROM history WHERE id = ?', url.searchParams.get('id') || '');
-      await logActivity(user.username, 'Presupuesto', 'Eliminó un presupuesto del historial');
+      await logActivity(who, 'Presupuesto', 'Eliminó un presupuesto del historial');
       return json(send, 200, { ok: true });
     }
     if (pathname === '/api/history/folder' && req.method === 'DELETE') {
       await run('DELETE FROM history WHERE client_key = ?', url.searchParams.get('key') || '');
-      await logActivity(user.username, 'Presupuesto', `Eliminó la carpeta de ${url.searchParams.get('key') || ''}`);
+      await logActivity(who, 'Presupuesto', `Eliminó la carpeta de ${url.searchParams.get('key') || ''}`);
       return json(send, 200, { ok: true });
     }
     return json(send, 404, { error: 'ruta desconocida' });

@@ -1205,7 +1205,7 @@
     // El IVA 10% solo se aplica si el administrador lo activa en el presupuesto.
     return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100) * (b.iva ? 1.1 : 1));
   }
-  function canSetIva() { return !historyRemote || state.authRole === 'admin'; }
+  function canSetIva() { return true; } // sin cuentas: cualquiera puede activar el IVA
   var historyTimer = null;
   function scheduleHistoryAutosave() {
     if (historyTimer) clearTimeout(historyTimer);
@@ -1300,7 +1300,6 @@
     if (state.historyOpen) renderHistory(el); else renderPresupuesto(el);
   }
   function renderHistory(root) {
-    if (state.needLogin) { root.innerHTML = loginHtml('Historial compartido'); return; }
     var h = loadHistory();
     var keys = Object.keys(h).sort(function (a, b) { return String(h[b].entries[0] && h[b].entries[0].date).localeCompare(String(h[a].entries[0] && h[a].entries[0].date)); });
     var html = '<div class="budget-head"><div><h1>🗂️ Historial</h1>' +
@@ -1308,7 +1307,6 @@
       '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button>' +
       '<button type="button" class="bbtn ghost" id="hist-export">💾 Copia en Descargas</button>' +
       (loadPending().length ? '<span class="pill" title="Se enviarán cuando vuelva internet">⏳ ' + loadPending().length + ' sin enviar</span>' : '') +
-      (historyRemote ? '<button type="button" class="bbtn ghost" id="logout">Salir' + (state.authUser ? ' (' + esc(state.authUser) + ')' : '') + '</button>' : '') +
       '</div></div>' +
       (historyRemote
         ? '<div class="budget-note">🔒 Historial compartido en el servidor de Vinader: todos los usuarios con cuenta ven y pueden modificar estos presupuestos.</div>'
@@ -1379,7 +1377,7 @@
             return '<div class="hist-entry"><div class="hist-entry-main"><b>' + esc(e.numero ? 'Presupuesto Nº ' + e.numero : 'Presupuesto sin número') + '</b>' +
               '<small>📅 ' + esc(historyDate(e.date)) + (e.user ? ' · 👤 ' + esc(e.user) : '') + '</small></div>' +
               '<div class="hist-entry-total">' + esc(fmtNum(e.total)) + ' Gs</div>' +
-              '<div class="hist-actions"><button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
+              '<div class="hist-actions"><button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Editar</button>' +
               '<button type="button" class="bbtn ghost" data-hist-del="' + esc(e.id) + '">Eliminar</button></div></div>';
           }).join('') + '</div></section>';
       }).join('');
@@ -1594,7 +1592,6 @@
   }
 
   function renderPresupuesto(root) {
-    if (historyRemote && state.needLogin) { root.innerHTML = loginHtml('Presupuesto'); return; }
     if (state.historyOpen) { renderHistory(root); return; }
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
