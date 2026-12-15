@@ -1078,9 +1078,9 @@
   function defaultBudget() {
     return {
       numero: nextBudgetCode(), vendedor: '', fecha: budgetToday(),
-      ciudad: 'Asunción', direccion: '', telVentas: '', telServicio: '',
+      ciudad: '', direccion: 'ENCARNACIÓN - PADRE KREUSSER 383', telVentas: '', telServicio: '',
       cliente: '', ruc: '', pago: '', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
-      correo: '', telefono: '', tipoDoc: '', costoUsd: '', cotizacion: '6500', ganancia: '46',
+      correo: '', telefono: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46',
       rows: [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()]
     };
   }
@@ -1107,7 +1107,8 @@
     }
     b.priceMarkupVersion = PRICE_MULTIPLIER;
     if (!b.numero) b.numero = nextBudgetCode(); // numeración desde 1
-    if (b.cliente) b.cliente = String(b.cliente).toUpperCase();
+    ['cliente', 'direccion', 'observaciones'].forEach(function (k) { if (b[k]) b[k] = String(b[k]).toUpperCase(); });
+    if (!b.direccion) b.direccion = 'ENCARNACIÓN - PADRE KREUSSER 383';
     return b;
   }
   function saveBudget() {
@@ -1709,6 +1710,7 @@
       '<button type="button" class="np-btn" id="budget-new">Nuevo</button>' +
       '<button type="button" class="np-btn" id="budget-close">Cerrar</button>' +
       '<span class="np-spacer"></span>' +
+      '<label class="np-mini"><span>Costo (US$)</span><input id="np-cost" inputmode="decimal" value="' + esc(b.costoUsd || '') + '"></label>' +
       '<label class="np-mini"><span>Cotización</span><input id="np-rate" inputmode="decimal" value="' + esc(b.cotizacion || '6500') + '"></label>' +
       '<label class="np-mini np-user" title="Usuario actual"><span>👤 ' + esc(state.userChosen) + '</span></label>' +
       '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
@@ -1719,20 +1721,15 @@
       '<div class="np-col">' +
       bField('Fecha', 'fecha', { type: 'date' }) +
       bField('Correo', 'correo', { type: 'email', ph: 'correo@ejemplo.com' }) +
-      bField('Teléfono', 'telefono', { ph: 'Teléfono' }) +
       '</div><div class="np-col">' +
       bField('Tipo de documento', 'tipoDoc', { options: ['Cédula', 'RUC'] }) +
       bField('Cliente *', 'cliente', { ph: 'Nombre o razón social' }) +
-      bField('Cédula / RUC *', 'ruc', { ph: 'Número de documento' }) +
+      bField(b.tipoDoc === 'RUC' ? 'RUC *' : 'CI *', 'ruc', { ph: 'Número de documento' }) +
       '</div></div>' +
       '<div class="np-fields np-fields-4">' +
       bField('Nº', 'numero', { ph: '135' }) +
-      bField('Ciudad', 'ciudad', { ph: 'Asunción' }) +
       bField('Dirección', 'direccion', { ph: 'Calle y número' }) +
-      bField('Tel. ventas', 'telVentas', { ph: 'Teléfono de ventas' }) +
-      bField('Tel. servicio técnico', 'telServicio', { ph: 'Teléfono de servicio técnico' }) +
-      bField('Vendedor', 'vendedor', { options: ['DANTE', 'DIEGO', 'LUCAS', 'NICOLAS', 'AMADEO'] }) +
-      bField('Forma de pago', 'pago', { options: ['Transferencia', 'Contado', 'Crédito'] }) +
+      bField('Forma de pago', 'pago', { options: ['Contado', 'Crédito'] }) +
       '</div>' +
       '<table class="bs-table np-table"><thead><tr>' +
       '<th>Descripción</th><th class="num">Unitario (Gs)</th><th class="c">Cant.</th><th class="num">Total (Gs)</th>' +
@@ -1801,7 +1798,7 @@
     var blob = window.VinaderPDF.build({
       numero: b.numero, vendedor: b.vendedor, fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion,
       telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
-      observaciones: b.observaciones, rows: rows
+      observaciones: b.observaciones, tipoDoc: b.tipoDoc, rows: rows
     });
     var name = [b.cliente, 'Presupuesto', b.numero].filter(Boolean).join('-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Presupuesto';
     return { blob: blob, name: name + '.pdf' };
@@ -2314,9 +2311,10 @@
       var bf = e.target.closest('[data-bf]');
       if (bf) {
         var bk = bf.getAttribute('data-bf');
-        if (bk === 'cliente') { bf.value = bf.value.toUpperCase(); } // el nombre del cliente va siempre en mayúsculas
+        if (bk === 'cliente' || bk === 'direccion' || bk === 'observaciones') bf.value = bf.value.toUpperCase(); // todo en mayúsculas
         state.budget[bk] = bf.value; saveBudget();
         if (bk === 'addPct' || bk === 'discPct') recalcBudget();
+        if (bk === 'tipoDoc') renderPresupuesto(document.getElementById('view'));
         return;
       }
       var rf = e.target.closest('[data-rf]');

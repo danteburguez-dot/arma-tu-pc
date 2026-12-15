@@ -144,25 +144,25 @@
         c += text('VINADER COMPUTACIÓN', M, PH - 35, 19, true, WHITE);
       }
       c += text('Componentes · Tecnología · Servicio técnico', M, PH - 73, 7.4, false, '0.78 0.83 0.97');
-      c += textRight('PRESUPUESTO', PW - M, PH - 30, 15, true, WHITE);
-      c += textRight('Nº ' + (d.numero || '—'), PW - M, PH - 46, 10, false, WHITE);
-      c += textRight('Fecha: ' + dateEs(d.fecha), PW - M, PH - 62, 9, false, '0.78 0.83 0.97');
+      c += textRight('PRESUPUESTO', PW - M, PH - 28, 15, true, WHITE);
+      c += textRight('Presupuesto NO. ' + (d.numero || '—'), PW - M, PH - 43, 9, false, WHITE);
+      c += textRight('Vendedor: ' + (d.vendedor || '—'), PW - M, PH - 56, 9, false, WHITE);
+      c += textRight('Fecha: ' + dateEs(d.fecha), PW - M, PH - 69, 9, false, '0.78 0.83 0.97');
     }
 
     function infoBox(x, w, top, pairs) {
-      var h = 104, rh = h / 4;
-      c += rect(x, top - h, w, h, '0.985 0.99 1');
-      c += rect(x, top - h, w, h, '1 1 1'); // no-op fill para mantener orden
+      var rh = 26, h = pairs.length * rh;
+      c += rect(x, top - h, w, h, '1 1 1');
       c += line(x, top, x + w, top, LINE, 0.8);
-      for (var i = 1; i < 4; i++) c += line(x, top - rh * i, x + w, top - rh * i, LINE, 0.5);
+      for (var i = 1; i < pairs.length; i++) c += line(x, top - rh * i, x + w, top - rh * i, LINE, 0.5);
       c += line(x, top - h, x + w, top - h, LINE, 0.8);
       c += line(x, top, x, top - h, LINE, 0.8);
       c += line(x + w, top, x + w, top - h, LINE, 0.8);
-      for (var j = 0; j < 4; j++) {
+      for (var j = 0; j < pairs.length; j++) {
         var rt = top - rh * j;
-        c += text(pairs[j][0], x + 8, rt - 9, 7.2, true, MUTED);
-        var fl = fitLines(pairs[j][1], w - 106, 8.4, 2);
-        for (var k = 0; k < fl.lines.length; k++) c += text(fl.lines[k], x + 96, rt - 9 - k * 9.2, fl.size, false, INK);
+        c += text(pairs[j][0], x + 8, rt - 10, 7.2, true, MUTED);
+        var fl = fitLines(pairs[j][1] || '—', w - 106, 8.4, 2);
+        for (var k = 0; k < fl.lines.length; k++) c += text(fl.lines[k], x + 96, rt - 10 - k * 9.2, fl.size, false, INK);
       }
     }
 
@@ -170,15 +170,9 @@
       c = '';
       header();
       var top = PH - 106;
-      infoBox(M, 250, top, [
-        ['Ciudad', d.ciudad], ['Dirección', d.direccion],
-        ['Tel. ventas', d.telVentas], ['Tel. servicio técnico', d.telServicio]
-      ]);
-      infoBox(M + 270, PW - (M + 270) - M, top, [
-        ['Cliente', d.cliente], ['RUC', d.ruc],
-        ['Forma de pago', d.pago], ['Vendedor', d.vendedor]
-      ]);
-      return PH - 234;
+      infoBox(M, 250, top, [['Dirección', d.direccion], ['Forma de pago', d.pago]]);
+      infoBox(M + 270, PW - (M + 270) - M, top, [['Cliente', d.cliente], [d.tipoDoc === 'RUC' ? 'RUC' : 'CI', d.ruc]]);
+      return PH - 186;
     }
 
     function contPage(withTableHead) {
@@ -224,7 +218,7 @@
     }
 
     // ---- bloque final (observaciones + total) ----
-    if (y < 225) { pages.push(c); y = contPage(false); }
+    if (y < 290) { pages.push(c); y = contPage(false); }
     var total = rows.reduce(function (a, r) { return a + (Number(r.unit) || 0) * (Number(r.qty) || 0); }, 0);
     var boxTop = y - 10, boxH = 66;
     var obsW = 330, totW = (PW - M) - M - obsW - 16;
@@ -247,6 +241,14 @@
     c += line(totX, boxTop - boxH, totX + totW, boxTop - boxH, LINE, 0.8);
     c += line(totX, boxTop, totX, boxTop - boxH, LINE, 0.8);
     c += line(totX + totW, boxTop, totX + totW, boxTop - boxH, LINE, 0.8);
+
+    // Beneficios con tarjetas.
+    var benTop = boxTop - boxH - 12, benH = 40;
+    c += rect(M, benTop - benH, PW - M * 2, benH, '0.96 0.97 1');
+    c += line(M, benTop, PW - M, benTop, LINE, 0.8);
+    c += text('BENEFICIOS CON TARJETAS', M + 8, benTop - 11, 7.2, true, MUTED);
+    c += text('SUDAMERIS: 20% de reintegro + 12 cuotas sin intereses (lunes a sábado)', M + 8, benTop - 24, 8.2, false, INK);
+    c += text('ITAÚ: 10% de descuento + 10 cuotas sin intereses (todos los días)', M + 8, benTop - 35, 8.2, false, INK);
 
     pages.push(c);
 
