@@ -20,8 +20,8 @@ if not exist "node_modules\@libsql\client" (
 for /f "usebackq tokens=1,* delims==" %%a in (".env.local") do set "%%a=%%b"
 set "PORT=3000"
 
-rem Servidor en una ventana minimizada (cerrala para detenerlo).
-start "Vinader servidor" /min cmd /c "node server.mjs"
+rem Servidor sin ventana visible (se detiene con detener-servidor.bat).
+powershell -NoProfile -Command "if (-not (Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue)) { Start-Process node -ArgumentList 'server.mjs' -WorkingDirectory '%~dp0' -WindowStyle Hidden }"
 
 rem Esperar unos segundos a que el servidor arranque.
 ping -n 4 127.0.0.1 >nul
