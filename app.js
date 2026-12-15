@@ -1120,7 +1120,9 @@
   function remoteHistoryCall(method, path, body) {
     if (!historyRemote) return;
     try {
-      fetch(historyRemote + path, { method: method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }).catch(function () {});
+      fetch(historyRemote + path, { method: method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
+        .then(function (r) { if (r.status === 401) { state.needLogin = true; if (state.historyOpen) renderHistory(document.getElementById('view')); } })
+        .catch(function () {});
     } catch (e) {}
   }
   function refreshHistoryFromServer() {

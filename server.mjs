@@ -48,6 +48,7 @@ await exec(`CREATE TABLE IF NOT EXISTS users (
 await exec(`CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at TEXT NOT NULL
 )`);
+await run('DELETE FROM sessions WHERE expires_at < ?', new Date().toISOString());
 // Autor de cada presupuesto (columna agregada después; si ya existe, se ignora).
 try { await exec('ALTER TABLE history ADD COLUMN user_name TEXT'); } catch {}
 await exec(`CREATE TABLE IF NOT EXISTS activity (
@@ -108,10 +109,11 @@ async function handleAuth(req, res, pathname, send) {
     const row = await get('SELECT * FROM users WHERE lower(username) = lower(?)', String(body.username || '').trim());
     if (!row || !checkPass(String(body.password || ''), row.pass)) return json(send, 401, { error: 'Usuario o contraseña incorrectos' });
     const token = randomBytes(32).toString('hex');
-    await run('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, row.id, new Date(Date.now() + 30 * 864e5).toISOString());
+    // La sesión dura 24 horas: después hay que volver a iniciar sesión.
+    await run('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, row.id, new Date(Date.now() + 24 * 3600 * 1000).toISOString());
     await logActivity(row.username, 'Ingreso', 'Inició sesión');
     return send(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store',
-      'Set-Cookie': `vinader_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000${secureCookie(req) ? '; Secure' : ''}` },
+      'Set-Cookie': `vinader_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=86400${secureCookie(req) ? '; Secure' : ''}` },
       JSON.stringify({ id: row.id, username: row.username, role: row.role }));
   }
   if (pathname === '/api/logout' && req.method === 'POST') {
