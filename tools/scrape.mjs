@@ -77,6 +77,10 @@ function normalizeName(s) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+// Código de modelo real (ej. x1504va, bq4178w): excluye medidas, sockets y capacidades.
+const GENERIC_CODE = /^(lga|am|ddr|lpddr|usb|pcie|gen|wifi|bt|hdmi|dp|atx|itx|matx|sata|nvme|m2|rgb|argb|ips|fhd|qhd|uhd|hz|v)\d/;
+function isModelCode(tok) { return /^[a-z]/.test(tok) && /\d/.test(tok) && tok.length >= 5 && !GENERIC_CODE.test(tok); }
+
 // Idioma del teclado, solo cuando la fuente lo dice en el nombre (nunca se adivina).
 function keyboardLayout(name) {
   const t = normalizeName(name);
@@ -387,6 +391,18 @@ const CP_CATEGORIES = [
   { path: '/fonte/', cat: 'psu' },
   { path: '/pasta-termica/', cat: 'thermal_paste' },
   { path: '/placa-pci/', cat: 'other' },
+  // Dispositivos y periféricos (mismo catálogo de ComprasParaguai).
+  { path: '/notebook/', cat: 'notebook' },
+  { path: '/monitor/', cat: 'monitor' },
+  { path: '/impressora/', cat: 'printer' },
+  { path: '/tablet/', cat: 'tablet' },
+  { path: '/celular/', cat: 'phone' },
+  { path: '/tv/', cat: 'tv' },
+  { path: '/videogame/', cat: 'console' },
+  { path: '/nobreak/', cat: 'ups' },
+  { path: '/teclado/', cat: 'peripheral' },
+  { path: '/mouse/', cat: 'peripheral' },
+  { path: '/cadeira-gamer/', cat: 'peripheral' },
 ];
 const CP_MIN_OFFERS = 3;
 // Por defecto NO se cachean las fichas de producto (son miles y pesan ~300 KB c/u);
@@ -435,6 +451,17 @@ async function scrapeComprasParaguai(report) {
   } catch (e) { status.error = `Home inaccesible: ${e.message}`; status.notes.push(status.error); }
   if (!status.reachable && !OFFLINE) { report.sources[src] = status; return out; }
 
+  // En categorías de dispositivos solo se importan los modelos que ya están en el
+  // catálogo: evita descargar miles de fichas ajenas y sus páginas de ofertas.
+  const DEVICE_CATS = new Set(['notebook', 'monitor', 'printer', 'tablet', 'phone', 'tv', 'console', 'ups', 'peripheral']);
+  const haveCodes = new Set();
+  try {
+    const prev = JSON.parse(readFileSync(join(ROOT, 'datos.json'), 'utf8')).items || [];
+    for (const it of prev) {
+      if (it.source === 'comprasparaguai') continue;
+      for (const tok of normalizeName(it.name_full).split(' ')) if (isModelCode(tok)) haveCodes.add(tok);
+    }
+  } catch {}
   const seenUrls = new Set();
   async function scanCategory({ path, cat }) {
     const catStatus = { path, mapped_category: cat, pages_scraped: 0, total_pages: null, items: 0 };
@@ -461,6 +488,7 @@ async function scrapeComprasParaguai(report) {
       const items = parseCpCards(html, cat, url);
       for (const it of items) {
         if (it.offers_count < CP_MIN_OFFERS || seenUrls.has(it.product_url)) continue;
+        if (DEVICE_CATS.has(cat) && !normalizeName(it.name_full).split(' ').some(t => haveCodes.has(t))) continue;
         seenUrls.add(it.product_url);
         out.push(it);
       }
@@ -1012,9 +1040,15 @@ async function main() {
     };
   };
   const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+  const modelCodes = p => [...p.models].filter(isModelCode);
   const crossMatch = (a, b) => {
     const pa = parts(a), pb = parts(b);
-    if (a.category !== b.category || !pa.models.size || !sameSet(pa.models, pb.models) || !sameSet(pa.words, pb.words)) return false;
+    if (a.category !== b.category) return false;
+    // Mismo código de modelo real (2 en común o uno muy largo).
+    const cb = new Set(modelCodes(pb));
+    const shared = modelCodes(pa).filter(x => cb.has(x));
+    if (shared.length >= 2 || shared.some(x => x.length >= 7)) return true;
+    if (!pa.models.size || !sameSet(pa.models, pb.models) || !sameSet(pa.words, pb.words)) return false;
     if (pa.colors.size && pb.colors.size && !sameSet(pa.colors, pb.colors)) return false; // colores distintos => otro modelo
     return true;
   };
@@ -1056,6 +1090,11 @@ async function main() {
     crossed++;
   }
   if (crossed) report.notes.push(`Precio unificado con ComprasParaguai: ${crossed} productos de Nissei/Vinader con el mismo modelo exacto en ComprasParaguai usan la oferta más barata de esa fuente (precio original en price_original).`);
+
+  // Regla: todo producto debe existir en ComprasParaguai; los que no se encontraron se eliminan.
+  const beforeDelete = items.length;
+  items = items.filter(it => it.source === 'comprasparaguai' || it.price_ref);
+  report.notes.push(`Regla ComprasParaguai: ${beforeDelete - items.length} productos sin coincidencia en ComprasParaguai fueron eliminados.`);
 
   // stable ids
   items.sort((a, b) => a.category.localeCompare(b.category) || normalizeName(a.name_full).localeCompare(normalizeName(b.name_full)));
