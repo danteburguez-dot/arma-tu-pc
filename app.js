@@ -619,7 +619,10 @@
       (uniqSellers.length ? '<div class="src-link">Vendedores: ' + esc(uniqSellers.slice(0, 4).join(', ')) + (uniqSellers.length > 4 ? '…' : '') + '</div>' : '') +
       '<div class="src-link">🔗 <a href="' + esc(offersHref(it)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(offersTitle(it)) + '">' + esc(it.offers_count >= 2 ? 'ver ofertas (' + it.offers_count + ') en ComprasParaguai ↗' : (it.source !== 'comprasparaguai' ? 'buscar ofertas en ComprasParaguai ↗' : 'ver en la fuente ↗')) + '</a>' + (it.source !== 'comprasparaguai' ? '<br><span class="muted">fuente: ' + esc(it.source_name) + '</span>' : '') + '</div>' +
       (it.compat && (it.compat.socket || it.compat.ddr) ? '<div class="src-link">' + esc([it.compat.socket, it.compat.ddr, it.compat.form_factor, it.compat.watts ? it.compat.watts + 'W' : null].filter(Boolean).join(' · ')) + '</div>' : '') +
-      (it.specs && Object.keys(it.specs).length ? '<details class="specs"><summary>Especificaciones (' + Object.keys(it.specs).length + ')</summary><dl>' + Object.keys(it.specs).map(function (k) { return '<dt>' + esc(k) + '</dt><dd>' + esc(it.specs[k]) + '</dd>'; }).join('') + '</dl></details>' : '') +
+      (it.specs && Object.keys(it.specs).length
+        ? '<details class="specs"><summary>Especificaciones (' + Object.keys(it.specs).length + ')</summary><dl>' + Object.keys(it.specs).map(function (k) { return '<dt>' + esc(k) + '</dt><dd>' + esc(it.specs[k]) + '</dd>'; }).join('') + '</dl></details>'
+        : '<div class="src-link muted">Sin especificaciones publicadas por la fuente.</div>') +
+      '<div class="src-link">🔎 <a href="https://www.google.com/search?q=' + encodeURIComponent([it.brand, it.name_full, 'especificaciones'].filter(Boolean).join(' ')) + '" target="_blank" rel="noopener noreferrer">buscar especificaciones en internet ↗</a></div>' +
       '</div>';
   }
 
