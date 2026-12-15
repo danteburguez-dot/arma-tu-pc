@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1073,7 +1073,7 @@
     return {
       numero: '', vendedor: '', fecha: budgetToday(),
       ciudad: 'Asunción', direccion: '', telVentas: '', telServicio: '',
-      cliente: '', ruc: '', pago: '', observaciones: '', iva: false, priceMarkupVersion: PRICE_MULTIPLIER,
+      cliente: '', ruc: '', pago: '', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
       rows: [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()]
     };
   }
@@ -1202,8 +1202,8 @@
   // Ajuste global: % extra y % de descuento (solo afectan precios, no se muestran en el PDF).
   function budgetFactor() {
     var b = state.budget || {};
-    // El IVA 10% solo se aplica si el administrador lo activa en el presupuesto.
-    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100) * (b.iva ? 1.1 : 1));
+    // El precio final incluye IVA 10% salvo que se desactive.
+    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100) * (b.ivaOn === false ? 1 : 1.1));
   }
   function canSetIva() { return true; } // sin cuentas: cualquiera puede activar el IVA
   var historyTimer = null;
@@ -1302,12 +1302,19 @@
   function renderHistory(root) {
     var h = loadHistory();
     var keys = Object.keys(h).sort(function (a, b) { return String(h[b].entries[0] && h[b].entries[0].date).localeCompare(String(h[a].entries[0] && h[a].entries[0].date)); });
+    var q = norm(state.historyQuery || '');
+    function entryMatches(e) {
+      if (!q) return true;
+      return norm([e.date, historyDate(e.date), e.numero, e.user, e.total].join(' ')).indexOf(q) >= 0;
+    }
+    if (q) keys = keys.filter(function (k) { return norm(h[k].name).indexOf(q) >= 0 || (h[k].entries || []).some(entryMatches); });
     var html = '<div class="budget-head"><div><h1>🗂️ Historial</h1>' +
       '<p class="muted">Una carpeta por cliente. Cada presupuesto generado o impreso se guarda automáticamente con la fecha del día.</p></div>' +
       '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button>' +
       '<button type="button" class="bbtn ghost" id="hist-export">💾 Copia en Descargas</button>' +
       (loadPending().length ? '<span class="pill" title="Se enviarán cuando vuelva internet">⏳ ' + loadPending().length + ' sin enviar</span>' : '') +
       '</div></div>' +
+      '<div class="hist-search-wrap"><input id="hist-search" type="search" placeholder="Buscar por cliente, fecha (15/12/2026), mes o número…" value="' + esc(state.historyQuery || '') + '"></div>' +
       (historyRemote
         ? '<div class="budget-note">🔒 Historial compartido en el servidor de Vinader: todos los usuarios con cuenta ven y pueden modificar estos presupuestos.</div>'
         : '<div class="budget-note">🔒 El historial se guarda <b>solo en este navegador</b> (localStorage). No se envía a ningún servidor.</div>');
@@ -1354,14 +1361,15 @@
     }
     if (state.historyFolder && h[state.historyFolder]) {
       var folder = h[state.historyFolder];
+      var folderEntries = q ? folder.entries.filter(entryMatches) : folder.entries;
       html += '<div class="hist-head"><button type="button" class="link" data-hist-back>← Todas las carpetas</button>' +
-        '<h2>📁 ' + esc(folder.name) + ' <span class="muted">(' + folder.entries.length + ')</span></h2>' +
+        '<h2>📁 ' + esc(folder.name) + ' <span class="muted">(' + folderEntries.length + ')</span></h2>' +
         '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button>' +
         '<button type="button" class="bbtn ghost" data-hist-export-folder="' + esc(state.historyFolder) + '">💾 Descargar carpeta</button></div>';
 
       // Separar por meses (los presupuestos ya vienen del más nuevo al más viejo).
       var months = [];
-      folder.entries.forEach(function (e) {
+      folderEntries.forEach(function (e) {
         var d = new Date(e.date); var key = d.getFullYear() + '-' + d.getMonth();
         var g = months[months.length - 1];
         if (!g || g.key !== key) {
@@ -1604,7 +1612,7 @@
       '<button type="button" class="bbtn ghost" id="budget-history">🗂️ Historial</button>' +
       '<label class="pct-box" title="Porcentaje extra sobre los precios">+<input data-bf="addPct" inputmode="decimal" value="' + esc(b.addPct || '') + '" placeholder="%"></label>' +
       '<label class="pct-box" title="Descuento sobre los precios">−<input data-bf="discPct" inputmode="decimal" value="' + esc(b.discPct || '') + '" placeholder="%"></label>' +
-      '<label class="iva-box" title="Agregar IVA 10% al presupuesto (solo administrador)"><input type="checkbox" id="budget-iva-toggle"' + (b.iva ? ' checked' : '') + (canSetIva() ? '' : ' disabled') + '> IVA 10%</label>' +
+      '<label class="iva-box" title="Incluir IVA 10% en el presupuesto"><input type="checkbox" id="budget-iva-toggle"' + (b.ivaOn !== false ? ' checked' : '') + '> IVA 10%</label>' +
       '</div></div>' +
       '<div class="budget-note">🔒 El PDF se genera <b>en tu navegador</b>: los datos no se envían a ningún servidor y se guardan solo en este dispositivo.</div>' +
       '<div id="budget-status" class="budget-status" hidden></div>';
@@ -1637,7 +1645,7 @@
       '</div>' +
       '<div class="bs-foot">' +
       '<label class="bs-obs"><span>Observaciones</span><textarea data-bf="observaciones" rows="4" placeholder="Condiciones, plazo de entrega, garantía…">' + esc(b.observaciones) + '</textarea></label>' +
-      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(budgetTotal()) + '</div></div>' +
+      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(Math.round(budgetTotal() * budgetFactor())) + '</div><small id="budget-iva-label">' + (b.ivaOn === false ? 'SIN IVA' : 'IVA INCLUIDO') + '</small></div>' +
       '</div>' +
       '</div>';
 
@@ -1659,6 +1667,8 @@
     total = Math.round(total * budgetFactor());
     var el = document.getElementById('budget-total');
     if (el) el.textContent = 'Gs ' + fmtNum(total);
+    var ivaLbl = document.getElementById('budget-iva-label');
+    if (ivaLbl) ivaLbl.textContent = state.budget.ivaOn === false ? 'SIN IVA' : 'IVA INCLUIDO';
 
   }
 
@@ -1741,7 +1751,7 @@
         var inp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
         if (inp) inp.value = groupThousands(r.unit);
       });
-      state.budget.addPct = ''; state.budget.discPct = ''; state.budget.iva = false;
+      state.budget.addPct = ''; state.budget.discPct = ''; state.budget.ivaOn = false;
       recalcBudget();
     }
     saveHistoryEntry();
@@ -2111,7 +2121,7 @@
       if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
       if ((t = e.target.closest('.card[data-id]')) && !e.target.closest('a,button,summary,details')) { openDetail(BYID[t.getAttribute('data-id')]); return; }
       if ((t = e.target.closest('#budget-reset'))) { resetBudget(); return; }
-      if ((t = e.target.closest('#budget-iva-toggle'))) { if (!canSetIva()) return; state.budget.iva = !!t.checked; saveBudget(); recalcBudget(); return; }
+      if ((t = e.target.closest('#budget-iva-toggle'))) { if (!canSetIva()) return; state.budget.ivaOn = !!t.checked; saveBudget(); recalcBudget(); return; }
       if ((t = e.target.closest('#budget-add'))) { flushBudgetMatch(); state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#budget-from-pc'))) { flushBudgetMatch(); budgetFromPc(); return; }
       if ((t = e.target.closest('[data-del-row]'))) {
@@ -2154,6 +2164,14 @@
       }
     });
     document.getElementById('view').addEventListener('input', function (e) {
+      var hs = e.target.closest('#hist-search');
+      if (hs) {
+        state.historyQuery = hs.value;
+        renderHistory(document.getElementById('view'));
+        var again = document.getElementById('hist-search');
+        if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+        return;
+      }
       var bf = e.target.closest('[data-bf]');
       if (bf) { var bk = bf.getAttribute('data-bf'); state.budget[bk] = bf.value; saveBudget(); if (bk === 'addPct' || bk === 'discPct') recalcBudget(); return; }
       var rf = e.target.closest('[data-rf]');

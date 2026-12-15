@@ -243,7 +243,7 @@
     c += rect(totX, boxTop - 21, totW, 21, NAVY);
     c += text('TOTAL GENERAL', totX + 8, boxTop - 14, 8.2, true, WHITE);
     c += textRight('Gs ' + fmtGs(total), totX + totW - 8, boxTop - 42, 14.5, true, INK);
-    c += textRight('IVA incluido', totX + totW - 8, boxTop - 56, 7.2, false, MUTED);
+    c += textRight('IVA INCLUIDO', totX + totW - 8, boxTop - 56, 7.2, false, MUTED);
     c += line(totX, boxTop - boxH, totX + totW, boxTop - boxH, LINE, 0.8);
     c += line(totX, boxTop, totX, boxTop - boxH, LINE, 0.8);
     c += line(totX + totW, boxTop, totX + totW, boxTop - boxH, LINE, 0.8);
