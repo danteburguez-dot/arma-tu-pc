@@ -1,0 +1,35 @@
+@echo off
+rem Abre el presupuesto de Vinader como una app en esta PC:
+rem servidor local conectado a la nube (Turso) + ventana sin barra de direcciones.
+setlocal
+cd /d "%~dp0"
+
+if not exist ".env.local" (
+  echo Primera vez: configura la conexion con la nube.
+  set /p TURL=URL de Turso - libsql://...:
+  set /p TTOKEN=Token de Turso:
+  >".env.local" echo TURSO_DATABASE_URL=%TURL%
+  >>".env.local" echo TURSO_AUTH_TOKEN=%TTOKEN%
+)
+
+if not exist "node_modules\@libsql\client" (
+  echo Instalando dependencias...
+  call npm.cmd install --no-audit --no-fund
+)
+
+for /f "usebackq tokens=1,* delims==" %%a in (".env.local") do set "%%a=%%b"
+set "PORT=3000"
+
+rem Servidor en una ventana minimizada (cerrala para detenerlo).
+start "Vinader servidor" /min cmd /c "node server.mjs"
+
+rem Esperar unos segundos a que el servidor arranque.
+ping -n 4 127.0.0.1 >nul
+
+if "%NOBROWSER%"=="1" exit /b 0
+set "URL=http://localhost:3000"
+set "CHROME=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
+if not exist "%CHROME%" set "CHROME=%LocalAppData%\Google\Chrome\Application\chrome.exe"
+set "EDGE=%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"
+if exist "%CHROME%" ( start "" "%CHROME%" --app=%URL% ) else if exist "%EDGE%" ( start "" "%EDGE%" --app=%URL% ) else ( start "" "%URL%" )
+exit /b 0
