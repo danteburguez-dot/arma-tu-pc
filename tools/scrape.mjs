@@ -835,8 +835,17 @@ function assembleItem(raw, idx, fx) {
   const vendor = raw.vendor || source.vendor || source.vendor_hint || (raw.sellers && raw.sellers[0]?.seller) || null;
   const bestVendor = (Array.isArray(raw.sellers) ? raw.sellers : []).filter(s => s && s.currency === 'USD' && typeof s.price === 'number' && s.seller).reduce((a, b) => (!a || b.price < a.price ? b : a), null);
   const vendorFinal = bestVendor ? bestVendor.seller : vendor;
-  const price = typeof raw.price === 'number' && isFinite(raw.price) ? raw.price : null;
-  const currency = raw.currency || null;
+  let price = typeof raw.price === 'number' && isFinite(raw.price) ? raw.price : null;
+  let currency = raw.currency || null;
+  // ComprasParaguai: precio de referencia = mediana de TODAS las ofertas de la ficha
+  // (si son pares, el menor de los dos centrales). Solo si la lista de ofertas está completa.
+  const usdPrices = (Array.isArray(raw.sellers) ? raw.sellers : [])
+    .filter(s => s && s.currency === 'USD' && typeof s.price === 'number')
+    .map(s => s.price).sort((a, b) => a - b);
+  const metaOffers = raw._cp_meta && raw._cp_meta.ofertas;
+  const medianPrice = usdPrices.length && (metaOffers == null || metaOffers === usdPrices.length)
+    ? usdPrices[Math.floor((usdPrices.length - 1) / 2)] : null;
+  if (raw._src === 'comprasparaguai' && medianPrice != null) { price = medianPrice; currency = 'USD'; }
   const price_usd_approx = toUSD(price, currency, fx);
   const offer = raw.offer || { is_offer: false, old_price: null, old_currency: null, discount_pct: null, savings: null, badge: null };
   // normalize discount_pct if missing
@@ -1040,7 +1049,7 @@ async function main() {
     const ref = (cpqCands.get(it.category) || []).find(c => crossMatch(it, c));
     if (!ref) continue;
     it.price_original = { price: it.price, currency: it.currency, price_raw: it.price_raw, source: it.source_name, vendor: it.vendor };
-    it.price = ref.best_offer.price; it.currency = 'USD'; it.price_usd_approx = ref.best_offer.price;
+    it.price = ref.price; it.currency = ref.currency || 'USD'; it.price_usd_approx = ref.price_usd_approx;
     it.price_raw = `US$ ${ref.best_offer.price} (menor oferta)`;
     it.vendor = ref.best_offer.seller; it.sellers = ref.sellers;
     it.price_ref = { source: 'comprasparaguai', product_url: ref.product_url };
