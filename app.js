@@ -504,7 +504,9 @@
     return list;
   }
 
-  function fxRate(cur) { var m = (DATA && DATA.meta && DATA.meta.fx && DATA.meta.fx.rates) || {}; return m[cur] != null ? m[cur] : null; }
+  // Tasa comercial fijada por Vinader (el mercado puede diferir). Cambiar acá si varía.
+  var FX_OVERRIDE = { PYG: 6500 };
+  function fxRate(cur) { if (FX_OVERRIDE[cur]) return FX_OVERRIDE[cur]; var m = (DATA && DATA.meta && DATA.meta.fx && DATA.meta.fx.rates) || {}; return m[cur] != null ? m[cur] : null; }
   function usdOf(it) { return typeof it.price_usd_approx === 'number' ? it.price_usd_approx : null; }
   function fmtNum(n) { return Math.round(n).toLocaleString('es-PY'); }
   function fmtMarkedCurrency(value, currency) {
