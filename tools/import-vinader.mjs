@@ -88,9 +88,12 @@ function keyboardLayout(name) {
   return null;
 }
 
-const [catalogText, preciosText, datosText] = await Promise.all([
-  fetchText(SITE + '/catalog.json'), fetchText(SITE + '/precios-cp.json'), fetchText(SITE + '/datos.js')
+// Igual que la tienda: usa la API de precios en vivo y, si no responde, el respaldo estático.
+const [catalogText, preciosCachedText, datosText, preciosApiText, tasasApiText] = await Promise.all([
+  fetchText(SITE + '/catalog.json'), fetchText(SITE + '/precios-cp.json'), fetchText(SITE + '/datos.js'),
+  fetchText(SITE + '/api/precios').catch(() => null), fetchText(SITE + '/api/tasas').catch(() => null)
 ]);
+const preciosText = preciosApiText || preciosCachedText;
 // precios-urls.json no siempre está publicado: se usa la copia local si existe.
 let urlsText = await fetchText(SITE + '/precios-urls.json').catch(() => null);
 if (!urlsText) {
@@ -100,7 +103,11 @@ if (!urlsText) {
 const catalog = JSON.parse(catalogText);
 const precios = JSON.parse(preciosText);
 const CONFIG = extractConfig(datosText);
-const tasas = CONFIG.tasas || { comercial: 6500, usd: 6270, brl: 1092 };
+let tasasResp = null;
+try { tasasResp = tasasApiText ? JSON.parse(tasasApiText) : null; } catch {}
+const tasasApi = tasasResp && tasasResp.tasas;
+const tasas = (tasasApi && tasasApi.comercial ? tasasApi : null) || CONFIG.tasas || { comercial: 6500, usd: 6270, brl: 1092 };
+const ocultarSinCP = tasasResp ? !!tasasResp.ocultarSinCP : !!CONFIG.ocultarSinCP;
 const margen = Number(CONFIG.margen) || 1.46;
 const iva = CONFIG.iva == null ? 0.1 : Number(CONFIG.iva);
 const quitarIVA = CONFIG.quitarIVA !== false;
@@ -108,10 +115,26 @@ const cpUrls = new Map();
 for (const x of JSON.parse(urlsText)) if (x && x.id) cpUrls.set(String(x.id), x.url);
 
 const items = [];
+// Idioma publicado por la base de precios de la tienda (en portugués).
+function layoutFromSource(txt) {
+  if (!txt) return null;
+  const t = norm(txt), num = /numeric|num[ée]rico/.test(t) ? ' (numérico)' : '';
+  if (/espanhol|espanol|spanish/.test(t)) return 'Español' + num;
+  if (/abnt|portugues|portuguese/.test(t)) return 'Portugués (ABNT)' + num;
+  if (/ingles|inglês|english/.test(t)) return 'Inglés (US)' + num;
+  return null;
+}
 for (const p of catalog) {
-  const pr = precios.precios ? precios.precios[String(p.id)] : null;
+  const prRaw = precios.precios ? precios.precios[String(p.id)] : null;
+  // Misma regla que la tienda: no se usa un precio no fresco o anterior a la verificación del producto.
+  let pr = null;
+  if (prRaw) {
+    const fechaPrecio = Date.parse(prRaw.verificado || precios.actualizado || 0);
+    const okFresh = !(p.ofertasVerificadas && (prRaw.fresco === false || !(fechaPrecio >= Date.parse(p.ofertasVerificadas))));
+    if (okFresh) pr = prRaw;
+  }
   const usd = pr && Number(pr.usd) > 0 ? Number(pr.usd) : 0;
-  if (CONFIG.ocultarSinCP && !usd) continue;
+  if (ocultarSinCP && !usd) continue;
   const bruto = (usd > 0 ? Math.round(usd * tasas.comercial * margen) : 0) || Number(p.precio) || 0;
   const precio = quitarIVA ? Math.round(bruto / (1 + iva)) : bruto;
   const cat = categoryOf(p);
@@ -134,7 +157,8 @@ for (const p of catalog) {
     offer: null, compat: {}, compat_status: 'no_verificada', is_notebook_ram: /notebook|sodimm/i.test(p.nombre + ' ' + p.subcat),
     specs: p.specs && Object.keys(p.specs).length ? p.specs : undefined,
     offers_count: offers, offers_url: offerUrl || undefined,
-    keyboard_layout: p.subcat === 'notebook' || /teclado|keyboard/.test(norm(p.nombre)) ? keyboardLayout(p.nombre + ' ' + JSON.stringify(p.specs || {})) : undefined
+    keyboard_layout: layoutFromSource(prRaw && prRaw.teclado) ||
+      (p.subcat === 'notebook' || /teclado|keyboard/.test(norm(p.nombre)) ? keyboardLayout(p.nombre + ' ' + JSON.stringify(p.specs || {})) : undefined)
   });
 }
 
