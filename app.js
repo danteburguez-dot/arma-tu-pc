@@ -1108,6 +1108,7 @@
     b.priceMarkupVersion = PRICE_MULTIPLIER;
     if (!b.numero) b.numero = nextBudgetCode(); // numeración desde 1
     if (!b.fecha) b.fecha = budgetToday(); // fecha automática del día
+    if (!b.tipoDoc) b.tipoDoc = 'Cédula'; // cédula por defecto
     ['cliente', 'direccion', 'observaciones'].forEach(function (k) { if (b[k]) b[k] = String(b[k]).toUpperCase(); });
     if (!b.direccion) b.direccion = 'ENCARNACIÓN - PADRE KREUSSER 383';
     return b;
@@ -1660,7 +1661,7 @@
     if (opts.options) {
       var list = opts.options.slice();
       if (val && list.indexOf(val) < 0) list.push(val);
-      control = '<select data-bf="' + esc(key) + '"><option value="">Elegí…</option>' + list.map(function (o) {
+      control = '<select data-bf="' + esc(key) + '">' + (opts.empty === false ? '' : '<option value="">Elegí…</option>') + list.map(function (o) {
         return '<option value="' + esc(o) + '"' + (String(val) === o ? ' selected' : '') + '>' + esc(o) + '</option>';
       }).join('') + '</select>';
     } else {
@@ -1723,7 +1724,7 @@
       bField('Fecha', 'fecha', { type: 'date' }) +
       bField('Correo', 'correo', { type: 'email', ph: 'correo@ejemplo.com' }) +
       '</div><div class="np-col">' +
-      bField('Tipo de documento', 'tipoDoc', { options: ['Cédula', 'RUC'] }) +
+      bField('Tipo de documento', 'tipoDoc', { options: ['Cédula', 'RUC'], empty: false }) +
       bField('Cliente *', 'cliente', { ph: 'Nombre o razón social' }) +
       bField(b.tipoDoc === 'RUC' ? 'RUC *' : 'CI *', 'ruc', { ph: 'Número de documento' }) +
       '</div></div>' +
