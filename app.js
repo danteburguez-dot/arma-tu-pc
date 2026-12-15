@@ -1116,13 +1116,47 @@
 
   /* ---------- historial compartido (cuando el sitio se sirve desde server.mjs) ---------- */
   var historyRemote = null;
+  /* Cola de cambios sin enviar: si no hay internet se guardan y se mandan al reconectar. */
+  var PENDING_KEY = 'vinader.pendientes.v1';
+  function loadPending() { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]') || []; } catch (e) { return []; } }
+  function savePending(q) { try { localStorage.setItem(PENDING_KEY, JSON.stringify(q)); } catch (e) {} }
+  function pendingId(op) {
+    if (op.method === 'PUT') return op.body && op.body.entry ? op.body.entry.id : null;
+    var m = String(op.path || '').match(/[?&]id=([^&]+)/);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function enqueue(op) {
+    var q = loadPending(), id = pendingId(op);
+    if (id) q = q.filter(function (o) { return pendingId(o) !== id; }); // solo la última versión de cada presupuesto
+    q.push(op); savePending(q);
+  }
+  function sendOp(op) {
+    return fetch(historyRemote + op.path, {
+      method: op.method,
+      headers: op.body ? { 'Content-Type': 'application/json' } : {},
+      body: op.body ? JSON.stringify(op.body) : undefined
+    }).then(function (r) {
+      if (r.status === 401) { state.needLogin = true; if (state.historyOpen || viewFromHash() === 'presupuesto') renderLoginView(); throw new Error('auth'); }
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r;
+    });
+  }
+  var flushing = false;
+  function flushPending() {
+    if (!historyRemote || flushing || !navigator.onLine) return;
+    var q = loadPending(); if (!q.length) return;
+    flushing = true;
+    sendOp(q[0]).then(function () {
+      var rest = loadPending(); rest.shift(); savePending(rest);
+      flushing = false;
+      if (rest.length) flushPending(); else refreshHistoryFromServer();
+    }).catch(function () { flushing = false; });
+  }
   function remoteHistoryCall(method, path, body) {
     if (!historyRemote) return;
-    try {
-      fetch(historyRemote + path, { method: method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
-        .then(function (r) { if (r.status === 401) { state.needLogin = true; if (state.historyOpen) renderHistory(document.getElementById('view')); } })
-        .catch(function () {});
-    } catch (e) {}
+    var op = { method: method, path: path, body: body || null, at: new Date().toISOString() };
+    if (!navigator.onLine) { enqueue(op); return; }
+    sendOp(op).catch(function (e) { if (String(e.message) !== 'auth') enqueue(op); });
   }
   function refreshHistoryFromServer() {
     if (!historyRemote) return;
@@ -1142,6 +1176,8 @@
     }).then(function (h) {
       if (!h || typeof h !== 'object') return;
       historyRemote = '/api/history';
+      flushPending();
+      window.addEventListener('online', flushPending);
       fetch('/api/me').then(function (r) { return r.ok ? r.json() : null; }).then(function (u) { if (u) { state.authUser = u.username; state.authRole = u.role; } }).catch(function () {});
       var local = loadHistory();
       if (!Object.keys(h).length && Object.keys(local).length) {
@@ -1154,7 +1190,7 @@
       try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) {}
       if (state.historyOpen) renderHistory(document.getElementById('view'));
     }).catch(function () {});
-    setInterval(refreshHistoryFromServer, 15000);
+    setInterval(function () { flushPending(); refreshHistoryFromServer(); }, 15000);
   }
   function budgetTotal(b) {
     return (b.rows || []).reduce(function (s, r) {
@@ -1271,6 +1307,7 @@
       '<p class="muted">Una carpeta por cliente. Cada presupuesto generado o impreso se guarda automáticamente con la fecha del día.</p></div>' +
       '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button>' +
       '<button type="button" class="bbtn ghost" id="hist-export">💾 Copia en Descargas</button>' +
+      (loadPending().length ? '<span class="pill" title="Se enviarán cuando vuelva internet">⏳ ' + loadPending().length + ' sin enviar</span>' : '') +
       (historyRemote ? '<button type="button" class="bbtn ghost" id="logout">Salir' + (state.authUser ? ' (' + esc(state.authUser) + ')' : '') + '</button>' : '') +
       '</div></div>' +
       (historyRemote
