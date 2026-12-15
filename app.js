@@ -1069,11 +1069,21 @@
     var digits = String(v == null ? '' : v).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
     return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
+  // Código automático por fecha y secuencia: 20261215-001, -002…
+  function nextBudgetCode() {
+    var d = new Date();
+    var day = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    var key = 'vinader.seq.' + day;
+    var n = (Number(localStorage.getItem(key)) || 0) + 1;
+    try { localStorage.setItem(key, String(n)); } catch (e) {}
+    return day + '-' + String(n).padStart(3, '0');
+  }
   function defaultBudget() {
     return {
-      numero: '', vendedor: '', fecha: budgetToday(),
+      numero: nextBudgetCode(), vendedor: '', fecha: budgetToday(),
       ciudad: 'Asunción', direccion: '', telVentas: '', telServicio: '',
       cliente: '', ruc: '', pago: '', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
+      correo: '', telefono: '', tipoDoc: '', costoUsd: '', cotizacion: '6500', ganancia: '46',
       rows: [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()]
     };
   }
@@ -1634,50 +1644,56 @@
     if (state.historyOpen) { renderHistory(root); return; }
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
-    var html = '<div class="budget-head"><div><h1>🧾 Presupuesto</h1>' +
-      '<p class="muted">Completá los datos y generá un PDF listo para imprimir o enviar por WhatsApp. En la descripción, buscá un producto del catálogo para completar su precio; podés editarlo.</p></div>' +
-      '<div class="budget-actions">' +
-      '<button type="button" class="bbtn primary" id="budget-pdf">⬇️ Generar PDF</button>' +
-      '<button type="button" class="bbtn" id="budget-print">🖨️ Imprimir</button>' +
-      '<button type="button" class="bbtn ghost" id="budget-reset">Limpiar</button>' +
-      '<button type="button" class="bbtn ghost" id="budget-history">🗂️ Historial</button>' +
-      '<label class="pct-box" title="Porcentaje extra sobre los precios">+<input data-bf="addPct" inputmode="decimal" value="' + esc(b.addPct || '') + '" placeholder="%"></label>' +
-      '<label class="pct-box" title="Descuento sobre los precios">−<input data-bf="discPct" inputmode="decimal" value="' + esc(b.discPct || '') + '" placeholder="%"></label>' +
+    var fechaTxt = b.fecha ? String(b.fecha).split('-').reverse().join('/') : budgetToday().split('-').reverse().join('/');
+    var html = '<div class="np-app">' +
+      '<header class="np-head">' +
+      '<div class="np-brand"><img class="np-logo" src="vinader-logo-brand.png" alt="Vinader Computación" width="1429" height="571"><span class="np-tag">TECNOLOGÍA Y SERVICIOS</span></div>' +
+      '<div class="np-head-right"><b>PRESUPUESTO</b><span>Fecha: ' + esc(fechaTxt) + '</span></div>' +
+      '</header>' +
+      '<div class="np-toolbar">' +
+      '<button type="button" class="np-btn primary" id="budget-save">Guardar presupuesto</button>' +
+      '<button type="button" class="np-btn" id="budget-print">Imprimir</button>' +
+      '<button type="button" class="np-btn" id="budget-whatsapp">WhatsApp</button>' +
+      '<button type="button" class="np-btn" id="budget-history">Historial</button>' +
+      '<button type="button" class="np-btn" id="budget-new">Nuevo</button>' +
+      '<button type="button" class="np-btn" id="budget-close">Cerrar</button>' +
+      '<span class="np-spacer"></span>' +
+      '<label class="np-mini"><span>Cotización</span><input id="np-rate" inputmode="decimal" value="' + esc(b.cotizacion || '6500') + '"></label>' +
+      '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
+      '</div>' +
+      '<div id="budget-status" class="budget-status" hidden></div>' +
+      '<div class="budget-sheet np-sheet" id="budget-sheet">' +
+      '<div class="np-fields">' +
+      '<div class="np-col">' +
+      bField('Fecha', 'fecha', { type: 'date' }) +
+      bField('Correo', 'correo', { type: 'email', ph: 'correo@ejemplo.com' }) +
+      bField('Teléfono', 'telefono', { ph: 'Teléfono' }) +
+      '</div><div class="np-col">' +
+      bField('Tipo de documento', 'tipoDoc', { options: ['Cédula', 'RUC'] }) +
+      bField('Cliente', 'cliente', { ph: 'Nombre o razón social' }) +
+      bField('Cédula / RUC', 'ruc', { ph: 'Número de documento' }) +
       '</div></div>' +
-      '<div class="budget-note">🔒 El PDF se genera <b>en tu navegador</b>: los datos no se envían a ningún servidor y se guardan solo en este dispositivo.</div>' +
-      '<div id="budget-status" class="budget-status" hidden></div>';
-
-    html += '<div class="budget-sheet" id="budget-sheet">' +
-      '<div class="bs-head">' +
-      '<div class="bs-brand"><img class="bs-logo" src="vinader-logo-brand.png" alt="Vinader Computación" width="1429" height="571"><span class="bs-tagline">Componentes · Tecnología · Servicio técnico</span></div>' +
-      '<div class="bs-head-right"><b>PRESUPUESTO</b>' +
-      '<label class="bs-inline"><span>Nº</span><input data-bf="numero" value="' + esc(b.numero) + '" placeholder="135"></label>' +
-      '<label class="bs-inline"><span>Fecha</span><input type="date" data-bf="fecha" value="' + esc(b.fecha) + '"></label>' +
-      '</div></div>' +
-      '<div class="bs-info">' +
-      '<div class="bs-box">' +
+      '<div class="np-fields np-fields-4">' +
+      bField('Nº', 'numero', { ph: '135' }) +
       bField('Ciudad', 'ciudad', { ph: 'Asunción' }) +
       bField('Dirección', 'direccion', { ph: 'Calle y número' }) +
       bField('Tel. ventas', 'telVentas', { ph: 'Teléfono de ventas' }) +
       bField('Tel. servicio técnico', 'telServicio', { ph: 'Teléfono de servicio técnico' }) +
-      '</div><div class="bs-box">' +
-      bField('Cliente', 'cliente', { ph: 'Nombre o razón social' }) +
-      bField('RUC', 'ruc', { ph: 'RUC / CI' }) +
-      bField('Forma de pago', 'pago', { options: ['Efectivo', 'Tarjeta', 'Transferencia', 'Cheque', 'Crédito'] }) +
       bField('Vendedor', 'vendedor', { ph: 'Nombre del vendedor' }) +
-      '</div></div>' +
-      '<table class="bs-table"><thead><tr>' +
-      '<th>Descripción</th><th class="num">Precio unitario (Gs)</th><th class="c">Cant.</th><th class="num">Total (Gs)</th>' +
+      bField('Forma de pago', 'pago', { options: ['Efectivo', 'Tarjeta', 'Transferencia', 'Cheque', 'Crédito'] }) +
+      '</div>' +
+      '<table class="bs-table np-table"><thead><tr>' +
+      '<th>Descripción</th><th class="num">Unitario (Gs)</th><th class="c">Cant.</th><th class="num">Total (Gs)</th>' +
       '</tr></thead><tbody>' + b.rows.map(budgetRowHtml).join('') + '</tbody></table>' +
       '<div class="bs-table-tools">' +
       '<button type="button" id="budget-add">+ Agregar fila</button>' +
       (selected.length ? '<button type="button" id="budget-from-pc">🔧 Cargar ' + selected.length + ' pieza' + (selected.length !== 1 ? 's' : '') + ' de Armar PC</button>' : '') +
       '</div>' +
-      '<div class="bs-foot">' +
+      '<div class="bs-foot np-foot">' +
       '<label class="bs-obs"><span>Observaciones</span><textarea data-bf="observaciones" rows="4" placeholder="Condiciones, plazo de entrega, garantía…">' + esc(b.observaciones) + '</textarea></label>' +
-      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(Math.round(budgetTotal() * budgetFactor())) + '</div><small id="budget-iva-label">IVA INCLUIDO</small></div>' +
+      '<div class="bs-total np-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(Math.round(budgetTotal() * budgetFactor())) + '</div><small id="budget-iva-label">IVA INCLUIDO</small></div>' +
       '</div>' +
-      '</div>';
+      '</div></div>';
 
     root.innerHTML = html;
     var missingMatches = [];
@@ -1764,7 +1780,6 @@
       vendedor: previous.vendedor || ''
     };
     state.budget = defaultBudget();
-    state.budget.numero = '';
     state.budget.fecha = '';
     state.budget.ciudad = kept.ciudad;
     state.budget.direccion = kept.direccion;
@@ -2101,7 +2116,15 @@
         Array.prototype.forEach.call(document.querySelectorAll('.bs-suggestions'), function (el) { el.hidden = true; });
         Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
       }
-      if ((t = e.target.closest('#budget-pdf'))) { generateBudgetPDF(); return; }
+      if ((t = e.target.closest('#budget-save'))) { generateBudgetPDF(); return; }
+      if ((t = e.target.closest('#budget-close'))) { go('inicio'); return; }
+      if ((t = e.target.closest('#budget-whatsapp'))) {
+        var wb = state.budget;
+        var wtotal = Math.round(budgetTotal() * budgetFactor());
+        var wmsg = 'PRESUPUESTO' + (wb.numero ? ' Nº ' + wb.numero : '') + '\nCliente: ' + (wb.cliente || '') + '\nTotal: Gs ' + fmtNum(wtotal) + ' (IVA incluido)\nVinader Computación';
+        window.open('https://wa.me/?text=' + encodeURIComponent(wmsg), '_blank', 'noopener');
+        return;
+      }
       if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#login-go'))) {
         var lu = document.getElementById('login-user').value, lp = document.getElementById('login-pass').value;
@@ -2163,7 +2186,7 @@
       }
       if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
       if ((t = e.target.closest('.card[data-id]')) && !e.target.closest('a,button,summary,details')) { openDetail(BYID[t.getAttribute('data-id')]); return; }
-      if ((t = e.target.closest('#budget-reset'))) { resetBudget(); return; }
+      if ((t = e.target.closest('#budget-new'))) { resetBudget(); return; }
       if ((t = e.target.closest('#budget-add'))) { flushBudgetMatch(); state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#budget-from-pc'))) { flushBudgetMatch(); budgetFromPc(); return; }
       if ((t = e.target.closest('[data-del-row]'))) {
@@ -2206,6 +2229,14 @@
       }
     });
     document.getElementById('view').addEventListener('input', function (e) {
+      var np = e.target.closest('#np-cost, #np-rate, #np-margin');
+      if (np) {
+        if (np.id === 'np-cost') state.budget.costoUsd = np.value;
+        else if (np.id === 'np-rate') state.budget.cotizacion = np.value;
+        else state.budget.ganancia = np.value;
+        saveBudget();
+        return;
+      }
       var hs = e.target.closest('#hist-search');
       if (hs) {
         state.historyQuery = hs.value;

@@ -141,6 +141,36 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pct-box{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:9px;padding:5px 9px;color:var(--muted);font-weight:700}
 .pct-box input{width:52px;background:transparent;border:0;color:var(--txt);font:inherit;font-weight:600;outline:none;text-align:center}
 @media print{.budget-actions{display:none !important}}
+/* ---------- diseño de Presupuesto (estilo tienda Vinader) ---------- */
+.np-app{background:#eef1f7;color:#16223b;border-radius:12px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.3);margin-top:6px}
+.np-head{background:#2e3a8c;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:4px solid #18c6e8}
+.np-brand{display:flex;flex-direction:column;gap:4px}
+.np-logo{height:52px;width:auto;background:#fff;border-radius:4px;padding:4px 8px;object-fit:contain}
+.np-tag{font-size:11.5px;font-weight:700;letter-spacing:.6px}
+.np-head-right{text-align:right;display:flex;flex-direction:column;gap:4px}
+.np-head-right b{font-size:30px;letter-spacing:.5px}
+.np-head-right span{font-size:13px;opacity:.92}
+.np-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#e7ebf4;border-bottom:1px solid #cfd6e4;padding:10px 16px}
+.np-btn{background:#fff;border:1px solid #c4cde0;border-radius:6px;padding:8px 14px;font-size:13.5px;color:#27324d;font-weight:600}
+.np-btn:hover{border-color:#2e3a8c}
+.np-btn.primary{background:#2e3a8c;border-color:#2e3a8c;color:#fff}
+.np-btn.primary:hover{background:#3846a8}
+.np-spacer{flex:1}
+.np-mini{display:inline-flex;align-items:center;gap:6px;background:#dde3ef;border:1px solid #c4cde0;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;color:#3a4763}
+.np-mini input{width:76px;background:#fff;border:1px solid #c4cde0;border-radius:4px;padding:4px 6px;font:inherit;text-align:right}
+.np-mini i{font-style:normal}
+.np-sheet{margin:16px;padding:18px 20px 22px;background:#fff;border-radius:6px;border:1px solid #dbe1ec}
+.np-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-bottom:14px}
+.np-fields-4{grid-template-columns:repeat(4,1fr)}
+.np-col{display:flex;flex-direction:column;gap:10px}
+.np-sheet .bs-field{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:10px}
+.np-sheet .bs-field>span{font-size:12.5px;font-weight:700;color:#27324d}
+.np-sheet .bs-field input,.np-sheet .bs-field select,.np-sheet .bs-field textarea{background:#eef1f7;border:1px solid #cfd6e4;border-radius:5px;padding:8px 10px;font:inherit;color:#16223b;width:100%;min-width:0}
+.np-sheet .bs-field input:focus,.np-sheet .bs-field select:focus,.np-sheet .bs-field textarea:focus{outline:none;border-color:#2e3a8c;background:#fff}
+.np-table{margin-top:6px}
+.np-foot{margin-top:14px}
+@media(max-width:900px){.np-fields,.np-fields-4{grid-template-columns:1fr}.np-head{flex-direction:column;align-items:flex-start}.np-head-right{text-align:left}.np-sheet .bs-field{grid-template-columns:110px 1fr}}
+@media print{.np-toolbar{display:none !important}.np-app{box-shadow:none;border-radius:0;background:#fff}.np-sheet{border:0;margin:0;padding:0}.np-head{border-radius:0}}
 .hist-search-wrap{margin:12px 0 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hist-search-wrap input[type=date]{max-width:190px}
 .hist-search-wrap .bbtn{white-space:nowrap}
