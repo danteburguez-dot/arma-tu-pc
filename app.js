@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var PRICE_MULTIPLIER = 1.4;
+  var PRICE_MULTIPLIER = 1.46;
 
   var CAT_ES = {
     cpu: 'Procesador (CPU)', mother: 'Placa madre', gpu: 'Tarjeta de video (GPU)', ram: 'Memoria RAM',
@@ -1012,7 +1012,7 @@
     delete b._histId; delete b._histKey;
     if (!Array.isArray(b.rows) || !b.rows.length) b.rows = [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()];
     var markupVersion = Number(b.priceMarkupVersion);
-    if (!isFinite(markupVersion) || markupVersion < PRICE_MULTIPLIER) {
+    if (!isFinite(markupVersion)) {
       b.rows.forEach(function (r) {
         if (!r || !r.matchName || r.manualPrice) return;
         var previous = Number(r.matchPrice) || 0;
@@ -1455,7 +1455,7 @@
       '</div>' +
       '<div class="bs-foot">' +
       '<label class="bs-obs"><span>Observaciones</span><textarea data-bf="observaciones" rows="4" placeholder="Condiciones, plazo de entrega, garantía…">' + esc(b.observaciones) + '</textarea></label>' +
-      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(budgetTotal()) + '</div><small>IVA incluido</small></div>' +
+      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(budgetTotal()) + '</div><small id="budget-iva-info">IVA 10% incluido</small></div>' +
       '</div>' +
       '</div>';
 
@@ -1476,6 +1476,8 @@
     });
     var el = document.getElementById('budget-total');
     if (el) el.textContent = 'Gs ' + fmtNum(total);
+    var ivaEl = document.getElementById('budget-iva-info');
+    if (ivaEl) ivaEl.textContent = 'IVA 10% incluido: Gs ' + fmtNum(total - total / 1.1);
   }
 
   function budgetFromPc() {
