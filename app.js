@@ -1111,7 +1111,6 @@
 
   /* ---------- historial: una carpeta por cliente ---------- */
   var HISTORY_KEY = 'vinader.historial.v1';
-  var MAX_HISTORY_PER_CLIENT = 100;
   function loadHistory() { try { var h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); return h && typeof h === 'object' ? h : {}; } catch (e) { return {}; } }
   function saveHistory(h) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) { alert('No se pudo guardar el historial: almacenamiento lleno o bloqueado.'); } }
 
@@ -1200,7 +1199,6 @@
       budget: JSON.parse(JSON.stringify(b))
     };
     if (entry) Object.assign(entry, snap); else folder.entries.unshift(snap);
-    if (folder.entries.length > MAX_HISTORY_PER_CLIENT) folder.entries.length = MAX_HISTORY_PER_CLIENT;
     state.historyDraftId = snap.id; state.historyDraftKey = key;
     saveHistory(h);
     remoteHistoryCall('PUT', '/entry', { key: key, name: name, entry: snap });
@@ -1321,7 +1319,7 @@
         '<h2>📁 ' + esc(folder.name) + ' <span class="muted">(' + folder.entries.length + ')</span></h2>' +
         '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button>' +
         '<button type="button" class="bbtn ghost" data-hist-export-folder="' + esc(state.historyFolder) + '">💾 Descargar carpeta</button></div>' +
-        '<p class="muted" style="margin:0 0 4px;font-size:12.5px">Máximo ' + MAX_HISTORY_PER_CLIENT + ' presupuestos por cliente: se conservan los más recientes.</p>';
+
       // Separar por meses (los presupuestos ya vienen del más nuevo al más viejo).
       var months = [];
       folder.entries.forEach(function (e) {

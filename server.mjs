@@ -124,9 +124,10 @@ async function handleAuth(req, res, pathname, send) {
   if (pathname === '/api/activity' && req.method === 'GET') {
     if (!user || user.role !== 'admin') return json(send, 403, { error: 'solo el administrador' });
     const who = url.searchParams.get('user') || '';
+    // La actividad se conserva completa: no se borra ni se recorta.
     const rows = who
-      ? await all('SELECT * FROM activity WHERE user_name = ? ORDER BY at DESC LIMIT 500', who)
-      : await all('SELECT * FROM activity ORDER BY at DESC LIMIT 500');
+      ? await all('SELECT * FROM activity WHERE user_name = ? ORDER BY at DESC', who)
+      : await all('SELECT * FROM activity ORDER BY at DESC');
     return json(send, 200, rows);
   }
   if (pathname === '/api/users') {
