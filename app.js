@@ -669,7 +669,9 @@
   }
   function detailToBudget(it) {
     var f = finalIn(it, 'pyg');
-    state.budget.rows.push({ desc: it.name_full, unit: f ? String(Math.round(f.v)) : '', qty: '1' });
+    var usd = usdCostOf(it);
+    if (usd) state.budget.costoUsd = String(usd);
+    state.budget.rows.push({ desc: it.name_full, unit: f ? String(round5000(f.v)) : '', qty: '1', costUsd: usd || '' });
     saveBudget(); closeDetail(); go('presupuesto');
   }
 
@@ -1514,8 +1516,31 @@
   /* ---------- precio automático desde el catálogo ---------- */
   var budgetMatchTimer = null, budgetMatchQueue = [];
 
+  // Precios redondeados a múltiplos de 5.000 Gs.
+  function round5000(v) { v = Number(v) || 0; return Math.round(v / 5000) * 5000; }
+  // Costo en US$ del producto elegido (lo que se muestra en "Costo (US$)").
+  function usdCostOf(it) {
+    if (!it) return 0;
+    var u = usdOf(it);
+    if (u != null && u > 0) return Math.round(u * 100) / 100;
+    var pyg = fxRate('PYG');
+    if (typeof it.price === 'number' && it.price > 0 && pyg) {
+      if (it.currency === 'USD') return Math.round(it.price * 100) / 100;
+      if (it.currency === 'PYG') return Math.round((it.price / pyg) * 100) / 100;
+      if (it.currency === 'BRL') { var brl = fxRate('BRL'); if (brl) return Math.round((it.price / brl) * 100) / 100; }
+    }
+    return 0;
+  }
+  function setBudgetCost(usd) {
+    if (!(usd > 0)) return;
+    state.budget.costoUsd = String(usd);
+    var nc = document.getElementById('np-cost');
+    if (nc) nc.value = String(usd);
+  }
   function budgetUnitFor(it) {
     if (!it) return 0;
+    // Precios ya finales (espejo de la tienda): no se les vuelve a aplicar el margen.
+    if (it.price_final && typeof it.price === 'number' && it.price > 0) return Math.round(it.price);
     var pyg = fxRate('PYG');
     if (it.currency === 'PYG' && typeof it.price === 'number' && it.price > 0) return Math.round(it.price * PRICE_MULTIPLIER);
     if (typeof it.price_usd_approx === 'number' && it.price_usd_approx > 0 && pyg) return Math.round(it.price_usd_approx * PRICE_MULTIPLIER * pyg);
@@ -1595,8 +1620,11 @@
     var r = state.budget.rows[i]; if (!r || !it) return;
     var price = budgetUnitFor(it);
     if (!price) return;
+    price = round5000(price);
     r.desc = it.name_full;
     r.unit = String(price);
+    r.costUsd = usdCostOf(it) || r.costUsd || '';
+    setBudgetCost(r.costUsd);
     r.manualPrice = false;
     r.matchName = it.name_full;
     r.matchVendor = it.vendor || it.source_name || '';
@@ -1617,11 +1645,13 @@
       refreshBudgetSuggestions(i);
       return;
     }
-    var unit = budgetUnitFor(it);
+    var unit = round5000(budgetUnitFor(it));
     r.matchName = it.name_full;
     r.matchVendor = it.vendor || it.source_name || '';
     r.matchPrice = unit;
     r.matchApprox = it.currency !== 'PYG';
+    r.costUsd = usdCostOf(it) || r.costUsd || '';
+    setBudgetCost(r.costUsd);
     if (!r.manualPrice) {
       r.unit = String(unit);
       var input = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
@@ -1777,15 +1807,18 @@
     if (!chosen.length) return;
     var b = state.budget;
     var rows = chosen.map(function (it) {
-      var unit = budgetUnitFor(it);
+      var unit = round5000(budgetUnitFor(it));
       return {
-        desc: it.name_full, unit: unit ? String(Math.round(unit)) : '', qty: '1',
+        desc: it.name_full, unit: unit ? String(unit) : '', qty: '1',
+        costUsd: usdCostOf(it) || '',
         manualPrice: false, matchName: it.name_full,
-        matchVendor: it.vendor || it.source_name || '', matchPrice: unit ? Math.round(unit) : 0,
+        matchVendor: it.vendor || it.source_name || '', matchPrice: unit || 0,
         matchApprox: it.currency !== 'PYG'
       };
     });
+    var lastUsd = rows.length ? rows[rows.length - 1].costUsd : 0;
     b.rows = b.rows.filter(function (r) { return r.desc || r.unit; }).concat(rows);
+    if (lastUsd) b.costoUsd = String(lastUsd);
     saveBudget();
     renderPresupuesto(document.getElementById('view'));
   }
@@ -2324,7 +2357,7 @@
             row[rk] = rf.value;
             var newF = rowFactor(row);
             if (prevF > 0 && newF > 0 && newF !== prevF) {
-              row.unit = String(Math.round(parseBudgetNum(row.unit) / prevF * newF));
+              row.unit = String(round5000(parseBudgetNum(row.unit) / prevF * newF));
               var uinp = document.querySelector('[data-rf="unit"][data-ri="' + ri + '"]');
               if (uinp) uinp.value = groupThousands(row.unit);
             }
