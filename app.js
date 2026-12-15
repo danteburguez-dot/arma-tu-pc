@@ -1655,7 +1655,6 @@
       '<div class="np-toolbar">' +
       '<button type="button" class="np-btn primary" id="budget-save">Guardar presupuesto</button>' +
       '<button type="button" class="np-btn" id="budget-print">Imprimir</button>' +
-      '<button type="button" class="np-btn" id="budget-whatsapp">WhatsApp</button>' +
       '<button type="button" class="np-btn" id="budget-history">Historial</button>' +
       '<button type="button" class="np-btn" id="budget-new">Nuevo</button>' +
       '<button type="button" class="np-btn" id="budget-close">Cerrar</button>' +
@@ -2132,13 +2131,6 @@
       }
       if ((t = e.target.closest('#budget-save'))) { generateBudgetPDF(); return; }
       if ((t = e.target.closest('#budget-close'))) { go('inicio'); return; }
-      if ((t = e.target.closest('#budget-whatsapp'))) {
-        var wb = state.budget;
-        var wtotal = Math.round(budgetTotal() * budgetFactor());
-        var wmsg = 'PRESUPUESTO' + (wb.numero ? ' Nº ' + wb.numero : '') + '\nCliente: ' + (wb.cliente || '') + '\nTotal: Gs ' + fmtNum(wtotal) + ' (IVA incluido)\nVinader Computación';
-        window.open('https://wa.me/?text=' + encodeURIComponent(wmsg), '_blank', 'noopener');
-        return;
-      }
       if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#login-go'))) {
         var lu = document.getElementById('login-user').value, lp = document.getElementById('login-pass').value;
