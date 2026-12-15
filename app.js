@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '' };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', userChosen: '' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1647,8 +1647,17 @@
       '<td class="bs-tot" data-rt="' + i + '">' + fmtNum(budgetRowTotal(r)) + '</td></tr>';
   }
 
+  var BUDGET_USERS = ['DANTE', 'DIEGO', 'LUCAS', 'NICOLAS', 'AMADEO'];
+  function userPickerHtml() {
+    return '<section class="user-pick"><h1>¿Qué usuario desea elegir?</h1>' +
+      '<p class="muted">El presupuesto se guarda con el nombre del usuario que lo hace.</p>' +
+      '<div class="user-pick-list">' + BUDGET_USERS.map(function (u) {
+        return '<button type="button" class="user-pick-btn" data-choose-user="' + esc(u) + '">' + esc(u) + '</button>';
+      }).join('') + '</div></section>';
+  }
   function renderPresupuesto(root) {
     if (state.historyOpen) { renderHistory(root); return; }
+    if (!state.userChosen) { root.innerHTML = userPickerHtml(); return; }
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
     var fechaTxt = b.fecha ? String(b.fecha).split('-').reverse().join('/') : budgetToday().split('-').reverse().join('/');
@@ -1665,6 +1674,7 @@
       '<button type="button" class="np-btn" id="budget-close">Cerrar</button>' +
       '<span class="np-spacer"></span>' +
       '<label class="np-mini"><span>Cotización</span><input id="np-rate" inputmode="decimal" value="' + esc(b.cotizacion || '6500') + '"></label>' +
+      '<label class="np-mini np-user" title="Usuario actual"><span>👤 ' + esc(state.userChosen) + '</span></label>' +
       '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
       '</div>' +
       '<div id="budget-status" class="budget-status" hidden></div>' +
@@ -2201,6 +2211,7 @@
         return;
       }
       if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
+      if ((t = e.target.closest('[data-choose-user]'))) { state.userChosen = t.getAttribute('data-choose-user'); state.budget.vendedor = state.userChosen; saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('.card[data-id]')) && !e.target.closest('a,button,summary,details')) { openDetail(BYID[t.getAttribute('data-id')]); return; }
       if ((t = e.target.closest('#budget-new'))) { resetBudget(); return; }
       if ((t = e.target.closest('#budget-add'))) { flushBudgetMatch(); state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
