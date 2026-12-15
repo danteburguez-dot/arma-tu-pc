@@ -1685,7 +1685,7 @@
       bField('Dirección', 'direccion', { ph: 'Calle y número' }) +
       bField('Tel. ventas', 'telVentas', { ph: 'Teléfono de ventas' }) +
       bField('Tel. servicio técnico', 'telServicio', { ph: 'Teléfono de servicio técnico' }) +
-      bField('Vendedor', 'vendedor', { options: ['DIEGO', 'LUCAS', 'NICOLAS', 'AMADEO'] }) +
+      bField('Vendedor', 'vendedor', { options: ['DANTE', 'DIEGO', 'LUCAS', 'NICOLAS', 'AMADEO'] }) +
       bField('Forma de pago', 'pago', { options: ['Transferencia', 'Contado', 'Crédito'] }) +
       '</div>' +
       '<table class="bs-table np-table"><thead><tr>' +
