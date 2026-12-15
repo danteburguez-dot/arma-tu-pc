@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', userChosen: '' };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', userChosen: '', budgetSelRow: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -672,6 +672,7 @@
     var usd = usdCostOf(it);
     if (usd) state.budget.costoUsd = String(usd);
     state.budget.rows.push({ desc: it.name_full, unit: f ? String(round5000(f.v)) : '', qty: '1', costUsd: usd || '' });
+    state.budgetSelRow = state.budget.rows.length - 1;
     saveBudget(); closeDetail(); go('presupuesto');
   }
 
@@ -1537,6 +1538,47 @@
     var nc = document.getElementById('np-cost');
     if (nc) nc.value = String(usd);
   }
+  // Fila elegida: al hacer clic en un producto de la tabla, el Costo (US$)
+  // muestra su precio en dólares; al editar ese Costo se recalcula su unitario.
+  function validBudgetRow(i) {
+    var rows = state.budget ? state.budget.rows : null;
+    if (!rows || !rows.length) return -1;
+    if (i == null || !(i >= 0) || i >= rows.length) return 0;
+    return i;
+  }
+  function selectBudgetRow(i, silent) {
+    i = validBudgetRow(i);
+    if (i < 0) return;
+    state.budgetSelRow = i;
+    var r = state.budget.rows[i];
+    var nc = document.getElementById('np-cost');
+    if (nc) nc.value = r.costUsd != null ? String(r.costUsd) : '';
+    state.budget.costoUsd = r.costUsd != null ? String(r.costUsd) : '';
+    document.querySelectorAll('[data-brow]').forEach(function (tr) {
+      tr.classList.toggle('sel', Number(tr.getAttribute('data-brow')) === i);
+    });
+    if (!silent) saveBudget();
+  }
+  function applyCostToRow(i, newCost) {
+    i = validBudgetRow(i);
+    if (i < 0) return;
+    var r = state.budget.rows[i];
+    newCost = parseBudgetNum(newCost);
+    var oldCost = parseBudgetNum(r.costUsd);
+    r.costUsd = newCost > 0 ? String(Math.round(newCost * 100) / 100) : '';
+    state.budget.costoUsd = r.costUsd;
+    if (newCost > 0 && oldCost > 0 && parseBudgetNum(r.unit) > 0) {
+      r.unit = String(round5000(parseBudgetNum(r.unit) * newCost / oldCost));
+    } else if (newCost > 0) {
+      // Sin precio previo: se calcula con la cotización y ganancia (fila o generales).
+      var R = parseBudgetNum(r.rate) || parseBudgetNum(state.budget.cotizacion) || 6500;
+      var P = (r.pct !== '' && r.pct != null) ? r.pct : state.budget.ganancia;
+      r.unit = String(round5000(newCost * R * (1 + pctOf(P) / 100)));
+    }
+    var uinp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
+    if (uinp) uinp.value = groupThousands(r.unit);
+    saveBudget(); recalcBudget();
+  }
   function budgetUnitFor(it) {
     if (!it) return 0;
     // Precios ya finales (espejo de la tienda): no se les vuelve a aplicar el margen.
@@ -1624,7 +1666,7 @@
     r.desc = it.name_full;
     r.unit = String(price);
     r.costUsd = usdCostOf(it) || r.costUsd || '';
-    setBudgetCost(r.costUsd);
+    selectBudgetRow(i, true);
     r.manualPrice = false;
     r.matchName = it.name_full;
     r.matchVendor = it.vendor || it.source_name || '';
@@ -1651,7 +1693,7 @@
     r.matchPrice = unit;
     r.matchApprox = it.currency !== 'PYG';
     r.costUsd = usdCostOf(it) || r.costUsd || '';
-    setBudgetCost(r.costUsd);
+    selectBudgetRow(i, true);
     if (!r.manualPrice) {
       r.unit = String(unit);
       var input = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
@@ -1706,7 +1748,7 @@
     var n = state.budget.rows.length;
     var unitValue = groupThousands(r.unit);
     if (unitValue) unitValue = fmtNum(parseBudgetNum(unitValue));
-    return '<tr data-brow="' + i + '"><td class="bs-desc">' +
+    return '<tr data-brow="' + i + '"' + (state.budgetSelRow === i ? ' class="sel"' : '') + '><td class="bs-desc">' +
       '<textarea data-rf="desc" data-ri="' + i + '" rows="1" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' + esc(r.desc) + '</textarea>' +
       '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' +
       '<div class="bs-suggestions" id="budget-suggest-' + i + '" data-suggest="' + i + '" role="listbox" aria-label="Productos del catálogo" hidden></div>' +
@@ -1821,6 +1863,7 @@
     if (lastUsd) b.costoUsd = String(lastUsd);
     saveBudget();
     renderPresupuesto(document.getElementById('view'));
+    if (rows.length) selectBudgetRow(b.rows.length - 1, true);
   }
 
   // Arma el PDF de un presupuesto (sirve para el actual y para uno del historial).
@@ -1878,6 +1921,7 @@
       vendedor: previous.vendedor || ''
     };
     state.budget = defaultBudget();
+    state.budgetSelRow = null;
     state.budget.fecha = budgetToday(); // el nuevo presupuesto arranca con la fecha del día
     state.budget.ciudad = kept.ciudad;
     state.budget.direccion = kept.direccion;
@@ -1913,7 +1957,7 @@
     if (!window.confirm('¿Borrar todos los datos del presupuesto?')) return;
     flushBudgetMatch();
     state.historyDraftId = null; state.historyDraftKey = '';
-    state.budget = defaultBudget(); saveBudget();
+    state.budget = defaultBudget(); state.budgetSelRow = null; saveBudget();
     renderPresupuesto(document.getElementById('view'));
   }
 
@@ -2275,6 +2319,7 @@
       if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
       if ((t = e.target.closest('[data-choose-user]'))) { state.userChosen = t.getAttribute('data-choose-user'); state.budget.vendedor = state.userChosen; saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('.card[data-id]')) && !e.target.closest('a,button,summary,details')) { openDetail(BYID[t.getAttribute('data-id')]); return; }
+      if ((t = e.target.closest('[data-brow]')) && !e.target.closest('input,textarea,select,button,a,summary')) { selectBudgetRow(Number(t.getAttribute('data-brow'))); return; }
       if ((t = e.target.closest('#budget-new'))) { resetBudget(); return; }
       if ((t = e.target.closest('#budget-add'))) { flushBudgetMatch(); state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#budget-from-pc'))) { flushBudgetMatch(); budgetFromPc(); return; }
@@ -2320,7 +2365,11 @@
     document.getElementById('view').addEventListener('input', function (e) {
       var np = e.target.closest('#np-cost, #np-rate, #np-margin');
       if (np) {
-        if (np.id === 'np-cost') state.budget.costoUsd = np.value;
+        if (np.id === 'np-cost') {
+          // El Costo edita el producto elegido: recalcula su unitario en Gs.
+          state.budget.costoUsd = np.value;
+          applyCostToRow(state.budgetSelRow, np.value);
+        }
         else if (np.id === 'np-rate') state.budget.cotizacion = np.value;
         else state.budget.ganancia = np.value;
         saveBudget();

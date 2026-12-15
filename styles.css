@@ -131,6 +131,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .user-row{display:flex;align-items:center;gap:10px}
 .user-form{display:flex;gap:8px;flex-wrap:wrap}
 .user-form input,.user-form select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 10px;font:inherit}
+.bs-table tbody tr[data-brow]{cursor:pointer}
+.bs-table tbody tr[data-brow].sel td{background:#e3ebfb}
+.bs-table tbody tr[data-brow] input,.bs-table tbody tr[data-brow] textarea,.bs-table tbody tr[data-brow] select,.bs-table tbody tr[data-brow] button{cursor:auto}
 .row-extra{display:flex;gap:6px;margin-top:4px;font-size:10.5px;color:#64748b}
 .row-extra label{display:inline-flex;align-items:center;gap:3px}
 .row-extra input{width:54px;padding:2px 4px;border:1px solid #cfd6e4;border-radius:4px;background:#fff;font-size:11px;color:#16223b}
