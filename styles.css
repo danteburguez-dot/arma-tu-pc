@@ -141,7 +141,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pct-box{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:9px;padding:5px 9px;color:var(--muted);font-weight:700}
 .pct-box input{width:52px;background:transparent;border:0;color:var(--txt);font:inherit;font-weight:600;outline:none;text-align:center}
 @media print{.budget-actions{display:none !important}}
-.hist-search-wrap{margin:12px 0 4px}
+.hist-search-wrap{margin:12px 0 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hist-search-wrap input[type=date]{max-width:190px}
+.hist-search-wrap .bbtn{white-space:nowrap}
 .hist-search-wrap input{width:100%;max-width:520px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;font:inherit;outline:none}
 .hist-search-wrap input:focus{border-color:var(--acc)}
 .login-box{max-width:360px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:14px}

@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '' };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '' };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1099,6 +1099,7 @@
       });
     }
     b.priceMarkupVersion = PRICE_MULTIPLIER;
+    if (b.cliente) b.cliente = String(b.cliente).toUpperCase();
     return b;
   }
   function saveBudget() {
@@ -1202,8 +1203,8 @@
   // Ajuste global: % extra y % de descuento (solo afectan precios, no se muestran en el PDF).
   function budgetFactor() {
     var b = state.budget || {};
-    // El precio final incluye IVA 10% salvo que se desactive.
-    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100) * (b.ivaOn === false ? 1 : 1.1));
+    // El precio final ya incluye IVA 10% (al imprimir, las filas se ajustan y se evita duplicarlo).
+    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100) * (state._printing ? 1 : 1.1));
   }
   function canSetIva() { return true; } // sin cuentas: cualquiera puede activar el IVA
   var historyTimer = null;
@@ -1303,18 +1304,29 @@
     var h = loadHistory();
     var keys = Object.keys(h).sort(function (a, b) { return String(h[b].entries[0] && h[b].entries[0].date).localeCompare(String(h[a].entries[0] && h[a].entries[0].date)); });
     var q = norm(state.historyQuery || '');
+    var day = state.historyDate || '';
     function entryMatches(e) {
+      if (day) {
+        var d = new Date(e.date);
+        var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        if (iso !== day) return false; // fecha elegida en el calendario
+      }
       if (!q) return true;
       return norm([e.date, historyDate(e.date), e.numero, e.user, e.total].join(' ')).indexOf(q) >= 0;
     }
-    if (q) keys = keys.filter(function (k) { return norm(h[k].name).indexOf(q) >= 0 || (h[k].entries || []).some(entryMatches); });
+    if (q || day) keys = keys.filter(function (k) {
+      if ((h[k].entries || []).some(entryMatches)) return true;
+      return !day && q && norm(h[k].name).indexOf(q) >= 0;
+    });
     var html = '<div class="budget-head"><div><h1>🗂️ Historial</h1>' +
       '<p class="muted">Una carpeta por cliente. Cada presupuesto generado o impreso se guarda automáticamente con la fecha del día.</p></div>' +
       '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button>' +
       '<button type="button" class="bbtn ghost" id="hist-export">💾 Copia en Descargas</button>' +
       (loadPending().length ? '<span class="pill" title="Se enviarán cuando vuelva internet">⏳ ' + loadPending().length + ' sin enviar</span>' : '') +
       '</div></div>' +
-      '<div class="hist-search-wrap"><input id="hist-search" type="search" placeholder="Buscar por cliente, fecha (15/12/2026), mes o número…" value="' + esc(state.historyQuery || '') + '"></div>' +
+      '<div class="hist-search-wrap"><input id="hist-search" type="search" placeholder="Buscar por cliente, mes o número…" value="' + esc(state.historyQuery || '') + '">' +
+      '<input id="hist-date" type="date" value="' + esc(state.historyDate || '') + '" title="Filtrar por la fecha del presupuesto">' +
+      ((state.historyQuery || state.historyDate) ? '<button type="button" class="bbtn ghost" id="hist-clear">Limpiar</button>' : '') + '</div>' +
       (historyRemote
         ? '<div class="budget-note">🔒 Historial compartido en el servidor de Vinader: todos los usuarios con cuenta ven y pueden modificar estos presupuestos.</div>'
         : '<div class="budget-note">🔒 El historial se guarda <b>solo en este navegador</b> (localStorage). No se envía a ningún servidor.</div>');
@@ -1612,7 +1624,6 @@
       '<button type="button" class="bbtn ghost" id="budget-history">🗂️ Historial</button>' +
       '<label class="pct-box" title="Porcentaje extra sobre los precios">+<input data-bf="addPct" inputmode="decimal" value="' + esc(b.addPct || '') + '" placeholder="%"></label>' +
       '<label class="pct-box" title="Descuento sobre los precios">−<input data-bf="discPct" inputmode="decimal" value="' + esc(b.discPct || '') + '" placeholder="%"></label>' +
-      '<label class="iva-box" title="Incluir IVA 10% en el presupuesto"><input type="checkbox" id="budget-iva-toggle"' + (b.ivaOn !== false ? ' checked' : '') + '> IVA 10%</label>' +
       '</div></div>' +
       '<div class="budget-note">🔒 El PDF se genera <b>en tu navegador</b>: los datos no se envían a ningún servidor y se guardan solo en este dispositivo.</div>' +
       '<div id="budget-status" class="budget-status" hidden></div>';
@@ -1645,7 +1656,7 @@
       '</div>' +
       '<div class="bs-foot">' +
       '<label class="bs-obs"><span>Observaciones</span><textarea data-bf="observaciones" rows="4" placeholder="Condiciones, plazo de entrega, garantía…">' + esc(b.observaciones) + '</textarea></label>' +
-      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(Math.round(budgetTotal() * budgetFactor())) + '</div><small id="budget-iva-label">' + (b.ivaOn === false ? 'SIN IVA' : 'IVA INCLUIDO') + '</small></div>' +
+      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(Math.round(budgetTotal() * budgetFactor())) + '</div><small id="budget-iva-label">IVA INCLUIDO</small></div>' +
       '</div>' +
       '</div>';
 
@@ -1668,7 +1679,7 @@
     var el = document.getElementById('budget-total');
     if (el) el.textContent = 'Gs ' + fmtNum(total);
     var ivaLbl = document.getElementById('budget-iva-label');
-    if (ivaLbl) ivaLbl.textContent = state.budget.ivaOn === false ? 'SIN IVA' : 'IVA INCLUIDO';
+    if (ivaLbl) ivaLbl.textContent = 'IVA INCLUIDO';
 
   }
 
@@ -1699,6 +1710,12 @@
     }).filter(function (r) { return r.desc || r.unit; });
     if (!rows.length) {
       alert('Agregá al menos un ítem (descripción y precio) antes de generar el PDF.');
+      return;
+    }
+    if (!String(b.cliente || '').trim() || !String(b.ruc || '').trim()) {
+      alert('Completá el nombre del cliente y el RUC/CI antes de generar el PDF.');
+      var faltante = document.querySelector('[data-bf="' + (!String(b.cliente || '').trim() ? 'cliente' : 'ruc') + '"]');
+      if (faltante) faltante.focus();
       return;
     }
     if (!window.VinaderPDF) { alert('No se pudo cargar el generador de PDF. Recargá la página.'); return; }
@@ -1743,6 +1760,12 @@
 
   function printBudget() {
     flushBudgetMatch();
+    if (!String(state.budget.cliente || '').trim() || !String(state.budget.ruc || '').trim()) {
+      alert('Completá el nombre del cliente y el RUC/CI antes de imprimir.');
+      var faltante = document.querySelector('[data-bf="' + (!String(state.budget.cliente || '').trim() ? 'cliente' : 'ruc') + '"]');
+      if (faltante) faltante.focus();
+      return;
+    }
     var factor = budgetFactor();
     if (factor !== 1) {
       // Se imprimen los precios ya ajustados; los porcentajes no aparecen.
@@ -1751,8 +1774,8 @@
         var inp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
         if (inp) inp.value = groupThousands(r.unit);
       });
-      state.budget.addPct = ''; state.budget.discPct = ''; state.budget.ivaOn = false;
-      recalcBudget();
+      state.budget.addPct = ''; state.budget.discPct = '';
+      state._printing = true; recalcBudget(); state._printing = false;
     }
     saveHistoryEntry();
     var after = function () {
@@ -2108,6 +2131,7 @@
       if ((t = e.target.closest('[data-hist-open]'))) { openHistoryEntry(t.getAttribute('data-hist-open')); return; }
       if ((t = e.target.closest('[data-hist-del]'))) { deleteHistoryEntry(t.getAttribute('data-hist-del')); return; }
       if ((t = e.target.closest('[data-hist-delfolder]'))) { deleteHistoryFolder(t.getAttribute('data-hist-delfolder')); return; }
+      if ((t = e.target.closest('#hist-clear'))) { state.historyQuery = ''; state.historyDate = ''; renderHistory(document.getElementById('view')); return; }
       if ((t = e.target.closest('#hist-export'))) {
         downloadJson('historial-presupuestos-' + budgetToday() + '.json', loadHistory());
         return;
@@ -2121,7 +2145,6 @@
       if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
       if ((t = e.target.closest('.card[data-id]')) && !e.target.closest('a,button,summary,details')) { openDetail(BYID[t.getAttribute('data-id')]); return; }
       if ((t = e.target.closest('#budget-reset'))) { resetBudget(); return; }
-      if ((t = e.target.closest('#budget-iva-toggle'))) { if (!canSetIva()) return; state.budget.ivaOn = !!t.checked; saveBudget(); recalcBudget(); return; }
       if ((t = e.target.closest('#budget-add'))) { flushBudgetMatch(); state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#budget-from-pc'))) { flushBudgetMatch(); budgetFromPc(); return; }
       if ((t = e.target.closest('[data-del-row]'))) {
@@ -2172,8 +2195,16 @@
         if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
         return;
       }
+      var hd = e.target.closest('#hist-date');
+      if (hd) { state.historyDate = hd.value; renderHistory(document.getElementById('view')); return; }
       var bf = e.target.closest('[data-bf]');
-      if (bf) { var bk = bf.getAttribute('data-bf'); state.budget[bk] = bf.value; saveBudget(); if (bk === 'addPct' || bk === 'discPct') recalcBudget(); return; }
+      if (bf) {
+        var bk = bf.getAttribute('data-bf');
+        if (bk === 'cliente') { bf.value = bf.value.toUpperCase(); } // el nombre del cliente va siempre en mayúsculas
+        state.budget[bk] = bf.value; saveBudget();
+        if (bk === 'addPct' || bk === 'discPct') recalcBudget();
+        return;
+      }
       var rf = e.target.closest('[data-rf]');
       if (rf) {
         var ri = Number(rf.getAttribute('data-ri')), rk = rf.getAttribute('data-rf');
