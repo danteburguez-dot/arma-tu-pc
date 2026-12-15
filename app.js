@@ -988,6 +988,11 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
   function emptyBudgetRow() { return { desc: '', unit: '', qty: '' }; }
+  // Separador de miles con punto: 1000 → 1.000, 10000 → 10.000, 100000 → 100.000.
+  function groupThousands(v) {
+    var digits = String(v == null ? '' : v).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
   function defaultBudget() {
     return {
       numero: '', vendedor: '', fecha: budgetToday(),
@@ -1394,7 +1399,7 @@
 
   function budgetRowHtml(r, i) {
     var n = state.budget.rows.length;
-    var unitValue = String(r.unit == null ? '' : r.unit).trim();
+    var unitValue = groupThousands(r.unit);
     if (unitValue) unitValue = fmtNum(parseBudgetNum(unitValue));
     return '<tr data-brow="' + i + '"><td class="bs-desc">' +
       '<input data-rf="desc" data-ri="' + i + '" value="' + esc(r.desc) + '" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' +
@@ -1905,6 +1910,7 @@
         var ri = Number(rf.getAttribute('data-ri')), rk = rf.getAttribute('data-rf');
         var row = state.budget.rows[ri];
         if (row) {
+          if (rk === 'unit') rf.value = groupThousands(rf.value);
           row[rk] = rf.value;
           if (rk === 'desc') {
             if (row.matchName && norm(row.desc) !== norm(row.matchName)) {
