@@ -1107,6 +1107,7 @@
     }
     b.priceMarkupVersion = PRICE_MULTIPLIER;
     if (!b.numero) b.numero = nextBudgetCode(); // numeración desde 1
+    if (!b.fecha) b.fecha = budgetToday(); // fecha automática del día
     ['cliente', 'direccion', 'observaciones'].forEach(function (k) { if (b[k]) b[k] = String(b[k]).toUpperCase(); });
     if (!b.direccion) b.direccion = 'ENCARNACIÓN - PADRE KREUSSER 383';
     return b;
@@ -1841,7 +1842,7 @@
       vendedor: previous.vendedor || ''
     };
     state.budget = defaultBudget();
-    state.budget.fecha = '';
+    state.budget.fecha = budgetToday(); // el nuevo presupuesto arranca con la fecha del día
     state.budget.ciudad = kept.ciudad;
     state.budget.direccion = kept.direccion;
     state.budget.telVentas = kept.telVentas;
