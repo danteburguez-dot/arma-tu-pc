@@ -1004,6 +1004,16 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
   function emptyBudgetRow() { return { desc: '', unit: '', qty: '' }; }
+  // Descarga de carpetas del historial como archivo JSON (el navegador la guarda en Descargas).
+  function fileSafe(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
+  function downloadJson(filename, obj) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
   // Separador de miles con punto: 1000 → 1.000, 10000 → 10.000, 100000 → 100.000.
   function groupThousands(v) {
     var digits = String(v == null ? '' : v).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
@@ -1199,6 +1209,7 @@
     var html = '<div class="budget-head"><div><h1>🗂️ Historial</h1>' +
       '<p class="muted">Una carpeta por cliente. Cada presupuesto generado o impreso se guarda automáticamente con la fecha del día.</p></div>' +
       '<div class="budget-actions"><button type="button" class="bbtn" id="budget-hist-back">← Volver al presupuesto</button>' +
+      '<button type="button" class="bbtn ghost" id="hist-export">💾 Copia en Descargas</button>' +
       (historyRemote ? '<button type="button" class="bbtn ghost" id="logout">Salir' + (state.authUser ? ' (' + esc(state.authUser) + ')' : '') + '</button>' : '') +
       '</div></div>' +
       '<div class="budget-note">🔒 El historial se guarda <b>solo en este navegador</b> (localStorage). No se envía a ningún servidor.</div>';
@@ -1210,7 +1221,8 @@
       var folder = h[state.historyFolder];
       html += '<div class="hist-head"><button type="button" class="link" data-hist-back>← Todas las carpetas</button>' +
         '<h2>📁 ' + esc(folder.name) + ' <span class="muted">(' + folder.entries.length + ')</span></h2>' +
-        '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button></div>' +
+        '<button type="button" class="bbtn ghost" data-hist-delfolder="' + esc(state.historyFolder) + '">Eliminar carpeta</button>' +
+        '<button type="button" class="bbtn ghost" data-hist-export-folder="' + esc(state.historyFolder) + '">💾 Descargar carpeta</button></div>' +
         '<p class="muted" style="margin:0 0 4px;font-size:12.5px">Máximo ' + MAX_HISTORY_PER_CLIENT + ' presupuestos por cliente: se conservan los más recientes.</p>';
       // Separar por meses (los presupuestos ya vienen del más nuevo al más viejo).
       var months = [];
@@ -1901,6 +1913,16 @@
       if ((t = e.target.closest('[data-hist-open]'))) { openHistoryEntry(t.getAttribute('data-hist-open')); return; }
       if ((t = e.target.closest('[data-hist-del]'))) { deleteHistoryEntry(t.getAttribute('data-hist-del')); return; }
       if ((t = e.target.closest('[data-hist-delfolder]'))) { deleteHistoryFolder(t.getAttribute('data-hist-delfolder')); return; }
+      if ((t = e.target.closest('#hist-export'))) {
+        downloadJson('historial-presupuestos-' + budgetToday() + '.json', loadHistory());
+        return;
+      }
+      if ((t = e.target.closest('[data-hist-export-folder]'))) {
+        var hAll = loadHistory();
+        var hFolder = hAll[t.getAttribute('data-hist-export-folder')];
+        if (hFolder) downloadJson('Historial-' + (fileSafe(hFolder.name) || 'cliente') + '-' + budgetToday() + '.json', hFolder);
+        return;
+      }
       if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
       if ((t = e.target.closest('#budget-reset'))) { resetBudget(); return; }
       if ((t = e.target.closest('#budget-iva-toggle'))) { if (!canSetIva()) return; state.budget.iva = !!t.checked; saveBudget(); recalcBudget(); return; }
