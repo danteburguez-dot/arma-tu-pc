@@ -1086,6 +1086,12 @@
       return s + parseBudgetNum(r.unit) * qty;
     }, 0);
   }
+  function pctOf(v) { var n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; }
+  // Ajuste global: % extra y % de descuento (solo afectan precios, no se muestran en el PDF).
+  function budgetFactor() {
+    var b = state.budget || {};
+    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100));
+  }
   var historyTimer = null;
   function scheduleHistoryAutosave() {
     if (historyTimer) clearTimeout(historyTimer);
@@ -1423,6 +1429,8 @@
       '<button type="button" class="bbtn" id="budget-print">🖨️ Imprimir</button>' +
       '<button type="button" class="bbtn ghost" id="budget-reset">Limpiar</button>' +
       '<button type="button" class="bbtn ghost" id="budget-history">🗂️ Historial</button>' +
+      '<label class="pct-box" title="Porcentaje extra sobre los precios">+<input data-bf="addPct" inputmode="decimal" value="' + esc(b.addPct || '') + '" placeholder="%"></label>' +
+      '<label class="pct-box" title="Descuento sobre los precios">−<input data-bf="discPct" inputmode="decimal" value="' + esc(b.discPct || '') + '" placeholder="%"></label>' +
       '</div></div>' +
       '<div class="budget-note">🔒 El PDF se genera <b>en tu navegador</b>: los datos no se envían a ningún servidor y se guardan solo en este dispositivo.</div>' +
       '<div id="budget-status" class="budget-status" hidden></div>';
@@ -1474,6 +1482,7 @@
       var cell = document.querySelector('[data-rt="' + i + '"]');
       if (cell) cell.textContent = fmtNum(t);
     });
+    total = Math.round(total * budgetFactor());
     var el = document.getElementById('budget-total');
     if (el) el.textContent = 'Gs ' + fmtNum(total);
     var ivaEl = document.getElementById('budget-iva-info');
@@ -1503,7 +1512,7 @@
     var b = state.budget;
     var rows = b.rows.map(function (r) {
       var qty = String(r.qty == null ? '' : r.qty).trim() ? parseBudgetNum(r.qty) : 1;
-      return { desc: String(r.desc || '').trim(), unit: parseBudgetNum(r.unit), qty: qty };
+      return { desc: String(r.desc || '').trim(), unit: Math.round(parseBudgetNum(r.unit) * budgetFactor()), qty: qty };
     }).filter(function (r) { return r.desc || r.unit; });
     if (!rows.length) {
       alert('Agregá al menos un ítem (descripción y precio) antes de generar el PDF.');
@@ -1551,6 +1560,17 @@
 
   function printBudget() {
     flushBudgetMatch();
+    var factor = budgetFactor();
+    if (factor !== 1) {
+      // Se imprimen los precios ya ajustados; los porcentajes no aparecen.
+      state.budget.rows.forEach(function (r, i) {
+        r.unit = String(Math.round(parseBudgetNum(r.unit) * factor));
+        var inp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
+        if (inp) inp.value = groupThousands(r.unit);
+      });
+      state.budget.addPct = ''; state.budget.discPct = '';
+      recalcBudget();
+    }
     saveHistoryEntry();
     var after = function () {
       clearBudgetForNext('🖨️ Impresión finalizada. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.');
@@ -1908,7 +1928,7 @@
     });
     document.getElementById('view').addEventListener('input', function (e) {
       var bf = e.target.closest('[data-bf]');
-      if (bf) { state.budget[bf.getAttribute('data-bf')] = bf.value; saveBudget(); return; }
+      if (bf) { var bk = bf.getAttribute('data-bf'); state.budget[bk] = bf.value; saveBudget(); if (bk === 'addPct' || bk === 'discPct') recalcBudget(); return; }
       var rf = e.target.closest('[data-rf]');
       if (rf) {
         var ri = Number(rf.getAttribute('data-ri')), rk = rf.getAttribute('data-rf');
