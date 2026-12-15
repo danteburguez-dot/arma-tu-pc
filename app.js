@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '' };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -624,6 +624,47 @@
         : '<div class="src-link muted">Sin especificaciones publicadas por la fuente.</div>') +
       '<div class="src-link">🔎 <a href="https://www.google.com/search?q=' + encodeURIComponent([it.brand, it.name_full, 'especificaciones'].filter(Boolean).join(' ')) + '" target="_blank" rel="noopener noreferrer">buscar especificaciones en internet ↗</a></div>' +
       '</div>';
+  }
+
+  /* ---------- ficha del producto (al tocar una tarjeta) ---------- */
+  function closeDetail() { state.detail = null; var m = document.getElementById('detail-modal'); if (m) m.remove(); }
+  function openDetail(it) {
+    if (!it) return;
+    state.detail = it;
+    var old = document.getElementById('detail-modal'); if (old) old.remove();
+    var rows = [];
+    var c = it.compat || {};
+    var compatEs = { socket: 'Socket', ddr: 'Memoria', ram_type: 'Tipo de RAM', form_factor: 'Formato', watts: 'Potencia', tdp: 'TDP', storage_iface: 'Interfaz', gb: 'Capacidad', tb: 'Capacidad', length_mm: 'Largo' };
+    Object.keys(compatEs).forEach(function (k) { if (c[k] != null) rows.push([compatEs[k], String(c[k]) + (k === 'watts' || k === 'tdp' ? ' W' : (k === 'gb' ? ' GB' : (k === 'tb' ? ' TB' : (k === 'length_mm' ? ' mm' : ''))))]); });
+    if (it.keyboard_layout !== undefined) rows.push(['Teclado', it.keyboard_layout || 'idioma no especificado']);
+    if (it.gama && it.gama.line) rows.push(['Gama', it.gama.line + ' · ' + it.gama.tier]);
+    rows.push(['Nivel de precio', tierLabel(it, 'category')]);
+    if (it.specs) Object.keys(it.specs).forEach(function (k) { rows.push([k, it.specs[k]]); });
+    rows.push(['Fuente', it.source_name]);
+    if (it.vendor) rows.push(['Vendedor', it.vendor]);
+    var sellers = (it.sellers || []).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
+    if (sellers.length) rows.push(['Tiendas', sellers.slice(0, 8).join(', ') + (sellers.length > 8 ? '…' : '')]);
+    var img = safeImg(it.image_url);
+    var el = document.createElement('div');
+    el.id = 'detail-modal'; el.className = 'modal-back';
+    el.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-label="Detalles del producto">' +
+      '<button type="button" class="modal-x" data-modal-close aria-label="Cerrar">✕</button>' +
+      '<div class="modal-img">' + (img ? '<img src="' + esc(img) + '" alt="">' : '<div class="noimg">sin imagen</div>') + '</div>' +
+      '<div class="modal-info"><h2>Detalles del producto</h2><h3>' + esc(it.name_full) + '</h3>' +
+      rows.map(function (r) { return '<div class="spec-row"><b>' + esc(r[0]) + '</b>: ' + esc(r[1]) + '</div>'; }).join('') +
+      '<div class="modal-price">' + money(it) + '</div>' +
+      '<div class="modal-actions">' +
+      '<a class="bbtn primary" href="' + esc(offersHref(it)) + '" target="_blank" rel="noopener noreferrer">Ver ofertas ↗</a>' +
+      '<button type="button" class="bbtn" data-detail-budget="' + esc(it.id) + '">+ Presupuesto</button>' +
+      '<button type="button" class="bbtn ghost" data-detail-share="' + esc(it.id) + '">Compartir ficha</button>' +
+      '</div></div></div>';
+    el.addEventListener('click', function (e) { if (e.target === el) closeDetail(); });
+    document.body.appendChild(el);
+  }
+  function detailToBudget(it) {
+    var f = finalIn(it, 'pyg');
+    state.budget.rows.push({ desc: it.name_full, unit: f ? String(Math.round(f.v)) : '', qty: '1' });
+    saveBudget(); closeDetail(); go('presupuesto');
   }
 
   /* ---------- helpers de agregación ---------- */
@@ -1496,7 +1537,7 @@
       '</div>' +
       '<div class="bs-foot">' +
       '<label class="bs-obs"><span>Observaciones</span><textarea data-bf="observaciones" rows="4" placeholder="Condiciones, plazo de entrega, garantía…">' + esc(b.observaciones) + '</textarea></label>' +
-      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(budgetTotal()) + '</div><small id="budget-iva-info">IVA 10% incluido</small></div>' +
+      '<div class="bs-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(budgetTotal()) + '</div></div>' +
       '</div>' +
       '</div>';
 
@@ -1518,8 +1559,7 @@
     total = Math.round(total * budgetFactor());
     var el = document.getElementById('budget-total');
     if (el) el.textContent = 'Gs ' + fmtNum(total);
-    var ivaEl = document.getElementById('budget-iva-info');
-    if (ivaEl) ivaEl.textContent = state.budget.iva ? 'IVA 10% incluido: Gs ' + fmtNum(total - total / 1.1) : 'Sin IVA';
+
   }
 
   function budgetFromPc() {
@@ -1813,6 +1853,23 @@
 
   function bind() {
     window.addEventListener('hashchange', render);
+    // Ficha del producto: cerrar, compartir y pasar al presupuesto.
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-modal-close]')) { closeDetail(); return; }
+      var sh = e.target.closest('[data-detail-share]');
+      if (sh) {
+        var it = BYID[sh.getAttribute('data-detail-share')] || state.detail;
+        if (it) {
+          var txt = it.name_full + ' · ' + fmtPrice(it) + ' · ' + (it.product_url || '');
+          if (navigator.share) navigator.share({ title: it.name_full, text: txt }).catch(function () {});
+          else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { sh.textContent = '✓ Copiado'; });
+        }
+        return;
+      }
+      var bt = e.target.closest('[data-detail-budget]');
+      if (bt) { var it2 = BYID[bt.getAttribute('data-detail-budget')] || state.detail; if (it2) detailToBudget(it2); return; }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.detail) closeDetail(); });
 
     var q = document.getElementById('q');
     q.addEventListener('input', function () { state.q = q.value; render(); });
@@ -1927,6 +1984,7 @@
         return;
       }
       if ((t = e.target.closest('#budget-print'))) { printBudget(); return; }
+      if ((t = e.target.closest('.card[data-id]')) && !e.target.closest('a,button,summary,details')) { openDetail(BYID[t.getAttribute('data-id')]); return; }
       if ((t = e.target.closest('#budget-reset'))) { resetBudget(); return; }
       if ((t = e.target.closest('#budget-iva-toggle'))) { if (!canSetIva()) return; state.budget.iva = !!t.checked; saveBudget(); recalcBudget(); return; }
       if ((t = e.target.closest('#budget-add'))) { flushBudgetMatch(); state.budget.rows.push(emptyBudgetRow()); saveBudget(); renderPresupuesto(document.getElementById('view')); return; }

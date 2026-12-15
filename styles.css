@@ -114,6 +114,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hist-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 8px}
 .hist-head h2{margin:0}
 .hist-head .link{background:none;border:0;color:var(--acc);padding:0}
+.modal-back{position:fixed;inset:0;background:rgba(3,6,15,.78);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal-card{position:relative;display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:22px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal-x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:18px}
+.modal-img img{width:100%;border-radius:12px;background:#fff;object-fit:contain}
+.modal-info h2{margin:0 0 6px;font-size:20px}
+.modal-info h3{margin:0 0 12px;font-size:15px;font-weight:600}
+.spec-row{font-size:13px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.modal-price{margin:12px 0}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:720px){.modal-card{grid-template-columns:1fr}}
 .specs{margin-top:8px;font-size:12.5px}
 .specs summary{cursor:pointer;color:var(--acc);font-weight:600}
 .specs dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0 0}
