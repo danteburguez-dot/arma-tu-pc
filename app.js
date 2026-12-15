@@ -1127,7 +1127,7 @@
   function refreshHistoryFromServer() {
     if (!historyRemote) return;
     fetch(historyRemote).then(function (r) {
-      if (r.status === 401) { state.needLogin = true; if (state.historyOpen) renderHistory(document.getElementById('view')); return null; }
+      if (r.status === 401) { state.needLogin = true; if (state.historyOpen || viewFromHash() === 'presupuesto') renderLoginView(); return null; }
       return r.ok ? r.json() : null;
     }).then(function (h) {
       if (!h || typeof h !== 'object') return;
@@ -1137,7 +1137,7 @@
   }
   function initSharedHistory() {
     fetch('/api/history').then(function (r) {
-      if (r.status === 401) { historyRemote = '/api/history'; state.needLogin = true; if (state.historyOpen) renderHistory(document.getElementById('view')); return null; }
+      if (r.status === 401) { historyRemote = '/api/history'; state.needLogin = true; if (state.historyOpen || viewFromHash() === 'presupuesto') renderLoginView(); return null; }
       return r.ok ? r.json() : null;
     }).then(function (h) {
       if (!h || typeof h !== 'object') return;
@@ -1251,16 +1251,20 @@
       if (rerender && state.historyOpen) renderHistory(document.getElementById('view'));
     }).catch(function () {});
   }
+  function loginHtml(title) {
+    return '<div class="budget-head"><div><h1>🔐 ' + esc(title) + '</h1>' +
+      '<p class="muted">Ingresá con tu usuario para entrar al presupuesto y al historial compartido.</p></div></div>' +
+      '<div class="login-box"><label>Usuario<input id="login-user" autocomplete="username"></label>' +
+      '<label>Contraseña<input id="login-pass" type="password" autocomplete="current-password"></label>' +
+      '<button type="button" class="bbtn primary" id="login-go">Ingresar</button>' +
+      (state.loginError ? '<div class="warn">' + esc(state.loginError) + '</div>' : '') + '</div>';
+  }
+  function renderLoginView() {
+    var el = document.getElementById('view');
+    if (state.historyOpen) renderHistory(el); else renderPresupuesto(el);
+  }
   function renderHistory(root) {
-    if (state.needLogin) {
-      root.innerHTML = '<div class="budget-head"><div><h1>🔐 Historial compartido</h1>' +
-        '<p class="muted">Ingresá con tu usuario para ver y modificar el historial de todos.</p></div></div>' +
-        '<div class="login-box"><label>Usuario<input id="login-user" autocomplete="username"></label>' +
-        '<label>Contraseña<input id="login-pass" type="password" autocomplete="current-password"></label>' +
-        '<button type="button" class="bbtn primary" id="login-go">Ingresar</button>' +
-        (state.loginError ? '<div class="warn">' + esc(state.loginError) + '</div>' : '') + '</div>';
-      return;
-    }
+    if (state.needLogin) { root.innerHTML = loginHtml('Historial compartido'); return; }
     var h = loadHistory();
     var keys = Object.keys(h).sort(function (a, b) { return String(h[b].entries[0] && h[b].entries[0].date).localeCompare(String(h[a].entries[0] && h[a].entries[0].date)); });
     var html = '<div class="budget-head"><div><h1>🗂️ Historial</h1>' +
@@ -1553,6 +1557,7 @@
   }
 
   function renderPresupuesto(root) {
+    if (historyRemote && state.needLogin) { root.innerHTML = loginHtml('Presupuesto'); return; }
     if (state.historyOpen) { renderHistory(root); return; }
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
@@ -2017,11 +2022,12 @@
         fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: lu, password: lp }) })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (x) {
-            if (!x.ok) { state.loginError = x.j.error || 'No se pudo iniciar sesión'; renderHistory(document.getElementById('view')); return; }
+            if (!x.ok) { state.loginError = x.j.error || 'No se pudo iniciar sesión'; renderLoginView(); return; }
             state.needLogin = false; state.loginError = ''; state.authUser = x.j.username || ''; state.authRole = x.j.role || '';
             refreshHistoryFromServer(); loadUsers(true);
+            if (!state.historyOpen && viewFromHash() === 'presupuesto') renderPresupuesto(document.getElementById('view'));
           })
-          .catch(function () { state.loginError = 'Sin conexión con el servidor'; renderHistory(document.getElementById('view')); });
+          .catch(function () { state.loginError = 'Sin conexión con el servidor'; renderLoginView(); });
         return;
       }
       if ((t = e.target.closest('#add-user'))) {

@@ -109,11 +109,12 @@ async function handleAuth(req, res, pathname, send) {
     const row = await get('SELECT * FROM users WHERE lower(username) = lower(?)', String(body.username || '').trim());
     if (!row || !checkPass(String(body.password || ''), row.pass)) return json(send, 401, { error: 'Usuario o contraseña incorrectos' });
     const token = randomBytes(32).toString('hex');
-    // La sesión dura 24 horas: después hay que volver a iniciar sesión.
-    await run('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, row.id, new Date(Date.now() + 24 * 3600 * 1000).toISOString());
+    // Admin: 7 días. Vendedores: 24 horas.
+    const days = row.role === 'admin' ? 7 : 1;
+    await run('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, row.id, new Date(Date.now() + days * 864e5).toISOString());
     await logActivity(row.username, 'Ingreso', 'Inició sesión');
     return send(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store',
-      'Set-Cookie': `vinader_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=86400${secureCookie(req) ? '; Secure' : ''}` },
+      'Set-Cookie': `vinader_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${days * 86400}${secureCookie(req) ? '; Secure' : ''}` },
       JSON.stringify({ id: row.id, username: row.username, role: row.role }));
   }
   if (pathname === '/api/logout' && req.method === 'POST') {
