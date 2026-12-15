@@ -145,6 +145,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pct-box input{width:52px;background:transparent;border:0;color:var(--txt);font:inherit;font-weight:600;outline:none;text-align:center}
 @media print{.budget-actions{display:none !important}}
 /* ---------- diseño de Presupuesto (estilo tienda Vinader) ---------- */
+.hist-modal-back{position:fixed;inset:0;background:rgba(8,12,24,.62);display:flex;align-items:center;justify-content:center;padding:18px;z-index:95}
+.hist-modal{position:relative;background:#fff;color:#1b2438;border-radius:8px;max-width:920px;width:100%;max-height:85vh;overflow:auto;padding:22px 26px 18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hist-modal h2{margin:0 0 12px;color:#1e2a5a;font-size:22px}
+.hist-modal-x{position:absolute;top:10px;right:12px;background:none;border:0;color:#64748b;font-size:16px;cursor:pointer}
+.hist-filter{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.hist-filter input[type=search]{flex:1;min-width:200px;background:#f2f5fa;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;font:inherit;color:#16223b}
+.hist-filter input[type=date]{background:#f2f5fa;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;font:inherit;color:#16223b}
+.hist-filter .bbtn{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:8px 12px;color:#27324d}
+.hist-modal-list .hist-line{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #e3e8f2;font-size:13.5px}
+.hist-line-main{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-line-amount{font-weight:700;white-space:nowrap;color:#1e2a5a}
+.hist-modal .bbtn{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:5px 12px;color:#27324d;cursor:pointer}
+.hist-modal .bbtn:hover{border-color:#2e3a8c}
+.hist-foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px}
+@media(max-width:620px){.hist-line-main{white-space:normal}.hist-modal{padding:16px}}
 .user-pick{max-width:760px;margin:40px auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:34px 30px;text-align:center}
 .user-pick h1{font-size:27px;margin:0 0 6px}
 .user-pick-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}

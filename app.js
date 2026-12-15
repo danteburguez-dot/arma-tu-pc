@@ -1328,7 +1328,44 @@
     var el = document.getElementById('view');
     if (state.historyOpen) renderHistory(el); else renderPresupuesto(el);
   }
-  function renderHistory(root) {
+  // Historial en un panel sobre el presupuesto (con filtro).
+  function historyModalHtml() {
+    var h = loadHistory();
+    var q = norm(state.historyQuery || '');
+    var day = state.historyDate || '';
+    var rows = [];
+    Object.keys(h).forEach(function (k) {
+      (h[k].entries || []).forEach(function (e) {
+        var d = new Date(e.date);
+        var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        var client = (e.budget && e.budget.cliente) || h[k].name || '';
+        var hay = norm([client, e.numero, e.user, historyDate(e.date), e.total, iso].join(' '));
+        if (day && iso !== day) return;
+        if (q && hay.indexOf(q) < 0) return;
+        rows.push({ e: e, client: client, iso: iso });
+      });
+    });
+    rows.sort(function (a, b) { return String(b.e.date).localeCompare(String(a.e.date)); });
+    return '<div class="hist-modal-back"><div class="hist-modal" role="dialog" aria-modal="true" aria-label="Historial">' +
+      '<button type="button" class="hist-modal-x" data-hist-close aria-label="Cerrar">✕</button>' +
+      '<h2>Historial</h2>' +
+      '<div class="hist-filter"><input id="hist-search" type="search" placeholder="Buscar por cliente, usuario o número…" value="' + esc(state.historyQuery || '') + '">' +
+      '<input id="hist-date" type="date" value="' + esc(state.historyDate || '') + '">' +
+      ((state.historyQuery || state.historyDate) ? '<button type="button" class="bbtn ghost" id="hist-clear">Limpiar</button>' : '') + '</div>' +
+      '<div class="hist-modal-list">' + (rows.length ? rows.map(function (r) {
+        var e = r.e;
+        var total = e.budget && e.budget.pdf_final ? Number(e.total) || 0 : Math.round((Number(e.total) || 0) * budgetFactorOf(e.budget, false));
+        return '<div class="hist-line"><div class="hist-line-main"><b>Nº ' + esc(e.numero || 's/n') + '</b> · ' + esc(r.client || 'Sin cliente') + ' · ' + esc(r.iso.split('-').reverse().join('/')) + (e.user ? ' · 👤 ' + esc(e.user) : '') + '</div>' +
+          '<div class="hist-line-amount">₲ ' + esc(fmtNum(total)) + '</div>' +
+          '<button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
+          '<button type="button" class="bbtn" data-hist-pdf="' + esc(e.id) + '">PDF</button></div>';
+      }).join('') : '<div class="empty">No hay presupuestos guardados todavía.</div>') + '</div>' +
+      (historyRemote ? '<div class="hist-foot"><span class="muted">Historial compartido entre todos los usuarios.</span>' + (loadPending().length ? '<span class="pill">⏳ ' + loadPending().length + ' sin enviar</span>' : '') + '</div>' : '') +
+      '</div></div>';
+  }
+  function renderHistory(root) { renderPresupuesto(root); }
+
+  function renderHistoryLegacy(root) {
     var h = loadHistory();
     var keys = Object.keys(h).sort(function (a, b) { return String(h[b].entries[0] && h[b].entries[0].date).localeCompare(String(h[a].entries[0] && h[a].entries[0].date)); });
     var q = norm(state.historyQuery || '');
@@ -1656,7 +1693,6 @@
       }).join('') + '</div></section>';
   }
   function renderPresupuesto(root) {
-    if (state.historyOpen) { renderHistory(root); return; }
     if (!state.userChosen) { root.innerHTML = userPickerHtml(); return; }
     var b = state.budget;
     var selected = SLOTS.map(function (s) { return state.selected[s]; }).filter(Boolean);
@@ -1710,6 +1746,7 @@
       '<div class="bs-total np-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(Math.round(budgetTotal() * budgetFactor())) + '</div><small id="budget-iva-label">IVA INCLUIDO</small></div>' +
       '</div>' +
       '</div></div>';
+    if (state.historyOpen) html += historyModalHtml();
 
     root.innerHTML = html;
     var missingMatches = [];
@@ -2188,7 +2225,7 @@
         fetch('/api/logout', { method: 'POST' }).then(function () { state.needLogin = true; state.authUser = ''; state.authRole = ''; renderHistory(document.getElementById('view')); }).catch(function () {});
         return;
       }
-      if ((t = e.target.closest('#budget-hist-back'))) { state.historyOpen = false; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('[data-hist-close]'))) { state.historyOpen = false; state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-hist-back]'))) { state.historyFolder = ''; renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-hist-folder]'))) { state.historyFolder = t.getAttribute('data-hist-folder'); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-hist-pdf]'))) {
