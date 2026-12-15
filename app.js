@@ -517,15 +517,28 @@
     if (currency === 'BRL') return 'R$ ' + marked.toFixed(2);
     return fmtNum(marked) + (currency ? ' ' + currency : '');
   }
+  // Un solo valor final (precio de origen × margen) convertido a la moneda pedida:
+  // el mismo cambio de precio se refleja igual en Gs, US$ y R$.
+  function finalIn(it, cur) {
+    var amount = typeof it.price === 'number' ? it.price : null;
+    var from = it.currency || null;
+    if (amount == null) { var u = usdOf(it); if (u == null) return null; amount = u; from = 'USD'; }
+    amount *= PRICE_MULTIPLIER;
+    var curU = String(cur || '').toUpperCase();
+    var fromU = from ? String(from).toUpperCase() : null;
+    if (cur === 'original' || curU === fromU) return { v: amount, c: fromU };
+    var fromRate = fromU === 'USD' ? 1 : fxRate(fromU);
+    var toRate = curU === 'USD' ? 1 : fxRate(curU);
+    if (!fromRate || !toRate) return null;
+    return { v: amount / fromRate * toRate, c: curU };
+  }
   function fmtPrice(it) {
-    var c = state.currency;
-    if (c === 'original') return fmtMarkedCurrency(it.price, it.currency || '');
-    var baseUsd = usdOf(it); if (baseUsd == null || baseUsd <= 0) return 's/ precio';
-    var usd = baseUsd * PRICE_MULTIPLIER;
-    if (c === 'usd') return 'US$ ' + usd.toFixed(2);
-    if (c === 'pyg') { var p = fxRate('PYG'); return p ? 'Gs ' + fmtNum(usd * p) : 'US$ ' + usd.toFixed(2); }
-    if (c === 'brl') { var b = fxRate('BRL'); return b ? 'R$ ' + (usd * b).toFixed(2) : 'US$ ' + usd.toFixed(2); }
-    return 's/ precio';
+    var f = finalIn(it, state.currency);
+    if (!f) return 's/ precio';
+    if (f.c === 'PYG') return 'Gs ' + fmtNum(f.v);
+    if (f.c === 'USD') return 'US$ ' + f.v.toFixed(2);
+    if (f.c === 'BRL') return 'R$ ' + f.v.toFixed(2);
+    return fmtNum(f.v) + (f.c ? ' ' + f.c : '');
   }
   function fmtAmount(usd) {
     if (typeof usd !== 'number' || !isFinite(usd)) return '—';
