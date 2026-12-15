@@ -1862,24 +1862,15 @@
       if (faltante) faltante.focus();
       return;
     }
-    var factor = budgetFactor();
-    if (factor !== 1) {
-      // Se imprimen los precios ya ajustados; los porcentajes no aparecen.
-      state.budget.rows.forEach(function (r, i) {
-        r.unit = String(Math.round(parseBudgetNum(r.unit) * factor));
-        var inp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
-        if (inp) inp.value = groupThousands(r.unit);
-      });
-      state.budget.addPct = ''; state.budget.discPct = '';
-      state._printing = true; recalcBudget(); state._printing = false;
-    }
-    state.budget.pdf_final = true; // las filas ya quedaron con el precio final
+    // Se imprime el PDF: una sola hoja A4, a todo color y con el mismo diseño.
+    var file = budgetPdfFile(state.budget);
+    if (!file) { alert('El presupuesto no tiene ítems para imprimir.'); return; }
     saveHistoryEntry();
-    var after = function () {
-      clearBudgetForNext('🖨️ Impresión finalizada. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.');
-    };
-    window.addEventListener('afterprint', after, { once: true });
-    window.print();
+    var url = URL.createObjectURL(file.blob);
+    var win = window.open(url, '_blank');
+    if (!win) downloadPdf(file);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    clearBudgetForNext('🖨️ Presupuesto listo para imprimir: se abrió el PDF en una pestaña nueva.');
   }
 
   function resetBudget() {
