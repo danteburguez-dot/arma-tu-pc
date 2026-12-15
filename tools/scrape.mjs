@@ -469,15 +469,24 @@ async function scrapeComprasParaguai(report) {
     while (page <= totalPages) {
       const url = CP_BASE + path + (page > 1 ? `?page=${page}` : '');
       const cacheName = `cp-${slug(path)}-p${page}.html`;
-      let html = null;
-      try {
-        if (OFFLINE || RESUME_CP) { html = cacheRead(cacheName); }
-        else {
-          const r = await httpText(url, { timeout: 30000 });
-          if (r.status === 200) { html = r.text; cacheWrite(cacheName, html); }
-          else status.notes.push(`${path} p${page} HTTP ${r.status}`);
+      // CP_CACHE_FIRST: reutiliza las páginas ya descargadas y solo pide las que faltan.
+      let html = OFFLINE || RESUME_CP || process.env.CP_CACHE_FIRST === '1' ? cacheRead(cacheName) : null;
+      if (!html && !OFFLINE && !RESUME_CP) {
+        // Reintentos con espera: ComprasParaguai corta con 429 si se pide muy rápido.
+        for (let attempt = 1; attempt <= 4 && !html; attempt++) {
+          try {
+            const r = await httpText(url, { timeout: 30000 });
+            if (r.status === 200) { html = r.text; cacheWrite(cacheName, html); }
+            else if (r.status === 429 || r.status === 403) {
+              const wait = (Number(r.headers.get('retry-after')) || 30 * attempt) * 1000;
+              status.notes.push(`${path} p${page} HTTP ${r.status}; espera ${Math.round(wait / 1000)}s`);
+              await sleep(wait);
+            } else status.notes.push(`${path} p${page} HTTP ${r.status}`);
+          } catch (e) { status.notes.push(`${path} p${page} error: ${e.message}`); }
+          if (!html) await sleep(1000 * attempt);
         }
-      } catch (e) { status.notes.push(`${path} p${page} error: ${e.message}`); }
+        if (!html) html = cacheRead(cacheName);
+      }
       if (!html) { status.incomplete = true; page++; continue; }
       // pagination total
       if (page === 1) {
@@ -495,14 +504,13 @@ async function scrapeComprasParaguai(report) {
       catStatus.items += items.length; catStatus.pages_scraped++;
       status.total_seen += items.length;
       page++;
-      if (!OFFLINE && !RESUME_CP) await sleep(250);
+      if (!OFFLINE && !RESUME_CP) await sleep(700);
     }
     console.log(path, catStatus.pages_scraped, '/', totalPages, 'páginas, modelos:', catStatus.items);
     status.categories.push(catStatus);
   }
-  for (let i = 0; i < CP_CATEGORIES.length; i += 3) {
-    await Promise.all(CP_CATEGORIES.slice(i, i + 3).map(scanCategory));
-  }
+  // De a una categoría por vez para no disparar el límite de consultas.
+  for (const spec of CP_CATEGORIES) await scanCategory(spec);
   // seller/offer extraction on product pages (bounded concurrency + cache)
   status.rendered = true; // server-rendered HTML (no SPA)
   const toEnrich = out;
