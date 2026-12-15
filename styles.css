@@ -114,6 +114,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hist-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 8px}
 .hist-head h2{margin:0}
 .hist-head .link{background:none;border:0;color:var(--acc);padding:0}
+.specs{margin-top:8px;font-size:12.5px}
+.specs summary{cursor:pointer;color:var(--acc);font-weight:600}
+.specs dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0 0}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0}
+.iva-box{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:5px 9px;cursor:pointer}
+.iva-box input{accent-color:var(--acc)}
 .pct-box{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:9px;padding:5px 9px;color:var(--muted);font-weight:700}
 .pct-box input{width:52px;background:transparent;border:0;color:var(--txt);font:inherit;font-weight:600;outline:none;text-align:center}
 @media print{.budget-actions{display:none !important}}

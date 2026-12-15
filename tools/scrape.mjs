@@ -539,14 +539,16 @@ async function scrapeComprasParaguai(report) {
   }
   async function enrichOne(it) {
     const cached = details[it.product_url];
-    let info = cached?.date === SNAPSHOT_DATE && cached.price === it.price && cached.meta.ofertas === it.offers_count ? cached : null;
+    let info = cached?.date === SNAPSHOT_DATE && cached.price === it.price && cached.meta.ofertas === it.offers_count && cached.specs ? cached : null;
     if (!info) {
       const html = await fetchProduct(it);
       if (!html) { failedFetch++; return; }
       info = parseCpOffers(html, it.product_url);
+      info.specs = parseCpSpecs(html);
       if (info.sellers.length) details[it.product_url] = { ...info, date: SNAPSHOT_DATE };
       if (!OFFLINE) await sleep(550);
     }
+    if (info.specs) it.specs = info.specs;
     it.offers_count = info.meta.ofertas ?? info.sellers.length;
     if (info.sellers.length) { it.sellers = info.sellers; it.vendor = null; sellersTotal += info.sellers.length; }
     if (info.price != null) { it.price = info.price; it.currency = 'USD'; it.price_raw = info.price_raw || it.price_raw; it.price_alt = info.price_alt || it.price_alt; }
@@ -565,6 +567,20 @@ async function scrapeComprasParaguai(report) {
   status.notes.push('Seller/ofertas: el comparador lista vendedores cuando hay ofertas activas; se parsea #container-ofertas / #compare. Productos sin oferta => sellers=[] y se reporta honestamente.');
   report.sources[src] = status;
   return out;
+}
+
+/* Especificaciones técnicas: tabla de #detalhes de la ficha de ComprasParaguai. */
+function parseCpSpecs(html) {
+  const i = html.indexOf('id="detalhes"');
+  if (i < 0) return null;
+  const seg = html.slice(i, i + 60000).split('id="similares"')[0];
+  const specs = {};
+  for (const m of seg.matchAll(/<tr>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/g)) {
+    const k = decodeEntities(stripTags(m[1])).replace(/\s+/g, ' ').trim();
+    const v = decodeEntities(stripTags(m[2])).replace(/\s+/g, ' ').trim();
+    if (k && v && k.length < 60) specs[k] = v.slice(0, 300);
+  }
+  return Object.keys(specs).length ? specs : null;
 }
 
 /* Parse comprasparaguai product page #container-ofertas / #compare for real sellers + prices. */
@@ -906,6 +922,7 @@ function assembleItem(raw, idx, fx) {
   return {
     id, name_full,
     category, brand,
+    specs: raw.specs && Object.keys(raw.specs).length ? raw.specs : undefined,
     gama: { line: gama.line, tier: gama.tier },
     vendor: vendorFinal, sellers, best_offer,
     ...(raw._src === 'comprasparaguai' ? { offers_count: raw.offers_count } : {}),
