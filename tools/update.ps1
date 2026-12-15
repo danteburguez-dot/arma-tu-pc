@@ -3,8 +3,8 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 
-node tools/scrape.mjs
-if ($LASTEXITCODE -ne 0) { throw 'scrape falló' }
+node tools/import-vinader.mjs
+if ($LASTEXITCODE -ne 0) { throw 'importación del catálogo falló' }
 
 node tools/check.mjs
 if ($LASTEXITCODE -ne 0) { throw 'dataset incompleto: no se publica' }
@@ -12,7 +12,7 @@ if ($LASTEXITCODE -ne 0) { throw 'dataset incompleto: no se publica' }
 node tools/imagehash.mjs
 if ($LASTEXITCODE -ne 0) { throw 'imagehash falló' }
 
-git add datos.json datos.js imagehash.js tools/scrape-report.json
+git add datos.json datos.js imagehash.js
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
   git commit -m ("Actualización automática de precios " + (Get-Date -Format 'yyyy-MM-dd'))

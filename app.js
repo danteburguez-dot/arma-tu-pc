@@ -416,6 +416,7 @@
       if (!idx[k] || n > idx[k].count) idx[k] = { url: it.product_url, count: n };
     });
     ITEMS.forEach(function (it) {
+      if (it.offers_url) return; // ya definido por el importador (ficha de ComprasParaguai)
       if (it.source === 'comprasparaguai' && it.product_url) {
         it.offers_url = it.product_url;
       } else {
@@ -523,10 +524,13 @@
     var amount = typeof it.price === 'number' ? it.price : null;
     var from = it.currency || null;
     if (amount == null) { var u = usdOf(it); if (u == null) return null; amount = u; from = 'USD'; }
-    amount *= PRICE_MULTIPLIER;
+    if (!it.price_final) amount *= PRICE_MULTIPLIER; // precios ya finales no llevan margen
     var curU = String(cur || '').toUpperCase();
     var fromU = from ? String(from).toUpperCase() : null;
     if (cur === 'original' || curU === fromU) return { v: amount, c: fromU };
+    // Misma conversión que la tienda de Vinader: Gs por moneda.
+    var GS_PER = { PYG: 1, USD: 6270, BRL: 1092 };
+    if (fromU === 'PYG' && GS_PER[curU]) return { v: amount / GS_PER[curU], c: curU };
     var fromRate = fromU === 'USD' ? 1 : fxRate(fromU);
     var toRate = curU === 'USD' ? 1 : fxRate(curU);
     if (!fromRate || !toRate) return null;
@@ -549,7 +553,9 @@
   function priceVal(it) { var u = usdOf(it); return (u != null && u > 0) ? u : 1e9; } // factor uniforme: orden asc/desc no cambia
   function money(it) {
     var main = fmtPrice(it);
-    var source = fmtMarkedCurrency(it.price, it.currency || '');
+    var source = it.price_final
+      ? (it.price != null ? fmtNum(it.price) + (it.currency ? ' ' + it.currency : '') : 's/ precio')
+      : fmtMarkedCurrency(it.price, it.currency || '');
     var sameCurrency = state.currency === 'original' ||
       (state.currency === 'usd' && it.currency === 'USD') ||
       (state.currency === 'pyg' && it.currency === 'PYG') ||

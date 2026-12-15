@@ -17,16 +17,18 @@ const unified = items.filter(i => i.price_original).length;
 console.log(`total=${total} comprasparaguai=${cpq} nissei=${nissei} vinader=${vinader} unificados=${unified}`);
 
 const problems = [];
-// El catálogo ahora solo conserva productos que existen en ComprasParaguai.
-if (total < 700) problems.push(`total ${total} < 700`);
-if (cpq < 300) problems.push(`ComprasParaguai ${cpq} < 300`);
-const cpItems = items.filter(i => i.source === 'comprasparaguai');
-const invalid = cpItems.filter(i => !Number.isSafeInteger(i.offers_count) || i.offers_count < 3);
-if (invalid.length) problems.push(`${invalid.length} productos de ComprasParaguai sin 3 ofertas confirmadas`);
-if (new Set(cpItems.map(i => i.product_url)).size !== cpq) problems.push('Fichas duplicadas de ComprasParaguai');
-if (new Set(cpItems.map(i => i.id)).size !== cpq) problems.push('Identificadores duplicados de ComprasParaguai');
-if (nissei < 20) problems.push(`Nissei ${nissei} < 20`);
-if (vinader < 20) problems.push(`Vinader ${vinader} < 20`);
+// Catálogo espejo de la tienda oficial de Vinader.
+if (total < 3000) problems.push(`total ${total} < 3000`);
+if (vinader < 3000) problems.push(`Vinader ${vinader} < 3000`);
+if (cpq) {
+  if (cpq < 300) problems.push(`ComprasParaguai ${cpq} < 300`);
+  const cpItems = items.filter(i => i.source === 'comprasparaguai');
+  const invalid = cpItems.filter(i => !Number.isSafeInteger(i.offers_count) || i.offers_count < 3);
+  if (invalid.length) problems.push(`${invalid.length} productos de ComprasParaguai sin 3 ofertas confirmadas`);
+  if (new Set(cpItems.map(i => i.product_url)).size !== cpq) problems.push('Fichas duplicadas de ComprasParaguai');
+  if (new Set(cpItems.map(i => i.id)).size !== cpq) problems.push('Identificadores duplicados de ComprasParaguai');
+}
+if (nissei && nissei < 20) problems.push(`Nissei ${nissei} < 20`);
 if (items.filter(i => !i.name_full || !i.product_url).length) problems.push('hay productos sin nombre o URL');
 const badNames = items.filter(i => /&(?:quot|amp|lt|gt|apos|#\d+|#x[0-9a-f]+);| {2,}|\uFFFD/i.test(i.name_full || ''));
 if (badNames.length) problems.push(`${badNames.length} nomenclaturas contienen entidades HTML, espacios duplicados o caracteres inválidos`);
