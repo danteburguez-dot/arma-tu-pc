@@ -1337,8 +1337,7 @@
     state.historyDraftId = found.entry.id; state.historyDraftKey = found.key;
     saveBudget(); state.historyOpen = false; state.historyFolder = '';
     renderPresupuesto(document.getElementById('view'));
-    var st = document.getElementById('budget-status');
-    if (st) { st.hidden = false; st.textContent = 'Presupuesto cargado del historial: ' + historyDate(found.entry.date) + '.'; }
+    alert('Presupuesto cargado del historial: ' + historyDate(found.entry.date) + '.');
   }
   function deleteHistoryEntry(id) {
     if (!window.confirm('¿Eliminar este presupuesto del historial?')) return;
@@ -1863,7 +1862,6 @@
       '<label class="np-mini np-user" title="Usuario actual"><span>👤 ' + esc(state.userChosen) + '</span></label>' +
       '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
       '</div>' +
-      '<div id="budget-status" class="budget-status" hidden></div>' +
       '<div class="budget-sheet np-sheet" id="budget-sheet">' +
       '<div class="np-fields">' +
       '<div class="np-col">' +
@@ -2006,8 +2004,7 @@
     state.budget.vendedor = kept.vendedor;
     saveBudget();
     renderPresupuesto(document.getElementById('view'));
-    var st = document.getElementById('budget-status');
-    if (st) { st.hidden = false; st.textContent = message || 'Presupuesto vaciado. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.'; }
+    alert(message || 'Presupuesto vaciado. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.');
   }
 
   function printBudget() {
