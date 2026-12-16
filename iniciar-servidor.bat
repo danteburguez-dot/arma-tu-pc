@@ -14,9 +14,8 @@ if not exist ".env.local" (
 
 where node >nul 2>nul
 if errorlevel 1 (
-  echo Falta Node.js: se abrira la pagina para instalarlo.
   start "" https://nodejs.org/es
-  pause
+  powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Falta Node.js. Se abrio la pagina para instalarlo.','Presupuesto Vinader')"
   exit /b 1
 )
 
@@ -43,9 +42,7 @@ if %intento% lss 5 (
   ping -n 4 127.0.0.1 >nul
   goto instalar
 )
-echo No se pudo instalar automaticamente.
-echo Revisa la conexion a internet o reinstala Node.js LTS desde https://nodejs.org
-pause
+powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('No se pudo instalar automaticamente. Revisa la conexion a internet o reinstala Node.js LTS desde nodejs.org','Presupuesto Vinader')"
 exit /b 1
 :deps_ok
 

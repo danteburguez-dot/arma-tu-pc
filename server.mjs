@@ -63,12 +63,17 @@ await exec(`CREATE TABLE IF NOT EXISTS activity (
 // Contador de números de presupuesto: se reserva de forma atómica para que
 // dos personas guardando a la vez nunca reciban el mismo número.
 await exec(`CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`);
-await run(`INSERT INTO counters (name, value)
-  SELECT 'presupuesto', COALESCE(MAX(CAST(numero AS INTEGER)), 0) FROM history WHERE numero GLOB '[0-9]*'
-  ON CONFLICT(name) DO NOTHING`);
-async function nextBudgetNumber() {
-  const row = await get(`INSERT INTO counters (name, value) VALUES ('presupuesto', 1)
-    ON CONFLICT(name) DO UPDATE SET value = value + 1 RETURNING value`);
+// Cada usuario lleva su propia secuencia (1, 2, 3...) dentro de su carpeta.
+async function nextBudgetNumber(user) {
+  user = String(user || '').trim().toUpperCase();
+  const name = 'presupuesto:' + user;
+  if (!(await get('SELECT value FROM counters WHERE name = ?', name))) {
+    const maxRow = await get(`SELECT COALESCE(MAX(CAST(numero AS INTEGER)), 0) AS m FROM history
+      WHERE numero GLOB '[0-9]*' AND upper(COALESCE(user_name, '')) = ?`, user);
+    await run('INSERT INTO counters (name, value) VALUES (?, ?) ON CONFLICT(name) DO NOTHING', name, Number(maxRow.m) || 0);
+  }
+  const row = await get(`INSERT INTO counters (name, value) VALUES (?, 1)
+    ON CONFLICT(name) DO UPDATE SET value = value + 1 RETURNING value`, name);
   return String(row.value);
 }
 const lastLog = new Map(); // evita registrar cada autoguardado del mismo presupuesto
@@ -192,24 +197,26 @@ async function handleHistory(req, res, pathname, send) {
       return json(send, 200, folders);
     }
     if (pathname === '/api/history/next-number' && req.method === 'POST') {
-      return json(send, 200, { numero: await nextBudgetNumber() });
+      return json(send, 200, { numero: await nextBudgetNumber(url.searchParams.get('user') || '') });
     }
     if (pathname === '/api/history/entry' && req.method === 'PUT') {
       const body = await readJson(req);
       const e = body && body.entry;
       if (!e || !e.id || !body.key) return json(send, 400, { error: 'entry y key son obligatorios' });
       const prevEntry = await get('SELECT id FROM history WHERE id = ?', e.id);
-      // Número único: si viene vacío o repetido, se reserva el siguiente.
+      const author = (e.user && String(e.user).trim()) || who;
+      // Número único dentro de la carpeta del usuario: si viene vacío o repetido, se reserva el siguiente.
       let numero = String(e.numero || '').trim();
-      if (!numero || await get('SELECT id FROM history WHERE numero = ? AND id <> ?', numero, e.id)) {
-        do { numero = await nextBudgetNumber(); } while (await get('SELECT id FROM history WHERE numero = ? AND id <> ?', numero, e.id));
+      const used = async (n) => get(`SELECT id FROM history WHERE numero = ? AND upper(COALESCE(user_name, '')) = ? AND id <> ?`, n, author.toUpperCase(), e.id);
+      if (!numero || await used(numero)) {
+        do { numero = await nextBudgetNumber(author); } while (await used(numero));
       }
       await run(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at, user_name)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
           date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget,
           updated_at = excluded.updated_at`, // el autor se conserva: es quien creó el presupuesto
-        e.id, body.key, body.name || '', e.date || '', numero, Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), (e.user && String(e.user).trim()) || who);
+        e.id, body.key, body.name || '', e.date || '', numero, Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), author);
       if (!lastLog.has(e.id) || Date.now() - lastLog.get(e.id) > 10 * 60 * 1000) {
         lastLog.set(e.id, Date.now());
         await logActivity(who, 'Presupuesto', `${prevEntry ? 'Actualizó' : 'Creó'} el presupuesto de ${body.name || 'sin cliente'} Nº ${numero} (${Math.round(Number(e.total) || 0).toLocaleString('es-PY')} Gs)`);
@@ -271,6 +278,17 @@ const server = createServer(async (req, res) => {
     if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return send(405, { Allow: 'GET, POST, PUT, DELETE', 'Content-Type': 'text/plain' }, 'method not allowed');
     if (pathname.startsWith('/api/history')) return handleHistory(req, res, pathname, send);
     if (pathname === '/api/me' || pathname === '/api/login' || pathname === '/api/logout' || pathname.startsWith('/api/users') || pathname.startsWith('/api/activity')) return handleAuth(req, res, pathname, send);
+    if (pathname === '/api/update-check' && req.method === 'GET') {
+      // ¿Hay una versión más nueva publicada en GitHub? (mismo control que usa el .bat)
+      let local = '';
+      try { local = (await readFile(resolve(ROOT, '.version'), 'utf8')).trim(); } catch {}
+      let remote = '';
+      try {
+        const r = await fetch('https://github.com/danteburguez-dot/arma-tu-pc/commits/main.atom', { signal: AbortSignal.timeout(8000) });
+        if (r.ok) { const m = (await r.text()).match(/Commit\/([0-9a-f]{40})/); if (m) remote = m[1]; }
+      } catch {}
+      return json(send, 200, { local: local, remote: remote, hayNueva: !!(remote && remote !== local) });
+    }
     // Cerrar la app: solo se acepta desde esta misma PC (nunca desde la web remota).
     if (pathname === '/api/shutdown' && req.method === 'POST') {
       const ip = String(req.socket.remoteAddress || '');

@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', userChosen: '', budgetSelRow: null };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', userChosen: '', budgetSelRow: null, updateAvailable: false };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1072,11 +1072,13 @@
     var digits = String(v == null ? '' : v).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
     return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
-  // Número correlativo único tomado del historial compartido (evita repetir el Nº 1).
-  function nextSharedNumber() {
+  // Número correlativo por usuario: cada carpeta lleva su propia secuencia 1, 2, 3…
+  function nextSharedNumber(user) {
+    user = String(user || '').trim().toUpperCase();
     var h = loadHistory(), max = 0;
     Object.keys(h).forEach(function (k) {
       (h[k].entries || []).forEach(function (e) {
+        if (String(e.user || '').trim().toUpperCase() !== user) return;
         var raw = String(e.numero || '').trim();
         if (!/^\d+$/.test(raw)) return;
         var n = Number(raw); if (n > max) max = n;
@@ -1179,12 +1181,25 @@
     if (!navigator.onLine) { enqueue(op); return null; }
     return sendOp(op).catch(function (e) { if (String(e.message) !== 'auth') enqueue(op); return null; });
   }
+  // Aviso cuando hay una versión nueva publicada de la app.
+  var lastUpdateCheck = 0;
+  function checkUpdates() {
+    if (!historyRemote || Date.now() - lastUpdateCheck < 5 * 60 * 1000) return;
+    lastUpdateCheck = Date.now();
+    fetch('/api/update-check').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) return;
+      state.updateAvailable = !!j.hayNueva;
+      var n = document.getElementById('np-update');
+      if (n) n.hidden = !state.updateAvailable;
+    }).catch(function () {});
+  }
   // El servidor entrega números únicos aunque varias personas guarden a la vez.
   var reservingNumber = false;
   function reserveBudgetNumber() {
     if (reservingNumber || !historyRemote || !state.budget || state.budget.numero) return;
     reservingNumber = true;
-    fetch('/api/history/next-number', { method: 'POST' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var who = (state.budget && state.budget.vendedor) || state.userChosen || '';
+    fetch('/api/history/next-number?user=' + encodeURIComponent(who), { method: 'POST' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       reservingNumber = false;
       if (!j || !j.numero || !state.budget || state.budget.numero) return;
       state.budget.numero = String(j.numero);
@@ -1232,6 +1247,8 @@
       historyRemote = '/api/history';
       flushPending();
       window.addEventListener('online', flushPending);
+      // Al volver a la ventana se refresca lo que hayan cambiado otros usuarios.
+      window.addEventListener('focus', function () { flushPending(); refreshHistoryFromServer(); });
       fetch('/api/me').then(function (r) { return r.ok ? r.json() : null; }).then(function (u) { if (u) { state.authUser = u.username; state.authRole = u.role; } }).catch(function () {});
       var local = loadHistory();
       if (!Object.keys(h).length && Object.keys(local).length) {
@@ -1244,7 +1261,9 @@
       try { localStorage.setItem(HISTORY_KEY, JSON.stringify(applyPendingTo(h))); } catch (e) {}
       if (state.historyOpen) renderHistory(document.getElementById('view'));
     }).catch(function () {});
-    setInterval(function () { flushPending(); refreshHistoryFromServer(); }, 15000);
+    // Sincronización continua: cada 5 s se envían los cambios y se recibe lo nuevo.
+    setInterval(function () { flushPending(); refreshHistoryFromServer(); }, 5000);
+    setInterval(checkUpdates, 10 * 60 * 1000);
   }
   function budgetTotal(b) {
     return (b.rows || []).reduce(function (s, r) {
@@ -1274,7 +1293,7 @@
     if (!name) return; // nombre del cliente obligatorio
     var hasPrice = (b.rows || []).some(function (r) { return parseBudgetNum(r.unit) > 0; });
     if (!hasPrice) return; // al menos un precio obligatorio
-    if (!b.numero) b.numero = nextSharedNumber();
+    if (!b.numero) b.numero = nextSharedNumber(b.vendedor);
     var key = name.toLowerCase();
     var h = loadHistory();
     // Si cambió el nombre del cliente, la entrada se mueve a la carpeta nueva.
@@ -1314,7 +1333,7 @@
   // Al generar PDF o imprimir se confirma la entrada y el próximo presupuesto arranca una nueva.
   function saveHistoryEntry() {
     if (historyTimer) { clearTimeout(historyTimer); historyTimer = null; }
-    if (!state.budget.numero) state.budget.numero = nextSharedNumber();
+    if (!state.budget.numero) state.budget.numero = nextSharedNumber(state.budget.vendedor);
     autosaveBudgetToHistory();
     state.historyDraftId = null; state.historyDraftKey = '';
   }
@@ -1857,6 +1876,7 @@
       '<label class="np-mini np-user" title="Usuario actual"><span>👤 ' + esc(state.userChosen) + '</span></label>' +
       '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
       '</div>' +
+      '<div id="np-update" class="np-update"' + (state.updateAvailable ? '' : ' hidden') + '>🔄 Hay una nueva versión de la app. Cerrala y volvé a abrirla para actualizarte.</div>' +
       '<div id="budget-status" class="budget-status" hidden></div>' +
       '<div class="budget-sheet np-sheet" id="budget-sheet">' +
       '<div class="np-fields">' +
@@ -1893,6 +1913,7 @@
     });
     if (missingMatches.length) scheduleBudgetMatches(missingMatches);
     reserveBudgetNumber();
+    checkUpdates();
   }
 
   function recalcBudget() {
