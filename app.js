@@ -2293,7 +2293,16 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
       }
       if ((t = e.target.closest('#budget-save'))) { saveBudgetOnly(); return; }
-      if ((t = e.target.closest('#budget-close'))) { go('inicio'); return; }
+      if ((t = e.target.closest('#budget-close'))) {
+        // En la app instalada cierra el servidor; en la web solo vuelve al inicio.
+        if (!window.confirm('¿Cerrar la app y detener el servidor?')) return;
+        fetch('/api/shutdown', { method: 'POST' }).then(function (r) {
+          if (!r.ok) { go('inicio'); return; }
+          document.body.innerHTML = '<div class="closed-note">Servidor detenido. Ya podés cerrar esta ventana.</div>';
+          window.close();
+        }).catch(function () { go('inicio'); });
+        return;
+      }
       if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#login-go'))) {
         var lu = document.getElementById('login-user').value, lp = document.getElementById('login-pass').value;

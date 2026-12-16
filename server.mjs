@@ -252,6 +252,14 @@ const server = createServer(async (req, res) => {
     if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return send(405, { Allow: 'GET, POST, PUT, DELETE', 'Content-Type': 'text/plain' }, 'method not allowed');
     if (pathname.startsWith('/api/history')) return handleHistory(req, res, pathname, send);
     if (pathname === '/api/me' || pathname === '/api/login' || pathname === '/api/logout' || pathname.startsWith('/api/users') || pathname.startsWith('/api/activity')) return handleAuth(req, res, pathname, send);
+    // Cerrar la app: solo se acepta desde esta misma PC (nunca desde la web remota).
+    if (pathname === '/api/shutdown' && req.method === 'POST') {
+      const ip = String(req.socket.remoteAddress || '');
+      if (!/^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(ip)) return json(send, 403, { error: 'solo desde esta PC' });
+      json(send, 200, { ok: true });
+      setTimeout(() => { console.log('Cerrando servidor por pedido de la app…'); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 1500).unref(); }, 250);
+      return;
+    }
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain' }, 'method not allowed');
   if (pathname === '/healthz') return send(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, '{"ok":true}');

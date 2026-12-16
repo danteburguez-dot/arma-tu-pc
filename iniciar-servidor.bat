@@ -12,9 +12,21 @@ if not exist ".env.local" (
   >>".env.local" echo TURSO_AUTH_TOKEN=%TTOKEN%
 )
 
+where node >nul 2>nul
+if errorlevel 1 (
+  echo Falta Node.js: se abrira la pagina para instalarlo.
+  start "" https://nodejs.org/es
+  pause
+  exit /b 1
+)
 if not exist "node_modules\@libsql\client" (
-  echo Instalando dependencias...
+  echo Instalando lo necesario la primera vez...
   call npm.cmd install --no-audit --no-fund
+  if errorlevel 1 (
+    echo No se pudieron instalar las dependencias. Revisa la conexion a internet.
+    pause
+    exit /b 1
+  )
 )
 
 for /f "usebackq tokens=1,* delims==" %%a in (".env.local") do set "%%a=%%b"
