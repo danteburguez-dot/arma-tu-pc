@@ -1814,7 +1814,9 @@
       '<div class="np-brand"><img class="np-logo" src="logo-icono.png" alt="Vinader Computación" width="371" height="357">' +
       '<div class="np-brand-text"><div class="np-brand-name"><b>VINADER</b><span>COMPUTACIÓN</span></div>' +
       '<div class="np-tag">TECNOLOGÍA Y SERVICIOS</div></div></div>' +
-      '<div class="np-head-right"><b>PRESUPUESTO</b>' + (b.numero ? '<span>Presupuesto NO. ' + esc(b.numero) + '</span>' : '') + '<span>Fecha: ' + esc(fechaTxt) + '</span></div>' +
+      '<div class="np-head-right"><b>PRESUPUESTO</b>' +
+      '<label class="np-num">Nº <input data-bf="numero" inputmode="numeric" value="' + esc(b.numero || '') + '" aria-label="Número de presupuesto"></label>' +
+      '<span>Fecha: ' + esc(fechaTxt) + '</span></div>' +
       '</header>' +
       '<div class="np-toolbar">' +
       '<button type="button" class="np-btn primary" id="budget-save">Guardar presupuesto</button>' +

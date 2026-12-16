@@ -183,6 +183,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .np-head-right{text-align:right;display:flex;flex-direction:column;gap:4px}
 .np-head-right b{font-size:30px;letter-spacing:.5px}
 .np-head-right span{font-size:13px;opacity:.92}
+.np-num{display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:13px;color:#fff;opacity:.95}
+.np-num input{width:74px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.55);color:#fff;font:inherit;font-weight:700;text-align:center;padding:0 2px 1px;outline:none}
+.np-num input:focus{border-bottom-color:#18c6e8}
 .np-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#e7ebf4;border-bottom:1px solid #cfd6e4;padding:10px 16px}
 .np-btn{background:#fff;border:1px solid #c4cde0;border-radius:6px;padding:8px 14px;font-size:13.5px;color:#27324d;font-weight:600}
 .np-btn:hover{border-color:#2e3a8c}
