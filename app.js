@@ -1072,17 +1072,23 @@
     var digits = String(v == null ? '' : v).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
     return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
-  // Número de presupuesto: secuencia simple que empieza en 1.
-  function nextBudgetCode() {
-    var n = (Number(localStorage.getItem('vinader.seq')) || 0) + 1;
-    try { localStorage.setItem('vinader.seq', String(n)); } catch (e) {}
-    return String(n);
+  // Número correlativo único tomado del historial compartido (evita repetir el Nº 1).
+  function nextSharedNumber() {
+    var h = loadHistory(), max = 0;
+    Object.keys(h).forEach(function (k) {
+      (h[k].entries || []).forEach(function (e) {
+        var raw = String(e.numero || '').trim();
+        if (!/^\d+$/.test(raw)) return;
+        var n = Number(raw); if (n > max) max = n;
+      });
+    });
+    return String(max + 1);
   }
   function defaultBudget() {
     return {
-      numero: nextBudgetCode(), vendedor: '', fecha: budgetToday(),
+      numero: '', vendedor: '', fecha: budgetToday(),
       ciudad: '', direccion: 'ENCARNACIÓN - PADRE KREUSSER 383', telVentas: '', telServicio: '',
-      cliente: '', ruc: '', pago: '', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
+      cliente: '', ruc: '', pago: 'Contado', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
       correo: '', telefono: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46',
       rows: [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()]
     };
@@ -1109,7 +1115,7 @@
       });
     }
     b.priceMarkupVersion = PRICE_MULTIPLIER;
-    if (!b.numero) b.numero = nextBudgetCode(); // numeración desde 1
+
     if (!b.fecha) b.fecha = budgetToday(); // fecha automática del día
     if (!b.tipoDoc) b.tipoDoc = 'Cédula'; // cédula por defecto
     ['cliente', 'direccion', 'observaciones'].forEach(function (k) { if (b[k]) b[k] = String(b[k]).toUpperCase(); });
@@ -1250,9 +1256,11 @@
   // Se reutiliza la misma entrada mientras se edita (no se duplica en cada tecla).
   function autosaveBudgetToHistory() {
     var b = state.budget; if (!b) return;
-    var hasItems = (b.rows || []).some(function (r) { return String(r.desc || '').trim() || parseBudgetNum(r.unit); });
-    if (!hasItems) return;
-    var name = String(b.cliente || '').trim() || '(sin cliente)';
+    var name = String(b.cliente || '').trim();
+    if (!name) return; // nombre del cliente obligatorio
+    var hasPrice = (b.rows || []).some(function (r) { return parseBudgetNum(r.unit) > 0; });
+    if (!hasPrice) return; // al menos un precio obligatorio
+    if (!b.numero) b.numero = nextSharedNumber();
     var key = name.toLowerCase();
     var h = loadHistory();
     // Si cambió el nombre del cliente, la entrada se mueve a la carpeta nueva.
@@ -1277,6 +1285,7 @@
   // Al generar PDF o imprimir se confirma la entrada y el próximo presupuesto arranca una nueva.
   function saveHistoryEntry() {
     if (historyTimer) { clearTimeout(historyTimer); historyTimer = null; }
+    if (!state.budget.numero) state.budget.numero = nextSharedNumber();
     autosaveBudgetToHistory();
     state.historyDraftId = null; state.historyDraftKey = '';
   }
@@ -1594,6 +1603,19 @@
     if (uinp) uinp.value = groupThousands(r.unit);
     saveBudget(); recalcBudget();
   }
+  // Recalcula el unitario de una fila como costo × cotización × (1 + %). Devuelve false si no hay costo.
+  function recomputeRowFromCost(i) {
+    i = validBudgetRow(i); if (i < 0) return false;
+    var r = state.budget.rows[i];
+    var cost = parseBudgetNum(r.costUsd);
+    if (!(cost > 0)) return false;
+    var R = parseBudgetNum(r.rate) || parseBudgetNum(state.budget.cotizacion) || 6500;
+    var P = String(r.pct == null ? '' : r.pct).trim() !== '' ? pctOf(r.pct) : pctOf(state.budget.ganancia);
+    r.unit = String(round5000(cost * R * (1 + P / 100)));
+    var uinp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
+    if (uinp) uinp.value = groupThousands(r.unit);
+    return true;
+  }
   function budgetUnitFor(it) {
     if (!it) return 0;
     // Precios ya finales (espejo de la tienda): no se les vuelve a aplicar el margen.
@@ -1792,7 +1814,7 @@
       '<div class="np-brand"><img class="np-logo" src="logo-icono.png" alt="Vinader Computación" width="371" height="357">' +
       '<div class="np-brand-text"><div class="np-brand-name"><b>VINADER</b><span>COMPUTACIÓN</span></div>' +
       '<div class="np-tag">TECNOLOGÍA Y SERVICIOS</div></div></div>' +
-      '<div class="np-head-right"><b>PRESUPUESTO</b><span>Fecha: ' + esc(fechaTxt) + '</span></div>' +
+      '<div class="np-head-right"><b>PRESUPUESTO</b>' + (b.numero ? '<span>Presupuesto NO. ' + esc(b.numero) + '</span>' : '') + '<span>Fecha: ' + esc(fechaTxt) + '</span></div>' +
       '</header>' +
       '<div class="np-toolbar">' +
       '<button type="button" class="np-btn primary" id="budget-save">Guardar presupuesto</button>' +
@@ -1818,7 +1840,6 @@
       bField(b.tipoDoc === 'RUC' ? 'RUC *' : 'CI *', 'ruc', { ph: 'Número de documento' }) +
       '</div></div>' +
       '<div class="np-fields np-fields-4">' +
-      bField('Nº', 'numero', { ph: '135' }) +
       bField('Dirección', 'direccion', { ph: 'Calle y número' }) +
       bField('Forma de pago', 'pago', { options: ['Contado', 'Crédito'] }) +
       '</div>' +
@@ -1891,7 +1912,7 @@
     }).filter(function (r) { return r.desc || r.unit; });
     if (!rows.length) return null;
     var blob = window.VinaderPDF.build({
-      numero: b.numero, vendedor: b.vendedor, fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion,
+      numero: b.numero, vendedor: b.vendedor || state.userChosen || '', fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion,
       telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
       observaciones: b.observaciones, tipoDoc: b.tipoDoc, rows: rows
     });
@@ -1962,9 +1983,9 @@
       return;
     }
     // Se imprime el PDF: una sola hoja A4, a todo color y con el mismo diseño.
+    saveHistoryEntry(); // asigna el número y guarda antes de generar el PDF
     var file = budgetPdfFile(state.budget);
     if (!file) { alert('El presupuesto no tiene ítems para imprimir.'); return; }
-    saveHistoryEntry();
     var url = URL.createObjectURL(file.blob);
     var win = window.open(url, '_blank');
     if (!win) downloadPdf(file);
@@ -2388,9 +2409,11 @@
           // El Costo edita el producto elegido: recalcula su unitario en Gs.
           state.budget.costoUsd = np.value;
           applyCostToRow(state.budgetSelRow, np.value);
+        } else {
+          if (np.id === 'np-rate') state.budget.cotizacion = np.value;
+          else state.budget.ganancia = np.value;
+          if (recomputeRowFromCost(state.budgetSelRow)) recalcBudget();
         }
-        else if (np.id === 'np-rate') state.budget.cotizacion = np.value;
-        else state.budget.ganancia = np.value;
         saveBudget();
         return;
       }
@@ -2420,14 +2443,16 @@
         if (row) {
           if (rk === 'unit') rf.value = groupThousands(rf.value);
           if (rk === 'rate' || rk === 'pct') {
-            // La cotización y el % individual reajustan el precio unitario de la fila.
+            // Si la fila tiene costo, unitario = costo × cotización × (1 + %); si no, se reajusta.
             var prevF = rowFactor(row);
             row[rk] = rf.value;
-            var newF = rowFactor(row);
-            if (prevF > 0 && newF > 0 && newF !== prevF) {
-              row.unit = String(round5000(parseBudgetNum(row.unit) / prevF * newF));
-              var uinp = document.querySelector('[data-rf="unit"][data-ri="' + ri + '"]');
-              if (uinp) uinp.value = groupThousands(row.unit);
+            if (!recomputeRowFromCost(ri)) {
+              var newF = rowFactor(row);
+              if (prevF > 0 && newF > 0 && newF !== prevF) {
+                row.unit = String(round5000(parseBudgetNum(row.unit) / prevF * newF));
+                var uinp = document.querySelector('[data-rf="unit"][data-ri="' + ri + '"]');
+                if (uinp) uinp.value = groupThousands(row.unit);
+              }
             }
             saveBudget(); recalcBudget(); return;
           }
