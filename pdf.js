@@ -88,23 +88,9 @@
   }
   var LOGO_B64 = (typeof window !== 'undefined' && window.VINADER_LOGO_JPEG) || '';
   var BEN_IMGS = {};
-  function loadBen(key, src) {
-    var im = new Image();
-    im.onload = function () {
-      var cv = document.createElement('canvas');
-      cv.width = 1000;
-      cv.height = Math.round(1000 * im.naturalHeight / im.naturalWidth);
-      var cx = cv.getContext('2d');
-      cx.fillStyle = '#fff';
-      cx.fillRect(0, 0, cv.width, cv.height);
-      cx.drawImage(im, 0, 0, cv.width, cv.height);
-      BEN_IMGS[key] = { b64: cv.toDataURL('image/jpeg', 0.9).split(',')[1], h: cv.height };
-    };
-    im.src = src;
-  }
-  if (typeof window !== 'undefined' && window.Image) {
-    loadBen('sudameris', 'logos/sudameris.png');
-    loadBen('itau', 'logos/itau.png');
+  if (typeof window !== 'undefined') {
+    if (window.VINADER_BEN_SUDAMERIS) BEN_IMGS.sudameris = window.VINADER_BEN_SUDAMERIS;
+    if (window.VINADER_BEN_ITAU) BEN_IMGS.itau = window.VINADER_BEN_ITAU;
   }
   function wrap(s, maxW, size, bold) {
     var words = String(s == null ? '' : s).replace(/\s+/g, ' ').trim().split(' ');

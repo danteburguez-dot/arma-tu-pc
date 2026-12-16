@@ -14,18 +14,21 @@ try {
   # No se actualizan los .bat ni este script mientras se estan ejecutando.
   $files = @('index.html','app.js','styles.css','pdf.js','server.mjs','datos.json','datos.js',
     'imagehash.js','logo-data.js','logo-icono.png','vinader-logo-brand.png','vinader.ico',
-    'package.json','package-lock.json')
+    'package.json','package-lock.json','logos/sudameris.png','logos/itau.png')
   $raw = 'https://raw.githubusercontent.com/danteburguez-dot/arma-tu-pc/main/'
   $tmp = Join-Path $env:TEMP ('vinader-upd-' + [guid]::NewGuid().ToString('N'))
   New-Item -ItemType Directory -Path $tmp -Force | Out-Null
   try {
     foreach ($f in $files) {
       $dest = Join-Path $tmp $f
+      New-Item -ItemType Directory -Path (Split-Path $dest -Parent) -Force | Out-Null
       Invoke-WebRequest -Uri ($raw + $f) -OutFile $dest -UseBasicParsing -TimeoutSec 60
       if ((Get-Item $dest).Length -eq 0) { throw "archivo vacio: $f" }
     }
     foreach ($f in $files) {
-      Move-Item (Join-Path $tmp $f) (Join-Path $root $f) -Force
+      $target = Join-Path $root $f
+      New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force | Out-Null
+      Move-Item (Join-Path $tmp $f) $target -Force
     }
     Set-Content -Path $verFile -Value $sha -Encoding ASCII
     Write-Output 'App actualizada a la ultima version.'
