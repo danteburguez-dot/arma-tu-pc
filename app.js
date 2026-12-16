@@ -1843,7 +1843,7 @@
       '</div></div>' +
       '<div class="np-fields np-fields-4">' +
       bField('Dirección', 'direccion', { ph: 'Calle y número' }) +
-      bField('Forma de pago', 'pago', { options: ['Contado', 'Crédito'] }) +
+      bField('Forma de pago', 'pago', { options: ['Contado', 'Crédito'], empty: false }) +
       '</div>' +
       '<table class="bs-table np-table"><thead><tr>' +
       '<th>Descripción</th><th class="num">Unitario (Gs)</th><th class="c">Cant.</th><th class="num">Total (Gs)</th>' +
