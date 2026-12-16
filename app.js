@@ -135,6 +135,32 @@
   /* ---------- text utils ---------- */
   function strip(s) { return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function norm(s) { return strip(s).replace(/[\u2122\u00ae\u00a9\u2120]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  /* ---------- diálogos propios (evitan el "localhost dice" del navegador) ---------- */
+  function closeMsg() { var m = document.getElementById('msg-modal'); if (m) m.remove(); }
+  function msgBox(msg, withCancel) {
+    closeMsg();
+    var el = document.createElement('div');
+    el.id = 'msg-modal'; el.className = 'msg-back';
+    el.innerHTML = '<div class="msg-box" role="alertdialog" aria-modal="true">' +
+      '<div class="msg-title">Presupuesto Vinader</div>' +
+      '<p class="msg-text">' + esc(msg == null ? '' : msg) + '</p>' +
+      '<div class="msg-actions">' + (withCancel ? '<button type="button" class="np-btn" data-msg-no>Cancelar</button>' : '') +
+      '<button type="button" class="np-btn primary" data-msg-ok>Aceptar</button></div></div>';
+    document.body.appendChild(el);
+    return el;
+  }
+  function showMessage(msg) {
+    var el = msgBox(msg, false);
+    el.addEventListener('click', function (e) { if (e.target === el || e.target.closest('[data-msg-ok]')) closeMsg(); });
+  }
+  function showConfirm(msg, onYes) {
+    var el = msgBox(msg, true);
+    el.addEventListener('click', function (e) {
+      if (e.target === el || e.target.closest('[data-msg-no]')) { closeMsg(); return; }
+      if (e.target.closest('[data-msg-ok]')) { closeMsg(); onYes(); }
+    });
+  }
   function expandAliases(q) {
     var n = norm(q); if (!n) return n;
     var parts = n.split(' '); var out = parts.slice();
@@ -1135,7 +1161,7 @@
   /* ---------- historial: una carpeta por cliente ---------- */
   var HISTORY_KEY = 'vinader.historial.v1';
   function loadHistory() { try { var h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); return h && typeof h === 'object' ? h : {}; } catch (e) { return {}; } }
-  function saveHistory(h) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) { alert('No se pudo guardar el historial: almacenamiento lleno o bloqueado.'); } }
+  function saveHistory(h) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) { showMessage('No se pudo guardar el historial: almacenamiento lleno o bloqueado.'); } }
 
   /* ---------- historial compartido (cuando el sitio se sirve desde server.mjs) ---------- */
   var historyRemote = null;
@@ -1337,26 +1363,28 @@
     state.historyDraftId = found.entry.id; state.historyDraftKey = found.key;
     saveBudget(); state.historyOpen = false; state.historyFolder = '';
     renderPresupuesto(document.getElementById('view'));
-    alert('Presupuesto cargado del historial: ' + historyDate(found.entry.date) + '.');
+    showMessage('Presupuesto cargado del historial: ' + historyDate(found.entry.date) + '.');
   }
   function deleteHistoryEntry(id) {
-    if (!window.confirm('¿Eliminar este presupuesto del historial?')) return;
-    var h = loadHistory();
-    for (var k in h) {
-      h[k].entries = (h[k].entries || []).filter(function (x) { return x.id !== id; });
-      if (!h[k].entries.length) delete h[k];
-    }
-    if (state.historyDraftId === id) { state.historyDraftId = null; state.historyDraftKey = ''; }
-    saveHistory(h);
-    remoteHistoryCall('DELETE', '/entry?id=' + encodeURIComponent(id));
-    renderPresupuesto(document.getElementById('view'));
+    showConfirm('¿Eliminar este presupuesto del historial?', function () {
+      var h = loadHistory();
+      for (var k in h) {
+        h[k].entries = (h[k].entries || []).filter(function (x) { return x.id !== id; });
+        if (!h[k].entries.length) delete h[k];
+      }
+      if (state.historyDraftId === id) { state.historyDraftId = null; state.historyDraftKey = ''; }
+      saveHistory(h);
+      remoteHistoryCall('DELETE', '/entry?id=' + encodeURIComponent(id));
+      renderPresupuesto(document.getElementById('view'));
+    });
   }
   function deleteHistoryFolder(key) {
     var h = loadHistory(); if (!h[key]) return;
-    if (!window.confirm('¿Eliminar la carpeta de "' + h[key].name + '" con todos sus presupuestos?')) return;
-    delete h[key]; saveHistory(h);
-    remoteHistoryCall('DELETE', '/folder?key=' + encodeURIComponent(key));
-    state.historyFolder = ''; renderPresupuesto(document.getElementById('view'));
+    showConfirm('¿Eliminar la carpeta de "' + h[key].name + '" con todos sus presupuestos?', function () {
+      delete h[key]; saveHistory(h);
+      remoteHistoryCall('DELETE', '/folder?key=' + encodeURIComponent(key));
+      state.historyFolder = ''; renderPresupuesto(document.getElementById('view'));
+    });
   }
   function loadUsers(rerender) {
     if (!historyRemote || state.authRole !== 'admin') return;
@@ -1963,16 +1991,16 @@
   // Validaciones comunes antes de guardar o descargar el presupuesto.
   function checkBudgetReady(b) {
     if (!(b.rows || []).some(function (r) { return String(r.desc || '').trim() || parseBudgetNum(r.unit); })) {
-      alert('Agregá al menos un ítem (descripción y precio) antes de continuar.');
+      showMessage('Agregá al menos un ítem (descripción y precio) antes de continuar.');
       return false;
     }
     if (!String(b.cliente || '').trim() || !String(b.ruc || '').trim()) {
-      alert('Completá el nombre del cliente y el RUC/CI antes de continuar.');
+      showMessage('Completá el nombre del cliente y el RUC/CI antes de continuar.');
       var faltante = document.querySelector('[data-bf="' + (!String(b.cliente || '').trim() ? 'cliente' : 'ruc') + '"]');
       if (faltante) faltante.focus();
       return false;
     }
-    if (!window.VinaderPDF) { alert('No se pudo cargar el generador de PDF. Recargá la página.'); return false; }
+    if (!window.VinaderPDF) { showMessage('No se pudo cargar el generador de PDF. Recargá la página.'); return false; }
     return true;
   }
   // Guardar presupuesto: solo lo guarda en el historial, sin descargar nada.
@@ -2004,13 +2032,13 @@
     state.budget.vendedor = kept.vendedor;
     saveBudget();
     renderPresupuesto(document.getElementById('view'));
-    alert(message || 'Presupuesto vaciado. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.');
+    showMessage(message || 'Presupuesto vaciado. Se conservaron Ciudad, Dirección, teléfonos y Vendedor.');
   }
 
   function printBudget() {
     flushBudgetMatch();
     if (!String(state.budget.cliente || '').trim() || !String(state.budget.ruc || '').trim()) {
-      alert('Completá el nombre del cliente y el RUC/CI antes de imprimir.');
+      showMessage('Completá el nombre del cliente y el RUC/CI antes de imprimir.');
       var faltante = document.querySelector('[data-bf="' + (!String(state.budget.cliente || '').trim() ? 'cliente' : 'ruc') + '"]');
       if (faltante) faltante.focus();
       return;
@@ -2018,7 +2046,7 @@
     // Se imprime el PDF: una sola hoja A4, a todo color y con el mismo diseño.
     saveHistoryEntry(); // asigna el número y guarda antes de generar el PDF
     var file = budgetPdfFile(state.budget);
-    if (!file) { alert('El presupuesto no tiene ítems para imprimir.'); return; }
+    if (!file) { showMessage('El presupuesto no tiene ítems para imprimir.'); return; }
     var url = URL.createObjectURL(file.blob);
     var win = window.open(url, '_blank');
     if (!win) downloadPdf(file);
@@ -2027,11 +2055,12 @@
   }
 
   function resetBudget() {
-    if (!window.confirm('¿Borrar todos los datos del presupuesto?')) return;
-    flushBudgetMatch();
-    state.historyDraftId = null; state.historyDraftKey = '';
-    state.budget = defaultBudget(); state.budgetSelRow = null; saveBudget();
-    renderPresupuesto(document.getElementById('view'));
+    showConfirm('¿Borrar todos los datos del presupuesto?', function () {
+      flushBudgetMatch();
+      state.historyDraftId = null; state.historyDraftKey = '';
+      state.budget = defaultBudget(); state.budgetSelRow = null; saveBudget();
+      renderPresupuesto(document.getElementById('view'));
+    });
   }
 
   /* ---------- builder (Armar PC) ---------- */
@@ -2288,10 +2317,10 @@
             go('catalogo');
           } catch (err) {
             clearImg();
-            alert('No pude leer esa imagen. Probá con una foto JPG o PNG.');
+            showMessage('No pude leer esa imagen. Probá con una foto JPG o PNG.');
           }
         };
-        img.onerror = function () { clearImg(); alert('No pude cargar esa imagen.'); };
+        img.onerror = function () { clearImg(); showMessage('No pude cargar esa imagen.'); };
         img.src = dataUrl;
       };
       reader.readAsDataURL(file);
@@ -2326,12 +2355,13 @@
       if ((t = e.target.closest('#budget-save'))) { saveBudgetOnly(); return; }
       if ((t = e.target.closest('#budget-close'))) {
         // En la app instalada cierra el servidor; en la web solo vuelve al inicio.
-        if (!window.confirm('¿Cerrar la app y detener el servidor?')) return;
-        fetch('/api/shutdown', { method: 'POST' }).then(function (r) {
-          if (!r.ok) { go('inicio'); return; }
-          document.body.innerHTML = '<div class="closed-note">Servidor detenido. Ya podés cerrar esta ventana.</div>';
-          window.close();
-        }).catch(function () { go('inicio'); });
+        showConfirm('¿Cerrar la app y detener el servidor?', function () {
+          fetch('/api/shutdown', { method: 'POST' }).then(function (r) {
+            if (!r.ok) { go('inicio'); return; }
+            document.body.innerHTML = '<div class="closed-note">Servidor detenido. Ya podés cerrar esta ventana.</div>';
+            window.close();
+          }).catch(function () { go('inicio'); });
+        });
         return;
       }
       if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); renderPresupuesto(document.getElementById('view')); return; }
@@ -2368,8 +2398,10 @@
       }
       if ((t = e.target.closest('[data-close-activity]'))) { state.activity = null; renderHistory(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-del-user]'))) {
-        if (!window.confirm('¿Eliminar esta cuenta?')) return;
-        fetch('/api/users?id=' + encodeURIComponent(t.getAttribute('data-del-user')), { method: 'DELETE' }).then(function () { loadUsers(true); }).catch(function () {});
+        var delId = t.getAttribute('data-del-user');
+        showConfirm('¿Eliminar esta cuenta?', function () {
+          fetch('/api/users?id=' + encodeURIComponent(delId), { method: 'DELETE' }).then(function () { loadUsers(true); }).catch(function () {});
+        });
         return;
       }
       if ((t = e.target.closest('#logout'))) {
@@ -2381,7 +2413,7 @@
       if ((t = e.target.closest('[data-hist-folder]'))) { state.historyFolder = t.getAttribute('data-hist-folder'); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('[data-hist-pdf]'))) {
         var hp = findHistoryEntry(t.getAttribute('data-hist-pdf'));
-        if (hp) { var hpFile = budgetPdfFile(hp.entry.budget); if (hpFile) downloadPdf(hpFile); else alert('Ese presupuesto no tiene ítems para el PDF.'); }
+        if (hp) { var hpFile = budgetPdfFile(hp.entry.budget); if (hpFile) downloadPdf(hpFile); else showMessage('Ese presupuesto no tiene ítems para el PDF.'); }
         return;
       }
       if ((t = e.target.closest('[data-hist-open]'))) { openHistoryEntry(t.getAttribute('data-hist-open')); return; }
