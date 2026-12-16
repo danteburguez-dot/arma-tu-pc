@@ -170,7 +170,7 @@
       c = '';
       header();
       var top = PH - 106;
-      infoBox(M, 250, top, [['Dirección', d.direccion], ['Forma de pago', d.pago]]);
+      infoBox(M, 250, top, [['Forma de pago', d.pago], ['Dirección', d.direccion]]);
       infoBox(M + 270, PW - (M + 270) - M, top, [['Cliente', d.cliente], [d.tipoDoc === 'RUC' ? 'RUC' : 'CI', d.ruc]]);
       return PH - 186;
     }

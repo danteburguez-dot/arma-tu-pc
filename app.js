@@ -384,7 +384,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', userChosen: '', budgetSelRow: null };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', historyNum: '', historyClient: '', historyUser: '', userChosen: '', budgetSelRow: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1363,7 +1363,7 @@
     state.historyDraftId = found.entry.id; state.historyDraftKey = found.key;
     saveBudget(); state.historyOpen = false; state.historyFolder = '';
     renderPresupuesto(document.getElementById('view'));
-    showMessage('Presupuesto cargado del historial: ' + historyDate(found.entry.date) + '.');
+
   }
   function deleteHistoryEntry(id) {
     showConfirm('¿Eliminar este presupuesto del historial?', function () {
@@ -1408,7 +1408,9 @@
   // Historial en un panel sobre el presupuesto (con filtro).
   function historyModalHtml() {
     var h = loadHistory();
-    var q = norm(state.historyQuery || '');
+    var qn = norm(state.historyNum || '');
+    var qc = norm(state.historyClient || '');
+    var qu = norm(state.historyUser || '');
     var day = state.historyDate || '';
     var rows = [];
     Object.keys(h).forEach(function (k) {
@@ -1416,9 +1418,10 @@
         var d = new Date(e.date);
         var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         var client = (e.budget && e.budget.cliente) || h[k].name || '';
-        var hay = norm([client, e.numero, e.user, historyDate(e.date), e.total, iso].join(' '));
         if (day && iso !== day) return;
-        if (q && hay.indexOf(q) < 0) return;
+        if (qn && norm(String(e.numero || '')).indexOf(qn) < 0) return;
+        if (qc && norm(client).indexOf(qc) < 0) return;
+        if (qu && norm(String(e.user || '')).indexOf(qu) < 0) return;
         rows.push({ e: e, client: client, iso: iso });
       });
     });
@@ -1437,9 +1440,12 @@
     return '<div class="hist-modal-back"><div class="hist-modal" role="dialog" aria-modal="true" aria-label="Historial">' +
       '<button type="button" class="hist-modal-x" data-hist-close aria-label="Cerrar">✕</button>' +
       '<h2>Historial</h2>' +
-      '<div class="hist-filter"><input id="hist-search" type="search" placeholder="Buscar por cliente, usuario o número…" value="' + esc(state.historyQuery || '') + '">' +
+      '<div class="hist-filter">' +
+      '<input id="hist-num" type="search" placeholder="N°" value="' + esc(state.historyNum || '') + '">' +
+      '<input id="hist-client" type="search" placeholder="Cliente" value="' + esc(state.historyClient || '') + '">' +
+      '<input id="hist-user" type="search" placeholder="Usuario" value="' + esc(state.historyUser || '') + '">' +
       '<input id="hist-date" type="date" value="' + esc(state.historyDate || '') + '">' +
-      ((state.historyQuery || state.historyDate) ? '<button type="button" class="bbtn ghost" id="hist-clear">Limpiar</button>' : '') + '</div>' +
+      ((state.historyNum || state.historyClient || state.historyUser || state.historyDate) ? '<button type="button" class="bbtn ghost" id="hist-clear">Limpiar</button>' : '') + '</div>' +
       '<div class="hist-modal-list">' + (folders.length ? folders.map(function (g) {
         return '<div class="hist-folder-head">📁 ' + esc(g.name) + ' <span class="muted">(' + g.items.length + ')</span></div>' +
           g.items.map(function (r) {
@@ -1848,9 +1854,8 @@
     var unitValue = groupThousands(r.unit);
     if (unitValue) unitValue = fmtNum(parseBudgetNum(unitValue));
     return '<tr data-brow="' + i + '"' + (state.budgetSelRow === i ? ' class="sel"' : '') + '><td class="bs-desc">' +
-      '<textarea data-rf="desc" data-ri="' + i + '" rows="1" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' + esc(r.desc) + '</textarea>' +
+      '<textarea data-rf="desc" data-ri="' + i + '" rows="1" placeholder="Descripción del producto" autocomplete="off" title="' + esc(r.desc) + '">' + esc(r.desc) + '</textarea>' +
       '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' +
-      '<div class="bs-suggestions" id="budget-suggest-' + i + '" data-suggest="' + i + '" role="listbox" aria-label="Productos del catálogo" hidden></div>' +
       '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(unitValue) + '" placeholder="0" title="Precio en guaraníes; podés editarlo"></td>' +
       '<td class="bs-c"><input data-rf="qty" data-ri="' + i + '" inputmode="numeric" value="' + esc(r.qty) + '" placeholder="1"></td>' +
       '<td class="bs-tot" data-rt="' + i + '">' + fmtNum(budgetRowTotal(r)) + '</td></tr>';
@@ -1919,11 +1924,6 @@
     if (state.historyOpen) html += historyModalHtml();
 
     root.innerHTML = html;
-    var missingMatches = [];
-    b.rows.forEach(function (r, i) {
-      if (r && r.desc && !r.matchName && !r.manualPrice && parseBudgetNum(r.unit) <= 0) missingMatches.push(i);
-    });
-    if (missingMatches.length) scheduleBudgetMatches(missingMatches);
     reserveBudgetNumber();
   }
 
@@ -2184,7 +2184,9 @@
 
   /* ============================ ROUTER ============================ */
   var ROUTES = { inicio: 1, armar: 1, catalogo: 1, ofertas: 1, vendedores: 1, gamas: 1, guia: 1, fuentes: 1, contacto: 1, presupuesto: 1 };
-  function viewFromHash() { var h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES[h] ? h : 'inicio'; }
+  // Modo app de escritorio (?app=1): solo se muestra Presupuesto.
+  var APP_ONLY = /[?&]app=1(?:&|$)/.test(location.search);
+  function viewFromHash() { if (APP_ONLY) return 'presupuesto'; var h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES[h] ? h : 'inicio'; }
   function go(v) { if (!ROUTES[v]) v = 'inicio'; var target = '#/' + v; if (location.hash === target) { render(); } else { location.hash = target; } }
 
   function render() {
@@ -2419,7 +2421,7 @@
       if ((t = e.target.closest('[data-hist-open]'))) { openHistoryEntry(t.getAttribute('data-hist-open')); return; }
       if ((t = e.target.closest('[data-hist-del]'))) { deleteHistoryEntry(t.getAttribute('data-hist-del')); return; }
       if ((t = e.target.closest('[data-hist-delfolder]'))) { deleteHistoryFolder(t.getAttribute('data-hist-delfolder')); return; }
-      if ((t = e.target.closest('#hist-clear'))) { state.historyQuery = ''; state.historyDate = ''; renderHistory(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#hist-clear'))) { state.historyQuery = ''; state.historyDate = ''; state.historyNum = ''; state.historyClient = ''; state.historyUser = ''; renderHistory(document.getElementById('view')); return; }
       if ((t = e.target.closest('#hist-export'))) {
         downloadJson('historial-presupuestos-' + budgetToday() + '.json', loadHistory());
         return;
@@ -2491,11 +2493,13 @@
         saveBudget();
         return;
       }
-      var hs = e.target.closest('#hist-search');
-      if (hs) {
-        state.historyQuery = hs.value;
+      var hf = e.target.closest('#hist-num, #hist-client, #hist-user');
+      if (hf) {
+        if (hf.id === 'hist-num') state.historyNum = hf.value;
+        else if (hf.id === 'hist-client') state.historyClient = hf.value;
+        else state.historyUser = hf.value;
         renderHistory(document.getElementById('view'));
-        var again = document.getElementById('hist-search');
+        var again = document.getElementById(hf.id);
         if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
         return;
       }
@@ -2532,13 +2536,7 @@
           }
           row[rk] = rf.value;
           if (rk === 'desc') {
-            if (row.matchName && norm(row.desc) !== norm(row.matchName)) {
-              row.unit = ''; row.matchName = ''; row.matchVendor = ''; row.matchPrice = 0; row.matchApprox = false;
-              var unitInput = document.querySelector('[data-rf="unit"][data-ri="' + ri + '"]');
-              if (unitInput) unitInput.value = '';
-            }
-            row.manualPrice = false;
-            saveBudget(); recalcBudget(); scheduleBudgetMatch(ri);
+            saveBudget(); recalcBudget();
           } else {
             if (rk === 'unit') row.manualPrice = !!String(rf.value).trim() && (!row.matchPrice || parseBudgetNum(rf.value) !== Number(row.matchPrice));
             saveBudget(); recalcBudget();
@@ -2610,7 +2608,12 @@
     state.budget = loadBudget();
     var meta = data.meta || {};
     document.getElementById('snap2').textContent = meta.snapshot_date || '—';
-    populateFilters(); bind(); render();
+    populateFilters(); bind();
+    if (APP_ONLY) {
+      var nav = document.getElementById('navlinks'); if (nav) nav.style.display = 'none';
+      if (location.hash !== '#/presupuesto') location.hash = '#/presupuesto';
+    }
+    render();
     initSharedHistory();
   }
 

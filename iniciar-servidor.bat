@@ -57,7 +57,7 @@ ping -n 4 127.0.0.1 >nul
 
 if "%NOBROWSER%"=="1" exit /b 0
 rem La app abre solo el Presupuesto; los datos se comparten con la web por la base en la nube.
-set "URL=http://localhost:3000/#/presupuesto"
+set "URL=http://localhost:3000/?app=1#/presupuesto"
 set "CHROME=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
 if not exist "%CHROME%" set "CHROME=%LocalAppData%\Google\Chrome\Application\chrome.exe"
 set "EDGE=%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"

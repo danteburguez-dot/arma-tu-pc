@@ -204,7 +204,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .np-mini input{width:76px;background:#fff;border:1px solid #c4cde0;border-radius:4px;padding:4px 6px;font:inherit;text-align:right}
 .np-mini i{font-style:normal}
 .np-sheet{margin:16px;padding:18px 20px 22px;background:#f4f6fb;border-radius:6px;border:1px solid #dbe1ec}
-.np-sheet .bs-desc textarea{width:100%;min-height:38px;resize:vertical;font:inherit;background:#fff;border:1px solid #cfd6e4;border-radius:5px;padding:8px 10px;color:#16223b}
+.np-sheet .bs-desc textarea{width:100%;height:38px;min-height:38px;resize:none;white-space:nowrap;overflow-x:auto;overflow-y:hidden;font:inherit;background:#fff;border:1px solid #cfd6e4;border-radius:5px;padding:8px 10px;color:#16223b}
 .np-sheet .bs-desc textarea:focus{outline:none;border-color:#2e3a8c}
 .np-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-bottom:14px}
 .np-fields-4{grid-template-columns:repeat(4,1fr)}
