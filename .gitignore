@@ -1,5 +1,7 @@
 node_modules/
 data/
+.version
+.env.local
 .DS_Store
 Thumbs.db
 tools/raw/_vspa-productos.mjs

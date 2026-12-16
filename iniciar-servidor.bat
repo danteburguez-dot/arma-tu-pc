@@ -20,6 +20,9 @@ if errorlevel 1 (
   exit /b 1
 )
 
+rem Actualiza la app a la ultima version publicada (si hay internet).
+if exist "%~dp0tools\actualizar.ps1" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\actualizar.ps1"
+
 rem Instala lo necesario. Si falla, reintenta con el registro oficial y limpiando cache.
 if exist "node_modules\@libsql\client" goto deps_ok
 set intento=0
