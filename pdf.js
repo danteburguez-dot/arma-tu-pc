@@ -245,32 +245,32 @@
     // Beneficios con tarjetas: dos bloques de color como la referencia.
     var benTitleY = boxTop - boxH - 14;
     c += text('BENEFICIOS CON TARJETAS', M, benTitleY, 7.2, true, MUTED);
-    var benTop = benTitleY - 6, benH = 50, benGap = 12, benW = (PW - M * 2 - benGap) / 2;
+    var benTop = benTitleY - 6, benH = 52, benGap = 12, benW = (PW - M * 2 - benGap) / 2;
+    // Recrea los flyers: nombre del banco, número grande y etiquetas chicas.
     var cardBenefit = function (x, color, bank, n1, n2, itau) {
       var out = '';
-      var h = benH;
-      out += rect(x, benTop - h, benW, h, color);
-      var cx = x + 8;
+      out += rect(x, benTop - benH, benW, benH, color);
+      var bx = x + 8;
       if (itau) {
-        out += rect(x + 8, benTop - 29, 21, 21, '1 1 1');
-        out += textCenter('itaú', x + 18.5, benTop - 21.5, 8.5, true, color);
-        cx = x + 37;
+        out += rect(x + 8, benTop - benH + 12, 26, 26, '1 1 1');
+        out += textCenter('itaú', x + 21, benTop - benH + 21.5, 10, true, color);
+        bx = x + 42;
       } else {
-        out += text(bank, x + 8, benTop - 16, 8.5, true, WHITE);
-        out += line(x + 62, benTop - 6, x + 62, benTop - h + 6, '1 1 1', 0.8);
-        cx = x + 70;
+        out += textCenter(bank, x + 33, benTop - 31, 9, true, WHITE);
+        out += line(x + 66, benTop - 8, x + 66, benTop - benH + 8, '1 1 1', 0.9);
+        bx = x + 74;
       }
-      out += text(n1, cx, benTop - 21, 19, true, WHITE);
-      out += text('DE DESCUENTO', cx, benTop - 31, 5.6, true, WHITE);
-      var mid = cx + 38;
-      out += text('+', mid, benTop - 21, 12, true, WHITE);
-      out += line(mid + 14, benTop - 6, mid + 14, benTop - h + 6, '1 1 1', 0.8);
-      out += text(n2, mid + 20, benTop - 21, 19, true, WHITE);
-      out += text('CUOTAS', mid + 20, benTop - 31, 5.6, true, WHITE);
-      out += text('SIN INTERESES', mid + 20, benTop - 38, 5.6, true, WHITE);
+      out += text(n1, bx, benTop - 26, 24, true, WHITE);
+      out += text('DE DESCUENTO', bx, benTop - 35, 6, true, WHITE);
+      var mx = bx + 52;
+      out += text('+', mx, benTop - 26, 15, true, WHITE);
+      out += line(mx + 12, benTop - 8, mx + 12, benTop - benH + 8, '1 1 1', 0.9);
+      out += text(n2, mx + 20, benTop - 26, 24, true, WHITE);
+      out += text('CUOTAS', mx + 20, benTop - 35, 6, true, WHITE);
+      out += text('SIN INTERESES', mx + 20, benTop - 42, 6, true, WHITE);
       return out;
     };
-    c += cardBenefit(M, '0.89 0.02 0.07', 'SUDAMERIS', '20', '12', false);
+    c += cardBenefit(M, '0.89 0.02 0.07', 'SUDAMERIS', '20%', '12', false);
     c += cardBenefit(M + benW + benGap, '0.93 0.44 0', 'ITAÚ', '10%', '10', true);
 
     pages.push(c);
