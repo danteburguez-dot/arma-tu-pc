@@ -1240,10 +1240,10 @@
   }
   function pctOf(v) { var n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; }
   // Ajuste global: % extra y % de descuento (solo afectan precios, no se muestran en el PDF).
-  function budgetFactorOf(b, printing) {
+  function budgetFactorOf(b) {
     b = b || {};
-    // El precio final ya incluye IVA 10% (al imprimir, las filas se ajustan y se evita duplicarlo).
-    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100) * (printing ? 1 : 1.1));
+    // El IVA no modifica el precio: se cobra el valor ingresado (la leyenda "IVA incluido" se mantiene).
+    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100));
   }
   function budgetFactor() { return budgetFactorOf(state.budget, state._printing); }
   function canSetIva() { return true; } // sin cuentas: cualquiera puede activar el IVA
