@@ -19,20 +19,36 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not exist "node_modules\@libsql\client" (
-  echo Instalando lo necesario la primera vez...
-  call npm.cmd install --no-audit --no-fund
-  if errorlevel 1 (
-    echo No se pudieron instalar las dependencias. Revisa la conexion a internet.
-    pause
-    exit /b 1
-  )
+
+rem Instala lo necesario. Si falla, reintenta con el registro oficial y limpiando cache.
+if exist "node_modules\@libsql\client" goto deps_ok
+set intento=0
+:instalar
+set /a intento+=1
+echo Instalando lo necesario (intento %intento%)...
+call npm.cmd install --no-audit --no-fund
+if exist "node_modules\@libsql\client" goto deps_ok
+if %intento% lss 3 (
+  echo Reintentando con el registro oficial de npm...
+  call npm.cmd install --no-audit --no-fund --registry=https://registry.npmjs.org
 )
+if exist "node_modules\@libsql\client" goto deps_ok
+if %intento% lss 5 (
+  echo Limpiando cache y volviendo a intentar...
+  call npm.cmd cache clean --force >nul 2>nul
+  ping -n 4 127.0.0.1 >nul
+  goto instalar
+)
+echo No se pudo instalar automaticamente.
+echo Revisa la conexion a internet o reinstala Node.js LTS desde https://nodejs.org
+pause
+exit /b 1
+:deps_ok
 
 for /f "usebackq tokens=1,* delims==" %%a in (".env.local") do set "%%a=%%b"
 set "PORT=3000"
 
-rem Servidor sin ventana visible (se detiene con detener-servidor.bat).
+rem Servidor sin ventana visible (se detiene con el boton Cerrar o detener-servidor.bat).
 powershell -NoProfile -Command "if (-not (Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue)) { Start-Process node -ArgumentList 'server.mjs' -WorkingDirectory '%~dp0' -WindowStyle Hidden }"
 
 rem Esperar unos segundos a que el servidor arranque.
