@@ -19,10 +19,6 @@ if errorlevel 1 (
   exit /b 1
 )
 
-rem Actualiza la app a la ultima version publicada (si hay internet).
-if exist "%~dp0tools\actualizar.ps1" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\actualizar.ps1"
-if exist "%~dp0actualizar.ps1" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0actualizar.ps1"
-
 rem Instala lo necesario. Si falla, reintenta con el registro oficial y limpiando cache.
 if exist "node_modules\@libsql\client" goto deps_ok
 set intento=0
@@ -52,8 +48,19 @@ set "PORT=3000"
 rem Servidor sin ventana visible (se detiene con el boton Cerrar o detener-servidor.bat).
 powershell -NoProfile -Command "if (-not (Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue)) { Start-Process node -ArgumentList 'server.mjs' -WorkingDirectory '%~dp0' -WindowStyle Hidden }"
 
-rem Esperar unos segundos a que el servidor arranque.
-ping -n 4 127.0.0.1 >nul
+rem Esperar solo hasta que el servidor responda.
+set /a espera=0
+:esperar
+curl.exe -s -o nul http://localhost:3000/ && goto servidor_listo
+set /a espera+=1
+if %espera% geq 100 goto servidor_listo
+ping -n 1 127.0.0.1 >nul
+goto esperar
+:servidor_listo
+
+rem Actualiza la app en segundo plano (si hay internet); se aplica al abrirla la proxima vez.
+if exist "%~dp0tools\actualizar.ps1" start "" /b powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~dp0tools\actualizar.ps1"
+if exist "%~dp0actualizar.ps1" start "" /b powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~dp0actualizar.ps1"
 
 if "%NOBROWSER%"=="1" exit /b 0
 rem La app abre solo el Presupuesto; los datos se comparten con la web por la base en la nube.

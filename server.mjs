@@ -26,15 +26,43 @@ const localDb = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
 const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
 let cloud = null;
+// Todo el esquema va en una sola ida y vuelta a la nube (cada consulta suelta tarda bastante).
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS history (
+  id TEXT PRIMARY KEY, client_key TEXT NOT NULL, client_name TEXT NOT NULL,
+  date TEXT, numero TEXT, total REAL, budget TEXT, updated_at TEXT
+)`,
+  'CREATE INDEX IF NOT EXISTS idx_history_client ON history(client_key)',
+  `CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, pass TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'user', created_at TEXT
+)`,
+  `CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at TEXT NOT NULL
+)`,
+  { sql: 'DELETE FROM sessions WHERE expires_at < ?', args: [new Date().toISOString()] },
+  `CREATE TABLE IF NOT EXISTS activity (
+  id TEXT PRIMARY KEY, user_name TEXT NOT NULL, action TEXT NOT NULL, detail TEXT, at TEXT NOT NULL
+)`,
+  // Contador de números de presupuesto: se reserva de forma atómica para que
+  // dos personas guardando a la vez nunca reciban el mismo número.
+  `CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`,
+];
 if (TURSO_URL) {
   try {
     const { createClient } = await import('@libsql/client');
     const client = createClient({ url: TURSO_URL, authToken: TURSO_TOKEN });
-    await client.execute('SELECT 1'); // comprobar conexión
+    await client.batch(SCHEMA, 'write'); // también comprueba la conexión
     cloud = client;
     console.log(`Base de datos en la nube: ${TURSO_URL}`);
   } catch (e) {
     console.log('Sin conexión a la nube: el sitio abre igual. Los cambios se enviarán cuando vuelva internet.');
+  }
+}
+if (!cloud) {
+  for (const s of SCHEMA) {
+    if (typeof s === 'string') localDb.exec(s);
+    else localDb.prepare(s.sql).run(...s.args);
   }
 }
 async function all(sql, ...args) { return cloud ? (await cloud.execute({ sql, args })).rows : localDb.prepare(sql).all(...args); }
@@ -42,27 +70,8 @@ async function get(sql, ...args) { const rows = await all(sql, ...args); return 
 async function run(sql, ...args) { if (cloud) await cloud.execute({ sql, args }); else localDb.prepare(sql).run(...args); }
 async function exec(sql) { if (cloud) await cloud.execute(sql); else localDb.exec(sql); }
 
-await exec(`CREATE TABLE IF NOT EXISTS history (
-  id TEXT PRIMARY KEY, client_key TEXT NOT NULL, client_name TEXT NOT NULL,
-  date TEXT, numero TEXT, total REAL, budget TEXT, updated_at TEXT
-)`);
-await exec('CREATE INDEX IF NOT EXISTS idx_history_client ON history(client_key)');
-await exec(`CREATE TABLE IF NOT EXISTS users (
-  id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, pass TEXT NOT NULL,
-  role TEXT NOT NULL DEFAULT 'user', created_at TEXT
-)`);
-await exec(`CREATE TABLE IF NOT EXISTS sessions (
-  token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at TEXT NOT NULL
-)`);
-await run('DELETE FROM sessions WHERE expires_at < ?', new Date().toISOString());
 // Autor de cada presupuesto (columna agregada después; si ya existe, se ignora).
 try { await exec('ALTER TABLE history ADD COLUMN user_name TEXT'); } catch {}
-await exec(`CREATE TABLE IF NOT EXISTS activity (
-  id TEXT PRIMARY KEY, user_name TEXT NOT NULL, action TEXT NOT NULL, detail TEXT, at TEXT NOT NULL
-)`);
-// Contador de números de presupuesto: se reserva de forma atómica para que
-// dos personas guardando a la vez nunca reciban el mismo número.
-await exec(`CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`);
 // Cada usuario lleva su propia secuencia (1, 2, 3...) dentro de su carpeta.
 async function nextBudgetNumber(user) {
   user = String(user || '').trim().toUpperCase();
