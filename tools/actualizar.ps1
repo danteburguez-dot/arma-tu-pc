@@ -3,8 +3,10 @@
 $ErrorActionPreference = 'Stop'
 try {
   $root = Split-Path $PSScriptRoot -Parent
-  $api = 'https://api.github.com/repos/danteburguez-dot/arma-tu-pc/commits/main'
-  $sha = (Invoke-RestMethod -Uri $api -Headers @{ 'User-Agent' = 'VinaderApp' } -TimeoutSec 20).sha
+  # Se lee el feed de commits (la API publica a veces responde 403 por limite).
+  $feed = Invoke-WebRequest -Uri 'https://github.com/danteburguez-dot/arma-tu-pc/commits/main.atom' -UseBasicParsing -TimeoutSec 20
+  $m = [regex]::Match($feed.Content, 'Commit/([0-9a-f]{40})')
+  $sha = if ($m.Success) { $m.Groups[1].Value } else { '' }
   $verFile = Join-Path $root '.version'
   $local = if (Test-Path $verFile) { (Get-Content $verFile -Raw).Trim() } else { '' }
   if (-not $sha -or $sha -eq $local) { exit 0 }

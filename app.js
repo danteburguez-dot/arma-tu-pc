@@ -1818,9 +1818,7 @@
       '<textarea data-rf="desc" data-ri="' + i + '" rows="1" placeholder="Escribí el nombre para buscar en el catálogo" autocomplete="off" aria-autocomplete="list" aria-controls="budget-suggest-' + i + '" aria-expanded="false">' + esc(r.desc) + '</textarea>' +
       '<button type="button" class="bs-del" data-del-row="' + i + '" title="Quitar fila" aria-label="Quitar fila">✕</button>' +
       '<div class="bs-suggestions" id="budget-suggest-' + i + '" data-suggest="' + i + '" role="listbox" aria-label="Productos del catálogo" hidden></div>' +
-      '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(unitValue) + '" placeholder="0" title="Precio en guaraníes; podés editarlo">' +
-      '<div class="row-extra"><label>Cot. <input data-rf="rate" data-ri="' + i + '" inputmode="decimal" value="' + esc(r.rate || '') + '" placeholder="6500"></label>' +
-      '<label>% <input data-rf="pct" data-ri="' + i + '" inputmode="decimal" value="' + esc(r.pct || '') + '" placeholder="0"></label></div></td>' +
+      '</td><td class="bs-num"><input data-rf="unit" data-ri="' + i + '" inputmode="numeric" value="' + esc(unitValue) + '" placeholder="0" title="Precio en guaraníes; podés editarlo"></td>' +
       '<td class="bs-c"><input data-rf="qty" data-ri="' + i + '" inputmode="numeric" value="' + esc(r.qty) + '" placeholder="1"></td>' +
       '<td class="bs-tot" data-rt="' + i + '">' + fmtNum(budgetRowTotal(r)) + '</td></tr>';
   }
