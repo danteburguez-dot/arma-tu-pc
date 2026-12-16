@@ -1352,19 +1352,34 @@
       });
     });
     rows.sort(function (a, b) { return String(b.e.date).localeCompare(String(a.e.date)); });
+    // Carpetas por nombre de usuario.
+    var folders = [];
+    rows.forEach(function (r) {
+      var name = (r.e.user && String(r.e.user).trim()) || 'Sin usuario';
+      var g = null;
+      for (var i = 0; i < folders.length; i++) if (folders[i].name === name) { g = folders[i]; break; }
+      if (!g) { g = { name: name, items: [], last: '' }; folders.push(g); }
+      g.items.push(r);
+      if (!g.last || String(r.e.date) > g.last) g.last = String(r.e.date);
+    });
+    folders.sort(function (a, b) { return String(b.last).localeCompare(String(a.last)); });
     return '<div class="hist-modal-back"><div class="hist-modal" role="dialog" aria-modal="true" aria-label="Historial">' +
       '<button type="button" class="hist-modal-x" data-hist-close aria-label="Cerrar">✕</button>' +
       '<h2>Historial</h2>' +
       '<div class="hist-filter"><input id="hist-search" type="search" placeholder="Buscar por cliente, usuario o número…" value="' + esc(state.historyQuery || '') + '">' +
       '<input id="hist-date" type="date" value="' + esc(state.historyDate || '') + '">' +
       ((state.historyQuery || state.historyDate) ? '<button type="button" class="bbtn ghost" id="hist-clear">Limpiar</button>' : '') + '</div>' +
-      '<div class="hist-modal-list">' + (rows.length ? rows.map(function (r) {
-        var e = r.e;
-        var total = e.budget && e.budget.pdf_final ? Number(e.total) || 0 : Math.round((Number(e.total) || 0) * budgetFactorOf(e.budget, false));
-        return '<div class="hist-line"><div class="hist-line-main"><b>Nº ' + esc(e.numero || 's/n') + '</b> · ' + esc(r.client || 'Sin cliente') + ' · ' + esc(r.iso.split('-').reverse().join('/')) + (e.user ? ' · 👤 ' + esc(e.user) : '') + '</div>' +
-          '<div class="hist-line-amount">₲ ' + esc(fmtNum(total)) + '</div>' +
-          '<button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
-          '<button type="button" class="bbtn" data-hist-pdf="' + esc(e.id) + '">PDF</button></div>';
+      '<div class="hist-modal-list">' + (folders.length ? folders.map(function (g) {
+        return '<div class="hist-folder-head">📁 ' + esc(g.name) + ' <span class="muted">(' + g.items.length + ')</span></div>' +
+          g.items.map(function (r) {
+            var e = r.e;
+            var total = e.budget && e.budget.pdf_final ? Number(e.total) || 0 : Math.round((Number(e.total) || 0) * budgetFactorOf(e.budget, false));
+            return '<div class="hist-line"><div class="hist-line-main"><b>Nº ' + esc(e.numero || 's/n') + '</b> · ' + esc(r.client || 'Sin cliente') + ' · ' + esc(r.iso.split('-').reverse().join('/')) + (e.user ? ' · 👤 ' + esc(e.user) : '') + '</div>' +
+              '<div class="hist-line-amount">₲ ' + esc(fmtNum(total)) + '</div>' +
+              '<button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
+              '<button type="button" class="bbtn" data-hist-pdf="' + esc(e.id) + '">PDF</button>' +
+              '<button type="button" class="bbtn ghost" data-hist-del="' + esc(e.id) + '">Eliminar</button></div>';
+          }).join('');
       }).join('') : '<div class="empty">No hay presupuestos guardados todavía.</div>') + '</div>' +
       (historyRemote ? '<div class="hist-foot"><span class="muted">Historial compartido entre todos los usuarios.</span>' + (loadPending().length ? '<span class="pill">⏳ ' + loadPending().length + ' sin enviar</span>' : '') + '</div>' : '') +
       '</div></div>';
@@ -1781,6 +1796,7 @@
       '</header>' +
       '<div class="np-toolbar">' +
       '<button type="button" class="np-btn primary" id="budget-save">Guardar presupuesto</button>' +
+      '<button type="button" class="np-btn" id="budget-pdfbtn">PDF</button>' +
       '<button type="button" class="np-btn" id="budget-print">Imprimir</button>' +
       '<button type="button" class="np-btn" id="budget-history">Historial</button>' +
       '<button type="button" class="np-btn" id="budget-new">Nuevo</button>' +
@@ -1890,25 +1906,37 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
   }
-  function generateBudgetPDF() {
-    flushBudgetMatch();
-    var b = state.budget;
+  // Validaciones comunes antes de guardar o descargar el presupuesto.
+  function checkBudgetReady(b) {
     if (!(b.rows || []).some(function (r) { return String(r.desc || '').trim() || parseBudgetNum(r.unit); })) {
-      alert('Agregá al menos un ítem (descripción y precio) antes de generar el PDF.');
-      return;
+      alert('Agregá al menos un ítem (descripción y precio) antes de continuar.');
+      return false;
     }
     if (!String(b.cliente || '').trim() || !String(b.ruc || '').trim()) {
-      alert('Completá el nombre del cliente y el RUC/CI antes de generar el PDF.');
+      alert('Completá el nombre del cliente y el RUC/CI antes de continuar.');
       var faltante = document.querySelector('[data-bf="' + (!String(b.cliente || '').trim() ? 'cliente' : 'ruc') + '"]');
       if (faltante) faltante.focus();
-      return;
+      return false;
     }
-    if (!window.VinaderPDF) { alert('No se pudo cargar el generador de PDF. Recargá la página.'); return; }
+    if (!window.VinaderPDF) { alert('No se pudo cargar el generador de PDF. Recargá la página.'); return false; }
+    return true;
+  }
+  // Guardar presupuesto: solo lo guarda en el historial, sin descargar nada.
+  function saveBudgetOnly() {
+    flushBudgetMatch();
+    var b = state.budget;
+    if (!checkBudgetReady(b)) return;
+    saveHistoryEntry();
+    clearBudgetForNext('✅ Presupuesto Nº ' + (b.numero || '') + ' guardado en el historial. Podés descargarlo con el botón PDF.');
+  }
+  // Botón PDF: solo descarga el PDF del presupuesto actual, sin limpiar el formulario.
+  function downloadCurrentPdf() {
+    flushBudgetMatch();
+    var b = state.budget;
+    if (!checkBudgetReady(b)) return;
     var file = budgetPdfFile(b);
     if (!file) { alert('El presupuesto no tiene ítems para el PDF.'); return; }
     downloadPdf(file);
-    saveHistoryEntry();
-    clearBudgetForNext('✅ PDF generado: ' + file.name + ' · Se guardó en el historial del cliente y se conservaron los datos de contacto del vendedor.');
   }
 
   function clearBudgetForNext(message) {
@@ -2250,7 +2278,8 @@
         Array.prototype.forEach.call(document.querySelectorAll('.bs-suggestions'), function (el) { el.hidden = true; });
         Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
       }
-      if ((t = e.target.closest('#budget-save'))) { generateBudgetPDF(); return; }
+      if ((t = e.target.closest('#budget-save'))) { saveBudgetOnly(); return; }
+      if ((t = e.target.closest('#budget-pdfbtn'))) { downloadCurrentPdf(); return; }
       if ((t = e.target.closest('#budget-close'))) { go('inicio'); return; }
       if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#login-go'))) {
