@@ -1796,7 +1796,6 @@
       '</header>' +
       '<div class="np-toolbar">' +
       '<button type="button" class="np-btn primary" id="budget-save">Guardar presupuesto</button>' +
-      '<button type="button" class="np-btn" id="budget-pdfbtn">PDF</button>' +
       '<button type="button" class="np-btn" id="budget-print">Imprimir</button>' +
       '<button type="button" class="np-btn" id="budget-history">Historial</button>' +
       '<button type="button" class="np-btn" id="budget-new">Nuevo</button>' +
@@ -1927,17 +1926,9 @@
     var b = state.budget;
     if (!checkBudgetReady(b)) return;
     saveHistoryEntry();
-    clearBudgetForNext('✅ Presupuesto Nº ' + (b.numero || '') + ' guardado en el historial. Podés descargarlo con el botón PDF.');
+    clearBudgetForNext('✅ Presupuesto Nº ' + (b.numero || '') + ' guardado en el historial. Podés descargarlo desde Historial con su botón PDF.');
   }
-  // Botón PDF: solo descarga el PDF del presupuesto actual, sin limpiar el formulario.
-  function downloadCurrentPdf() {
-    flushBudgetMatch();
-    var b = state.budget;
-    if (!checkBudgetReady(b)) return;
-    var file = budgetPdfFile(b);
-    if (!file) { alert('El presupuesto no tiene ítems para el PDF.'); return; }
-    downloadPdf(file);
-  }
+
 
   function clearBudgetForNext(message) {
     var previous = state.budget || defaultBudget();
@@ -2279,7 +2270,6 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-rf="desc"]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
       }
       if ((t = e.target.closest('#budget-save'))) { saveBudgetOnly(); return; }
-      if ((t = e.target.closest('#budget-pdfbtn'))) { downloadCurrentPdf(); return; }
       if ((t = e.target.closest('#budget-close'))) { go('inicio'); return; }
       if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); renderPresupuesto(document.getElementById('view')); return; }
       if ((t = e.target.closest('#login-go'))) {
