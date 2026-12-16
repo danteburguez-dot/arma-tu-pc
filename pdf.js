@@ -87,6 +87,25 @@
     return 'q ' + num(w) + ' 0 0 ' + num(h) + ' ' + num(x) + ' ' + num(y) + ' cm /' + name + ' Do Q\n';
   }
   var LOGO_B64 = (typeof window !== 'undefined' && window.VINADER_LOGO_JPEG) || '';
+  var BEN_IMGS = {};
+  function loadBen(key, src) {
+    var im = new Image();
+    im.onload = function () {
+      var cv = document.createElement('canvas');
+      cv.width = 1000;
+      cv.height = Math.round(1000 * im.naturalHeight / im.naturalWidth);
+      var cx = cv.getContext('2d');
+      cx.fillStyle = '#fff';
+      cx.fillRect(0, 0, cv.width, cv.height);
+      cx.drawImage(im, 0, 0, cv.width, cv.height);
+      BEN_IMGS[key] = { b64: cv.toDataURL('image/jpeg', 0.9).split(',')[1], h: cv.height };
+    };
+    im.src = src;
+  }
+  if (typeof window !== 'undefined' && window.Image) {
+    loadBen('sudameris', 'logos/sudameris.png');
+    loadBen('itau', 'logos/itau.png');
+  }
   function wrap(s, maxW, size, bold) {
     var words = String(s == null ? '' : s).replace(/\s+/g, ' ').trim().split(' ');
     if (!words[0]) return [''];
@@ -245,7 +264,9 @@
     // Beneficios con tarjetas: dos bloques de color como la referencia.
     var benTitleY = boxTop - boxH - 14;
     c += text('BENEFICIOS CON TARJETAS', M, benTitleY, 7.2, true, MUTED);
-    var benTop = benTitleY - 6, benH = 52, benGap = 12, benW = (PW - M * 2 - benGap) / 2;
+    var benTop = benTitleY - 6, benGap = 12, benW = (PW - M * 2 - benGap) / 2;
+    var benImgs = BEN_IMGS.sudameris && BEN_IMGS.itau;
+    var benH = benImgs ? benW * BEN_IMGS.sudameris.h / 1000 : 52;
     // Recrea los flyers: nombre del banco, número grande y etiquetas chicas.
     var cardBenefit = function (x, color, bank, n1, n2, itau) {
       var out = '';
@@ -270,8 +291,13 @@
       out += text('SIN INTERESES', mx + 20, benTop - 42, 6, true, WHITE);
       return out;
     };
-    c += cardBenefit(M, '0.89 0.02 0.07', 'SUDAMERIS', '20%', '12', false);
-    c += cardBenefit(M + benW + benGap, '0.93 0.44 0', 'ITAÚ', '10%', '10', true);
+    if (benImgs) {
+      c += placeImage('Sudameris', M, benTop - benH, benW, benH);
+      c += placeImage('Itau', M + benW + benGap, benTop - benH, benW, benH);
+    } else {
+      c += cardBenefit(M, '0.89 0.02 0.07', 'SUDAMERIS', '20%', '12', false);
+      c += cardBenefit(M + benW + benGap, '0.93 0.44 0', 'ITAÚ', '10%', '10', true);
+    }
 
     pages.push(c);
 
@@ -287,6 +313,10 @@
   }
 
   /* ---------- ensamblado PDF ---------- */
+  function jpegObj(img) {
+    var bin = atob(img.b64);
+    return '<< /Type /XObject /Subtype /Image /Width 1000 /Height ' + img.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n' + bin + '\nendstream';
+  }
   function blobFromPages(pages) {
     var objects = [];
     var n = pages.length;
@@ -295,10 +325,13 @@
     for (var i = 0; i < n; i++) { pageIds.push(id); contentIds.push(id + 1); id += 2; }
     var font1 = id++, font2 = id++;
     var logoId = LOGO_B64 ? id++ : 0;
+    var sudId = BEN_IMGS.sudameris && BEN_IMGS.itau ? id++ : 0;
+    var itauId = sudId ? id++ : 0;
 
     objects[1] = '<< /Type /Catalog /Pages 2 0 R >>';
     objects[2] = '<< /Type /Pages /Kids [' + pageIds.map(function (p) { return p + ' 0 R'; }).join(' ') + '] /Count ' + n + ' >>';
-    var resources = '/Font << /F1 ' + font1 + ' 0 R /F2 ' + font2 + ' 0 R >>' + (logoId ? ' /XObject << /Logo ' + logoId + ' 0 R >>' : '');
+    var xobj = (logoId ? '/Logo ' + logoId + ' 0 R ' : '') + (sudId ? '/Sudameris ' + sudId + ' 0 R /Itau ' + itauId + ' 0 R ' : '');
+    var resources = '/Font << /F1 ' + font1 + ' 0 R /F2 ' + font2 + ' 0 R >>' + (xobj ? ' /XObject << ' + xobj + '>>' : '');
     for (var j = 0; j < n; j++) {
       var content = pdfSafe(pages[j]);
       objects[pageIds[j]] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << ' + resources + ' >> /Contents ' + contentIds[j] + ' 0 R >>';
@@ -309,6 +342,11 @@
     if (logoId) {
       var bin = atob(LOGO_B64);
       objects[logoId] = '<< /Type /XObject /Subtype /Image /Width 500 /Height 200 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n' + bin + '\nendstream';
+    }
+
+    if (sudId) {
+      objects[sudId] = jpegObj(BEN_IMGS.sudameris);
+      objects[itauId] = jpegObj(BEN_IMGS.itau);
     }
 
     var out = '%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n';
