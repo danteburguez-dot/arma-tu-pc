@@ -278,17 +278,6 @@ const server = createServer(async (req, res) => {
     if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return send(405, { Allow: 'GET, POST, PUT, DELETE', 'Content-Type': 'text/plain' }, 'method not allowed');
     if (pathname.startsWith('/api/history')) return handleHistory(req, res, pathname, send);
     if (pathname === '/api/me' || pathname === '/api/login' || pathname === '/api/logout' || pathname.startsWith('/api/users') || pathname.startsWith('/api/activity')) return handleAuth(req, res, pathname, send);
-    if (pathname === '/api/update-check' && req.method === 'GET') {
-      // ¿Hay una versión más nueva publicada en GitHub? (mismo control que usa el .bat)
-      let local = '';
-      try { local = (await readFile(resolve(ROOT, '.version'), 'utf8')).trim(); } catch {}
-      let remote = '';
-      try {
-        const r = await fetch('https://github.com/danteburguez-dot/arma-tu-pc/commits/main.atom', { signal: AbortSignal.timeout(8000) });
-        if (r.ok) { const m = (await r.text()).match(/Commit\/([0-9a-f]{40})/); if (m) remote = m[1]; }
-      } catch {}
-      return json(send, 200, { local: local, remote: remote, hayNueva: !!(remote && remote !== local) });
-    }
     // Cerrar la app: solo se acepta desde esta misma PC (nunca desde la web remota).
     if (pathname === '/api/shutdown' && req.method === 'POST') {
       const ip = String(req.socket.remoteAddress || '');

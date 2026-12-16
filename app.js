@@ -358,7 +358,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', userChosen: '', budgetSelRow: null, updateAvailable: false };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', userChosen: '', budgetSelRow: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1181,18 +1181,6 @@
     if (!navigator.onLine) { enqueue(op); return null; }
     return sendOp(op).catch(function (e) { if (String(e.message) !== 'auth') enqueue(op); return null; });
   }
-  // Aviso cuando hay una versión nueva publicada de la app.
-  var lastUpdateCheck = 0;
-  function checkUpdates() {
-    if (!historyRemote || Date.now() - lastUpdateCheck < 5 * 60 * 1000) return;
-    lastUpdateCheck = Date.now();
-    fetch('/api/update-check').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j) return;
-      state.updateAvailable = !!j.hayNueva;
-      var n = document.getElementById('np-update');
-      if (n) n.hidden = !state.updateAvailable;
-    }).catch(function () {});
-  }
   // El servidor entrega números únicos aunque varias personas guarden a la vez.
   var reservingNumber = false;
   function reserveBudgetNumber() {
@@ -1263,7 +1251,6 @@
     }).catch(function () {});
     // Sincronización continua: cada 5 s se envían los cambios y se recibe lo nuevo.
     setInterval(function () { flushPending(); refreshHistoryFromServer(); }, 5000);
-    setInterval(checkUpdates, 10 * 60 * 1000);
   }
   function budgetTotal(b) {
     return (b.rows || []).reduce(function (s, r) {
@@ -1876,7 +1863,6 @@
       '<label class="np-mini np-user" title="Usuario actual"><span>👤 ' + esc(state.userChosen) + '</span></label>' +
       '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
       '</div>' +
-      '<div id="np-update" class="np-update"' + (state.updateAvailable ? '' : ' hidden') + '>🔄 Hay una nueva versión de la app. Cerrala y volvé a abrirla para actualizarte.</div>' +
       '<div id="budget-status" class="budget-status" hidden></div>' +
       '<div class="budget-sheet np-sheet" id="budget-sheet">' +
       '<div class="np-fields">' +
@@ -1913,7 +1899,6 @@
     });
     if (missingMatches.length) scheduleBudgetMatches(missingMatches);
     reserveBudgetNumber();
-    checkUpdates();
   }
 
   function recalcBudget() {

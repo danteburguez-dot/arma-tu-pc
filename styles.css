@@ -165,7 +165,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hist-modal .bbtn:hover{border-color:#2e3a8c}
 .hist-foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px}
 @media(max-width:620px){.hist-line-main{white-space:normal}.hist-modal{padding:16px}}
-.np-update{margin:10px 16px 0;background:#fff7d6;border:1px solid #f0d264;color:#6b5300;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600}
 .closed-note{max-width:520px;margin:80px auto;text-align:center;font-size:18px;color:var(--txt)}
 .user-pick{max-width:760px;margin:40px auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:34px 30px;text-align:center}
 .user-pick h1{font-size:27px;margin:0 0 6px}
