@@ -1174,10 +1174,24 @@
     }).catch(function () { flushing = false; });
   }
   function remoteHistoryCall(method, path, body) {
-    if (!historyRemote) return;
+    if (!historyRemote) return null;
     var op = { method: method, path: path, body: body || null, at: new Date().toISOString() };
-    if (!navigator.onLine) { enqueue(op); return; }
-    sendOp(op).catch(function (e) { if (String(e.message) !== 'auth') enqueue(op); });
+    if (!navigator.onLine) { enqueue(op); return null; }
+    return sendOp(op).catch(function (e) { if (String(e.message) !== 'auth') enqueue(op); return null; });
+  }
+  // El servidor entrega números únicos aunque varias personas guarden a la vez.
+  var reservingNumber = false;
+  function reserveBudgetNumber() {
+    if (reservingNumber || !historyRemote || !state.budget || state.budget.numero) return;
+    reservingNumber = true;
+    fetch('/api/history/next-number', { method: 'POST' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      reservingNumber = false;
+      if (!j || !j.numero || !state.budget || state.budget.numero) return;
+      state.budget.numero = String(j.numero);
+      var inp = document.querySelector('.np-num input');
+      if (inp) inp.value = state.budget.numero;
+      saveBudget();
+    }).catch(function () { reservingNumber = false; });
   }
   // Lo que falta enviar se aplica sobre la copia del servidor: nunca se pierde nada.
   function applyPendingTo(h) {
@@ -1280,7 +1294,22 @@
     if (entry) Object.assign(entry, snap); else folder.entries.unshift(snap);
     state.historyDraftId = snap.id; state.historyDraftKey = key;
     saveHistory(h);
-    remoteHistoryCall('PUT', '/entry', { key: key, name: name, entry: snap });
+    var resp = remoteHistoryCall('PUT', '/entry', { key: key, name: name, entry: snap });
+    if (resp) resp.then(function (r) { return r && r.json ? r.json() : null; }).then(function (j) {
+      if (!j || !j.numero) return;
+      var num = String(j.numero);
+      if (state.budget && state.budget.numero !== num) {
+        state.budget.numero = num;
+        var inp = document.querySelector('.np-num input');
+        if (inp) inp.value = num;
+      }
+      var h2 = loadHistory();
+      for (var k2 in h2) {
+        var x2 = (h2[k2].entries || []).find(function (y) { return y.id === snap.id; });
+        if (x2) { x2.numero = num; break; }
+      }
+      saveHistory(h2);
+    }).catch(function () {});
   }
   // Al generar PDF o imprimir se confirma la entrada y el próximo presupuesto arranca una nueva.
   function saveHistoryEntry() {
@@ -1865,6 +1894,7 @@
       if (r && r.desc && !r.matchName && !r.manualPrice && parseBudgetNum(r.unit) <= 0) missingMatches.push(i);
     });
     if (missingMatches.length) scheduleBudgetMatches(missingMatches);
+    reserveBudgetNumber();
   }
 
   function recalcBudget() {

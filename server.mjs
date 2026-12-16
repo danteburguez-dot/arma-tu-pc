@@ -60,6 +60,17 @@ try { await exec('ALTER TABLE history ADD COLUMN user_name TEXT'); } catch {}
 await exec(`CREATE TABLE IF NOT EXISTS activity (
   id TEXT PRIMARY KEY, user_name TEXT NOT NULL, action TEXT NOT NULL, detail TEXT, at TEXT NOT NULL
 )`);
+// Contador de números de presupuesto: se reserva de forma atómica para que
+// dos personas guardando a la vez nunca reciban el mismo número.
+await exec(`CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`);
+await run(`INSERT INTO counters (name, value)
+  SELECT 'presupuesto', COALESCE(MAX(CAST(numero AS INTEGER)), 0) FROM history WHERE numero GLOB '[0-9]*'
+  ON CONFLICT(name) DO NOTHING`);
+async function nextBudgetNumber() {
+  const row = await get(`INSERT INTO counters (name, value) VALUES ('presupuesto', 1)
+    ON CONFLICT(name) DO UPDATE SET value = value + 1 RETURNING value`);
+  return String(row.value);
+}
 const lastLog = new Map(); // evita registrar cada autoguardado del mismo presupuesto
 async function logActivity(user, action, detail) {
   try { await run('INSERT INTO activity (id, user_name, action, detail, at) VALUES (?, ?, ?, ?, ?)', randomBytes(8).toString('hex'), user || '', action, detail || '', new Date().toISOString()); } catch {}
@@ -180,22 +191,30 @@ async function handleHistory(req, res, pathname, send) {
       }
       return json(send, 200, folders);
     }
+    if (pathname === '/api/history/next-number' && req.method === 'POST') {
+      return json(send, 200, { numero: await nextBudgetNumber() });
+    }
     if (pathname === '/api/history/entry' && req.method === 'PUT') {
       const body = await readJson(req);
       const e = body && body.entry;
       if (!e || !e.id || !body.key) return json(send, 400, { error: 'entry y key son obligatorios' });
       const prevEntry = await get('SELECT id FROM history WHERE id = ?', e.id);
+      // Número único: si viene vacío o repetido, se reserva el siguiente.
+      let numero = String(e.numero || '').trim();
+      if (!numero || await get('SELECT id FROM history WHERE numero = ? AND id <> ?', numero, e.id)) {
+        do { numero = await nextBudgetNumber(); } while (await get('SELECT id FROM history WHERE numero = ? AND id <> ?', numero, e.id));
+      }
       await run(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at, user_name)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
           date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget,
           updated_at = excluded.updated_at`, // el autor se conserva: es quien creó el presupuesto
-        e.id, body.key, body.name || '', e.date || '', e.numero || '', Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), (e.user && String(e.user).trim()) || who);
+        e.id, body.key, body.name || '', e.date || '', numero, Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), (e.user && String(e.user).trim()) || who);
       if (!lastLog.has(e.id) || Date.now() - lastLog.get(e.id) > 10 * 60 * 1000) {
         lastLog.set(e.id, Date.now());
-        await logActivity(who, 'Presupuesto', `${prevEntry ? 'Actualizó' : 'Creó'} el presupuesto de ${body.name || 'sin cliente'}${e.numero ? ' Nº ' + e.numero : ''} (${Math.round(Number(e.total) || 0).toLocaleString('es-PY')} Gs)`);
+        await logActivity(who, 'Presupuesto', `${prevEntry ? 'Actualizó' : 'Creó'} el presupuesto de ${body.name || 'sin cliente'} Nº ${numero} (${Math.round(Number(e.total) || 0).toLocaleString('es-PY')} Gs)`);
       }
-      return json(send, 200, { ok: true });
+      return json(send, 200, { ok: true, numero: numero });
     }
     if (pathname === '/api/history/entry' && req.method === 'DELETE') {
       await run('DELETE FROM history WHERE id = ?', url.searchParams.get('id') || '');
