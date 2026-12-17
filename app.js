@@ -1359,6 +1359,7 @@
   function openHistoryEntry(id) {
     var found = findHistoryEntry(id); if (!found) return;
     state.budget = found.entry.budget;
+    if (state.budget && !state.budget.telefono && state.budget.correo) state.budget.telefono = state.budget.correo;
     state.budget.priceMarkupVersion = PRICE_MULTIPLIER;
     state.historyDraftId = found.entry.id; state.historyDraftKey = found.key;
     saveBudget(); state.historyOpen = false; state.historyFolder = '';
@@ -1906,7 +1907,7 @@
       '<div class="np-fields">' +
       '<div class="np-col">' +
       bField('Fecha', 'fecha', { type: 'date' }) +
-      bField('Correo', 'correo', { type: 'email', ph: 'correo@ejemplo.com' }) +
+      bField('Teléfono', 'telefono', { type: 'tel', ph: '0981 123 456' }) +
       '</div><div class="np-col">' +
       bField('Tipo de documento', 'tipoDoc', { options: ['Cédula', 'RUC'], empty: false }) +
       bField('Cliente *', 'cliente', { ph: 'Nombre o razón social' }) +
