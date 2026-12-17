@@ -1118,7 +1118,7 @@
       ciudad: '', direccion: 'ENCARNACIÓN - PADRE KREUSSER 383', telVentas: '', telServicio: '',
       cliente: '', ruc: '', pago: 'Contado', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
       correo: '', telefono: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46',
-      rows: [emptyBudgetRow(), emptyBudgetRow(), emptyBudgetRow()]
+      rows: [emptyBudgetRow()]
     };
   }
   function loadBudget() {
