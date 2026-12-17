@@ -33,9 +33,12 @@ $za.Dispose(); $fs.Dispose()
 
 $stub = [IO.File]::ReadAllBytes((Join-Path $repo 'tools\instalador-base.exe'))
 $zip = [IO.File]::ReadAllBytes($zipTmp)
-$out = New-Object byte[] ($stub.Length + $zip.Length)
+# El instalador espera al final 8 bytes con el tamano del zip (Int64 little-endian).
+$trailer = [BitConverter]::GetBytes([long]$zip.Length)
+$out = New-Object byte[] ($stub.Length + $zip.Length + $trailer.Length)
 [Array]::Copy($stub, 0, $out, 0, $stub.Length)
 [Array]::Copy($zip, 0, $out, $stub.Length, $zip.Length)
+[Array]::Copy($trailer, 0, $out, $stub.Length + $zip.Length, $trailer.Length)
 [IO.File]::WriteAllBytes((Join-Path $salida 'Presupuesto Vinader Setup.exe'), $out)
 Copy-Item $zipTmp (Join-Path $salida 'Presupuesto Vinader - App.zip') -Force
 Write-Output ("Listo: instalador " + [math]::Round($out.Length / 1MB, 1) + " MB, archivos " + (Get-ChildItem $stage -Recurse -File).Count)
