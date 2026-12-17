@@ -72,13 +72,12 @@ async function exec(sql) { if (cloud) await cloud.execute(sql); else localDb.exe
 
 // Autor de cada presupuesto (columna agregada después; si ya existe, se ignora).
 try { await exec('ALTER TABLE history ADD COLUMN user_name TEXT'); } catch {}
-// Cada usuario lleva su propia secuencia (1, 2, 3...) dentro de su carpeta.
-async function nextBudgetNumber(user) {
-  user = String(user || '').trim().toUpperCase();
-  const name = 'presupuesto:' + user;
+// Una sola secuencia (1, 2, 3...) para todos los vendedores. Al eliminar no se reacomoda.
+async function nextBudgetNumber() {
+  const name = 'presupuesto';
   if (!(await get('SELECT value FROM counters WHERE name = ?', name))) {
     const maxRow = await get(`SELECT COALESCE(MAX(CAST(numero AS INTEGER)), 0) AS m FROM history
-      WHERE numero GLOB '[0-9]*' AND upper(COALESCE(user_name, '')) = ?`, user);
+      WHERE numero GLOB '[0-9]*'`);
     await run('INSERT INTO counters (name, value) VALUES (?, ?) ON CONFLICT(name) DO NOTHING', name, Number(maxRow.m) || 0);
   }
   const row = await get(`INSERT INTO counters (name, value) VALUES (?, 1)
@@ -206,7 +205,7 @@ async function handleHistory(req, res, pathname, send) {
       return json(send, 200, folders);
     }
     if (pathname === '/api/history/next-number' && req.method === 'POST') {
-      return json(send, 200, { numero: await nextBudgetNumber(url.searchParams.get('user') || '') });
+      return json(send, 200, { numero: await nextBudgetNumber() });
     }
     if (pathname === '/api/history/entry' && req.method === 'PUT') {
       const body = await readJson(req);
@@ -216,9 +215,9 @@ async function handleHistory(req, res, pathname, send) {
       const author = (e.user && String(e.user).trim()) || who;
       // Número único dentro de la carpeta del usuario: si viene vacío o repetido, se reserva el siguiente.
       let numero = String(e.numero || '').trim();
-      const used = async (n) => get(`SELECT id FROM history WHERE numero = ? AND upper(COALESCE(user_name, '')) = ? AND id <> ?`, n, author.toUpperCase(), e.id);
+      const used = async (n) => get(`SELECT id FROM history WHERE numero = ? AND id <> ?`, n, e.id);
       if (!numero || await used(numero)) {
-        do { numero = await nextBudgetNumber(author); } while (await used(numero));
+        do { numero = await nextBudgetNumber(); } while (await used(numero));
       }
       await run(`INSERT INTO history (id, client_key, client_name, date, numero, total, budget, updated_at, user_name)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)

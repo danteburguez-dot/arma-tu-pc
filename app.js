@@ -1098,13 +1098,11 @@
     var digits = String(v == null ? '' : v).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
     return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
-  // Número correlativo por usuario: cada carpeta lleva su propia secuencia 1, 2, 3…
-  function nextSharedNumber(user) {
-    user = String(user || '').trim().toUpperCase();
+  // Número correlativo único para todos los vendedores: 1, 2, 3…
+  function nextSharedNumber() {
     var h = loadHistory(), max = 0;
     Object.keys(h).forEach(function (k) {
       (h[k].entries || []).forEach(function (e) {
-        if (String(e.user || '').trim().toUpperCase() !== user) return;
         var raw = String(e.numero || '').trim();
         if (!/^\d+$/.test(raw)) return;
         var n = Number(raw); if (n > max) max = n;
