@@ -1318,6 +1318,8 @@
     var folder = h[key] = h[key] || { name: name, entries: [] };
     folder.name = name;
     var entry = state.historyDraftId ? (folder.entries || []).find(function (x) { return x.id === state.historyDraftId; }) : null;
+    // Si se perdió el borrador (p. ej. tras generar un PDF), se reutiliza la entrada con el mismo Nº.
+    if (!entry && b.numero) entry = (folder.entries || []).find(function (x) { return String(x.numero) === String(b.numero); }) || null;
     var snap = {
       id: entry ? entry.id : Date.now() + '-' + Math.random().toString(36).slice(2, 7),
       date: new Date().toISOString(), numero: b.numero || '', total: budgetTotal(b), user: b.vendedor || state.authUser || '',
