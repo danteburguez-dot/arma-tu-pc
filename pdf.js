@@ -139,20 +139,22 @@
     var first = true;
     var y = 0;
 
+    var BAND = 100;
     function header() {
-      c += rect(0, PH - 82, PW, 82, NAVY);
-      c += rect(0, PH - 84.5, PW, 2.5, CYAN);
-      c += rect(0, PH - 86, PW, 1.5, YELLOW);
+      c += rect(0, PH - BAND, PW, BAND, NAVY);
+      c += rect(0, PH - BAND - 2.5, PW, 2.5, CYAN);
+      c += rect(0, PH - BAND - 4, PW, 1.5, YELLOW);
       if (LOGO_B64) {
-        c += placeImage('Logo', M, PH - 62, 110.1, 44);
+        c += placeImage('Logo', M, PH - 76, 145, 58);
       } else {
-        c += text('VINADER COMPUTACIÓN', M, PH - 35, 19, true, WHITE);
+        c += text('VINADER COMPUTACIÓN', M, PH - 40, 24, true, WHITE);
       }
-      c += text('Componentes · Tecnología · Servicio técnico', M, PH - 73, 7.4, false, '0.78 0.83 0.97');
-      c += textRight('PRESUPUESTO', PW - M, PH - 28, 15, true, WHITE);
-      c += textRight('Presupuesto NO. ' + (d.numero || '—'), PW - M, PH - 43, 9, false, WHITE);
-      c += textRight('Vendedor: ' + (d.vendedor || '—'), PW - M, PH - 56, 9, false, WHITE);
-      c += textRight('Fecha: ' + dateEs(d.fecha), PW - M, PH - 69, 9, false, '0.78 0.83 0.97');
+      c += text('Componentes · Tecnología · Servicio técnico', M, PH - 86, 7.6, false, '0.78 0.83 0.97');
+      if (d.direccion) c += text(fitLines('Dirección: ' + d.direccion, 390, 7.6, 1).lines[0], M, PH - 94.5, 7.6, false, '0.78 0.83 0.97');
+      c += textRight('PRESUPUESTO', PW - M, PH - 32, 20, true, WHITE);
+      c += textRight('Presupuesto NO. ' + (d.numero || '—'), PW - M, PH - 48, 9.5, false, WHITE);
+      c += textRight('Vendedor: ' + (d.vendedor || '—'), PW - M, PH - 62, 9.5, false, WHITE);
+      c += textRight('Fecha: ' + dateEs(d.fecha), PW - M, PH - 76, 9.5, false, '0.78 0.83 0.97');
     }
 
     function infoBox(x, w, top, pairs) {
@@ -174,18 +176,18 @@
     function pageOne() {
       c = '';
       header();
-      var top = PH - 106;
-      infoBox(M, 250, top, [['Forma de pago', d.pago], ['Dirección', d.direccion]]);
+      var top = PH - (BAND + 24);
+      infoBox(M, 250, top, [['Forma de pago', d.pago], ['Teléfono', d.telefono]]);
       infoBox(M + 270, PW - (M + 270) - M, top, [['Cliente', d.cliente], [d.tipoDoc === 'RUC' ? 'RUC' : 'CI', d.ruc]]);
-      return PH - 186;
+      return top - 80;
     }
 
     function contPage(withTableHead) {
       c = '';
       header();
-      c += text('PRESUPUESTO · continuación', M, PH - 110, 10.5, true, INK);
-      if (!withTableHead) return PH - 140;
-      return tableHead(PH - 130);
+      c += text('PRESUPUESTO · continuación', M, PH - (BAND + 28), 10.5, true, INK);
+      if (!withTableHead) return PH - (BAND + 58);
+      return tableHead(PH - (BAND + 48));
     }
 
     var X0 = M, DESC_W = 268, UNIT_W = 95, QTY_W = 45, TOTAL_W = (PW - M) - M - DESC_W - UNIT_W - QTY_W;

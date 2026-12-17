@@ -1983,7 +1983,7 @@
     }).filter(function (r) { return r.desc || r.unit; });
     if (!rows.length) return null;
     var blob = window.VinaderPDF.build({
-      numero: b.numero, vendedor: b.vendedor || state.userChosen || '', fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion,
+      numero: b.numero, vendedor: b.vendedor || state.userChosen || '', fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion, telefono: b.telefono,
       telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
       observaciones: b.observaciones, tipoDoc: b.tipoDoc, rows: rows
     });
