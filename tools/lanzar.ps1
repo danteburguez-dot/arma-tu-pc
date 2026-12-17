@@ -55,7 +55,7 @@ if (-not (Escucha)) {
   while (-not (Escucha) -and $sw.ElapsedMilliseconds -lt 30000) { Start-Sleep -Milliseconds 100 }
 }
 
-Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', (Join-Path $PSScriptRoot 'actualizar.ps1') -WindowStyle Hidden
+Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"' + (Join-Path $PSScriptRoot 'actualizar.ps1') + '"') -WindowStyle Hidden
 
 if ($env:NOBROWSER -eq '1') { exit 0 }
 $chrome = @(
