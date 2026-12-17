@@ -1869,6 +1869,13 @@
         return '<button type="button" class="user-pick-btn" data-choose-user="' + esc(u) + '">' + esc(u) + '</button>';
       }).join('') + '</div></section>';
   }
+  function fitBudgetDesc(root) {
+    (root || document).querySelectorAll('.bs-desc textarea').forEach(function (t) {
+      t.style.height = 'auto';
+      t.style.height = t.scrollHeight + 'px';
+    });
+  }
+
   function renderPresupuesto(root) {
     if (!state.userChosen) { root.innerHTML = userPickerHtml(); return; }
     var b = state.budget;
@@ -1924,6 +1931,7 @@
     if (state.historyOpen) html += historyModalHtml();
 
     root.innerHTML = html;
+    fitBudgetDesc(root);
     reserveBudgetNumber();
   }
 
@@ -2479,6 +2487,7 @@
       }
     });
     document.getElementById('view').addEventListener('input', function (e) {
+      if (e.target.matches && e.target.matches('.bs-desc textarea')) fitBudgetDesc(e.target.closest('.bs-desc'));
       var np = e.target.closest('#np-cost, #np-rate, #np-margin');
       if (np) {
         if (np.id === 'np-cost') {
