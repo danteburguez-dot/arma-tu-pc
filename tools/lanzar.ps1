@@ -6,7 +6,8 @@ $pend = Join-Path $root 'tools\pendiente'
 $url = 'http://localhost:3000/?app=1#/presupuesto'
 
 function Escucha {
-  try { $c = New-Object System.Net.Sockets.TcpClient; $c.Connect('127.0.0.1', 3000); $c.Close(); return $true } catch { return $false }
+  & curl.exe -s -o nul --max-time 2 http://127.0.0.1:3000/
+  return ($LASTEXITCODE -eq 0)
 }
 
 $aplicadas = $false
@@ -52,7 +53,7 @@ if ($aplicadas -and (Escucha)) {
 if (-not (Escucha)) {
   Start-Process node -ArgumentList 'server.mjs' -WorkingDirectory $root -WindowStyle Hidden
   $sw = [Diagnostics.Stopwatch]::StartNew()
-  while (-not (Escucha) -and $sw.ElapsedMilliseconds -lt 30000) { Start-Sleep -Milliseconds 100 }
+  while (-not (Escucha) -and $sw.ElapsedMilliseconds -lt 30000) { Start-Sleep -Milliseconds 50 }
 }
 
 Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"' + (Join-Path $PSScriptRoot 'actualizar.ps1') + '"') -WindowStyle Hidden
