@@ -59,8 +59,8 @@ goto esperar
 :servidor_listo
 
 rem Actualiza la app en segundo plano (si hay internet); se aplica al abrirla la proxima vez.
-if exist "%~dp0tools\actualizar.ps1" start "" /b powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~dp0tools\actualizar.ps1"
-if exist "%~dp0actualizar.ps1" start "" /b powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~dp0actualizar.ps1"
+if exist "%~dp0tools\actualizar.ps1" start "" powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~dp0tools\actualizar.ps1"
+if exist "%~dp0actualizar.ps1" start "" powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~dp0actualizar.ps1"
 
 if "%NOBROWSER%"=="1" exit /b 0
 rem La app abre solo el Presupuesto; los datos se comparten con la web por la base en la nube.
