@@ -76,9 +76,12 @@ function inferCat(name, subcat) {
   return 'other';
 }
 function categoryOf(p) {
-  if (p.subcat && SUBCAT_MAP[p.subcat]) return SUBCAT_MAP[p.subcat];
-  if (p.categoria && CAT_MAP[p.categoria]) return CAT_MAP[p.categoria];
-  return inferCat(p.nombre, p.subcat);
+  const c = p.subcat && SUBCAT_MAP[p.subcat] ? SUBCAT_MAP[p.subcat]
+    : p.categoria && CAT_MAP[p.categoria] ? CAT_MAP[p.categoria]
+    : inferCat(p.nombre, p.subcat);
+  // Power banks y cargadores portátiles de la tienda venían en notebook.
+  if (c === 'notebook' && /power\s*bank|carregador.*mah/i.test(p.nombre || '')) return 'peripheral';
+  return c;
 }
 function keyboardLayout(name) {
   const t = norm(name);
