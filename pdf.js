@@ -16,6 +16,7 @@
   var INK = '0.10 0.12 0.17';
   var MUTED = '0.42 0.47 0.56';
   var LINE = '0.79 0.83 0.89';
+  var ROW_RULE = '0.42 0.47 0.62';
   var SOFT = '0.965 0.975 0.99';
   var WHITE = '1 1 1';
   var LIGHT = '0.80 0.86 0.95';
@@ -204,7 +205,7 @@
       var fl = fitLines(r.desc, DESC_W - 14, 8.4, 3);
       var h = Math.max(23, fl.lines.length * 10.5 + 8);
       c += rect(X0, top - h, PW - M * 2, h, '1 1 1');
-      c += line(X0, top - h, PW - M, top - h, LINE, 0.5);
+      c += line(X0, top - h, PW - M, top - h, ROW_RULE, 1.2);
       for (var k = 0; k < fl.lines.length; k++) c += text(fl.lines[k], X0 + 7, top - 13 - k * 10.5, fl.size, false, INK);
       if (r.unit) c += textRight(fmtGs(r.unit), X_UNIT + UNIT_W - 7, top - 14, 8.6, false, INK);
       if (r.unit || r.desc) c += textCenter(String(r.qty), X_QTY + QTY_W / 2, top - 14, 8.6, false, INK);
