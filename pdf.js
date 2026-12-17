@@ -133,7 +133,6 @@
       return { desc: String(r.desc || ''), unit: Number(r.unit) || 0, qty: Number(r.qty) || 0 };
     }).filter(function (r) { return r.desc || r.unit; });
     if (!rows.length) rows = [{ desc: '', unit: 0, qty: 0 }];
-    while (rows.length < 3) rows.push({ desc: '', unit: 0, qty: 0 });
 
     var pages = [], c = '';
     var first = true;
