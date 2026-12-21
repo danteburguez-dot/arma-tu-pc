@@ -8,7 +8,8 @@
  * Soporta ETag/304, gzip, HEAD y /healthz. */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import { extname, resolve, sep, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -323,4 +324,19 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => console.log(`ArmaTuPC en http://localhost:${PORT} (raíz: ${ROOT})`));
+
+// Actualiza el catalogo desde la tienda en segundo plano (no frena el arranque).
+// Como maximo cada 6 horas; se desactiva con CATALOG_SYNC=0.
+const syncScript = resolve(ROOT, 'tools', 'import-vinader.mjs');
+const syncMark = resolve(DATA_DIR, 'catalogo-sync.txt');
+if (process.env.CATALOG_SYNC !== '0' && existsSync(syncScript)) {
+  let lastSync = 0;
+  try { lastSync = Number(readFileSync(syncMark, 'utf8')) || 0; } catch {}
+  if (Date.now() - lastSync > 6 * 60 * 60 * 1000) {
+    try { writeFileSync(syncMark, String(Date.now())); } catch {}
+    const child = spawn(process.execPath, [syncScript], { cwd: ROOT, stdio: 'ignore', windowsHide: true, detached: true });
+    child.unref();
+    console.log('Actualizando el catalogo desde la tienda en segundo plano…');
+  }
+}
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { console.log('\nCerrando servidor…'); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); });

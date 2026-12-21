@@ -10,7 +10,7 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 $archivos = @('abrir-app.vbs','iniciar-servidor.bat','detener-servidor.bat','desinstalar.bat','instalar.bat',
   'app.js','datos.js','datos.json','imagehash.js','index.html','logo-data.js','logo-icono.png','pdf.js',
   'server.mjs','styles.css','vinader-logo-brand.png','vinader.ico','package.json','package-lock.json',
-  'tools/actualizar.ps1','tools/lanzar.ps1','logos/sudameris.png','logos/itau.png')
+  'tools/actualizar.ps1','tools/lanzar.ps1','tools/import-vinader.mjs','logos/sudameris.png','logos/itau.png')
 foreach ($f in $archivos) {
   $dst = Join-Path $stage $f
   New-Item -ItemType Directory -Path (Split-Path $dst -Parent) -Force | Out-Null

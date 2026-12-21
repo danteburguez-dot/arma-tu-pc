@@ -10,7 +10,7 @@ try {
   $local = if (Test-Path $verFile) { (Get-Content $verFile -Raw).Trim() } else { '' }
   if (-not $sha -or $sha -eq $local) { exit 0 }
 
-  $files = @('tools/lanzar.ps1','tools/actualizar.ps1','abrir-app.vbs','detener-servidor.bat','desinstalar.bat',
+  $files = @('tools/lanzar.ps1','tools/actualizar.ps1','tools/import-vinader.mjs','abrir-app.vbs','detener-servidor.bat','desinstalar.bat',
     'app.js','datos.js','datos.json','imagehash.js','index.html','logo-data.js','logo-icono.png','pdf.js',
     'server.mjs','styles.css','vinader-logo-brand.png','vinader.ico','package.json','package-lock.json',
     'logos/sudameris.png','logos/itau.png')
