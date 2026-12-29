@@ -1,4 +1,4 @@
-# Arma "Presupuesto Vinader Setup.exe" (instalador) y "Presupuesto Vinader - App.zip".
+# Arma "Presupuesto Vinader - App.zip" (se instala con instalar.bat dentro del zip).
 # Uso: powershell -ExecutionPolicy Bypass -File tools\construir-instalador.ps1
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
@@ -31,14 +31,5 @@ Get-ChildItem $stage -Recurse -File | ForEach-Object {
 }
 $za.Dispose(); $fs.Dispose()
 
-$stub = [IO.File]::ReadAllBytes((Join-Path $repo 'tools\instalador-base.exe'))
-$zip = [IO.File]::ReadAllBytes($zipTmp)
-# El instalador espera al final 8 bytes con el tamano del zip (Int64 little-endian).
-$trailer = [BitConverter]::GetBytes([long]$zip.Length)
-$out = New-Object byte[] ($stub.Length + $zip.Length + $trailer.Length)
-[Array]::Copy($stub, 0, $out, 0, $stub.Length)
-[Array]::Copy($zip, 0, $out, $stub.Length, $zip.Length)
-[Array]::Copy($trailer, 0, $out, $stub.Length + $zip.Length, $trailer.Length)
-[IO.File]::WriteAllBytes((Join-Path $salida 'Presupuesto Vinader Setup.exe'), $out)
 Copy-Item $zipTmp (Join-Path $salida 'Presupuesto Vinader - App.zip') -Force
-Write-Output ("Listo: instalador " + [math]::Round($out.Length / 1MB, 1) + " MB, archivos " + (Get-ChildItem $stage -Recurse -File).Count)
+Write-Output ("Listo: zip " + [math]::Round((Get-Item $zipTmp).Length / 1MB, 1) + " MB, archivos " + (Get-ChildItem $stage -Recurse -File).Count)
