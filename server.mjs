@@ -581,7 +581,9 @@ server.listen(PORT, HOST, () => console.log(`ArmaTuPC en http://localhost:${PORT
 // Sincronización local <-> nube (solo cuando LOCAL_PRIMARY=1): al arrancar y cada 30 s.
 if (!IS_CLIENT) syncLoop();
 // El servidor se anuncia en la red para que los clientes lo encuentren solos.
-if (LOCAL_PRIMARY && !IS_CLIENT) announceServer();
+if (LOCAL_PRIMARY && !IS_CLIENT) { announceServer(); console.log('Rol: SERVIDOR (guarda local y sincroniza a la nube).'); }
+else if (IS_CLIENT) console.log('Rol: CLIENTE del servidor ' + API_UPSTREAM + ' (los presupuestos se guardan ahí).');
+else console.log('Rol: WEB (nube directa).');
 
 // Actualiza el catalogo desde la tienda en segundo plano (no frena el arranque).
 // Como maximo cada 6 horas; se desactiva con CATALOG_SYNC=0.

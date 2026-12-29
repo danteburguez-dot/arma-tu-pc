@@ -1,41 +1,44 @@
-# Presupuesto Vinader — instalación en varias PCs
+# Presupuesto Vinader — instalación en varias PCs (automática)
 
-Hay dos roles: un **servidor** (guarda todo) y varios **clientes** (cada vendedor).
+La app se configura **sola**. Solo tenés que instalar y abrir.
 
-## 1. Servidor (una sola PC)
+## Cómo funciona
 
-1. Instalar Node.js desde https://nodejs.org (LTS).
-2. Extraer `Presupuesto Vinader - App.zip` y ejecutar `instalar.bat`.
-3. Fijar la IP de esta PC en el router (ej. 192.168.1.57).
-4. Abrir el puerto 3000 en el Firewall (PowerShell como administrador):
+- La **primera PC** en la que abras la app se convierte en **servidor**: guarda todo,
+  se anuncia en la red y, cuando hay internet, sube los presupuestos a la nube (se ven en la web).
+- Las **demás PCs** detectan el servidor solas y se convierten en **clientes**:
+  todo lo que guardan va directo al servidor.
 
-```powershell
-New-NetFirewallRule -DisplayName "Presupuesto Vinader" -Direction Inbound -Protocol TCP -LocalPort 3000 -Profile Private -Action Allow
-```
+No hace falta escribir IPs ni crear archivos. El rol queda guardado y se recuerda al volver a abrir.
 
-5. Dejar la app abierta (no usar el botón Cerrar mientras trabajen otros).
-   - Esta PC guarda los presupuestos en su base local.
-   - Con internet, los sube a la nube (Turso) y se ven en la web.
-   - Sin internet, sigue andando y sube todo al volver la conexión (solo, cada 30 s).
+## Pasos
 
-## 2. Cada PC de vendedor (cliente)
+1. **Servidor** (la PC principal, ej. 192.168.1.57):
+   - Instalar Node.js desde https://nodejs.org (LTS).
+   - Extraer `Presupuesto Vinader - App.zip` y ejecutar `instalar.bat`.
+   - Fijar la IP de esta PC en el router.
+   - Abrir el puerto 3000 (TCP) y 3001 (UDP) en el Firewall (PowerShell como administrador):
 
-1. Extraer el mismo zip y ejecutar `instalar.bat` (no hace falta Node.js si ya viene el instalador completo).
-2. Crear un archivo de texto llamado `servidor.txt` en la carpeta de la app
-   (`%LOCALAPPDATA%\Presupuesto Vinader\servidor.txt`) con la dirección del servidor:
+   ```powershell
+   New-NetFirewallRule -DisplayName "Presupuesto Vinader" -Direction Inbound -Protocol TCP -LocalPort 3000 -Profile Private -Action Allow
+   New-NetFirewallRule -DisplayName "Presupuesto Vinader Descubrimiento" -Direction Inbound -Protocol UDP -LocalPort 3001 -Profile Private -Action Allow
+   ```
 
-```
-192.168.1.57:3000
-```
+   - Dejar esta PC encendida.
 
-3. Abrir la app. Todo lo que guarde cada PC se envía directo al servidor.
+2. **Cada PC de vendedor**:
+   - Extraer el mismo zip y ejecutar `instalar.bat`.
+   - Abrir la app. Listo: se conecta sola al servidor.
 
-- Cada PC tiene su propia app, pero los datos son del servidor (un solo historial para todos).
-- Si la IP del servidor cambia, editar `servidor.txt` y volver a abrir la app.
+## Importante
 
-## 3. Notas
+- Debe haber **una sola PC servidora** en la red. Instalá y dejá encendido el servidor **antes** de las demás.
+- La app muestra su rol al arrancar: "Rol: SERVIDOR…" o "Rol: CLIENTE…".
+- Si querés forzar una PC como cliente (por si la red no permite el descubrimiento automático),
+  creá un archivo `servidor.txt` en la carpeta de la app con la dirección del servidor, ej. `192.168.1.57:3000`.
 
-- El historial es uno solo: lo que guarda cualquier PC aparece en las demás y en la web.
-- Sin internet, los clientes no pueden guardar (dependen del servidor local). Para trabajar
-  sin internet hay que estar conectados por la red interna al servidor, que sí queda operativo.
-- La cuenta de administrador y los vendedores se gestionan desde el servidor.
+## Datos
+
+- Cada presupuesto queda en dos lugares: la base local del servidor y la nube (Turso).
+- La web (`arma-tu-pc.onrender.com`) muestra los presupuestos que subió el servidor.
+- Sin internet, los clientes siguen trabajando conectados al servidor por la red interna.
