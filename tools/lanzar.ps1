@@ -38,6 +38,7 @@ Get-Content $envFile | ForEach-Object {
   if ($_ -match '^(\w+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
 }
 [Environment]::SetEnvironmentVariable('PORT', '3000', 'Process')
+[Environment]::SetEnvironmentVariable('LOCAL_PRIMARY', '1', 'Process')
 
 if (-not (Test-Path (Join-Path $root 'node_modules\@libsql\client'))) {
   cmd /c "npm.cmd install --no-audit --no-fund"
