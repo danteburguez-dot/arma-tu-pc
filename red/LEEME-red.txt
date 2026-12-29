@@ -1,14 +1,12 @@
-# Presupuesto Vinader — uso en red local
+# Presupuesto Vinader — instalación en varias PCs
 
-Para que varias personas usen la app contra una sola PC (el servidor), sin depender de internet.
+Hay dos roles: un **servidor** (guarda todo) y varios **clientes** (cada vendedor).
 
-## 1. Preparar el servidor (una sola vez)
-
-En la PC que va a ser el servidor (ej. 192.168.1.57):
+## 1. Servidor (una sola PC)
 
 1. Instalar Node.js desde https://nodejs.org (LTS).
-2. Instalar la app: extraer `Presupuesto Vinader - App.zip` y ejecutar `instalar.bat`.
-3. Fijar la IP en el router para que no cambie (192.168.1.57).
+2. Extraer `Presupuesto Vinader - App.zip` y ejecutar `instalar.bat`.
+3. Fijar la IP de esta PC en el router (ej. 192.168.1.57).
 4. Abrir el puerto 3000 en el Firewall (PowerShell como administrador):
 
 ```powershell
@@ -16,22 +14,28 @@ New-NetFirewallRule -DisplayName "Presupuesto Vinader" -Direction Inbound -Proto
 ```
 
 5. Dejar la app abierta (no usar el botón Cerrar mientras trabajen otros).
+   - Esta PC guarda los presupuestos en su base local.
+   - Con internet, los sube a la nube (Turso) y se ven en la web.
+   - Sin internet, sigue andando y sube todo al volver la conexión (solo, cada 30 s).
 
-## 2. En cada PC que va a usar la app
+## 2. Cada PC de vendedor (cliente)
 
-Copiá `red/abrir-servidor.vbs` a esa PC (pendrive o red) y:
+1. Extraer el mismo zip y ejecutar `instalar.bat` (no hace falta Node.js si ya viene el instalador completo).
+2. Crear un archivo de texto llamado `servidor.txt` en la carpeta de la app
+   (`%LOCALAPPDATA%\Presupuesto Vinader\servidor.txt`) con la dirección del servidor:
 
-- Hacé doble clic en `abrir-servidor.vbs`, o
-- Creá un acceso directo al `.vbs` en el Escritorio para abrirlo siempre.
+```
+192.168.1.57:3000
+```
 
-No hace falta instalar Node.js ni la app en estas PCs.
+3. Abrir la app. Todo lo que guarde cada PC se envía directo al servidor.
 
-- Abre la app en una ventana propia (usa Chrome/Edge que ya están en la PC, sin internet).
-- Si la IP del servidor cambia, editá la línea `server = "192.168.1.57"` del `.vbs`.
+- Cada PC tiene su propia app, pero los datos son del servidor (un solo historial para todos).
+- Si la IP del servidor cambia, editar `servidor.txt` y volver a abrir la app.
 
-## 3. Qué pasa con los datos
+## 3. Notas
 
-- Con internet: los presupuestos se guardan en la nube (Turso) y se ven en la web.
-- Sin internet: la app sigue andando y guarda en la base local del servidor; cuando vuelve
-  internet, sube todo a la nube automáticamente (se sincroniza solo, cada 30 segundos).
-- La web (Render) muestra los presupuestos que subió el servidor.
+- El historial es uno solo: lo que guarda cualquier PC aparece en las demás y en la web.
+- Sin internet, los clientes no pueden guardar (dependen del servidor local). Para trabajar
+  sin internet hay que estar conectados por la red interna al servidor, que sí queda operativo.
+- La cuenta de administrador y los vendedores se gestionan desde el servidor.
