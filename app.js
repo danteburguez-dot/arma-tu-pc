@@ -2635,17 +2635,28 @@
   /* ---------- boot ---------- */
   function showRol() {
     var el = document.getElementById('rol-badge');
+    var dd = document.getElementById('rol-dropdown');
     if (!el) return;
     fetch('/api/info').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j) { el.textContent = ''; el.style.display = 'none'; return; }
+      if (!j) { el.textContent = ''; el.style.display = 'none'; if (dd) dd.hidden = true; return; }
       el.style.display = '';
       el.className = 'rol-badge ' + j.rol;
       if (j.rol === 'servidor') {
         var n = Number(j.clientes) || 0;
         el.textContent = '🟢 Servidor' + (n ? ' · ' + n + ' PC' + (n !== 1 ? 's' : '') + ' conectada' + (n !== 1 ? 's' : '') : '');
+        if (dd) {
+          var lista = Array.isArray(j.clientesLista) ? j.clientesLista : [];
+          var inner = '<div class="rd-title">🖥️ PCs conectadas</div>';
+          if (!lista.length) inner += '<div class="rd-empty">Ningún cliente conectado.</div>';
+          else lista.forEach(function (c) {
+            var hora = c.at ? new Date(c.at).toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit' }) : '';
+            inner += '<div class="rd-row"><span class="rd-name">' + esc(c.nombre || 'PC') + '</span><span class="rd-meta">' + esc(c.ip || '') + (hora ? ' · ' + esc(hora) : '') + '</span></div>';
+          });
+          dd.innerHTML = inner;
+        }
       }
-      else if (j.rol === 'cliente') el.textContent = '🔵 Cliente → ' + (j.upstream || '').replace(/^https?:\/\//, '');
-      else el.textContent = '🌐 Web';
+      else if (j.rol === 'cliente') { el.textContent = '🔵 Cliente → ' + (j.upstream || '').replace(/^https?:\/\//, ''); if (dd) dd.hidden = true; }
+      else { el.textContent = '🌐 Web'; if (dd) dd.hidden = true; }
     }).catch(function () { el.style.display = 'none'; });
   }
 
@@ -2657,6 +2668,12 @@
     document.getElementById('snap2').textContent = meta.snapshot_date || '—';
     showRol();
     setInterval(showRol, 30000); // refresca el rol y el número de PCs conectadas
+    var rolBadge = document.getElementById('rol-badge');
+    var rolDrop = document.getElementById('rol-dropdown');
+    if (rolBadge && rolDrop) {
+      rolBadge.addEventListener('click', function (e) { e.stopPropagation(); rolDrop.hidden = !rolDrop.hidden; });
+      document.addEventListener('click', function (e) { if (!rolDrop.hidden && !rolDrop.contains(e.target) && e.target !== rolBadge) rolDrop.hidden = true; });
+    }
     populateFilters(); bind();
     if (APP_ONLY) {
       var nav = document.getElementById('navlinks'); if (nav) nav.style.display = 'none';

@@ -86,31 +86,23 @@ const localDb = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
 const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
 
-// Rol de esta instalación:
-//  - cliente: sirve la app localmente y reenvía /api al servidor (servidor.txt o descubrimiento).
-//  - servidor: guarda local + sincroniza a la nube y se anuncia en la red (LOCAL_PRIMARY=1 o
-//    si es la primera en la red). El rol queda guardado en "rol.txt" para no volver a descubrir.
+// Rol de esta instalación (se decide en CADA arranque, para poder cambiar de servidor):
+//  - cliente: sirve la app localmente y reenvía /api al servidor que encuentra en la red.
+//  - servidor: guarda local + sincroniza a la nube y se anuncia en la red.
 //  - web (Render): nube directa (WEB_MODE=1).
+// Si "servidor.txt" o API_UPSTREAM está fijado, esta PC es siempre cliente de esa dirección.
+// Si no, descubre: si hay un servidor en la red → cliente; si no lo hay → servidor (y baja
+// los datos de la nube). Así, si apagás el servidor y abrís otra PC, esa PC pasa a ser servidor.
 const WEB_MODE = process.env.WEB_MODE === '1';
 let API_UPSTREAM = process.env.API_UPSTREAM || '';
 let LOCAL_PRIMARY = process.env.LOCAL_PRIMARY === '1';
-if (!API_UPSTREAM && !LOCAL_PRIMARY && !WEB_MODE) {
-  const rolFile = resolve(ROOT, 'rol.txt');
-  let rol = '';
-  try { rol = existsSync(rolFile) ? readFileSync(rolFile, 'utf8').trim() : ''; } catch {}
-  if (rol === 'servidor') {
-    LOCAL_PRIMARY = true;
-  } else if (rol.startsWith('cliente:')) {
-    API_UPSTREAM = rol.slice('cliente:'.length);
+if (!WEB_MODE && !API_UPSTREAM) {
+  const found = await discoverServer(1200);
+  if (found) {
+    API_UPSTREAM = found;
+    LOCAL_PRIMARY = false;
   } else {
-    const found = await discoverServer();
-    if (found) {
-      API_UPSTREAM = found;
-      try { writeFileSync(rolFile, 'cliente:' + found); } catch {}
-    } else {
-      LOCAL_PRIMARY = true;
-      try { writeFileSync(rolFile, 'servidor'); } catch {}
-    }
+    LOCAL_PRIMARY = true;
   }
 }
 const IS_CLIENT = !!API_UPSTREAM;
@@ -544,14 +536,14 @@ const server = createServer(async (req, res) => {
     if (IS_CLIENT && pathname !== '/api/shutdown' && pathname !== '/api/info') return proxyToUpstream(req, res, send);
     // El rol de ESTA instalación (cada PC responde el suyo, no el del servidor remoto).
     if (pathname === '/api/info' && req.method === 'GET') {
-      let clientes = 0;
+      let clientes = 0, clientesLista = [];
       if (LOCAL_PRIMARY && !IS_CLIENT) {
         try {
-          const r = await all('SELECT COUNT(*) AS n FROM presencia WHERE at > ?', new Date(Date.now() - 2 * 60 * 1000).toISOString());
-          clientes = (r[0] && r[0].n) || 0;
+          clientesLista = await all('SELECT ip, nombre, at FROM presencia WHERE at > ? ORDER BY at DESC', new Date(Date.now() - 2 * 60 * 1000).toISOString());
+          clientes = clientesLista.length;
         } catch {}
       }
-      return json(send, 200, { rol: IS_CLIENT ? 'cliente' : (LOCAL_PRIMARY ? 'servidor' : 'web'), upstream: API_UPSTREAM || '', nube: !!cloud, clientes });
+      return json(send, 200, { rol: IS_CLIENT ? 'cliente' : (LOCAL_PRIMARY ? 'servidor' : 'web'), upstream: API_UPSTREAM || '', nube: !!cloud, clientes, clientesLista });
     }
     // Presencia: un cliente avisa que está conectado.
     if (pathname === '/api/heartbeat') {
