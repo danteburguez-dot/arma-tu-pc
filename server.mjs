@@ -544,7 +544,14 @@ const server = createServer(async (req, res) => {
     if (IS_CLIENT && pathname !== '/api/shutdown' && pathname !== '/api/info') return proxyToUpstream(req, res, send);
     // El rol de ESTA instalación (cada PC responde el suyo, no el del servidor remoto).
     if (pathname === '/api/info' && req.method === 'GET') {
-      return json(send, 200, { rol: IS_CLIENT ? 'cliente' : (LOCAL_PRIMARY ? 'servidor' : 'web'), upstream: API_UPSTREAM || '', nube: !!cloud });
+      let clientes = 0;
+      if (LOCAL_PRIMARY && !IS_CLIENT) {
+        try {
+          const r = await all('SELECT COUNT(*) AS n FROM presencia WHERE at > ?', new Date(Date.now() - 2 * 60 * 1000).toISOString());
+          clientes = (r[0] && r[0].n) || 0;
+        } catch {}
+      }
+      return json(send, 200, { rol: IS_CLIENT ? 'cliente' : (LOCAL_PRIMARY ? 'servidor' : 'web'), upstream: API_UPSTREAM || '', nube: !!cloud, clientes });
     }
     // Presencia: un cliente avisa que está conectado.
     if (pathname === '/api/heartbeat') {

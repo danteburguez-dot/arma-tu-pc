@@ -2640,7 +2640,10 @@
       if (!j) { el.textContent = ''; el.style.display = 'none'; return; }
       el.style.display = '';
       el.className = 'rol-badge ' + j.rol;
-      if (j.rol === 'servidor') el.textContent = '🟢 Servidor';
+      if (j.rol === 'servidor') {
+        var n = Number(j.clientes) || 0;
+        el.textContent = '🟢 Servidor' + (n ? ' · ' + n + ' PC' + (n !== 1 ? 's' : '') + ' conectada' + (n !== 1 ? 's' : '') : '');
+      }
       else if (j.rol === 'cliente') el.textContent = '🔵 Cliente → ' + (j.upstream || '').replace(/^https?:\/\//, '');
       else el.textContent = '🌐 Web';
     }).catch(function () { el.style.display = 'none'; });
@@ -2653,6 +2656,7 @@
     var meta = data.meta || {};
     document.getElementById('snap2').textContent = meta.snapshot_date || '—';
     showRol();
+    setInterval(showRol, 30000); // refresca el rol y el número de PCs conectadas
     populateFilters(); bind();
     if (APP_ONLY) {
       var nav = document.getElementById('navlinks'); if (nav) nav.style.display = 'none';
