@@ -30,6 +30,17 @@ try {
     }
   }
 } catch {}
+// Un archivo "servidor.txt" con la dirección del servidor central convierte esta PC en
+// cliente (ej. contenido: "192.168.1.57:3000"). Es la forma simple de configurar cada PC.
+try {
+  if (!process.env.API_UPSTREAM) {
+    const srvPath = resolve(ROOT, 'servidor.txt');
+    if (existsSync(srvPath)) {
+      const addr = readFileSync(srvPath, 'utf8').split(/\r?\n/).map(s => s.trim()).find(Boolean);
+      if (addr) process.env.API_UPSTREAM = addr.includes('://') ? addr.replace(/\/+$/, '') : 'http://' + addr.replace(/\/+$/, '');
+    }
+  }
+} catch {}
 
 /* ---------- base de datos: Turso (nube) o SQLite local ---------- */
 const DATA_DIR = process.env.DATA_DIR || resolve(ROOT, 'data');
@@ -37,10 +48,15 @@ mkdirSync(DATA_DIR, { recursive: true });
 const localDb = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
 const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
+// API_UPSTREAM=http://192.168.1.57:3000 convierte esta instalación en un "cliente":
+// sirve la app localmente pero reenvía todas las llamadas /api al servidor central.
+// Así cada PC usa la app y al guardar un presupuesto se sube al servidor.
+const API_UPSTREAM = process.env.API_UPSTREAM || '';
+const IS_CLIENT = !!API_UPSTREAM;
 // LOCAL_PRIMARY=1: la base local es la fuente de verdad (para la app instalada / servidor
 // de la oficina). Se puede usar sin internet y los cambios se suben a la nube al reconectar.
-// La web (Render) no lo activa y sigue escribiendo directo en la nube.
-const LOCAL_PRIMARY = process.env.LOCAL_PRIMARY === '1';
+// La web (Render) no lo activa y sigue escribiendo directo en la nube. Un cliente nunca lo es.
+const LOCAL_PRIMARY = process.env.LOCAL_PRIMARY === '1' && !IS_CLIENT;
 let cloud = null;        // cliente libsql hacia Turso (null si no hay conexión)
 let cloudClient = null;  // cliente libsql persistente para sincronizar (LOCAL_PRIMARY)
 
@@ -99,7 +115,7 @@ async function ensureSchemaOn(db, isCloud) {
 }
 
 // Instala el esquema local siempre (la app debe funcionar sin nube).
-await ensureSchemaOn(localDb, false);
+if (!IS_CLIENT) await ensureSchemaOn(localDb, false);
 
 async function tryCloud() {
   if (cloudClient) return cloudClient;
@@ -114,7 +130,7 @@ async function tryCloud() {
     return null;
   }
 }
-if (TURSO_URL) {
+if (TURSO_URL && !IS_CLIENT) {
   await tryCloud();
   if (cloud) console.log(`Base de datos en la nube: ${TURSO_URL}`);
   else console.log('Sin conexión a la nube: la app abre igual. Los cambios se enviarán cuando vuelva internet.');
@@ -243,9 +259,9 @@ function checkPass(pw, stored) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 // En LOCAL_PRIMARY, antes de crear un admin local, trae los usuarios de la nube para
-// no pisar la cuenta existente.
-if (LOCAL_PRIMARY && TURSO_URL) await syncCloudOnce();
-if (!(await get('SELECT COUNT(*) AS n FROM users WHERE deleted_at IS NULL')).n) {
+// no pisar la cuenta existente. Un cliente (IS_CLIENT) no crea usuarios: usa los del servidor.
+if (!IS_CLIENT && LOCAL_PRIMARY && TURSO_URL) await syncCloudOnce();
+if (!IS_CLIENT && !(await get('SELECT COUNT(*) AS n FROM users WHERE deleted_at IS NULL')).n) {
   const u = process.env.ADMIN_USER || 'admin';
   const p = process.env.ADMIN_PASSWORD || randomBytes(6).toString('hex');
   const now = new Date().toISOString();
@@ -422,6 +438,36 @@ function resolvePublic(urlPath) {
   return full === ROOT || full.startsWith(ROOT + sep) ? full : null;
 }
 
+/* ---------- cliente: reenvía /api al servidor central ---------- */
+function readRawBody(req) {
+  return new Promise(resolve => {
+    const chunks = [];
+    req.on('data', c => chunks.push(c));
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', () => resolve(Buffer.alloc(0)));
+  });
+}
+async function proxyToUpstream(req, res, send) {
+  try {
+    const target = API_UPSTREAM.replace(/\/+$/, '') + req.url;
+    const body = ['GET', 'HEAD'].includes(req.method) ? undefined : await readRawBody(req);
+    const headers = {};
+    for (const k of Object.keys(req.headers)) {
+      if (k === 'host' || k === 'connection' || k === 'content-length') continue;
+      headers[k] = req.headers[k];
+    }
+    const up = await fetch(target, { method: req.method, headers, body: body && body.length ? body : undefined });
+    const outHeaders = { 'Content-Type': up.headers.get('content-type') || 'application/json' };
+    const setCookie = up.headers.get('set-cookie');
+    if (setCookie) outHeaders['Set-Cookie'] = setCookie;
+    const buf = Buffer.from(await up.arrayBuffer());
+    res.writeHead(up.status, outHeaders);
+    res.end(buf);
+  } catch (e) {
+    json(send, 502, { error: 'No se pudo contactar el servidor central (' + API_UPSTREAM + ')' });
+  }
+}
+
 const server = createServer(async (req, res) => {
   const started = process.hrtime.bigint();
   const send = (status, headers, body) => {
@@ -432,6 +478,8 @@ const server = createServer(async (req, res) => {
   };
   const { pathname } = new URL(req.url || '/', 'http://localhost');
   if (pathname.startsWith('/api/')) {
+    // En modo cliente, todo /api va al servidor central (menos apagar la app local).
+    if (IS_CLIENT && pathname !== '/api/shutdown') return proxyToUpstream(req, res, send);
     if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return send(405, { Allow: 'GET, POST, PUT, DELETE', 'Content-Type': 'text/plain' }, 'method not allowed');
     if (pathname.startsWith('/api/history')) return handleHistory(req, res, pathname, send);
     if (pathname === '/api/me' || pathname === '/api/login' || pathname === '/api/logout' || pathname.startsWith('/api/users') || pathname.startsWith('/api/activity')) return handleAuth(req, res, pathname, send);
@@ -474,7 +522,7 @@ const server = createServer(async (req, res) => {
 server.listen(PORT, HOST, () => console.log(`ArmaTuPC en http://localhost:${PORT} (raíz: ${ROOT})`));
 
 // Sincronización local <-> nube (solo cuando LOCAL_PRIMARY=1): al arrancar y cada 30 s.
-syncLoop();
+if (!IS_CLIENT) syncLoop();
 
 // Actualiza el catalogo desde la tienda en segundo plano (no frena el arranque).
 // Como maximo cada 6 horas; se desactiva con CATALOG_SYNC=0.
