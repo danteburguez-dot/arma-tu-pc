@@ -2656,7 +2656,7 @@
         }
       }
       else if (j.rol === 'cliente') { el.textContent = '🔵 Cliente → ' + (j.upstream || '').replace(/^https?:\/\//, ''); if (dd) dd.hidden = true; }
-      else { el.textContent = '🌐 Web'; if (dd) dd.hidden = true; }
+      else { el.textContent = '🌐 Nube (internet)'; if (dd) dd.hidden = true; }
     }).catch(function () { el.style.display = 'none'; });
   }
 

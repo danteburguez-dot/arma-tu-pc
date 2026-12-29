@@ -86,13 +86,27 @@ const localDb = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
 const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
 
+// ¿Se puede alcanzar la nube (Turso) ahora? (para decidir entre nube directa y servidor local)
+async function canReachCloud() {
+  if (!TURSO_URL) return false;
+  try {
+    const { createClient } = await import('@libsql/client');
+    const c = createClient({ url: TURSO_URL, authToken: TURSO_TOKEN });
+    await c.execute('SELECT 1');
+    c.close();
+    return true;
+  } catch { return false; }
+}
+
 // Rol de esta instalación (se decide en CADA arranque, para poder cambiar de servidor):
 //  - cliente: sirve la app localmente y reenvía /api al servidor que encuentra en la red.
 //  - servidor: guarda local + sincroniza a la nube y se anuncia en la red.
+//  - nube directa: si no hay servidor local pero hay internet, usa la nube (PC remota / otra red).
 //  - web (Render): nube directa (WEB_MODE=1).
 // Si "servidor.txt" o API_UPSTREAM está fijado, esta PC es siempre cliente de esa dirección.
-// Si no, descubre: si hay un servidor en la red → cliente; si no lo hay → servidor (y baja
-// los datos de la nube). Así, si apagás el servidor y abrís otra PC, esa PC pasa a ser servidor.
+// Si no, descubre: si hay un servidor en la red → cliente; si no lo hay → nube directa (si hay
+// internet) o servidor (si no hay nube). Así, si apagás el servidor y abrís otra PC en la MISMA
+// red, esa PC pasa a ser servidor; en OTRA red, se conecta por la nube.
 const WEB_MODE = process.env.WEB_MODE === '1';
 let API_UPSTREAM = process.env.API_UPSTREAM || '';
 let LOCAL_PRIMARY = process.env.LOCAL_PRIMARY === '1';
@@ -101,9 +115,11 @@ if (!WEB_MODE && !API_UPSTREAM) {
   if (found) {
     API_UPSTREAM = found;
     LOCAL_PRIMARY = false;
-  } else {
-    LOCAL_PRIMARY = true;
+  } else if (!LOCAL_PRIMARY) {
+    // Sin servidor local y sin rol fijo: nube directa si hay internet, si no servidor local.
+    LOCAL_PRIMARY = !(await canReachCloud());
   }
+  // Si LOCAL_PRIMARY venía explícito (1) y no encontró otro servidor, queda como servidor.
 }
 const IS_CLIENT = !!API_UPSTREAM;
 if (IS_CLIENT) LOCAL_PRIMARY = false;
@@ -606,7 +622,7 @@ if (!IS_CLIENT) syncLoop();
 // El servidor se anuncia en la red para que los clientes lo encuentren solos.
 if (LOCAL_PRIMARY && !IS_CLIENT) { announceServer(); console.log('Rol: SERVIDOR (guarda local y sincroniza a la nube).'); }
 else if (IS_CLIENT) console.log('Rol: CLIENTE del servidor ' + API_UPSTREAM + ' (los presupuestos se guardan ahí).');
-else console.log('Rol: WEB (nube directa).');
+else console.log('Rol: NUBE directa (usa internet, no hay servidor local).');
 
 // Un cliente avisa periódicamente al servidor que está conectado (para la lista de PCs).
 if (IS_CLIENT) {
