@@ -16,6 +16,7 @@ import { gzipSync } from 'node:zlib';
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { createSocket } from 'node:dgram';
+import { hostname as osHostname } from 'node:os';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PORT = Number(process.env.PORT) || 3000;
@@ -140,6 +141,10 @@ const SCHEMA = [
   // Contador de números de presupuesto: se reserva de forma atómica para que
   // dos personas guardando a la vez nunca reciban el mismo número.
   `CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`,
+  // Presencia de las PCs clientes conectadas al servidor (solo se usa en el servidor).
+  `CREATE TABLE IF NOT EXISTS presencia (
+  ip TEXT PRIMARY KEY, nombre TEXT, at TEXT
+)`,
 ];
 
 // Asegura columnas agregadas con el tiempo (para bases que ya existían).
@@ -541,6 +546,21 @@ const server = createServer(async (req, res) => {
     if (pathname === '/api/info' && req.method === 'GET') {
       return json(send, 200, { rol: IS_CLIENT ? 'cliente' : (LOCAL_PRIMARY ? 'servidor' : 'web'), upstream: API_UPSTREAM || '', nube: !!cloud });
     }
+    // Presencia: un cliente avisa que está conectado.
+    if (pathname === '/api/heartbeat') {
+      const url = new URL(req.url || '/', 'http://localhost');
+      const ip = String(req.socket.remoteAddress || '').replace(/^::ffff:/, '');
+      const nombre = url.searchParams.get('nombre') || '';
+      await run('INSERT INTO presencia (ip, nombre, at) VALUES (?, ?, ?) ON CONFLICT(ip) DO UPDATE SET nombre = excluded.nombre, at = excluded.at', ip, nombre, new Date().toISOString());
+      return json(send, 200, { ok: true });
+    }
+    // Lista de PCs clientes conectadas (solo administrador).
+    if (pathname === '/api/clientes' && req.method === 'GET') {
+      const user = await currentUser(req);
+      if (!user || user.role !== 'admin') return json(send, 403, { error: 'solo el administrador' });
+      const rows = await all('SELECT ip, nombre, at FROM presencia WHERE at > ? ORDER BY at DESC', new Date(Date.now() - 2 * 60 * 1000).toISOString());
+      return json(send, 200, rows);
+    }
     if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return send(405, { Allow: 'GET, POST, PUT, DELETE', 'Content-Type': 'text/plain' }, 'method not allowed');
     if (pathname.startsWith('/api/history')) return handleHistory(req, res, pathname, send);
     if (pathname === '/api/me' || pathname === '/api/login' || pathname === '/api/logout' || pathname.startsWith('/api/users') || pathname.startsWith('/api/activity')) return handleAuth(req, res, pathname, send);
@@ -588,6 +608,18 @@ if (!IS_CLIENT) syncLoop();
 if (LOCAL_PRIMARY && !IS_CLIENT) { announceServer(); console.log('Rol: SERVIDOR (guarda local y sincroniza a la nube).'); }
 else if (IS_CLIENT) console.log('Rol: CLIENTE del servidor ' + API_UPSTREAM + ' (los presupuestos se guardan ahí).');
 else console.log('Rol: WEB (nube directa).');
+
+// Un cliente avisa periódicamente al servidor que está conectado (para la lista de PCs).
+if (IS_CLIENT) {
+  const beat = async () => {
+    try {
+      await fetch(API_UPSTREAM + '/api/heartbeat?nombre=' + encodeURIComponent(osHostname()), { method: 'GET' });
+    } catch {}
+  };
+  beat();
+  const beatTimer = setInterval(beat, 25 * 1000);
+  beatTimer.unref();
+}
 
 // Actualiza el catalogo desde la tienda en segundo plano (no frena el arranque).
 // Como maximo cada 6 horas; se desactiva con CATALOG_SYNC=0.

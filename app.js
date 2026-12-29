@@ -384,7 +384,7 @@
 
   /* ---------- state ---------- */
   var DATA = null, ITEMS = [], BYID = {};
-  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, historyQuery: '', historyDate: '', historyNum: '', historyClient: '', historyUser: '', userChosen: '', budgetSelRow: null };
+  var state = { view: 'inicio', q: '', cat: '', tile: '', sub: '', tier: '', vendor: '', source: '', offers: '', offerOnly: false, verifiedOnly: false, selected: {}, profile: 'gamer', slotQ: {}, currency: 'usd', sort: 'relevancia', vista: 'tarjetas', img: null, budget: null, historyOpen: false, historyFolder: '', historyDraftId: null, historyDraftKey: '', needLogin: false, loginError: '', authUser: '', authRole: '', detail: null, users: null, userError: '', activity: null, clientes: null, historyQuery: '', historyDate: '', historyNum: '', historyClient: '', historyUser: '', userChosen: '', budgetSelRow: null };
 
   /* ---------- seguridad / sanitización ---------- */
   function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1395,6 +1395,13 @@
       if (rerender && state.historyOpen) renderHistory(document.getElementById('view'));
     }).catch(function () {});
   }
+  function loadClientes(rerender) {
+    if (!historyRemote || state.authRole !== 'admin') return;
+    fetch('/api/clientes').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      state.clientes = Array.isArray(list) ? list : [];
+      if (rerender && state.historyOpen) renderHistory(document.getElementById('view'));
+    }).catch(function () {});
+  }
   function loginHtml(title) {
     return '<div class="budget-head"><div><h1>🔐 ' + esc(title) + '</h1>' +
       '<p class="muted">Ingresá con tu usuario para entrar al presupuesto y al historial compartido.</p></div></div>' +
@@ -1510,6 +1517,18 @@
         '<select id="activity-user">' + (state.users || []).map(function (u) { return '<option value="' + esc(u.username) + '">' + esc(u.username) + '</option>'; }).join('') + '</select>' +
         '<button type="button" class="bbtn ghost" id="view-activity">Ver actividad del usuario</button></div>' +
         (state.userError ? '<div class="warn">' + esc(state.userError) + '</div>' : '') + '</details>';
+      html += '<details class="users-panel"><summary>🖥️ PCs conectadas' + (state.clientes ? ' (' + state.clientes.length + ')' : '') + '</summary>' +
+        '<div class="users-list">' + (state.clientes
+          ? (state.clientes.length
+              ? state.clientes.map(function (c) {
+                  var t = c.at ? new Date(c.at) : null;
+                  var hora = t ? t.toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit' }) : '';
+                  return '<div class="user-row"><b>' + esc(c.nombre || 'PC') + '</b> <span class="muted">' + esc(c.ip) + '</span>' +
+                    (hora ? '<span class="pill">' + esc(hora) + '</span>' : '') + '</div>';
+                }).join('')
+              : '<div class="muted">Ningún cliente conectado.</div>')
+          : '<div class="muted">Cargando…</div>') + '</div>' +
+        '<button type="button" class="bbtn ghost" id="refresh-clientes">Actualizar</button></details>';
     }
     if (state.activity) {
       var acts = state.activity.items || [];
@@ -2376,7 +2395,8 @@
         });
         return;
       }
-      if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#budget-history'))) { flushBudgetMatch(); state.historyOpen = true; state.historyFolder = ''; refreshHistoryFromServer(); loadUsers(true); loadClientes(true); renderPresupuesto(document.getElementById('view')); return; }
+      if ((t = e.target.closest('#refresh-clientes'))) { loadClientes(true); return; }
       if ((t = e.target.closest('#login-go'))) {
         var lu = document.getElementById('login-user').value, lp = document.getElementById('login-pass').value;
         fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: lu, password: lp }) })
@@ -2384,7 +2404,7 @@
           .then(function (x) {
             if (!x.ok) { state.loginError = x.j.error || 'No se pudo iniciar sesión'; renderLoginView(); return; }
             state.needLogin = false; state.loginError = ''; state.authUser = x.j.username || ''; state.authRole = x.j.role || '';
-            refreshHistoryFromServer(); loadUsers(true);
+            refreshHistoryFromServer(); loadUsers(true); loadClientes(true);
             if (!state.historyOpen && viewFromHash() === 'presupuesto') renderPresupuesto(document.getElementById('view'));
           })
           .catch(function () { state.loginError = 'Sin conexión con el servidor'; renderLoginView(); });
