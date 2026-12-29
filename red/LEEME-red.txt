@@ -1,0 +1,37 @@
+# Presupuesto Vinader — uso en red local
+
+Para que varias personas usen la app contra una sola PC (el servidor), sin depender de internet.
+
+## 1. Preparar el servidor (una sola vez)
+
+En la PC que va a ser el servidor (ej. 192.168.1.57):
+
+1. Instalar Node.js desde https://nodejs.org (LTS).
+2. Instalar la app: extraer `Presupuesto Vinader - App.zip` y ejecutar `instalar.bat`.
+3. Fijar la IP en el router para que no cambie (192.168.1.57).
+4. Abrir el puerto 3000 en el Firewall (PowerShell como administrador):
+
+```powershell
+New-NetFirewallRule -DisplayName "Presupuesto Vinader" -Direction Inbound -Protocol TCP -LocalPort 3000 -Profile Private -Action Allow
+```
+
+5. Dejar la app abierta (no usar el botón Cerrar mientras trabajen otros).
+
+## 2. En cada PC que va a usar la app
+
+Copiá `red/abrir-servidor.vbs` a esa PC (pendrive o red) y:
+
+- Hacé doble clic en `abrir-servidor.vbs`, o
+- Creá un acceso directo al `.vbs` en el Escritorio para abrirlo siempre.
+
+No hace falta instalar Node.js ni la app en estas PCs.
+
+- Abre la app en una ventana propia (usa Chrome/Edge que ya están en la PC, sin internet).
+- Si la IP del servidor cambia, editá la línea `server = "192.168.1.57"` del `.vbs`.
+
+## 3. Qué pasa con los datos
+
+- Con internet: los presupuestos se guardan en la nube (Turso) y se ven en la web.
+- Sin internet: la app sigue andando y guarda en la base local del servidor; cuando vuelve
+  internet, sube todo a la nube automáticamente (se sincroniza solo, cada 30 segundos).
+- La web (Render) muestra los presupuestos que subió el servidor.
