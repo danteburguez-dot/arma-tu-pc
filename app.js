@@ -593,6 +593,7 @@
   function tierKey(it, which) { var l = it.price_level || {}; var v = which === 'global' ? l.g : l.c; return v || 'sin_nivel'; }
 
   function passesFilters(it) {
+    if (!(usdOf(it) > 0)) return false;
     if (state.cat && it.category !== state.cat) return false;
     if (state.tile && !itemInTile(it, state.tile)) return false;
     if (state.sub && itemSubcat(it, state.tile) !== state.sub) return false;
