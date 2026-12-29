@@ -19,3 +19,5 @@ services:
         sync: false
       - key: SECURE_COOKIES
         value: "1"
+      - key: WEB_MODE
+        value: "1"

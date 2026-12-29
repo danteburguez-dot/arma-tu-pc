@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createSocket } from 'node:dgram';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PORT = Number(process.env.PORT) || 3000;
@@ -42,21 +43,77 @@ try {
   }
 } catch {}
 
+/* ---------- descubrimiento automático en la red local ---------- */
+// El servidor se anuncia por broadcast UDP; los clientes lo encuentran solos, sin configurar nada.
+const DISCOVER_PORT = 3001;
+const DISCOVER_ASK = 'VINADER_DISCOVER';
+const DISCOVER_ANS = 'VINADER_SERVER';
+
+function discoverServer(timeoutMs = 1000) {
+  return new Promise(resolve => {
+    let done = false;
+    const sock = createSocket('udp4');
+    const finish = v => { if (done) return; done = true; try { sock.close(); } catch {} resolve(v); };
+    sock.on('message', (msg, rinfo) => {
+      const m = String(msg).match(/^VINADER_SERVER:(\d+)$/);
+      if (m) finish('http://' + rinfo.address + ':' + m[1]);
+    });
+    sock.on('error', () => finish(''));
+    try {
+      sock.bind(() => { sock.setBroadcast(true); sock.send(DISCOVER_ASK, DISCOVER_PORT, '255.255.255.255', () => {}); });
+    } catch { finish(''); }
+    setTimeout(() => finish(''), timeoutMs);
+  });
+}
+let announceSock = null;
+function announceServer() {
+  if (announceSock) return;
+  try {
+    announceSock = createSocket('udp4');
+    announceSock.on('message', (msg, rinfo) => {
+      if (String(msg) === DISCOVER_ASK) announceSock.send(DISCOVER_ANS + ':' + PORT, rinfo.port, rinfo.address);
+    });
+    announceSock.on('error', () => {});
+    announceSock.bind(DISCOVER_PORT, () => { try { announceSock.setBroadcast(true); } catch {} });
+  } catch {}
+}
+
 /* ---------- base de datos: Turso (nube) o SQLite local ---------- */
 const DATA_DIR = process.env.DATA_DIR || resolve(ROOT, 'data');
 mkdirSync(DATA_DIR, { recursive: true });
 const localDb = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
 const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
-// API_UPSTREAM=http://192.168.1.57:3000 convierte esta instalación en un "cliente":
-// sirve la app localmente pero reenvía todas las llamadas /api al servidor central.
-// Así cada PC usa la app y al guardar un presupuesto se sube al servidor.
-const API_UPSTREAM = process.env.API_UPSTREAM || '';
+
+// Rol de esta instalación:
+//  - cliente: sirve la app localmente y reenvía /api al servidor (servidor.txt o descubrimiento).
+//  - servidor: guarda local + sincroniza a la nube y se anuncia en la red (LOCAL_PRIMARY=1 o
+//    si es la primera en la red). El rol queda guardado en "rol.txt" para no volver a descubrir.
+//  - web (Render): nube directa (WEB_MODE=1).
+const WEB_MODE = process.env.WEB_MODE === '1';
+let API_UPSTREAM = process.env.API_UPSTREAM || '';
+let LOCAL_PRIMARY = process.env.LOCAL_PRIMARY === '1';
+if (!API_UPSTREAM && !LOCAL_PRIMARY && !WEB_MODE) {
+  const rolFile = resolve(ROOT, 'rol.txt');
+  let rol = '';
+  try { rol = existsSync(rolFile) ? readFileSync(rolFile, 'utf8').trim() : ''; } catch {}
+  if (rol === 'servidor') {
+    LOCAL_PRIMARY = true;
+  } else if (rol.startsWith('cliente:')) {
+    API_UPSTREAM = rol.slice('cliente:'.length);
+  } else {
+    const found = await discoverServer();
+    if (found) {
+      API_UPSTREAM = found;
+      try { writeFileSync(rolFile, 'cliente:' + found); } catch {}
+    } else {
+      LOCAL_PRIMARY = true;
+      try { writeFileSync(rolFile, 'servidor'); } catch {}
+    }
+  }
+}
 const IS_CLIENT = !!API_UPSTREAM;
-// LOCAL_PRIMARY=1: la base local es la fuente de verdad (para la app instalada / servidor
-// de la oficina). Se puede usar sin internet y los cambios se suben a la nube al reconectar.
-// La web (Render) no lo activa y sigue escribiendo directo en la nube. Un cliente nunca lo es.
-const LOCAL_PRIMARY = process.env.LOCAL_PRIMARY === '1' && !IS_CLIENT;
+if (IS_CLIENT) LOCAL_PRIMARY = false;
 let cloud = null;        // cliente libsql hacia Turso (null si no hay conexión)
 let cloudClient = null;  // cliente libsql persistente para sincronizar (LOCAL_PRIMARY)
 
@@ -523,6 +580,8 @@ server.listen(PORT, HOST, () => console.log(`ArmaTuPC en http://localhost:${PORT
 
 // Sincronización local <-> nube (solo cuando LOCAL_PRIMARY=1): al arrancar y cada 30 s.
 if (!IS_CLIENT) syncLoop();
+// El servidor se anuncia en la red para que los clientes lo encuentren solos.
+if (LOCAL_PRIMARY && !IS_CLIENT) announceServer();
 
 // Actualiza el catalogo desde la tienda en segundo plano (no frena el arranque).
 // Como maximo cada 6 horas; se desactiva con CATALOG_SYNC=0.

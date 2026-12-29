@@ -38,12 +38,8 @@ Get-Content $envFile | ForEach-Object {
   if ($_ -match '^(\w+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
 }
 [Environment]::SetEnvironmentVariable('PORT', '3000', 'Process')
-# Modo servidor (guarda local + sincroniza a la nube) solo si NO es un cliente.
-# Un cliente lleva la direccion del servidor en "servidor.txt" o API_UPSTREAM en .env.local.
-$srvFile = Join-Path $root 'servidor.txt'
-$esCliente = $false
-if (Test-Path $srvFile) { $a = ((Get-Content $srvFile -Raw) -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -First 1); if ($a) { $esCliente = $true } }
-if (-not $esCliente -and -not $env:API_UPSTREAM) { [Environment]::SetEnvironmentVariable('LOCAL_PRIMARY', '1', 'Process') }
+# El rol (servidor o cliente) lo decide server.mjs: se descubre solo por la red.
+# No hace falta configurar nada; "servidor.txt" solo es un respaldo manual.
 
 if (-not (Test-Path (Join-Path $root 'node_modules\@libsql\client'))) {
   cmd /c "npm.cmd install --no-audit --no-fund"
