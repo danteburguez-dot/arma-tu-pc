@@ -2613,12 +2613,26 @@
   }
 
   /* ---------- boot ---------- */
+  function showRol() {
+    var el = document.getElementById('rol-badge');
+    if (!el) return;
+    fetch('/api/info').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) { el.textContent = ''; el.style.display = 'none'; return; }
+      el.style.display = '';
+      el.className = 'rol-badge ' + j.rol;
+      if (j.rol === 'servidor') el.textContent = '🟢 Servidor';
+      else if (j.rol === 'cliente') el.textContent = '🔵 Cliente → ' + (j.upstream || '').replace(/^https?:\/\//, '');
+      else el.textContent = '🌐 Web';
+    }).catch(function () { el.style.display = 'none'; });
+  }
+
   function init(data) {
     DATA = data; ITEMS = data.items || []; BYID = {}; ITEMS.forEach(function (it) { BYID[it.id] = it; });
     markOffers();
     state.budget = loadBudget();
     var meta = data.meta || {};
     document.getElementById('snap2').textContent = meta.snapshot_date || '—';
+    showRol();
     populateFilters(); bind();
     if (APP_ONLY) {
       var nav = document.getElementById('navlinks'); if (nav) nav.style.display = 'none';

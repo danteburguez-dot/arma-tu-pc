@@ -535,8 +535,12 @@ const server = createServer(async (req, res) => {
   };
   const { pathname } = new URL(req.url || '/', 'http://localhost');
   if (pathname.startsWith('/api/')) {
-    // En modo cliente, todo /api va al servidor central (menos apagar la app local).
-    if (IS_CLIENT && pathname !== '/api/shutdown') return proxyToUpstream(req, res, send);
+    // En modo cliente, todo /api va al servidor central (menos apagar la app local y el rol propio).
+    if (IS_CLIENT && pathname !== '/api/shutdown' && pathname !== '/api/info') return proxyToUpstream(req, res, send);
+    // El rol de ESTA instalación (cada PC responde el suyo, no el del servidor remoto).
+    if (pathname === '/api/info' && req.method === 'GET') {
+      return json(send, 200, { rol: IS_CLIENT ? 'cliente' : (LOCAL_PRIMARY ? 'servidor' : 'web'), upstream: API_UPSTREAM || '', nube: !!cloud });
+    }
     if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return send(405, { Allow: 'GET, POST, PUT, DELETE', 'Content-Type': 'text/plain' }, 'method not allowed');
     if (pathname.startsWith('/api/history')) return handleHistory(req, res, pathname, send);
     if (pathname === '/api/me' || pathname === '/api/login' || pathname === '/api/logout' || pathname.startsWith('/api/users') || pathname.startsWith('/api/activity')) return handleAuth(req, res, pathname, send);
