@@ -39,6 +39,9 @@ function ObtenerNode($faltanModulos) {
   if ($env:PROCESSOR_ARCHITEW6432) { $arquitectura = $env:PROCESSOR_ARCHITEW6432 }
   $paquete = PaqueteNode $arquitectura
   $destino = Join-Path $PSScriptRoot $paquete.Nombre
+  # npm solo se necesita para reparar dependencias; las instalaciones completas
+  # arrancan con node.exe y su licencia, sin extraer miles de archivos.
+  if ($faltanModulos -and !(Test-Path "$destino\node_modules\npm\bin\npm-cli.js")) { $destino += '-npm' }
   $exe = Join-Path $destino 'node.exe'
   if (NodeCompatible $exe) { return $exe }
   $incluido = Join-Path $PSScriptRoot ($paquete.Nombre + '.zip')
@@ -55,8 +58,19 @@ function ObtenerNode($faltanModulos) {
       DescargarNode $paquete $zip
     }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $temporal)
     $extraido = Join-Path $temporal $paquete.Nombre
+    if ($faltanModulos) {
+      [IO.Compression.ZipFile]::ExtractToDirectory($zip, $temporal)
+    } else {
+      New-Item -ItemType Directory -Path $extraido | Out-Null
+      $archive = [IO.Compression.ZipFile]::OpenRead($zip)
+      try {
+        foreach ($file in 'node.exe','LICENSE') {
+          $entry = $archive.GetEntry($paquete.Nombre + '/' + $file)
+          [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $extraido $file))
+        }
+      } finally { $archive.Dispose() }
+    }
     if (!(NodeCompatible (Join-Path $extraido 'node.exe'))) { throw 'Esta version de Windows no puede ejecutar Node.js con SQLite.' }
     if ((Test-Path -LiteralPath $destino) -and !(NodeCompatible $exe)) {
       [IO.Directory]::Move($destino, (Join-Path $temporal 'anterior'))
@@ -76,7 +90,7 @@ function ErrorDeInicio($mensaje) {
 }
 
 function Escucha {
-  & curl.exe -s -o nul --max-time 2 http://127.0.0.1:3000/
+  & curl.exe -s -o nul --max-time 0.3 http://127.0.0.1:3000/healthz
   return ($LASTEXITCODE -eq 0)
 }
 
@@ -91,45 +105,49 @@ if (Test-Path $pend) {
   Remove-Item $pend -Recurse -Force
 }
 
-$faltanModulos = !(Test-Path "$root\node_modules\@libsql\client\package.json") -or !(Test-Path "$root\node_modules\jimp\package.json")
-try {
-  $node = ObtenerNode $faltanModulos
-  if ($faltanModulos) {
-    $bin = Split-Path $node -Parent
-    $env:Path = "$bin;$env:Path"
-    & $node (Join-Path $bin 'node_modules\npm\bin\npm-cli.js') ci --no-audit --no-fund
-    if ($LASTEXITCODE -ne 0) { throw 'No se pudieron recuperar las dependencias. Revisa la conexion o vuelve a ejecutar instalar.bat desde el ZIP completo.' }
-  }
-} catch { ErrorDeInicio $_.Exception.Message }
+function IniciarServidor {
+  $faltanModulos = !(Test-Path "$root\node_modules\@libsql\client\package.json") -or !(Test-Path "$root\node_modules\jimp\package.json")
+  try {
+    $node = ObtenerNode $faltanModulos
+    if ($faltanModulos) {
+      $bin = Split-Path $node -Parent
+      $env:Path = "$bin;$env:Path"
+      & $node (Join-Path $bin 'node_modules\npm\bin\npm-cli.js') ci --no-audit --no-fund
+      if ($LASTEXITCODE -ne 0) { throw 'No se pudieron recuperar las dependencias. Revisa la conexion o vuelve a ejecutar instalar.bat desde el ZIP completo.' }
+    }
+  } catch { ErrorDeInicio $_.Exception.Message }
 
-$envFile = Join-Path $root '.env.local'
-if (Test-Path $envFile) {
-  Get-Content $envFile | ForEach-Object {
-    if ($_ -match '^(\w+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
+  $envFile = Join-Path $root '.env.local'
+  if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+      if ($_ -match '^(\w+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
+    }
   }
-}
-[Environment]::SetEnvironmentVariable('PORT', '3000', 'Process')
-# El rol (servidor o cliente) lo decide server.mjs: se descubre solo por la red.
-# No hace falta configurar nada; "servidor.txt" solo es un respaldo manual.
+  [Environment]::SetEnvironmentVariable('PORT', '3000', 'Process')
 
-if ($aplicadas -and (Escucha)) {
-  Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
-  Start-Sleep -Milliseconds 300
-}
-if (-not (Escucha)) {
   Start-Process -FilePath $node -ArgumentList 'server.mjs' -WorkingDirectory $root -WindowStyle Hidden
   $sw = [Diagnostics.Stopwatch]::StartNew()
-  while (-not (Escucha) -and $sw.ElapsedMilliseconds -lt 30000) { Start-Sleep -Milliseconds 50 }
-  if (!(Escucha)) { ErrorDeInicio 'No se pudo iniciar el servidor local de Presupuesto Vinader.' }
+  while (-not (Escucha)) {
+    if ($sw.ElapsedMilliseconds -ge 30000) { ErrorDeInicio 'No se pudo iniciar el servidor local de Presupuesto Vinader.' }
+    Start-Sleep -Milliseconds 20
+  }
 }
 
+$activo = Escucha
+if ($aplicadas -and $activo) {
+  Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
+  Start-Sleep -Milliseconds 300
+  $activo = $false
+}
+if (!$activo) { IniciarServidor }
+if ($env:NOBROWSER -ne '1') {
+  $chrome = @(
+    (Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'),
+    (Join-Path $env:LOCALAPPDATA 'Google\Chrome\Application\chrome.exe'),
+    (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe')
+  ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+  if ($chrome) { Start-Process $chrome -ArgumentList "--app=$url" } else { Start-Process $url }
+}
+# El actualizador queda en segundo plano y no bloquea la apertura del navegador.
 Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"' + (Join-Path $PSScriptRoot 'actualizar.ps1') + '"') -WindowStyle Hidden
-
-if ($env:NOBROWSER -eq '1') { exit 0 }
-$chrome = @(
-  (Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'),
-  (Join-Path $env:LOCALAPPDATA 'Google\Chrome\Application\chrome.exe'),
-  (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe')
-) | Where-Object { Test-Path $_ } | Select-Object -First 1
-if ($chrome) { Start-Process $chrome -ArgumentList "--app=$url" } else { Start-Process $url }
 exit 0
