@@ -1300,6 +1300,11 @@
     return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100) * (1 + gan / 100));
   }
   function budgetFactor() { return budgetFactorOf(state.budget, state._printing); }
+  // Total general: filas × ganancia, redondeado a múltiplos de 5.000 Gs.
+  function budgetGrandTotal(b) {
+    var sum = (b.rows || []).reduce(function (a, r) { return a + budgetRowTotal(r); }, 0);
+    return round5000(sum * budgetFactorOf(b, false));
+  }
   function canSetIva() { return true; } // sin cuentas: cualquiera puede activar el IVA
   var historyTimer = null;
   function scheduleHistoryAutosave() {
@@ -1468,7 +1473,7 @@
         return '<div class="hist-folder-head">📁 ' + esc(g.name) + ' <span class="muted">(' + g.items.length + ')</span></div>' +
           g.items.map(function (r) {
             var e = r.e;
-            var total = e.budget && e.budget.pdf_final ? Number(e.total) || 0 : Math.round((Number(e.total) || 0) * budgetFactorOf(e.budget, false));
+            var total = e.budget && e.budget.pdf_final ? Number(e.total) || 0 : round5000((Number(e.total) || 0) * budgetFactorOf(e.budget, false));
             return '<div class="hist-line"><div class="hist-line-main"><b>Nº ' + esc(e.numero || 's/n') + '</b> · ' + esc(r.client || 'Sin cliente') + ' · ' + esc(r.iso.split('-').reverse().join('/')) + (e.user ? ' · 👤 ' + esc(e.user) : '') + '</div>' +
               '<div class="hist-line-amount">₲ ' + esc(fmtNum(total)) + '</div>' +
               '<button type="button" class="bbtn" data-hist-open="' + esc(e.id) + '">Abrir</button>' +
@@ -1952,7 +1957,7 @@
       '</div>' +
       '<div class="bs-foot np-foot">' +
       '<label class="bs-obs"><span>Observaciones</span><textarea data-bf="observaciones" rows="4" placeholder="Condiciones, plazo de entrega, garantía…">' + esc(b.observaciones) + '</textarea></label>' +
-      '<div class="bs-total np-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(Math.round(budgetTotal() * budgetFactor())) + '</div><small id="budget-iva-label">IVA INCLUIDO</small></div>' +
+      '<div class="bs-total np-total"><div class="bs-total-h">TOTAL GENERAL</div><div class="bs-total-v" id="budget-total">Gs ' + fmtNum(budgetGrandTotal(state.budget)) + '</div><small id="budget-iva-label">IVA INCLUIDO</small></div>' +
       '</div>' +
       '</div></div>';
     if (state.historyOpen) html += historyModalHtml();
@@ -1963,13 +1968,11 @@
   }
 
   function recalcBudget() {
-    var total = 0;
     (state.budget.rows || []).forEach(function (r, i) {
-      var t = budgetRowTotal(r); total += t;
       var cell = document.querySelector('[data-rt="' + i + '"]');
-      if (cell) cell.textContent = fmtNum(t);
+      if (cell) cell.textContent = fmtNum(budgetRowTotal(r));
     });
-    total = Math.round(total * budgetFactor());
+    var total = budgetGrandTotal(state.budget);
     var el = document.getElementById('budget-total');
     if (el) el.textContent = 'Gs ' + fmtNum(total);
     var ivaLbl = document.getElementById('budget-iva-label');
@@ -2002,16 +2005,16 @@
   // Arma el PDF de un presupuesto (sirve para el actual y para uno del historial).
   function budgetPdfFile(b) {
     if (!b || !window.VinaderPDF) return null;
-    var factor = b.pdf_final ? 1 : budgetFactorOf(b, false);
     var rows = (b.rows || []).map(function (r) {
       var qty = String(r.qty == null ? '' : r.qty).trim() ? parseBudgetNum(r.qty) : 1;
-      return { desc: String(r.desc || '').trim(), unit: Math.round(parseBudgetNum(r.unit) * factor), qty: qty };
+      return { desc: String(r.desc || '').trim(), unit: Math.round(parseBudgetNum(r.unit)), qty: qty };
     }).filter(function (r) { return r.desc || r.unit; });
     if (!rows.length) return null;
     var blob = window.VinaderPDF.build({
       numero: b.numero, vendedor: b.vendedor || state.userChosen || '', fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion, telefono: b.telefono,
       telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
-      observaciones: b.observaciones, tipoDoc: b.tipoDoc, rows: rows
+      observaciones: b.observaciones, tipoDoc: b.tipoDoc, rows: rows,
+      total: b.pdf_final ? null : budgetGrandTotal(b)
     });
     var name = [b.cliente, 'Presupuesto', b.numero].filter(Boolean).join('-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Presupuesto';
     return { blob: blob, name: name + '.pdf' };

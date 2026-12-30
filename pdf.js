@@ -226,7 +226,7 @@
 
     // ---- bloque final (observaciones + total) ----
     if (y < 290) { pages.push(c); y = contPage(false); }
-    var total = rows.reduce(function (a, r) { return a + (Number(r.unit) || 0) * (Number(r.qty) || 0); }, 0);
+    var total = d.total != null ? Number(d.total) : rows.reduce(function (a, r) { return a + (Number(r.unit) || 0) * (Number(r.qty) || 0); }, 0);
     var boxTop = y - 10, boxH = 66;
     var obsW = 330, totW = (PW - M) - M - obsW - 16;
     var totX = M + obsW + 16;
