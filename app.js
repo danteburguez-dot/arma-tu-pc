@@ -2617,6 +2617,21 @@
         if (current) current.setAttribute('aria-expanded', 'false');
       }, 120);
     });
+    // Unitario escrito a mano = costo en Gs: pasa a US$ (con la cotización) y se aplica la ganancia al salir del campo.
+    document.getElementById('view').addEventListener('change', function (e) {
+      var uf = e.target.closest && e.target.closest('[data-rf="unit"]');
+      if (!uf) return;
+      var ui = Number(uf.getAttribute('data-ri'));
+      var urow = state.budget.rows[ui];
+      var costGs = parseBudgetNum(uf.value);
+      if (!urow || !(costGs > 0)) return;
+      var uR = parseBudgetNum(urow.rate) || parseBudgetNum(state.budget.cotizacion) || 6500;
+      urow.costUsd = String(Math.round(costGs / uR * 100) / 100);
+      urow.manualPrice = true;
+      selectBudgetRow(ui, true);
+      recomputeRowFromCost(ui);
+      saveBudget(); recalcBudget();
+    });
     // imágenes rotas -> ocultar sin JS inline
     document.addEventListener('error', function (e) { var el = e.target; if (el && el.tagName === 'IMG') el.style.display = 'none'; }, true);
   }
