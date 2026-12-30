@@ -1132,7 +1132,7 @@
       numero: '', vendedor: '', fecha: budgetToday(),
       ciudad: '', direccion: 'ENCARNACIÓN - PADRE KREUSSER 383', telVentas: '', telServicio: '',
       cliente: '', ruc: '', pago: 'Contado', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
-      correo: '', telefono: '0985 722440', telefonoCliente: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46', itau: 'SI', sudameris: 'SI',
+      correo: '', telefono: '0985 722440', telefonoCliente: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46', iva: 'SI', itau: 'SI', sudameris: 'SI',
       rows: [emptyBudgetRow()]
     };
   }
@@ -1322,7 +1322,9 @@
   // Total general: filas × ganancia, redondeado a múltiplos de 5.000 Gs.
   function budgetGrandTotal(b) {
     var sum = (b.rows || []).reduce(function (a, r) { return a + budgetRowTotal(r); }, 0);
-    return round5000(sum * budgetFactorOf(b, false));
+    var total = sum * budgetFactorOf(b, false);
+    if (b.iva !== 'NO') total = total * 1.10;
+    return round5000(total);
   }
   function canSetIva() { return true; } // sin cuentas: cualquiera puede activar el IVA
   var historyTimer = null;
@@ -1954,6 +1956,7 @@
       '<label class="np-mini"><span>Cotización</span><input id="np-rate" inputmode="decimal" value="' + esc(b.cotizacion || '6500') + '"></label>' +
       '<label class="np-mini np-user" title="Usuario actual"><span>👤 ' + esc(state.userChosen) + '</span></label>' +
       '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
+      '<label class="np-mini"><span>IVA</span><select id="np-iva"><option value="SI"' + (b.iva !== 'NO' ? ' selected' : '') + '>SI</option><option value="NO"' + (b.iva === 'NO' ? ' selected' : '') + '>NO</option></select></label>' +
       '<label class="np-mini"><span>Itaú</span><select id="np-itau"><option value="SI"' + (b.itau !== 'NO' ? ' selected' : '') + '>SI</option><option value="NO"' + (b.itau === 'NO' ? ' selected' : '') + '>NO</option></select></label>' +
       '<label class="np-mini"><span>Sudameris</span><select id="np-sudameris"><option value="SI"' + (b.sudameris !== 'NO' ? ' selected' : '') + '>SI</option><option value="NO"' + (b.sudameris === 'NO' ? ' selected' : '') + '>NO</option></select></label>' +
       '</div>' +
@@ -2544,7 +2547,7 @@
     });
     document.getElementById('view').addEventListener('input', function (e) {
       if (e.target.matches && e.target.matches('.bs-desc textarea')) fitBudgetDesc(e.target.closest('.bs-desc'));
-      var np = e.target.closest('#np-cost, #np-rate, #np-margin, #np-itau, #np-sudameris');
+      var np = e.target.closest('#np-cost, #np-rate, #np-margin, #np-iva, #np-itau, #np-sudameris');
       if (np) {
         if (np.id === 'np-cost') {
           // El Costo edita el producto elegido: recalcula su unitario en Gs.
@@ -2556,6 +2559,9 @@
           recalcBudget();
         } else if (np.id === 'np-margin') {
           state.budget.ganancia = np.value;
+          recalcBudget();
+        } else if (np.id === 'np-iva') {
+          state.budget.iva = np.value;
           recalcBudget();
         } else if (np.id === 'np-itau') {
           state.budget.itau = np.value;
@@ -2665,8 +2671,12 @@
       if (e.key === 'Enter' && e.target.id === 'hero-q') { e.preventDefault(); state.q = e.target.value; state.cat = ''; go('catalogo'); }
     });
     document.getElementById('view').addEventListener('change', function (e) {
-      var np = e.target.closest && e.target.closest('#np-itau, #np-sudameris');
-      if (np) { state.budget[np.id === 'np-itau' ? 'itau' : 'sudameris'] = np.value; saveBudget(); }
+      var np = e.target.closest && e.target.closest('#np-iva, #np-itau, #np-sudameris');
+      if (np) {
+        if (np.id === 'np-iva') { state.budget.iva = np.value; recalcBudget(); }
+        else state.budget[np.id === 'np-itau' ? 'itau' : 'sudameris'] = np.value;
+        saveBudget();
+      }
     });
     document.getElementById('view').addEventListener('focusout', function (e) {
       var desc = e.target.closest('[data-rf="desc"]');
