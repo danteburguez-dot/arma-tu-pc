@@ -225,7 +225,7 @@ async function nextBudgetNumber() {
   }
   const row = await get(`INSERT INTO counters (name, value) VALUES (?, 1)
     ON CONFLICT(name) DO UPDATE SET value = value + 1 RETURNING value`, name);
-  return String(row.value);
+  return String(row.value).padStart(3, '0'); // 3 dígitos: 1 → 001
 }
 
 /* ---------- sincronización local <-> nube (solo con LOCAL_PRIMARY) ---------- */

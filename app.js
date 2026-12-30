@@ -1083,6 +1083,11 @@
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
+  // Número de presupuesto con 3 dígitos: 1 → 001, 12 → 012, 999 → 999.
+  function pad3(n) {
+    var s = String(n == null ? '' : n).trim();
+    return /^\d+$/.test(s) ? s.padStart(3, '0') : s;
+  }
   function emptyBudgetRow() { return { desc: '', unit: '', qty: '' }; }
   // Descarga de carpetas del historial como archivo JSON (el navegador la guarda en Descargas).
   function fileSafe(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
@@ -1109,7 +1114,7 @@
         var n = Number(raw); if (n > max) max = n;
       });
     });
-    return String(max + 1);
+    return pad3(max + 1);
   }
   function defaultBudget() {
     return {
@@ -1217,7 +1222,7 @@
     fetch('/api/history/next-number?user=' + encodeURIComponent(who), { method: 'POST' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       reservingNumber = false;
       if (!j || !j.numero || !state.budget || state.budget.numero) return;
-      state.budget.numero = String(j.numero);
+      state.budget.numero = pad3(j.numero);
       var inp = document.querySelector('.np-num input');
       if (inp) inp.value = state.budget.numero;
       saveBudget();
