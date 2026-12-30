@@ -1132,7 +1132,7 @@
       numero: '', vendedor: '', fecha: budgetToday(),
       ciudad: '', direccion: 'ENCARNACIÓN - PADRE KREUSSER 383', telVentas: '', telServicio: '',
       cliente: '', ruc: '', pago: 'Contado', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
-      correo: '', telefono: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46',
+      correo: '', telefono: '0985 722440', telefonoCliente: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46', itau: 'SI', sudameris: 'SI',
       rows: [emptyBudgetRow()]
     };
   }
@@ -1713,11 +1713,13 @@
     var oldCost = parseBudgetNum(r.costUsd);
     r.costUsd = newCost > 0 ? String(Math.round(newCost * 100) / 100) : '';
     state.budget.costoUsd = r.costUsd;
-    if (newCost > 0 && oldCost > 0 && parseBudgetNum(r.unit) > 0) {
-      r.unit = String(round5000(parseBudgetNum(r.unit) * newCost / oldCost));
-    } else if (newCost > 0) {
+    // El unitario siempre se recalcula desde el costo (costo × cotización). Así escribir
+    // 100 en Costo (US$) da 650.000, sin arrastrar redondeos de tecleo intermedio.
+    if (newCost > 0) {
       var R = parseBudgetNum(r.rate) || parseBudgetNum(state.budget.cotizacion) || 6500;
       r.unit = String(round5000(newCost * R));
+    } else {
+      r.unit = '';
     }
     var uinp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
     if (uinp) uinp.value = groupThousands(r.unit);
@@ -1952,6 +1954,8 @@
       '<label class="np-mini"><span>Cotización</span><input id="np-rate" inputmode="decimal" value="' + esc(b.cotizacion || '6500') + '"></label>' +
       '<label class="np-mini np-user" title="Usuario actual"><span>👤 ' + esc(state.userChosen) + '</span></label>' +
       '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
+      '<label class="np-mini"><span>Itaú</span><select id="np-itau"><option value="SI"' + (b.itau !== 'NO' ? ' selected' : '') + '>SI</option><option value="NO"' + (b.itau === 'NO' ? ' selected' : '') + '>NO</option></select></label>' +
+      '<label class="np-mini"><span>Sudameris</span><select id="np-sudameris"><option value="SI"' + (b.sudameris !== 'NO' ? ' selected' : '') + '>SI</option><option value="NO"' + (b.sudameris === 'NO' ? ' selected' : '') + '>NO</option></select></label>' +
       '</div>' +
       '<div class="budget-sheet np-sheet" id="budget-sheet">' +
       '<div class="np-fields">' +
@@ -1962,6 +1966,7 @@
       bField('Tipo de documento', 'tipoDoc', { options: ['Cédula', 'RUC'], empty: false }) +
       bField('Cliente *', 'cliente', { ph: 'Nombre o razón social' }) +
       bField(b.tipoDoc === 'RUC' ? 'RUC *' : 'CI *', 'ruc', { ph: 'Número de documento' }) +
+      bField('Teléfono del cliente', 'telefonoCliente', { type: 'tel', ph: '0981 123 456' }) +
       '</div></div>' +
       '<div class="np-fields np-fields-4">' +
       bField('Dirección', 'direccion', { ph: 'Calle y número' }) +
@@ -2033,7 +2038,8 @@
       numero: b.numero, vendedor: b.vendedor || state.userChosen || '', fecha: b.fecha, ciudad: b.ciudad, direccion: b.direccion, telefono: b.telefono,
       telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
       observaciones: b.observaciones, tipoDoc: b.tipoDoc, rows: rows,
-      total: b.pdf_final ? null : budgetGrandTotal(b)
+      total: b.pdf_final ? null : budgetGrandTotal(b),
+      itau: b.itau !== 'NO', sudameris: b.sudameris !== 'NO'
     });
     var name = [b.cliente, 'Presupuesto', b.numero].filter(Boolean).join('-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Presupuesto';
     return { blob: blob, name: name + '.pdf' };
@@ -2538,17 +2544,25 @@
     });
     document.getElementById('view').addEventListener('input', function (e) {
       if (e.target.matches && e.target.matches('.bs-desc textarea')) fitBudgetDesc(e.target.closest('.bs-desc'));
-      var np = e.target.closest('#np-cost, #np-rate, #np-margin');
+      var np = e.target.closest('#np-cost, #np-rate, #np-margin, #np-itau, #np-sudameris');
       if (np) {
         if (np.id === 'np-cost') {
           // El Costo edita el producto elegido: recalcula su unitario en Gs.
           state.budget.costoUsd = np.value;
           applyCostToRow(state.budgetSelRow, np.value);
-        } else {
-          if (np.id === 'np-rate') state.budget.cotizacion = np.value;
-          else state.budget.ganancia = np.value;
-          if (np.id === 'np-rate') recomputeRowFromCost(state.budgetSelRow);
+        } else if (np.id === 'np-rate') {
+          state.budget.cotizacion = np.value;
+          recomputeRowFromCost(state.budgetSelRow);
           recalcBudget();
+        } else if (np.id === 'np-margin') {
+          state.budget.ganancia = np.value;
+          recalcBudget();
+        } else if (np.id === 'np-itau') {
+          state.budget.itau = np.value;
+          saveBudget();
+        } else if (np.id === 'np-sudameris') {
+          state.budget.sudameris = np.value;
+          saveBudget();
         }
         saveBudget();
         return;
@@ -2569,7 +2583,7 @@
       if (bf) {
         var bk = bf.getAttribute('data-bf');
         if (bk === 'cliente' || bk === 'direccion' || bk === 'observaciones') bf.value = bf.value.toUpperCase(); // todo en mayúsculas
-        if (bk === 'telefono') formatPhoneInput(bf);
+        if (bk === 'telefono' || bk === 'telefonoCliente') formatPhoneInput(bf);
         state.budget[bk] = bf.value; saveBudget();
         if (bk === 'addPct' || bk === 'discPct') recalcBudget();
         if (bk === 'tipoDoc') renderPresupuesto(document.getElementById('view'));
@@ -2608,6 +2622,28 @@
       var inp = e.target.closest('[data-slotq]'); if (inp) { var slot = inp.getAttribute('data-slotq'); state.slotQ[slot] = inp.value; render(); var again = document.querySelector('[data-slotq="' + slot + '"]'); if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
     });
     document.getElementById('view').addEventListener('keydown', function (e) {
+      if (e.key === 'F6') {
+        e.preventDefault();
+        var ae = document.activeElement;
+        var desc = ae && ae.closest && ae.closest('[data-rf="desc"]');
+        var unit = ae && ae.closest && ae.closest('[data-rf="unit"]');
+        var cost = document.getElementById('np-cost');
+        if (desc) { if (cost) { cost.focus(); cost.select(); } }
+        else if (ae === cost) {
+          var ri = state.budgetSelRow != null ? state.budgetSelRow : 0;
+          var uinp = document.querySelector('[data-rf="unit"][data-ri="' + ri + '"]');
+          if (uinp) { uinp.focus(); uinp.select(); }
+        } else if (unit) {
+          var ri2 = Number(unit.getAttribute('data-ri'));
+          var dinp = document.querySelector('[data-rf="desc"][data-ri="' + ri2 + '"]');
+          if (dinp) { dinp.focus(); }
+        } else {
+          // default: focus first description
+          var firstDesc = document.querySelector('[data-rf="desc"]');
+          if (firstDesc) firstDesc.focus();
+        }
+        return;
+      }
       var desc = e.target.closest('[data-rf="desc"]');
       if (desc && e.key === 'Enter') {
         var rowIndex = Number(desc.getAttribute('data-ri'));
@@ -2627,6 +2663,10 @@
         return;
       }
       if (e.key === 'Enter' && e.target.id === 'hero-q') { e.preventDefault(); state.q = e.target.value; state.cat = ''; go('catalogo'); }
+    });
+    document.getElementById('view').addEventListener('change', function (e) {
+      var np = e.target.closest && e.target.closest('#np-itau, #np-sudameris');
+      if (np) { state.budget[np.id === 'np-itau' ? 'itau' : 'sudameris'] = np.value; saveBudget(); }
     });
     document.getElementById('view').addEventListener('focusout', function (e) {
       var desc = e.target.closest('[data-rf="desc"]');
@@ -2704,12 +2744,15 @@
     }).catch(function () { el.style.display = 'none'; });
   }
 
-  function init(data) {
+  function setCatalog(data) {
+    data = data || {};
     DATA = data; ITEMS = data.items || []; BYID = {}; ITEMS.forEach(function (it) { BYID[it.id] = it; });
-    markOffers();
-    state.budget = loadBudget();
+    if (!APP_ONLY) { markOffers(); populateFilters(); }
     var meta = data.meta || {};
     document.getElementById('snap2').textContent = meta.snapshot_date || '—';
+  }
+  function init() {
+    state.budget = loadBudget();
     showRol();
     setInterval(showRol, 30000); // refresca el rol y el número de PCs conectadas
     var rolBadge = document.getElementById('rol-badge');
@@ -2718,7 +2761,7 @@
       rolBadge.addEventListener('click', function (e) { e.stopPropagation(); rolDrop.hidden = !rolDrop.hidden; });
       document.addEventListener('click', function (e) { if (!rolDrop.hidden && !rolDrop.contains(e.target) && e.target !== rolBadge) rolDrop.hidden = true; });
     }
-    populateFilters(); bind();
+    bind();
     if (APP_ONLY) {
       var nav = document.getElementById('navlinks'); if (nav) nav.style.display = 'none';
       if (location.hash !== '#/presupuesto') location.hash = '#/presupuesto';
@@ -2738,12 +2781,32 @@
     document.head.appendChild(s);
   }
 
-  function boot() {
+  function loadCatalog() {
     if (typeof fetch === 'function' && location.protocol !== 'file:') {
-      fetch('datos.json').then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && j.items) init(j); else loadEmbedded(init); })
-        .catch(function () { loadEmbedded(init); });
-    } else { loadEmbedded(init); }
+      return fetch('datos.json').then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (j) { return j && j.items ? j : new Promise(loadEmbedded); });
+    }
+    return new Promise(loadEmbedded);
+  }
+  function boot() {
+    if (APP_ONLY) {
+      init();
+      // Completar el catálogo sin volver a dibujar el formulario que ya se está editando.
+      loadCatalog().then(function (data) {
+        setCatalog(data);
+        var el = document.activeElement;
+        if (el && el.matches('[data-rf="desc"]')) refreshBudgetSuggestions(Number(el.getAttribute('data-ri')));
+      });
+      return;
+    }
+    var imageIndex = new Promise(function (done) {
+      var script = document.createElement('script');
+      script.src = 'imagehash.js';
+      script.onload = script.onerror = function () { IMAGE_HASH = window.IMAGE_HASH || {}; done(); };
+      document.head.appendChild(script);
+    });
+    Promise.all([loadCatalog(), imageIndex]).then(function (loaded) { setCatalog(loaded[0]); init(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

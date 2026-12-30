@@ -251,7 +251,9 @@
 
     // Beneficios con tarjetas: dos bloques de color como la referencia.
     var benTitleY = boxTop - boxH - 14;
-    c += text('BENEFICIOS CON TARJETAS', M, benTitleY, 7.2, true, MUTED);
+    var showSud = (d.sudameris !== false);
+    var showItau = (d.itau !== false);
+    if (showSud || showItau) c += text('BENEFICIOS CON TARJETAS', M, benTitleY, 7.2, true, MUTED);
     var benTop = benTitleY - 6, benGap = 12, benW = (PW - M * 2 - benGap) / 2;
     var benImgs = BEN_IMGS.sudameris && BEN_IMGS.itau;
     var benH = benImgs ? benW * BEN_IMGS.sudameris.h / 1000 : 52;
@@ -279,12 +281,20 @@
       out += text('SIN INTERESES', mx + 20, benTop - 42, 6, true, WHITE);
       return out;
     };
-    if (benImgs) {
-      c += placeImage('Sudameris', M, benTop - benH, benW, benH);
-      c += placeImage('Itau', M + benW + benGap, benTop - benH, benW, benH);
-    } else {
-      c += cardBenefit(M, '0.89 0.02 0.07', 'SUDAMERIS', '20%', '12', false);
-      c += cardBenefit(M + benW + benGap, '0.93 0.44 0', 'ITAÚ', '10%', '10', true);
+    if (showSud && showItau) {
+      if (benImgs) {
+        c += placeImage('Sudameris', M, benTop - benH, benW, benH);
+        c += placeImage('Itau', M + benW + benGap, benTop - benH, benW, benH);
+      } else {
+        c += cardBenefit(M, '0.89 0.02 0.07', 'SUDAMERIS', '20%', '12', false);
+        c += cardBenefit(M + benW + benGap, '0.93 0.44 0', 'ITAÚ', '10%', '10', true);
+      }
+    } else if (showSud) {
+      if (BEN_IMGS.sudameris) c += placeImage('Sudameris', M, benTop - benH, PW - M * 2, benH);
+      else c += cardBenefit(M, '0.89 0.02 0.07', 'SUDAMERIS', '20%', '12', false);
+    } else if (showItau) {
+      if (BEN_IMGS.itau) c += placeImage('Itau', M, benTop - benH, PW - M * 2, benH);
+      else c += cardBenefit(M, '0.93 0.44 0', 'ITAÚ', '10%', '10', true);
     }
 
     pages.push(c);
