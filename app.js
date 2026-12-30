@@ -1295,7 +1295,9 @@
   function budgetFactorOf(b) {
     b = b || {};
     // El IVA no modifica el precio: se cobra el valor ingresado (la leyenda "IVA incluido" se mantiene).
-    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100));
+    // La ganancia solo afecta al TOTAL GENERAL (no a los unitarios de las filas).
+    var gan = b.ganancia == null || b.ganancia === '' ? 46 : pctOf(b.ganancia);
+    return Math.max(0, (1 + pctOf(b.addPct) / 100) * (1 - pctOf(b.discPct) / 100) * (1 + gan / 100));
   }
   function budgetFactor() { return budgetFactorOf(state.budget, state._printing); }
   function canSetIva() { return true; } // sin cuentas: cualquiera puede activar el IVA
@@ -1690,10 +1692,8 @@
     if (newCost > 0 && oldCost > 0 && parseBudgetNum(r.unit) > 0) {
       r.unit = String(round5000(parseBudgetNum(r.unit) * newCost / oldCost));
     } else if (newCost > 0) {
-      // Sin precio previo: se calcula con la cotización y ganancia (fila o generales).
       var R = parseBudgetNum(r.rate) || parseBudgetNum(state.budget.cotizacion) || 6500;
-      var P = (r.pct !== '' && r.pct != null) ? r.pct : state.budget.ganancia;
-      r.unit = String(round5000(newCost * R * (1 + pctOf(P) / 100)));
+      r.unit = String(round5000(newCost * R));
     }
     var uinp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
     if (uinp) uinp.value = groupThousands(r.unit);
@@ -1706,8 +1706,7 @@
     var cost = parseBudgetNum(r.costUsd);
     if (!(cost > 0)) return false;
     var R = parseBudgetNum(r.rate) || parseBudgetNum(state.budget.cotizacion) || 6500;
-    var P = String(r.pct == null ? '' : r.pct).trim() !== '' ? pctOf(r.pct) : pctOf(state.budget.ganancia);
-    r.unit = String(round5000(cost * R * (1 + P / 100)));
+    r.unit = String(round5000(cost * R));
     var uinp = document.querySelector('[data-rf="unit"][data-ri="' + i + '"]');
     if (uinp) uinp.value = groupThousands(r.unit);
     return true;
@@ -2526,7 +2525,8 @@
         } else {
           if (np.id === 'np-rate') state.budget.cotizacion = np.value;
           else state.budget.ganancia = np.value;
-          if (recomputeRowFromCost(state.budgetSelRow)) recalcBudget();
+          if (np.id === 'np-rate') recomputeRowFromCost(state.budgetSelRow);
+          recalcBudget();
         }
         saveBudget();
         return;
@@ -2617,7 +2617,7 @@
         if (current) current.setAttribute('aria-expanded', 'false');
       }, 120);
     });
-    // Unitario escrito a mano = costo en Gs: pasa a US$ (con la cotización) y se aplica la ganancia al salir del campo.
+    // Unitario escrito a mano: se mantiene tal cual y se calcula su equivalente en US$ (con la cotización).
     document.getElementById('view').addEventListener('change', function (e) {
       var uf = e.target.closest && e.target.closest('[data-rf="unit"]');
       if (!uf) return;
@@ -2629,7 +2629,6 @@
       urow.costUsd = String(Math.round(costGs / uR * 100) / 100);
       urow.manualPrice = true;
       selectBudgetRow(ui, true);
-      recomputeRowFromCost(ui);
       saveBudget(); recalcBudget();
     });
     // imágenes rotas -> ocultar sin JS inline
