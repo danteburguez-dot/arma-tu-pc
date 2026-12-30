@@ -1143,7 +1143,9 @@
     }
     b.priceMarkupVersion = PRICE_MULTIPLIER;
 
-    if (!b.fecha) b.fecha = budgetToday(); // fecha automática del día
+    // Fecha automática del día. Se respeta solo si el presupuesto venía del historial
+    // (con _histId), para no cambiarle la fecha a un presupuesto ya guardado.
+    if (!b.fecha || !state.historyDraftId) b.fecha = budgetToday();
     if (!b.tipoDoc) b.tipoDoc = 'Cédula'; // cédula por defecto
     ['cliente', 'direccion', 'observaciones'].forEach(function (k) { if (b[k]) b[k] = String(b[k]).toUpperCase(); });
     if (!b.direccion) b.direccion = 'ENCARNACIÓN - PADRE KREUSSER 383';
