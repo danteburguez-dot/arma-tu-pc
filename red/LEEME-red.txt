@@ -1,50 +1,35 @@
-# Presupuesto Vinader — instalación en varias PCs
+# Presupuesto Vinader en la red de la oficina
 
-Hay un **servidor** (guarda todo) y **clientes** (se conectan a él). Todo es automático: cada PC solo instala la app.
+Instalá la misma versión en cada PC (Node.js LTS, extraer el ZIP, ejecutar
+`instalar.bat`). No hace falta elegir roles ni fijar una IP.
 
-## Cómo se conecta cada PC (automático, en cada arranque)
+La primera app abierta actúa como servidor local. Las siguientes lo encuentran
+en la red y aparecen como clientes. El botón **Cerrar** detiene el servidor de
+esa PC; cerrar solo la ventana puede dejar el servidor funcionando.
 
-1. Busca un servidor en la **red local** (por broadcast UDP).
-   - Lo encuentra → **cliente** de ese servidor.
-2. No lo encuentra, pero esta PC **ya fue servidor antes** → sigue siendo **servidor**.
-3. No lo encuentra y **hay internet** → se conecta a la **nube** (Turso). Sirve para PCs en otra red u oficina.
-4. No lo encuentra y **no hay internet** → esta PC pasa a ser **servidor** (para no quedarse sin trabajar).
+## Dónde quedan los presupuestos
 
-En la barra superior de la app se ve el rol: 🟢 Servidor · 🔵 Cliente · 🌐 Nube.
+- Cada PC conserva el historial recibido en `%LOCALAPPDATA%\Presupuesto Vinader\data\history.db`.
+- Al guardar desde un cliente, se escribe en su disco y se intenta enviar al
+  servidor. El servidor reúne las copias; las demás PCs consultan los cambios
+  aproximadamente cada 5 segundos. También se comparten ediciones y bajas.
+- La red local sigue funcionando sin internet. Si el servidor sale, los clientes
+  abiertos buscan un reemplazo; si no hay ninguno, uno toma el rol. Al volver,
+  la PC anterior se conecta al servidor activo y entrega sus cambios pendientes.
+- Una PC apagada no puede entregar cambios que todavía no llegaron a ninguna
+  otra: esos presupuestos vuelven a estar disponibles cuando se reconecta.
+- Con internet, el servidor sincroniza con Turso. En redes distintas los
+  servidores comparten el historial por la nube. La web usa esa misma nube.
 
-## Pasos
+## Si las PCs de la oficina no se encuentran
 
-### 1. PC servidor (una sola)
+Deben poder comunicarse entre sí en la red privada (sin aislamiento de clientes
+Wi-Fi). Si el Firewall de Windows bloquea la app, permitir en las PCs que
+puedan actuar como servidor (PowerShell como administrador):
 
-1. Instalar Node.js desde https://nodejs.org (LTS).
-2. Extraer `Presupuesto Vinader - App.zip` y ejecutar `instalar.bat`.
-3. Abrir la app. Esta PC queda como servidor y lo recuerda para los próximos arranques.
-4. Fijar la IP de esta PC en el router.
-5. Abrir puertos en el Firewall (PowerShell como administrador):
+    New-NetFirewallRule -DisplayName "Presupuesto Vinader" -Direction Inbound -Protocol TCP -LocalPort 3000 -Profile Private -Action Allow
+    New-NetFirewallRule -DisplayName "Presupuesto Vinader Descubrimiento" -Direction Inbound -Protocol UDP -LocalPort 3001 -Profile Private -Action Allow
 
-   ```powershell
-   New-NetFirewallRule -DisplayName "Presupuesto Vinader" -Direction Inbound -Protocol TCP -LocalPort 3000 -Profile Private -Action Allow
-   New-NetFirewallRule -DisplayName "Presupuesto Vinader Descubrimiento" -Direction Inbound -Protocol UDP -LocalPort 3001 -Profile Private -Action Allow
-   ```
-
-6. Dejar esta PC encendida.
-
-### 2. Cada PC de vendedor (misma oficina)
-
-1. Extraer el zip y ejecutar `instalar.bat`.
-2. Abrir la app. Listo: se conecta sola al servidor.
-
-### 3. PC fuera de la oficina (otra red / notebook)
-
-- No hace falta nada: si no encuentra el servidor local, usa la nube automáticamente.
-
-## Cambiar de servidor
-
-- Apagá el servidor actual y abrí la app en la otra PC: si no hay internet, esa PC pasa a ser servidor.
-- Si una PC que fue servidor tiene que dejar de serlo, borrá el archivo `data\servidor-predeterminado.txt` de la carpeta de la app (`%LOCALAPPDATA%\Presupuesto Vinader`).
-
-## Datos
-
-- Cada presupuesto queda en dos lugares: la base local del servidor y la nube (Turso).
-- La web (`arma-tu-pc.onrender.com`) muestra lo que subió el servidor.
-- El servidor muestra en su barra superior cuántas PCs clientes están conectadas.
+Una dirección fijada previamente en `servidor.txt` o `API_UPSTREAM` conserva el
+modo de cliente fijo. El relevo automático se usa en las instalaciones sin esa
+configuración.

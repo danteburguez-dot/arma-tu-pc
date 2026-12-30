@@ -46,11 +46,12 @@ try {
 
 /* ---------- descubrimiento automático en la red local ---------- */
 // El servidor se anuncia por broadcast UDP; los clientes lo encuentran solos, sin configurar nada.
-const DISCOVER_PORT = 3001;
+const DISCOVER_PORT = Number(process.env.DISCOVER_PORT) || 3001;
 const DISCOVER_ASK = 'VINADER_DISCOVER';
 const DISCOVER_ANS = 'VINADER_SERVER';
 
-function discoverServer(timeoutMs = 1000) {
+let electionId = '';
+function discoverServer(timeoutMs = 1000, ask = DISCOVER_ASK) {
   return new Promise(resolve => {
     let done = false;
     const sock = createSocket('udp4');
@@ -61,7 +62,7 @@ function discoverServer(timeoutMs = 1000) {
     });
     sock.on('error', () => finish(''));
     try {
-      sock.bind(() => { sock.setBroadcast(true); sock.send(DISCOVER_ASK, DISCOVER_PORT, '255.255.255.255', () => {}); });
+      sock.bind(() => { sock.setBroadcast(true); sock.send(ask, DISCOVER_PORT, '255.255.255.255', () => {}); });
     } catch { finish(''); }
     setTimeout(() => finish(''), timeoutMs);
   });
@@ -69,10 +70,14 @@ function discoverServer(timeoutMs = 1000) {
 let announceSock = null;
 function announceServer() {
   if (announceSock) return;
+  electionId = Date.now() + '-' + randomBytes(8).toString('hex');
   try {
     announceSock = createSocket('udp4');
     announceSock.on('message', (msg, rinfo) => {
-      if (String(msg) === DISCOVER_ASK) announceSock.send(DISCOVER_ANS + ':' + PORT, rinfo.port, rinfo.address);
+      const ask = String(msg);
+      if (ask === DISCOVER_ASK || (ask.startsWith('VINADER_ELECT:') && electionId < ask.slice(14))) {
+        announceSock.send(DISCOVER_ANS + ':' + PORT, rinfo.port, rinfo.address);
+      }
     });
     announceSock.on('error', () => {});
     announceSock.bind(DISCOVER_PORT, () => { try { announceSock.setBroadcast(true); } catch {} });
@@ -83,47 +88,15 @@ function announceServer() {
 const DATA_DIR = process.env.DATA_DIR || resolve(ROOT, 'data');
 mkdirSync(DATA_DIR, { recursive: true });
 const localDb = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
-// Marca automática: esta PC ya fue servidor. Si al arrancar no hay otro servidor, vuelve a serlo sola.
-const ROL_MARCA = resolve(DATA_DIR, 'servidor-predeterminado.txt');
 const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
 
-// ¿Se puede alcanzar la nube (Turso) ahora? (para decidir entre nube directa y servidor local)
-async function canReachCloud() {
-  if (!TURSO_URL) return false;
-  try {
-    const { createClient } = await import('@libsql/client');
-    const c = createClient({ url: TURSO_URL, authToken: TURSO_TOKEN });
-    await c.execute('SELECT 1');
-    c.close();
-    return true;
-  } catch { return false; }
-}
-
-// Rol de esta instalación (se decide en CADA arranque, para poder cambiar de servidor):
-//  - cliente: sirve la app localmente y reenvía /api al servidor que encuentra en la red.
-//  - servidor: guarda local + sincroniza a la nube y se anuncia en la red.
-//  - nube directa: si no hay servidor local pero hay internet, usa la nube (PC remota / otra red).
-//  - web (Render): nube directa (WEB_MODE=1).
-// Si "servidor.txt" o API_UPSTREAM está fijado, esta PC es siempre cliente de esa dirección.
-// Si no, descubre: si hay un servidor en la red → cliente; si no lo hay → nube directa (si hay
-// internet) o servidor (si no hay nube). Así, si apagás el servidor y abrís otra PC en la MISMA
-// red, esa PC pasa a ser servidor; en OTRA red, se conecta por la nube.
+// En el escritorio siempre hay un almacén por red; los almacenes intercambian datos vía Turso.
 const WEB_MODE = process.env.WEB_MODE === '1';
-let API_UPSTREAM = process.env.API_UPSTREAM || '';
-let LOCAL_PRIMARY = process.env.LOCAL_PRIMARY === '1';
-if (!WEB_MODE && !API_UPSTREAM) {
-  const found = await discoverServer(1200);
-  if (found) {
-    API_UPSTREAM = found;
-    LOCAL_PRIMARY = false;
-  } else if (!LOCAL_PRIMARY) {
-    // Sin servidor en la red: si esta PC ya fue servidor, sigue siéndolo; si no, nube directa si hay internet, si no servidor local.
-    LOCAL_PRIMARY = existsSync(ROL_MARCA) || !(await canReachCloud());
-  }
-}
-const IS_CLIENT = !!API_UPSTREAM;
-if (IS_CLIENT) LOCAL_PRIMARY = false;
+const fixedUpstream = process.env.API_UPSTREAM || '';
+let API_UPSTREAM = WEB_MODE ? '' : fixedUpstream || await discoverServer(1200);
+let IS_CLIENT = !!API_UPSTREAM;
+let LOCAL_PRIMARY = !WEB_MODE && !IS_CLIENT;
 let cloud = null;        // cliente libsql hacia Turso (null si no hay conexión)
 let cloudClient = null;  // cliente libsql persistente para sincronizar (LOCAL_PRIMARY)
 
@@ -158,6 +131,8 @@ const SCHEMA = [
 
 // Asegura columnas agregadas con el tiempo (para bases que ya existían).
 const ENSURE = [
+  ['history', 'user_name', 'TEXT'],
+  ['history', 'updated_at', 'TEXT'],
   ['history', 'deleted_at', 'TEXT'],
   ['users', 'updated_at', 'TEXT'],
   ['users', 'deleted_at', 'TEXT'],
@@ -186,7 +161,7 @@ async function ensureSchemaOn(db, isCloud) {
 }
 
 // Instala el esquema local siempre (la app debe funcionar sin nube).
-if (!IS_CLIENT) await ensureSchemaOn(localDb, false);
+await ensureSchemaOn(localDb, false);
 
 async function tryCloud() {
   if (cloudClient) return cloudClient;
@@ -201,7 +176,7 @@ async function tryCloud() {
     return null;
   }
 }
-if (TURSO_URL && !IS_CLIENT) {
+if (TURSO_URL && WEB_MODE) {
   await tryCloud();
   if (cloud) console.log(`Base de datos en la nube: ${TURSO_URL}`);
   else console.log('Sin conexión a la nube: la app abre igual. Los cambios se enviarán cuando vuelva internet.');
@@ -209,13 +184,23 @@ if (TURSO_URL && !IS_CLIENT) {
 
 // Con LOCAL_PRIMARY la base local es la fuente de verdad: siempre se lee y escribe local,
 // y la nube se sincroniza en segundo plano (offline primero). Sin ella (web), la nube manda.
-async function all(sql, ...args) { return (LOCAL_PRIMARY || !cloud) ? localDb.prepare(sql).all(...args) : (await cloud.execute({ sql, args })).rows; }
+async function all(sql, ...args) { return (!WEB_MODE || !cloud) ? localDb.prepare(sql).all(...args) : (await cloud.execute({ sql, args })).rows; }
 async function get(sql, ...args) { const rows = await all(sql, ...args); return rows[0] || null; }
-async function run(sql, ...args) { if (LOCAL_PRIMARY || !cloud) localDb.prepare(sql).run(...args); else await cloud.execute({ sql, args }); }
-async function exec(sql) { if (LOCAL_PRIMARY || !cloud) localDb.exec(sql); else await cloud.execute(sql); }
+async function run(sql, ...args) { if (!WEB_MODE || !cloud) localDb.prepare(sql).run(...args); else await cloud.execute({ sql, args }); }
 
-// Autor de cada presupuesto (columna agregada después; si ya existe, se ignora).
-try { await exec('ALTER TABLE history ADD COLUMN user_name TEXT'); } catch {}
+// Mismas columnas y misma regla de versión para SQLite, la LAN y Turso.
+const historyFields = ['id', 'client_key', 'client_name', 'date', 'numero', 'total', 'budget', 'updated_at', 'user_name', 'deleted_at'];
+const historyUpsert = `INSERT INTO history (${historyFields.join(',')}) VALUES (${historyFields.map(() => '?').join(',')})
+  ON CONFLICT(id) DO UPDATE SET ${historyFields.slice(1).map(k => `${k}=excluded.${k}`).join(',')}
+  WHERE COALESCE(excluded.updated_at, excluded.date, '') > COALESCE(history.updated_at, history.date, '')
+    OR (COALESCE(excluded.updated_at, excluded.date, '') = COALESCE(history.updated_at, history.date, '')
+        AND excluded.deleted_at IS NOT NULL AND history.deleted_at IS NULL)`;
+const writeReplica = localDb.prepare(historyUpsert);
+const readReplica = localDb.prepare('SELECT * FROM history WHERE id=?');
+const mergeCounter = localDb.prepare(`INSERT INTO counters(name,value) VALUES ('presupuesto',?)
+  ON CONFLICT(name) DO UPDATE SET value=MAX(value,excluded.value)`);
+function historyValues(row) { return historyFields.map(k => row[k] ?? null); }
+function version(row) { return (row.updated_at || row.date || '') + (row.deleted_at ? ':1' : ':0'); }
 // Una sola secuencia (1, 2, 3...) para todos los vendedores. Al eliminar no se reacomoda.
 async function nextBudgetNumber() {
   const name = 'presupuesto';
@@ -256,25 +241,16 @@ async function syncCloudOnce() {
   try {
     // 1) bajar cambios de la nube a local (history y users)
     const hist = (await c.execute('SELECT * FROM history')).rows;
-    for (const r of hist) mergeRowLocal('history', r.id, r, localDb.prepare('SELECT * FROM history WHERE id = ?').get(r.id));
-    const users = (await c.execute('SELECT * FROM users')).rows;
-    for (const r of users) mergeRowLocal('users', r.id, r, localDb.prepare('SELECT * FROM users WHERE id = ?').get(r.id));
+    const remoteHistory = new Map(hist.map(r => [r.id, r]));
+    for (const r of hist) writeReplica.run(...historyValues(r));
 
     // 2) subir cambios locales a la nube (filas con updated_at más nuevo que el remoto)
     for (const lr of localDb.prepare('SELECT * FROM history').all()) {
-      const rr = hist.find(x => x.id === lr.id);
-      const lu = String(lr.updated_at || '');
-      const ru = String(rr ? (rr.updated_at || '') : '');
-      if (lr.deleted_at) { await c.execute({ sql: 'DELETE FROM history WHERE id = ?', args: [lr.id] }); localDb.prepare('DELETE FROM history WHERE id = ?').run(lr.id); }
-      else if (!rr || !ru || lu > ru) {
-        const cols = Object.keys(lr).filter(k => k !== 'deleted_at');
-        await c.execute({
-          sql: `INSERT INTO history (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})
-            ON CONFLICT(id) DO UPDATE SET ${cols.map(k => `${k} = excluded.${k}`).join(', ')}`,
-          args: cols.map(k => lr[k]),
-        });
-      }
+      const rr = remoteHistory.get(lr.id);
+      if (!rr || version(lr) > version(rr)) await c.execute({sql: historyUpsert, args: historyValues(lr)});
     }
+    const users = (await c.execute('SELECT * FROM users')).rows;
+    for (const r of users) mergeRowLocal('users', r.id, r, localDb.prepare('SELECT * FROM users WHERE id = ?').get(r.id));
     for (const lr of localDb.prepare('SELECT * FROM users').all()) {
       const rr = users.find(x => x.id === lr.id);
       const lu = String(lr.updated_at || lr.created_at || '');
@@ -296,13 +272,13 @@ async function syncCloudOnce() {
     for (const l of lc) {
       const r = cc.find(x => x.name === l.name);
       if (!r || Number(l.value) > Number(r.value)) {
-        await c.execute({ sql: 'INSERT INTO counters (name, value) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET value = excluded.value', args: [l.name, l.value] });
+        await c.execute({ sql: 'INSERT INTO counters (name, value) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET value = MAX(value, excluded.value)', args: [l.name, l.value] });
       }
     }
     for (const r of cc) {
       const l = lc.find(x => x.name === r.name);
       if (!l || Number(r.value) > Number(l.value)) {
-        localDb.prepare('INSERT INTO counters (name, value) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET value = excluded.value').run(r.name, r.value);
+        localDb.prepare('INSERT INTO counters (name, value) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET value = MAX(value, excluded.value)').run(r.name, r.value);
       }
     }
   } catch (e) {
@@ -311,12 +287,6 @@ async function syncCloudOnce() {
   }
 }
 
-async function syncLoop() {
-  if (!LOCAL_PRIMARY) return;
-  await syncCloudOnce();
-  const t = setInterval(() => syncCloudOnce().catch(() => {}), 30 * 1000);
-  t.unref();
-}
 const lastLog = new Map(); // evita registrar cada autoguardado del mismo presupuesto
 async function logActivity(user, action, detail) {
   try { await run('INSERT INTO activity (id, user_name, action, detail, at) VALUES (?, ?, ?, ?, ?)', randomBytes(8).toString('hex'), user || '', action, detail || '', new Date().toISOString()); } catch {}
@@ -331,8 +301,8 @@ function checkPass(pw, stored) {
 }
 // En LOCAL_PRIMARY, antes de crear un admin local, trae los usuarios de la nube para
 // no pisar la cuenta existente. Un cliente (IS_CLIENT) no crea usuarios: usa los del servidor.
-if (!IS_CLIENT && LOCAL_PRIMARY && TURSO_URL) await syncCloudOnce();
-if (!IS_CLIENT && !(await get('SELECT COUNT(*) AS n FROM users WHERE deleted_at IS NULL')).n) {
+async function ensureAdmin() {
+  if ((await get('SELECT COUNT(*) AS n FROM users WHERE deleted_at IS NULL')).n) return;
   const u = process.env.ADMIN_USER || 'admin';
   const p = process.env.ADMIN_PASSWORD || randomBytes(6).toString('hex');
   const now = new Date().toISOString();
@@ -340,6 +310,7 @@ if (!IS_CLIENT && !(await get('SELECT COUNT(*) AS n FROM users WHERE deleted_at 
     randomBytes(8).toString('hex'), u, hashPass(p), 'admin', now, now);
   console.log(`\n>>> Usuario administrador creado: ${u} · contraseña: ${p}\n>>> Guardala y cambiala con ADMIN_USER / ADMIN_PASSWORD.\n`);
 }
+if (WEB_MODE) await ensureAdmin();
 function parseCookies(req) {
   const out = {};
   for (const part of String(req.headers.cookie || '').split(';')) {
@@ -366,6 +337,84 @@ function readJson(req) {
   });
 }
 const json = (send, status, obj) => send(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, JSON.stringify(obj));
+
+// Se intercambia primero el índice; cada presupuesto distinto viaja por separado.
+// Un corte a mitad de la copia deja filas completas y la próxima pasada continúa.
+const replicaPath = '/api/replica/history';
+const historyIndex = localDb.prepare('SELECT id,date,updated_at,deleted_at FROM history');
+const counterValue = () => localDb.prepare("SELECT value FROM counters WHERE name='presupuesto'").get()?.value || 0;
+function nextStamp(previous) {
+  const at = new Date(Math.max(Date.now(), (Date.parse(previous) || 0) + 1)).toISOString();
+  // Distingue ediciones del mismo milisegundo hechas en PCs diferentes.
+  return at.slice(0, -1) + String(randomBytes(4).readUInt32BE()).padStart(10, '0') + 'Z';
+}
+function mergeAtHub(row) {
+  const current = readReplica.get(row.id);
+  if (current && version(row) <= version(current)) return current;
+  if (!row.deleted_at && localDb.prepare('SELECT id FROM history WHERE numero=? AND id<>?').get(row.numero, row.id)) {
+    const max = localDb.prepare('SELECT MAX(CAST(numero AS INTEGER)) AS n FROM history').get().n;
+    row.numero = String(Math.max(max || 0, counterValue()) + 1).padStart(3, '0');
+    row.budget = JSON.stringify({...JSON.parse(row.budget), numero: row.numero});
+    row.updated_at = nextStamp(row.updated_at);
+  }
+  writeReplica.run(...historyValues(row));
+  if (/^\d+$/.test(row.numero)) mergeCounter.run(Number(row.numero));
+  return readReplica.get(row.id);
+}
+async function handleReplica(req, url, send) {
+  if (!LOCAL_PRIMARY) return json(send, 404, {error: 'solo en el servidor local'});
+  try {
+    if (req.method === 'GET') {
+      if (url.searchParams.has('id')) {
+        const row = readReplica.get(url.searchParams.get('id'));
+        return json(send, row ? 200 : 404, row || {});
+      }
+      return json(send, 200, {index: historyIndex.all().map(r => [r.id, version(r)]), counter: counterValue()});
+    }
+    if (req.method !== 'POST' || !req.headers['content-type']?.startsWith('application/json')) return json(send, 400, {error: 'se requiere JSON'});
+    const {row, counter} = await readJson(req) || {};
+    if (Number.isSafeInteger(counter) && counter >= 0) mergeCounter.run(counter);
+    if (!row) return json(send, 200, {counter: counterValue()});
+    if (typeof row.id !== 'string' || !row.id || typeof row.client_key !== 'string' ||
+        typeof row.client_name !== 'string' || (!row.deleted_at && !JSON.parse(row.budget || '{}'))) {
+      return json(send, 400, {error: 'presupuesto inválido'});
+    }
+    return json(send, 200, mergeAtHub(row));
+  } catch { return json(send, 400, {error: 'no se pudo incorporar el presupuesto'}); }
+}
+
+let replicaReady = false;
+let copying = null;
+async function exchangeHistory(upstream) {
+  async function request(path, body) {
+    const response = await fetch(upstream + replicaPath + path, {
+      method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(5000),
+      headers: body ? {'Content-Type': 'application/json'} : {}, body: body && JSON.stringify(body)
+    });
+    if (!response.ok) throw new Error('réplica: HTTP ' + response.status);
+    return response.json();
+  }
+  const snapshot = await request('');
+  const remote = new Map(snapshot.index);
+  if (counterValue() > snapshot.counter) await request('', {counter: counterValue()});
+  mergeCounter.run(snapshot.counter);
+  const ids = new Set([...remote.keys(), ...historyIndex.all().map(r => r.id)]);
+  for (const id of ids) {
+    const row = readReplica.get(id);
+    const peer = remote.get(id);
+    if (row && version(row) === peer) continue;
+    const latest = !peer || (row && version(row) > peer)
+      ? await request('', {row})
+      : await request('?id=' + encodeURIComponent(id));
+    writeReplica.run(...historyValues(latest));
+  }
+  replicaReady = true;
+}
+function copyHistory() {
+  if (!IS_CLIENT) return Promise.resolve();
+  if (!copying) copying = exchangeHistory(API_UPSTREAM).finally(() => { copying = null; });
+  return copying;
+}
 
 async function handleAuth(req, res, pathname, send) {
   const url = new URL(req.url || '/', 'http://localhost');
@@ -432,13 +481,15 @@ async function handleHistory(req, res, pathname, send) {
   const who = (user && user.username) || 'Sin sesión';
   try {
     if (pathname === '/api/history' && req.method === 'GET') {
-      const folders = {};
+      const folders = Object.create(null);
       for (const r of await all('SELECT * FROM history WHERE deleted_at IS NULL ORDER BY date DESC')) {
         const f = folders[r.client_key] = folders[r.client_key] || { name: r.client_name, entries: [] };
         f.name = r.client_name;
         f.entries.push({ id: r.id, date: r.date, numero: r.numero, total: r.total, user: r.user_name || '', budget: JSON.parse(r.budget || '{}') });
       }
-      return json(send, 200, folders);
+      const hasRows = Object.keys(folders).length || await get('SELECT id FROM history LIMIT 1');
+      return send(200, {'Content-Type':'application/json', 'Cache-Control':'no-store',
+        'X-History-Initialized': hasRows ? '1' : '0'}, JSON.stringify(folders));
     }
     if (pathname === '/api/history/next-number' && req.method === 'POST') {
       return json(send, 200, { numero: await nextBudgetNumber() });
@@ -447,7 +498,7 @@ async function handleHistory(req, res, pathname, send) {
       const body = await readJson(req);
       const e = body && body.entry;
       if (!e || !e.id || !body.key) return json(send, 400, { error: 'entry y key son obligatorios' });
-      const prevEntry = await get('SELECT id FROM history WHERE id = ?', e.id);
+      const prevEntry = await get('SELECT id,updated_at FROM history WHERE id = ?', e.id);
       const author = (e.user && String(e.user).trim()) || who;
       // Número único dentro de la carpeta del usuario: si viene vacío o repetido, se reserva el siguiente.
       let numero = String(e.numero || '').trim();
@@ -460,20 +511,29 @@ async function handleHistory(req, res, pathname, send) {
         ON CONFLICT(id) DO UPDATE SET client_key = excluded.client_key, client_name = excluded.client_name,
           date = excluded.date, numero = excluded.numero, total = excluded.total, budget = excluded.budget,
           updated_at = excluded.updated_at, deleted_at = NULL`, // el autor se conserva: es quien creó el presupuesto
-        e.id, body.key, body.name || '', e.date || '', numero, Number(e.total) || 0, JSON.stringify(e.budget || {}), new Date().toISOString(), author);
+        e.id, body.key, body.name || '', e.date || '', numero, Number(e.total) || 0, JSON.stringify({...e.budget, numero}), nextStamp(prevEntry?.updated_at), author);
+      if (!WEB_MODE && /^\d+$/.test(numero)) mergeCounter.run(Number(numero));
+      if (IS_CLIENT) await copyHistory().catch(() => {});
       if (!lastLog.has(e.id) || Date.now() - lastLog.get(e.id) > 10 * 60 * 1000) {
         lastLog.set(e.id, Date.now());
         await logActivity(who, 'Presupuesto', `${prevEntry ? 'Actualizó' : 'Creó'} el presupuesto de ${body.name || 'sin cliente'} Nº ${numero} (${Math.round(Number(e.total) || 0).toLocaleString('es-PY')} Gs)`);
       }
-      return json(send, 200, { ok: true, numero: numero });
+      return json(send, 200, { ok: true, numero: IS_CLIENT ? readReplica.get(e.id).numero : numero });
     }
     if (pathname === '/api/history/entry' && req.method === 'DELETE') {
-      await run('DELETE FROM history WHERE id = ?', url.searchParams.get('id') || '');
+      const id = url.searchParams.get('id') || '';
+      const at = nextStamp((await get('SELECT updated_at FROM history WHERE id=?', id))?.updated_at);
+      await run(`INSERT INTO history(id,client_key,client_name,updated_at,deleted_at) VALUES (?,'','',?,?)
+        ON CONFLICT(id) DO UPDATE SET deleted_at=excluded.deleted_at,updated_at=excluded.updated_at`, id, at, at);
+      if (IS_CLIENT) await copyHistory().catch(() => {});
       await logActivity(who, 'Presupuesto', 'Eliminó un presupuesto del historial');
       return json(send, 200, { ok: true });
     }
     if (pathname === '/api/history/folder' && req.method === 'DELETE') {
-      await run('DELETE FROM history WHERE client_key = ?', url.searchParams.get('key') || '');
+      const key = url.searchParams.get('key') || '';
+      const at = nextStamp((await get('SELECT MAX(updated_at) AS stamp FROM history WHERE client_key=?', key)).stamp);
+      await run('UPDATE history SET deleted_at=?, updated_at=? WHERE client_key=? AND deleted_at IS NULL', at, at, key);
+      if (IS_CLIENT) await copyHistory().catch(() => {});
       await logActivity(who, 'Presupuesto', `Eliminó la carpeta de ${url.searchParams.get('key') || ''}`);
       return json(send, 200, { ok: true });
     }
@@ -527,11 +587,15 @@ async function proxyToUpstream(req, res, send) {
       if (k === 'host' || k === 'connection' || k === 'content-length') continue;
       headers[k] = req.headers[k];
     }
-    const up = await fetch(target, { method: req.method, headers, body: body && body.length ? body : undefined });
+    const up = await fetch(target, { method: req.method, headers, body: body && body.length ? body : undefined, signal: AbortSignal.timeout(8000) });
     const outHeaders = { 'Content-Type': up.headers.get('content-type') || 'application/json' };
     const setCookie = up.headers.get('set-cookie');
     if (setCookie) outHeaders['Set-Cookie'] = setCookie;
     const buf = Buffer.from(await up.arrayBuffer());
+    if (up.ok && req.url.split('?')[0] === '/api/history/next-number') {
+      const n = Number(JSON.parse(buf).numero);
+      if (Number.isSafeInteger(n)) mergeCounter.run(n);
+    }
     res.writeHead(up.status, outHeaders);
     res.end(buf);
   } catch (e) {
@@ -550,7 +614,9 @@ const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url || '/', 'http://localhost');
   if (pathname.startsWith('/api/')) {
     // En modo cliente, todo /api va al servidor central (menos apagar la app local y el rol propio).
-    if (IS_CLIENT && pathname !== '/api/shutdown' && pathname !== '/api/info') return proxyToUpstream(req, res, send);
+    if (pathname === replicaPath) return handleReplica(req, new URL(req.url, 'http://localhost'), send);
+    const localHistory = replicaReady && pathname.startsWith('/api/history') && pathname !== '/api/history/next-number';
+    if (IS_CLIENT && !localHistory && pathname !== '/api/shutdown' && pathname !== '/api/info') return proxyToUpstream(req, res, send);
     // El rol de ESTA instalación (cada PC responde el suyo, no el del servidor remoto).
     if (pathname === '/api/info' && req.method === 'GET') {
       let clientes = 0, clientesLista = [];
@@ -616,25 +682,58 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => console.log(`ArmaTuPC en http://localhost:${PORT} (raíz: ${ROOT})`));
+// Al incorporarse, recuperar primero la copia del almacén. Un servidor de una versión
+// anterior sigue atendiendo por proxy hasta que también se actualice.
+if (IS_CLIENT) await copyHistory().catch(() => {});
+server.listen(PORT, HOST, () => {
+  if (LOCAL_PRIMARY) announceServer();
+  console.log(`ArmaTuPC en http://localhost:${PORT} (raíz: ${ROOT})`);
+});
 
-// Sincronización local <-> nube (solo cuando LOCAL_PRIMARY=1): al arrancar y cada 30 s.
-if (!IS_CLIENT) syncLoop();
-// El servidor se anuncia en la red para que los clientes lo encuentren solos.
-if (LOCAL_PRIMARY && !IS_CLIENT) { announceServer(); try { writeFileSync(ROL_MARCA, 'servidor'); } catch {} console.log('Rol: SERVIDOR (guarda local y sincroniza a la nube).'); }
-else if (IS_CLIENT) console.log('Rol: CLIENTE del servidor ' + API_UPSTREAM + ' (los presupuestos se guardan ahí).');
-else console.log('Rol: NUBE directa (usa internet, no hay servidor local).');
-
-// Un cliente avisa periódicamente al servidor que está conectado (para la lista de PCs).
-if (IS_CLIENT) {
-  const beat = async () => {
-    try {
-      await fetch(API_UPSTREAM + '/api/heartbeat?nombre=' + encodeURIComponent(osHostname()), { method: 'GET' });
-    } catch {}
+let missedBeats = 0;
+async function maintainLan() {
+  if (LOCAL_PRIMARY) {
+    // Dos aperturas simultáneas (o dos redes que se vuelven a unir): permanece el
+    // almacén más antiguo. El otro entrega su copia antes de seguir como cliente.
+    const older = await discoverServer(700, 'VINADER_ELECT:' + electionId);
+    if (!older) return;
+    announceSock?.close();
+    announceSock = null;
+    LOCAL_PRIMARY = false;
+    IS_CLIENT = true;
+    API_UPSTREAM = older;
+  }
+  try {
+    const beat = await fetch(API_UPSTREAM + '/api/heartbeat?nombre=' + encodeURIComponent(osHostname()), {signal: AbortSignal.timeout(2500)});
+    if (!beat.ok) throw new Error('servidor no disponible');
+    missedBeats = 0;
+  } catch {
+    if (fixedUpstream || ++missedBeats < 2) return;
+    API_UPSTREAM = await discoverServer(900 + Math.random() * 500);
+    missedBeats = 0;
+    if (!API_UPSTREAM) {
+      IS_CLIENT = false;
+      LOCAL_PRIMARY = true;
+      announceServer();
+      return;
+    }
+  }
+  await copyHistory();
+}
+function repeatAfter(task, delay, firstDelay = delay) {
+  const tick = async () => {
+    try { await task(); } catch (e) { console.warn(e.message); }
+    setTimeout(tick, delay).unref();
   };
-  beat();
-  const beatTimer = setInterval(beat, 25 * 1000);
-  beatTimer.unref();
+  setTimeout(tick, firstDelay).unref();
+}
+if (!WEB_MODE) {
+  repeatAfter(maintainLan, 5000);
+  repeatAfter(async () => {
+    if (!LOCAL_PRIMARY) return;
+    await syncCloudOnce();
+    if (LOCAL_PRIMARY) await ensureAdmin();
+  }, 30000, 0);
 }
 
 // Actualiza el catalogo desde la tienda en segundo plano (no frena el arranque).

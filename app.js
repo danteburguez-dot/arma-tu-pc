@@ -1209,20 +1209,25 @@
   }
   var flushing = false;
   function flushPending() {
-    if (!historyRemote || flushing || !navigator.onLine) return;
+    if (!historyRemote || flushing) return;
     var q = loadPending(); if (!q.length) return;
     flushing = true;
-    sendOp(q[0]).then(function () {
-      var rest = loadPending(); rest.shift(); savePending(rest);
+    return sendOp(q[0]).then(function (response) {
+      var sent = JSON.stringify(q[0]);
+      var rest = loadPending().filter(function (item) { return JSON.stringify(item) !== sent; });
+      savePending(rest);
       flushing = false;
       if (rest.length) flushPending(); else refreshHistoryFromServer();
+      return response;
     }).catch(function () { flushing = false; });
   }
   function remoteHistoryCall(method, path, body) {
     if (!historyRemote) return null;
     var op = { method: method, path: path, body: body || null, at: new Date().toISOString() };
-    if (!navigator.onLine) { enqueue(op); return null; }
-    return sendOp(op).catch(function (e) { if (String(e.message) !== 'auth') enqueue(op); return null; });
+    enqueue(op);
+    var next = loadPending()[0];
+    var response = flushPending();
+    return JSON.stringify(next) === JSON.stringify(op) ? response : null;
   }
   // El servidor entrega números únicos aunque varias personas guarden a la vez.
   var reservingNumber = false;
@@ -1270,7 +1275,10 @@
     }).catch(function () {});
   }
   function initSharedHistory() {
+    var initialized = false;
+    if (APP_ONLY) historyRemote = '/api/history'; // localhost sigue disponible sin internet.
     fetch('/api/history').then(function (r) {
+      initialized = r.headers.get('X-History-Initialized') === '1';
       if (r.status === 401) { historyRemote = '/api/history'; state.needLogin = true; if (state.historyOpen || viewFromHash() === 'presupuesto') renderLoginView(); return null; }
       return r.ok ? r.json() : null;
     }).then(function (h) {
@@ -1282,7 +1290,7 @@
       window.addEventListener('focus', function () { flushPending(); refreshHistoryFromServer(); });
       fetch('/api/me').then(function (r) { return r.ok ? r.json() : null; }).then(function (u) { if (u) { state.authUser = u.username; state.authRole = u.role; } }).catch(function () {});
       var local = loadHistory();
-      if (!Object.keys(h).length && Object.keys(local).length) {
+      if (!initialized && !Object.keys(h).length && Object.keys(local).length && !loadPending().length) {
         // Primera vez: subir lo que ya estaba guardado en esta PC.
         Object.keys(local).forEach(function (k) {
           (local[k].entries || []).forEach(function (e) { remoteHistoryCall('PUT', '/entry', { key: k, name: local[k].name, entry: e }); });
@@ -1356,7 +1364,7 @@
     if (resp) resp.then(function (r) { return r && r.json ? r.json() : null; }).then(function (j) {
       if (!j || !j.numero) return;
       var num = String(j.numero);
-      if (state.budget && state.budget.numero !== num) {
+      if (state.historyDraftId === snap.id && state.budget && state.budget.numero !== num) {
         state.budget.numero = num;
         var inp = document.querySelector('.np-num input');
         if (inp) inp.value = num;
@@ -1364,7 +1372,7 @@
       var h2 = loadHistory();
       for (var k2 in h2) {
         var x2 = (h2[k2].entries || []).find(function (y) { return y.id === snap.id; });
-        if (x2) { x2.numero = num; break; }
+        if (x2) { x2.numero = num; if (x2.budget) x2.budget.numero = num; break; }
       }
       saveHistory(h2);
     }).catch(function () {});
