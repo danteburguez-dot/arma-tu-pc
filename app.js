@@ -1132,7 +1132,7 @@
       numero: '', vendedor: '', fecha: budgetToday(),
       ciudad: '', direccion: 'ENCARNACIÓN - PADRE KREUSSER 383', telVentas: '', telServicio: '',
       cliente: '', ruc: '', pago: 'Contado', observaciones: '', ivaOn: true, priceMarkupVersion: PRICE_MULTIPLIER,
-      correo: '', telefono: '0985 722440', telefonoCliente: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46', iva: 'SI', itau: 'SI', sudameris: 'SI',
+      correo: '', telefono: '0985 722440', telefonoCliente: '', tipoDoc: 'Cédula', costoUsd: '', cotizacion: '6500', ganancia: '46', iva: 'SI', beneficios: 'SI',
       rows: [emptyBudgetRow()]
     };
   }
@@ -1957,8 +1957,7 @@
       '<label class="np-mini np-user" title="Usuario actual"><span>👤 ' + esc(state.userChosen) + '</span></label>' +
       '<label class="np-mini"><span>Ganancia</span><input id="np-margin" inputmode="decimal" value="' + esc(b.ganancia == null || b.ganancia === '' ? '46' : b.ganancia) + '"><i>%</i></label>' +
       '<label class="np-mini"><span>IVA</span><select id="np-iva"><option value="SI"' + (b.iva !== 'NO' ? ' selected' : '') + '>SI</option><option value="NO"' + (b.iva === 'NO' ? ' selected' : '') + '>NO</option></select></label>' +
-      '<label class="np-mini"><span>Itaú</span><select id="np-itau"><option value="SI"' + (b.itau !== 'NO' ? ' selected' : '') + '>SI</option><option value="NO"' + (b.itau === 'NO' ? ' selected' : '') + '>NO</option></select></label>' +
-      '<label class="np-mini"><span>Sudameris</span><select id="np-sudameris"><option value="SI"' + (b.sudameris !== 'NO' ? ' selected' : '') + '>SI</option><option value="NO"' + (b.sudameris === 'NO' ? ' selected' : '') + '>NO</option></select></label>' +
+      '<label class="np-mini np-check"><input type="checkbox" id="np-beneficios"' + (b.beneficios !== 'NO' && b.itau !== 'NO' && b.sudameris !== 'NO' ? ' checked' : '') + '> Beneficios bancarios</label>' +
       '</div>' +
       '<div class="budget-sheet np-sheet" id="budget-sheet">' +
       '<div class="np-fields">' +
@@ -2042,7 +2041,7 @@
       telVentas: b.telVentas, telServicio: b.telServicio, cliente: b.cliente, ruc: b.ruc, pago: b.pago,
       observaciones: b.observaciones, tipoDoc: b.tipoDoc, rows: rows,
       total: b.pdf_final ? null : budgetGrandTotal(b),
-      itau: b.itau !== 'NO', sudameris: b.sudameris !== 'NO'
+      itau: b.itau !== 'NO', sudameris: b.sudameris !== 'NO', beneficios: b.beneficios !== 'NO'
     });
     var name = [b.cliente, 'Presupuesto', b.numero].filter(Boolean).join('-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Presupuesto';
     return { blob: blob, name: name + '.pdf' };
@@ -2547,7 +2546,7 @@
     });
     document.getElementById('view').addEventListener('input', function (e) {
       if (e.target.matches && e.target.matches('.bs-desc textarea')) fitBudgetDesc(e.target.closest('.bs-desc'));
-      var np = e.target.closest('#np-cost, #np-rate, #np-margin, #np-iva, #np-itau, #np-sudameris');
+      var np = e.target.closest('#np-cost, #np-rate, #np-margin, #np-iva');
       if (np) {
         if (np.id === 'np-cost') {
           // El Costo edita el producto elegido: recalcula su unitario en Gs.
@@ -2563,12 +2562,6 @@
         } else if (np.id === 'np-iva') {
           state.budget.iva = np.value;
           recalcBudget();
-        } else if (np.id === 'np-itau') {
-          state.budget.itau = np.value;
-          saveBudget();
-        } else if (np.id === 'np-sudameris') {
-          state.budget.sudameris = np.value;
-          saveBudget();
         }
         saveBudget();
         return;
@@ -2671,12 +2664,10 @@
       if (e.key === 'Enter' && e.target.id === 'hero-q') { e.preventDefault(); state.q = e.target.value; state.cat = ''; go('catalogo'); }
     });
     document.getElementById('view').addEventListener('change', function (e) {
-      var np = e.target.closest && e.target.closest('#np-iva, #np-itau, #np-sudameris');
-      if (np) {
-        if (np.id === 'np-iva') { state.budget.iva = np.value; recalcBudget(); }
-        else state.budget[np.id === 'np-itau' ? 'itau' : 'sudameris'] = np.value;
-        saveBudget();
-      }
+      var np = e.target.closest && e.target.closest('#np-iva');
+      if (np) { state.budget.iva = np.value; recalcBudget(); saveBudget(); }
+      var cb = e.target.closest && e.target.closest('#np-beneficios');
+      if (cb) { state.budget.beneficios = cb.checked ? 'SI' : 'NO'; state.budget.itau = state.budget.beneficios; state.budget.sudameris = state.budget.beneficios; saveBudget(); }
     });
     document.getElementById('view').addEventListener('focusout', function (e) {
       var desc = e.target.closest('[data-rf="desc"]');

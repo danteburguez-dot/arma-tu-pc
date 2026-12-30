@@ -251,8 +251,9 @@
 
     // Beneficios con tarjetas: dos bloques de color como la referencia.
     var benTitleY = boxTop - boxH - 14;
-    var showSud = (d.sudameris !== false);
-    var showItau = (d.itau !== false);
+    var showBen = (d.beneficios !== 'NO' && d.itau !== 'NO' && d.sudameris !== 'NO');
+    var showSud = showBen;
+    var showItau = showBen;
     if (showSud || showItau) c += text('BENEFICIOS CON TARJETAS', M, benTitleY, 7.2, true, MUTED);
     var benTop = benTitleY - 6, benGap = 12, benW = (PW - M * 2 - benGap) / 2;
     var benImgs = BEN_IMGS.sudameris && BEN_IMGS.itau;
