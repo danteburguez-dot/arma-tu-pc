@@ -1083,6 +1083,17 @@
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
+  // Teléfono con espacios automáticos (0981 123 456), manteniendo la posición del cursor.
+  function formatPhoneInput(el) {
+    var caret = el.selectionStart == null ? el.value.length : el.selectionStart;
+    var digitsBefore = el.value.slice(0, caret).replace(/\D/g, '').length;
+    var d = el.value.replace(/\D/g, '').slice(0, 10);
+    var out = d.length > 7 ? d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7) : d.length > 4 ? d.slice(0, 4) + ' ' + d.slice(4) : d;
+    el.value = out;
+    var pos = 0, seen = 0;
+    while (pos < out.length && seen < digitsBefore) { if (/\d/.test(out.charAt(pos))) seen++; pos++; }
+    el.setSelectionRange(pos, pos);
+  }
   // Número de presupuesto con 3 dígitos: 1 → 001, 12 → 012, 999 → 999.
   function pad3(n) {
     var s = String(n == null ? '' : n).trim();
@@ -2550,6 +2561,7 @@
       if (bf) {
         var bk = bf.getAttribute('data-bf');
         if (bk === 'cliente' || bk === 'direccion' || bk === 'observaciones') bf.value = bf.value.toUpperCase(); // todo en mayúsculas
+        if (bk === 'telefono') formatPhoneInput(bf);
         state.budget[bk] = bf.value; saveBudget();
         if (bk === 'addPct' || bk === 'discPct') recalcBudget();
         if (bk === 'tipoDoc') renderPresupuesto(document.getElementById('view'));
