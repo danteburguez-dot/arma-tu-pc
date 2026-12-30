@@ -1,7 +1,9 @@
 # Presupuesto Vinader en la red de la oficina
 
-Instalá la misma versión en cada PC (Node.js LTS, extraer el ZIP, ejecutar
-`instalar.bat`). No hace falta elegir roles ni fijar una IP.
+Extraé el ZIP y ejecutá `instalar.bat` en cada PC. En Windows x64 el ZIP ya
+incluye Node.js y las dependencias: se puede instalar sin internet. En otras
+arquitecturas, la app descarga el Node compatible si hace falta.
+No hace falta instalar Node a mano, elegir roles ni fijar una IP.
 
 La primera app abierta actúa como servidor local. Las siguientes lo encuentran
 en la red y aparecen como clientes. El botón **Cerrar** detiene el servidor de

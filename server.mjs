@@ -166,7 +166,8 @@ await ensureSchemaOn(localDb, false);
 async function tryCloud() {
   if (cloudClient) return cloudClient;
   try {
-    const { createClient } = await import('@libsql/client');
+    // Las conexiones a Turso no requieren el complemento nativo de SQLite del paquete.
+    const { createClient } = /^(libsql|https?|wss?):/i.test(TURSO_URL) ? await import('@libsql/client/web') : await import('@libsql/client');
     const c = createClient({ url: TURSO_URL, authToken: TURSO_TOKEN });
     await ensureSchemaOn(c, true); // comprueba la conexión y aplica el esquema
     cloudClient = c;

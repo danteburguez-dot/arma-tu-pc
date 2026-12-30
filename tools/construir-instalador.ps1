@@ -18,6 +18,7 @@ foreach ($f in $archivos) {
 }
 Copy-Item (Join-Path $repo 'node_modules') (Join-Path $stage 'node_modules') -Recurse -Force
 Copy-Item (Join-Path $repo '.env.local') (Join-Path $stage 'env.local') -Force
+& (Join-Path $PSScriptRoot 'lanzar.ps1') -DirectorioPaquete (Join-Path $stage 'tools')
 
 Add-Type -AssemblyName System.IO.Compression
 $zipTmp = Join-Path $env:TEMP 'pv-build.zip'

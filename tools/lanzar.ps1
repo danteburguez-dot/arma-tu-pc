@@ -1,9 +1,79 @@
 # Arranque de Presupuesto Vinader: aplica actualizaciones pendientes, levanta el servidor y abre la ventana.
+param([string]$DirectorioPaquete)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 $pend = Join-Path $root 'tools\pendiente'
 $url = 'http://localhost:3000/?app=1#/presupuesto'
+
+# Distribuciones oficiales portatiles. Se verifica SHASUMS256 antes de extraer.
+function PaqueteNode($arquitectura) {
+  switch ($arquitectura) {
+    'AMD64' { $version = 'v24.24.0'; $arch = 'x64'; $hash = '97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc' }
+    'ARM64' { $version = 'v24.24.0'; $arch = 'arm64'; $hash = 'e182bd1026a6811c5ef22d8380dcc0bbb78006f752ee911f830f9b418e0da22f' }
+    'x86'   { $version = 'v22.24.0'; $arch = 'x86'; $hash = '84d57b85e8e4feb8331359194863713979278f5d27e1c50a2cd9a83aacfb532d' }
+    default { throw "Arquitectura de Windows no reconocida: $arquitectura" }
+  }
+  $nombre = "node-$version-win-$arch"
+  return @{ Nombre = $nombre; Hash = $hash; Url = "https://nodejs.org/dist/$version/$nombre.zip" }
+}
+function DescargarNode($paquete, $archivo) {
+  & curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 15 --max-time 180 --output $archivo $paquete.Url
+  if ($LASTEXITCODE -ne 0) { throw 'No se pudo descargar Node.js. Revisa la conexion o usa el ZIP completo de Presupuesto Vinader.' }
+  if ((Get-FileHash -LiteralPath $archivo).Hash -ne $paquete.Hash) { throw 'Descarga de Node.js incompleta o incorrecta.' }
+}
+if ($DirectorioPaquete) {
+  $paquete = PaqueteNode 'AMD64'
+  DescargarNode $paquete (Join-Path $DirectorioPaquete ($paquete.Nombre + '.zip'))
+  return
+}
+function NodeCompatible($exe) {
+  if (!$exe -or !(Test-Path -LiteralPath $exe -PathType Leaf)) { return $false }
+  try {
+    & $exe --no-warnings -e "new (require('node:sqlite').DatabaseSync)(':memory:').close()" 2>$null
+    return ($LASTEXITCODE -eq 0)
+  } catch { return $false }
+}
+function ObtenerNode($faltanModulos) {
+  $arquitectura = $env:PROCESSOR_ARCHITECTURE
+  if ($env:PROCESSOR_ARCHITEW6432) { $arquitectura = $env:PROCESSOR_ARCHITEW6432 }
+  $paquete = PaqueteNode $arquitectura
+  $destino = Join-Path $PSScriptRoot $paquete.Nombre
+  $exe = Join-Path $destino 'node.exe'
+  if (NodeCompatible $exe) { return $exe }
+  $incluido = Join-Path $PSScriptRoot ($paquete.Nombre + '.zip')
+  if (!(Test-Path $incluido) -and !$faltanModulos) {
+    $sistema = (Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+    if (NodeCompatible $sistema) { return $sistema }
+  }
+  $temporal = Join-Path $PSScriptRoot ([guid]::NewGuid().ToString('N').Substring(0,12))
+  New-Item -ItemType Directory -Path $temporal | Out-Null
+  try {
+    $zip = $incluido
+    if (!(Test-Path $zip) -or (Get-FileHash -LiteralPath $zip).Hash -ne $paquete.Hash) {
+      $zip = Join-Path $temporal 'node.zip'
+      DescargarNode $paquete $zip
+    }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $temporal)
+    $extraido = Join-Path $temporal $paquete.Nombre
+    if (!(NodeCompatible (Join-Path $extraido 'node.exe'))) { throw 'Esta version de Windows no puede ejecutar Node.js con SQLite.' }
+    if ((Test-Path -LiteralPath $destino) -and !(NodeCompatible $exe)) {
+      [IO.Directory]::Move($destino, (Join-Path $temporal 'anterior'))
+    }
+    try { [IO.Directory]::Move($extraido, $destino) }
+    catch { if (!(NodeCompatible $exe)) { throw } } # Otra apertura puede haberlo instalado.
+    return $exe
+  } finally {
+    Remove-Item -LiteralPath $temporal -Recurse -Force -ErrorAction SilentlyContinue
+  }
+}
+function ErrorDeInicio($mensaje) {
+  if ($env:NOBROWSER -eq '1') { throw $mensaje }
+  Add-Type -AssemblyName PresentationFramework
+  [System.Windows.MessageBox]::Show($mensaje, 'Presupuesto Vinader') | Out-Null
+  exit 1
+}
 
 function Escucha {
   & curl.exe -s -o nul --max-time 2 http://127.0.0.1:3000/
@@ -21,41 +91,36 @@ if (Test-Path $pend) {
   Remove-Item $pend -Recurse -Force
 }
 
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-  Start-Process 'https://nodejs.org/es'
-  Add-Type -AssemblyName PresentationFramework
-  [System.Windows.MessageBox]::Show('Falta Node.js. Se abrio la pagina para instalarlo.', 'Presupuesto Vinader') | Out-Null
-  exit 1
-}
+$faltanModulos = !(Test-Path "$root\node_modules\@libsql\client\package.json") -or !(Test-Path "$root\node_modules\jimp\package.json")
+try {
+  $node = ObtenerNode $faltanModulos
+  if ($faltanModulos) {
+    $bin = Split-Path $node -Parent
+    $env:Path = "$bin;$env:Path"
+    & $node (Join-Path $bin 'node_modules\npm\bin\npm-cli.js') ci --no-audit --no-fund
+    if ($LASTEXITCODE -ne 0) { throw 'No se pudieron recuperar las dependencias. Revisa la conexion o vuelve a ejecutar instalar.bat desde el ZIP completo.' }
+  }
+} catch { ErrorDeInicio $_.Exception.Message }
 
 $envFile = Join-Path $root '.env.local'
-if (-not (Test-Path $envFile)) {
-  $turl = Read-Host 'URL de Turso (libsql://...)'
-  $ttok = Read-Host 'Token de Turso'
-  Set-Content $envFile @("TURSO_DATABASE_URL=$turl", "TURSO_AUTH_TOKEN=$ttok") -Encoding ASCII
-}
-Get-Content $envFile | ForEach-Object {
-  if ($_ -match '^(\w+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
+if (Test-Path $envFile) {
+  Get-Content $envFile | ForEach-Object {
+    if ($_ -match '^(\w+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
+  }
 }
 [Environment]::SetEnvironmentVariable('PORT', '3000', 'Process')
 # El rol (servidor o cliente) lo decide server.mjs: se descubre solo por la red.
 # No hace falta configurar nada; "servidor.txt" solo es un respaldo manual.
-
-if (-not (Test-Path (Join-Path $root 'node_modules\@libsql\client'))) {
-  cmd /c "npm.cmd install --no-audit --no-fund"
-  if (-not (Test-Path (Join-Path $root 'node_modules\@libsql\client'))) {
-    cmd /c "npm.cmd install --no-audit --no-fund --registry=https://registry.npmjs.org"
-  }
-}
 
 if ($aplicadas -and (Escucha)) {
   Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
   Start-Sleep -Milliseconds 300
 }
 if (-not (Escucha)) {
-  Start-Process node -ArgumentList 'server.mjs' -WorkingDirectory $root -WindowStyle Hidden
+  Start-Process -FilePath $node -ArgumentList 'server.mjs' -WorkingDirectory $root -WindowStyle Hidden
   $sw = [Diagnostics.Stopwatch]::StartNew()
   while (-not (Escucha) -and $sw.ElapsedMilliseconds -lt 30000) { Start-Sleep -Milliseconds 50 }
+  if (!(Escucha)) { ErrorDeInicio 'No se pudo iniciar el servidor local de Presupuesto Vinader.' }
 }
 
 Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"' + (Join-Path $PSScriptRoot 'actualizar.ps1') + '"') -WindowStyle Hidden
