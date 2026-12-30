@@ -13,7 +13,7 @@ try {
   $files = @('tools/lanzar.ps1','tools/actualizar.ps1','tools/import-vinader.mjs','abrir-app.vbs','detener-servidor.bat','desinstalar.bat',
     'app.js','datos.js','datos.json','imagehash.js','index.html','logo-data.js','logo-icono.png','pdf.js',
     'server.mjs','styles.css','vinader-logo-brand.png','vinader.ico','package.json','package-lock.json',
-    'ser-servidor.bat','ser-cliente.bat','logos/sudameris.png','logos/itau.png')
+    'logos/sudameris.png','logos/itau.png')
   # URL por commit (no por la rama main): GitHub cachea main unos minutos y podria bajar archivos viejos.
   $raw = "https://raw.githubusercontent.com/danteburguez-dot/arma-tu-pc/$sha/"
   $pend = Join-Path $root 'tools\pendiente'

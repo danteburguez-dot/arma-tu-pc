@@ -83,6 +83,8 @@ function announceServer() {
 const DATA_DIR = process.env.DATA_DIR || resolve(ROOT, 'data');
 mkdirSync(DATA_DIR, { recursive: true });
 const localDb = new DatabaseSync(resolve(DATA_DIR, 'history.db'));
+// Marca automática: esta PC ya fue servidor. Si al arrancar no hay otro servidor, vuelve a serlo sola.
+const ROL_MARCA = resolve(DATA_DIR, 'servidor-predeterminado.txt');
 const TURSO_URL = process.env.TURSO_DATABASE_URL || '';
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
 
@@ -116,10 +118,9 @@ if (!WEB_MODE && !API_UPSTREAM) {
     API_UPSTREAM = found;
     LOCAL_PRIMARY = false;
   } else if (!LOCAL_PRIMARY) {
-    // Sin servidor local y sin rol fijo: nube directa si hay internet, si no servidor local.
-    LOCAL_PRIMARY = !(await canReachCloud());
+    // Sin servidor en la red: si esta PC ya fue servidor, sigue siéndolo; si no, nube directa si hay internet, si no servidor local.
+    LOCAL_PRIMARY = existsSync(ROL_MARCA) || !(await canReachCloud());
   }
-  // Si LOCAL_PRIMARY venía explícito (1) y no encontró otro servidor, queda como servidor.
 }
 const IS_CLIENT = !!API_UPSTREAM;
 if (IS_CLIENT) LOCAL_PRIMARY = false;
@@ -620,7 +621,7 @@ server.listen(PORT, HOST, () => console.log(`ArmaTuPC en http://localhost:${PORT
 // Sincronización local <-> nube (solo cuando LOCAL_PRIMARY=1): al arrancar y cada 30 s.
 if (!IS_CLIENT) syncLoop();
 // El servidor se anuncia en la red para que los clientes lo encuentren solos.
-if (LOCAL_PRIMARY && !IS_CLIENT) { announceServer(); console.log('Rol: SERVIDOR (guarda local y sincroniza a la nube).'); }
+if (LOCAL_PRIMARY && !IS_CLIENT) { announceServer(); try { writeFileSync(ROL_MARCA, 'servidor'); } catch {} console.log('Rol: SERVIDOR (guarda local y sincroniza a la nube).'); }
 else if (IS_CLIENT) console.log('Rol: CLIENTE del servidor ' + API_UPSTREAM + ' (los presupuestos se guardan ahí).');
 else console.log('Rol: NUBE directa (usa internet, no hay servidor local).');
 

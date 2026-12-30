@@ -7,7 +7,7 @@ $stage = Join-Path $env:TEMP 'pv-build'
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Path $stage | Out-Null
 
-$archivos = @('abrir-app.vbs','iniciar-servidor.bat','detener-servidor.bat','desinstalar.bat','instalar.bat','ser-servidor.bat','ser-cliente.bat',
+$archivos = @('abrir-app.vbs','iniciar-servidor.bat','detener-servidor.bat','desinstalar.bat','instalar.bat',
   'app.js','datos.js','datos.json','imagehash.js','index.html','logo-data.js','logo-icono.png','pdf.js',
   'server.mjs','styles.css','vinader-logo-brand.png','vinader.ico','package.json','package-lock.json',
   'tools/actualizar.ps1','tools/lanzar.ps1','tools/import-vinader.mjs','logos/sudameris.png','logos/itau.png')

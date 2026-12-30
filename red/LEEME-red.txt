@@ -1,13 +1,14 @@
 # Presupuesto Vinader — instalación en varias PCs
 
-Hay un **servidor** (guarda todo) y **clientes** (se conectan a él). La conexión es automática.
+Hay un **servidor** (guarda todo) y **clientes** (se conectan a él). Todo es automático: cada PC solo instala la app.
 
 ## Cómo se conecta cada PC (automático, en cada arranque)
 
 1. Busca un servidor en la **red local** (por broadcast UDP).
    - Lo encuentra → **cliente** de ese servidor.
-2. No lo encuentra y **hay internet** → se conecta a la **nube** (Turso). Sirve para PCs en otra red u oficina.
-3. No lo encuentra y **no hay internet** → esta PC pasa a ser **servidor** (para no quedarse sin trabajar).
+2. No lo encuentra, pero esta PC **ya fue servidor antes** → sigue siendo **servidor**.
+3. No lo encuentra y **hay internet** → se conecta a la **nube** (Turso). Sirve para PCs en otra red u oficina.
+4. No lo encuentra y **no hay internet** → esta PC pasa a ser **servidor** (para no quedarse sin trabajar).
 
 En la barra superior de la app se ve el rol: 🟢 Servidor · 🔵 Cliente · 🌐 Nube.
 
@@ -17,7 +18,7 @@ En la barra superior de la app se ve el rol: 🟢 Servidor · 🔵 Cliente · �
 
 1. Instalar Node.js desde https://nodejs.org (LTS).
 2. Extraer `Presupuesto Vinader - App.zip` y ejecutar `instalar.bat`.
-3. Ejecutar `ser-servidor.bat` (marca esta PC como servidor) — se hace **una sola vez**.
+3. Abrir la app. Esta PC queda como servidor y lo recuerda para los próximos arranques.
 4. Fijar la IP de esta PC en el router.
 5. Abrir puertos en el Firewall (PowerShell como administrador):
 
@@ -40,7 +41,7 @@ En la barra superior de la app se ve el rol: 🟢 Servidor · 🔵 Cliente · �
 ## Cambiar de servidor
 
 - Apagá el servidor actual y abrí la app en la otra PC: si no hay internet, esa PC pasa a ser servidor.
-- Para elegir una PC como servidor fijo, ejecutá `ser-servidor.bat` en esa PC y `ser-cliente.bat` en la anterior.
+- Si una PC que fue servidor tiene que dejar de serlo, borrá el archivo `data\servidor-predeterminado.txt` de la carpeta de la app (`%LOCALAPPDATA%\Presupuesto Vinader`).
 
 ## Datos
 
